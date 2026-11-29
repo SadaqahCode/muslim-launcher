@@ -93,6 +93,7 @@ Aturan di tabel ini berlaku untuk transliterasi default. Transliterasi locale me
 - **Berhenti (waqaf):** hilangkan apa yang ada di dalam tanda kurung.  
   `Muḥammad(in)` → _Muḥammad_
 - **Pengecualian yang diketahui:** ketika berhenti pada _tanwin fathah_ (`an`) pada kata yang tidak diakhiri dengan ta marbuta, akhiran tersebut umumnya dibaca sebagai _ā_ panjang, bukan dihilangkan. Cara menandainya belum diputuskan (lihat hal yang masih perlu diputuskan).
+- **Penempatan titik berhenti:** koma atau titik di transliterasi default hanya dipasang di tempat pembaca memang disarankan berhenti. Jangan memasangnya hanya agar teks terlihat rapi. Letaknya ikut ditinjau oleh pemeriksa bahasa Arab.
 - Tanda kurung hanya untuk bunyi yang hilang atau berubah ketika berhenti. Bunyi yang selalu dibaca tidak dimasukkan ke dalam tanda kurung.
 - Pembaca transliterasi default menerapkan aturan idgham dan tajwid lainnya sendiri. Misalnya, sambungan `ḥamīd(un) majīd(un)` dibaca _ḥamīdum majīd_ (idgham dengan ghunnah). Teks Latin default tetap ditulis `ḥamīd(un) majīd(un)`.
 
@@ -140,7 +141,7 @@ Transliterasi locale beraksara Latin dihasilkan dari transliterasi default oleh 
 
 Langkah-langkah, **berurutan**:
 
-1. **Selesaikan tanda kurung `(x)`.** Titik berhenti adalah koma, titik, atau akhir teks di transliterasi default.
+1. **Selesaikan tanda kurung `(x)`.** Titik berhenti adalah koma, titik, atau akhir teks di transliterasi default. Penempatan koma dan titik mengikuti bagian 5.
    - Isi kurung yang tepat berada sebelum titik berhenti **dibuang** (waqaf).
    - Isi kurung di tempat lain **dibuka**, yaitu ditulis tanpa kurung (washal).
    - `Muḥammad(in) wa ʿalā āli Muḥammad(in),` → _Muḥammadin wa ʿalā āli Muḥammad,_
@@ -179,7 +180,7 @@ Dokumen ini hanya mendefinisikan aturan umum (bagian 7). Bahasa yang belum memil
 
 1. Periksa teks Arab berharakat dengan rujukan untuk koleksi aslinya.
 2. Transliterasikan menggunakan tabel dan aturan di atas (transliterasi default).
-3. Mintalah seseorang yang memahami bahasa Arab untuk meninjaunya.
+3. Mintalah seseorang yang memahami bahasa Arab untuk meninjaunya, termasuk letak titik berhenti (koma dan titik; lihat bagian 5).
 4. Perlakukan transliterasi sebagai **draf** hingga tinjauan tersebut selesai, dan jangan menyajikannya sebagai hasil yang sudah ditinjau.
 5. Transliterasi locale beraksara Latin **mewarisi status** transliterasi default yang menjadi sumbernya. Jika default masih draf, locale juga draf. Jika default berubah, buat ulang locale.
 
@@ -187,7 +188,7 @@ Untuk mengusulkan perubahan pada aturan atau transliterasi, lihat [`CONTRIBUTING
 
 ## 10. Contoh: Salawat Ibrahimiyyah (Sahih Muslim 405)
 
-Contoh ini adalah **kutipan**: hanya pada bagian lafaz salawat. Dalam [sumbernya](https://sunnah.com/muslim:405), hadis tersebut dilanjutkan dengan pernyataan singkat tentang salam, yang tidak disertakan di sini. Koma dalam teks Latin ditambahkan untuk kemudahan membaca, dan koma itu juga menjadi titik berhenti pada langkah 1 bagian 7.3. Contoh transliterasi locale ada di [`transliteration_locales.md`](./transliteration_locales.md).
+Contoh ini adalah **kutipan**: hanya pada bagian lafaz salawat. Dalam [sumbernya](https://sunnah.com/muslim:405), hadis tersebut dilanjutkan dengan pernyataan singkat tentang salam, yang tidak disertakan di sini. Koma dalam teks Latin menandai titik berhenti (bagian 5 dan langkah 1 bagian 7.3). Letak koma pada contoh ini belum ditinjau oleh pemeriksa bahasa Arab. Contoh transliterasi locale ada di [`transliteration_locales.md`](./transliteration_locales.md).
 
 **Bahasa Arab**
 
@@ -204,7 +205,7 @@ Contoh ini adalah **kutipan**: hanya pada bagian lafaz salawat. Dalam [sumbernya
 - **Vokal pendek akhir lainnya.** Hanya tanwin dan akhiran i'rab yang dimasukkan ke dalam tanda kurung. Vokal akhir yang bukan i'rab, seperti pada _innaka_ dan _bārakta_, juga biasanya dihilangkan ketika berhenti. Apakah harus menandainya belum diputuskan.
 - **Kombinasi dua huruf.** `th`, `kh`, `dh`, `sh`, dan `gh` dapat disalahartikan sebagai dua konsonan terpisah yang berurutan (misalnya, ت diikuti oleh ه). Apakah akan menambahkan pemisah belum diputuskan.
 - **Kasus yang belum tercakup:** artikel definit dan kata _Allah_ setelah kata lain atau preposisi yang melekat, hamzah washal di awal ucapan, dan alif khanjariyah (dagger alif).
-- **Titik berhenti pada transliterasi locale.** Saat ini koma, titik, dan akhir teks di transliterasi default dianggap titik berhenti. Padahal koma di teks default ditambahkan untuk kemudahan membaca. Apakah koma harus dikelola ketat sebagai bagian dari data belum diputuskan.
+- **Kriteria titik berhenti.** Koma dan titik hanya dipasang di tempat pembaca disarankan berhenti (bagian 5). Dasar untuk menentukan tempat yang disarankan itu belum diputuskan. Teks default yang ditulis sebelum aturan ini juga perlu diperiksa ulang.
 - **Hukum tajwid lain pada transliterasi locale**, misalnya idgham tanwin (_ḥamīdum majīd_), belum diterapkan.
 - **Penulisan artikel yang dilebur.** Saat ini huruf syamsiyah digabung dengan kata sebelumnya (_yaghfirudh-dhunūba_), sedangkan huruf qamariyah tetap terpisah (`l-`). Apakah keduanya harus seragam belum diputuskan.
 - **Awalan seperti `fa`, `bi`, dan `wa`.** Di transliterasi locale saat ini tetap terpisah. Apakah pembaca lebih terbantu dengan bentuk yang digabung (misalnya _faghfir_) belum diputuskan.

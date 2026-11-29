@@ -93,6 +93,7 @@ The rules in this table apply to the default transliteration. A locale translite
 - **Stopping (waqaf):** omit what is inside the parentheses.  
   `Muḥammad(in)` → _Muḥammad_
 - **Known exception:** when stopping on a _tanwin fathah_ (`an`) on a word that does not end in ta marbuta, the ending is generally read as a long _ā_ rather than omitted. How to mark this has not been decided (see the open decisions).
+- **Placement of stopping points:** a comma or period in the default transliteration is placed only where the reader is actually advised to stop. Do not add one just to make the text look tidy. Their placement is also reviewed by the Arabic reviewer.
 - Parentheses are only for sounds that are dropped or changed when stopping. Sounds that are always pronounced are not placed in parentheses.
 - Readers of the default transliteration apply idgham and the other tajwid rules themselves. For example, the sequence `ḥamīd(un) majīd(un)` is read _ḥamīdum majīd_ (idgham with ghunnah). The default Latin text is still written `ḥamīd(un) majīd(un)`.
 
@@ -140,7 +141,7 @@ A Latin-script locale transliteration is generated from the default transliterat
 
 The steps, **in order**:
 
-1. **Resolve the parentheses `(x)`.** A stopping point is a comma, a period, or the end of the text in the default transliteration.
+1. **Resolve the parentheses `(x)`.** A stopping point is a comma, a period, or the end of the text in the default transliteration. The placement of commas and periods follows section 5.
    - Parenthesized content directly before a stopping point is **removed** (waqaf).
    - Parenthesized content elsewhere is **opened**, that is, written without the parentheses (washal).
    - `Muḥammad(in) wa ʿalā āli Muḥammad(in),` → _Muḥammadin wa ʿalā āli Muḥammad,_
@@ -179,7 +180,7 @@ This document only defines the general rules (section 7). A language that does n
 
 1. Check the vowelled Arabic text against a reference to the original collection.
 2. Transliterate using the tables and rules above (default transliteration).
-3. Ask someone who understands Arabic to review it.
+3. Ask someone who understands Arabic to review it, including the placement of stopping points (commas and periods; see section 5).
 4. Treat the transliteration as a **draft** until that review is complete, and do not present it as reviewed.
 5. A Latin-script locale transliteration **inherits the status** of the default transliteration it is derived from. If the default is still a draft, the locale is also a draft. If the default changes, regenerate the locale.
 
@@ -187,7 +188,7 @@ To propose changes to the rules or to a transliteration, see [`CONTRIBUTING.md`]
 
 ## 10. Example: Salawat Ibrahimiyyah (Sahih Muslim 405)
 
-This example is an **excerpt**: only the salawat wording. In the [source](https://sunnah.com/muslim:405), the hadith continues with a short statement about salam, which is not included here. The commas in the Latin text are added for readability, and those commas also serve as stopping points in step 1 of section 7.3. Examples of locale transliteration are in [`transliteration_locales.md`](./transliteration_locales.md).
+This example is an **excerpt**: only the salawat wording. In the [source](https://sunnah.com/muslim:405), the hadith continues with a short statement about salam, which is not included here. The commas in the Latin text mark stopping points (section 5 and step 1 of section 7.3). The comma placement in this example has not yet been reviewed by an Arabic reviewer. Examples of locale transliteration are in [`transliteration_locales.md`](./transliteration_locales.md).
 
 **Arabic**
 
@@ -204,7 +205,7 @@ This example is an **excerpt**: only the salawat wording. In the [source](https:
 - **Other final short vowels.** Only tanwin and i'rab endings are placed in parentheses. Final vowels that are not i'rab, as in _innaka_ and _bārakta_, are also usually dropped when stopping. Whether to mark them has not been decided.
 - **Two-letter combinations.** `th`, `kh`, `dh`, `sh`, and `gh` can be misread as two separate consecutive consonants (for example, ت followed by ه). Whether to add a separator has not been decided.
 - **Cases not yet covered:** the definite article and the word _Allah_ after another word or an attached preposition, hamzat al-wasl at the start of an utterance, and the dagger alif (alif khanjariyah).
-- **Stopping points in locale transliteration.** Currently commas, periods, and the end of the text in the default transliteration are treated as stopping points. Yet the commas in the default text are added for readability. Whether commas should be managed strictly as part of the data has not been decided.
+- **Criteria for stopping points.** Commas and periods are placed only where the reader is advised to stop (section 5). The basis for determining those places has not been decided. Default texts written before this rule also need to be rechecked.
 - **Other tajwid rules in locale transliteration**, for example idgham of tanwin (_ḥamīdum majīd_), are not yet applied.
 - **Writing of the assimilated article.** Currently sun letters are joined to the previous word (_yaghfirudh-dhunūba_), while moon letters stay separate (`l-`). Whether the two should be made uniform has not been decided.
 - **Prefixes such as `fa`, `bi`, and `wa`.** In locale transliteration they currently stay separate. Whether readers would be better served by a joined form (for example _faghfir_) has not been decided.
