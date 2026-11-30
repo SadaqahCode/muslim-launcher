@@ -11,7 +11,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.tr
+import com.sadaqahcode.muslimlauncher.util.tr
 
 
 @Composable

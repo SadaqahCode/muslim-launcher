@@ -11,7 +11,11 @@ class GetSalawatUseCase @Inject constructor(
 ) {
     operator fun invoke(
         tryOnlineFirst: Boolean = false,
-        cacheValiditySeconds: Long = SalawatRepository.DEFAULT_CACHE_VALIDITY_SECONDS,
+        cacheValiditySeconds: Long =
+            SalawatRepository.DEFAULT_CACHE_VALIDITY_SECONDS,
     ): Flow<Result<List<Salawat>>> =
-        repository.getSalawat(tryOnlineFirst, cacheValiditySeconds)
+        repository.getSalawat(
+            tryOnlineFirst,
+            cacheValiditySeconds,
+        )
 }

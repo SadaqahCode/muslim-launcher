@@ -2,11 +2,10 @@ package com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.components
 
 import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.unit.Dp
 import com.sadaqahcode.muslimlauncher.ui.common.layout.ScreenLayout
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.Actions
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.TasbihUiState
-import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.tr
+import com.sadaqahcode.muslimlauncher.util.tr
 
 @Composable
 fun TasbihContent(

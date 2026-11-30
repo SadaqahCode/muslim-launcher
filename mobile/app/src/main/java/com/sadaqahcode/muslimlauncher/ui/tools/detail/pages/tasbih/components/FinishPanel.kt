@@ -33,10 +33,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.domain.model.tools.dhikr.DhikrItem
+import com.sadaqahcode.muslimlauncher.domain.model.tools.dhikr.displayTitle
 import com.sadaqahcode.muslimlauncher.domain.model.tools.dhikr.name
 import com.sadaqahcode.muslimlauncher.ui.theme.glass
-import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.displayTitle
-import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.tr
+import com.sadaqahcode.muslimlauncher.util.tr
 
 @Composable
 fun FinishPanel(
@@ -44,6 +44,7 @@ fun FinishPanel(
     language: String,
     onRepeat: () -> Unit,
     onDone: () -> Unit,
+    onClose: () -> Unit,
     scheme: ColorScheme,
     modifier: Modifier,
 ) {
@@ -141,9 +142,15 @@ fun FinishPanel(
                     modifier = Modifier.weight(1f),
                 )
                 PillButton(
-                    label = tr(language, "Selesai", "Done"),
+                    label = tr(language, "Menu", "Menu"),
                     filled = true,
                     onClick = onDone,
+                    modifier = Modifier.weight(1f),
+                )
+                PillButton(
+                    label = tr(language, "Tutup", "Close"),
+                    filled = false,
+                    onClick = onClose,
                     modifier = Modifier.weight(1f),
                 )
             }

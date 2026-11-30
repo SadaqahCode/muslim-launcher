@@ -1,4 +1,8 @@
 package com.sadaqahcode.muslimlauncher.domain.model.tools.adhkar
 
-class AdhkarTranslation {
-}
+data class AdhkarTranslation(
+    val title: String,
+    val text: String,
+    val transliteration: String?,
+    val hadith: String?,
+)

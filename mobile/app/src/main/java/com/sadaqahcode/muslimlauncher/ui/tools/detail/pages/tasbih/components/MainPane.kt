@@ -31,14 +31,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.domain.model.tools.dhikr.Dhikr
 import com.sadaqahcode.muslimlauncher.domain.model.tools.dhikr.DhikrItem
+import com.sadaqahcode.muslimlauncher.domain.model.tools.dhikr.displayTitle
 import com.sadaqahcode.muslimlauncher.domain.model.tools.dhikr.name
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.components.PageHeader
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.Actions
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.TasbihUiState
-import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.displayTitle
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.freeKey
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.guidedKey
-import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.tr
+import com.sadaqahcode.muslimlauncher.util.tr
 
 @Composable
 fun MainPane(
@@ -187,6 +187,7 @@ fun MainPane(
                 language = language,
                 onRepeat = actions.onRestartGuided,
                 onDone = onDone,
+                onClose = onClose,
                 scheme = colors,
                 modifier = Modifier.weight(1f),
             )

@@ -17,11 +17,14 @@ preferencesDataStore(name = "user_settings")
 private val Context.dhikrDataStore: DataStore<Preferences> by
 preferencesDataStore(name = "dhikr_cache")
 
-private val Context.salawatDataStore: DataStore<Preferences> by    // ← NEW
-preferencesDataStore(name = "salawat_cache")                       // ← NEW
+private val Context.salawatDataStore: DataStore<Preferences> by
+preferencesDataStore(name = "salawat_cache")
 
 private val Context.tasbihDataStore: DataStore<Preferences> by
 preferencesDataStore(name = "tasbih_prefs")
+
+private val Context.adkharDataStore: DataStore<Preferences> by
+preferencesDataStore(name = "adhkar_cache")
 
 private val Context.toolsPreferencesDataStore: DataStore<Preferences> by
 preferencesDataStore(name = "tools_prefs")
@@ -50,6 +53,14 @@ object DataStoreModule {
     fun provideSalawatDataStore(
         @ApplicationContext context: Context,
     ): DataStore<Preferences> = context.salawatDataStore
+
+
+    @Provides
+    @Singleton
+    @AdhkarDataStore
+    fun provideAdhkarDataStore(
+        @ApplicationContext context: Context,
+    ): DataStore<Preferences> = context.adkharDataStore
 
     @Provides
     @Singleton

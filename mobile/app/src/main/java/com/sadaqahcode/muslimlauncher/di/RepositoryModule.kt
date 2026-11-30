@@ -1,8 +1,10 @@
 package com.sadaqahcode.muslimlauncher.di
 
+import com.sadaqahcode.muslimlauncher.data.repository.impl.AdhkarRepositoryImpl
 import com.sadaqahcode.muslimlauncher.data.repository.impl.ChallengeRepositoryImpl
 import com.sadaqahcode.muslimlauncher.data.repository.impl.DhikrRepositoryImpl
 import com.sadaqahcode.muslimlauncher.data.repository.impl.SalawatRepositoryImpl
+import com.sadaqahcode.muslimlauncher.domain.repository.AdhkarRepository
 import com.sadaqahcode.muslimlauncher.domain.repository.ChallengeRepository
 import com.sadaqahcode.muslimlauncher.domain.repository.DhikrRepository
 import com.sadaqahcode.muslimlauncher.domain.repository.SalawatRepository
@@ -33,4 +35,11 @@ abstract class RepositoryModule {
     abstract fun bindSalawatRepository(
         impl: SalawatRepositoryImpl
     ): SalawatRepository
+
+
+    @Binds
+    @Singleton
+    abstract fun bindAdhkarRepository(
+        impl: AdhkarRepositoryImpl
+    ): AdhkarRepository
 }

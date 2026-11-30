@@ -1,5 +1,7 @@
+
 package com.sadaqahcode.muslimlauncher.ui.theme
 
+import android.os.Build
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
@@ -7,131 +9,174 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import com.sadaqahcode.muslimlauncher.R
 
-private val SourceSans = FontFamily(
-    Font(
-        R.font.source_sans3_variable,
-        weight = FontWeight.Light,
-        variationSettings = FontVariation.Settings(FontVariation.weight(300)),
-    ),
-    Font(
-        R.font.source_sans3_variable,
-        weight = FontWeight.Normal,
-        variationSettings = FontVariation.Settings(FontVariation.weight(400)),
-    ),
-    Font(
-        R.font.source_sans3_variable,
-        weight = FontWeight.Medium,
-        variationSettings = FontVariation.Settings(FontVariation.weight(500)),
-    ),
-    Font(
-        R.font.source_sans3_variable,
-        weight = FontWeight.SemiBold,
-        variationSettings = FontVariation.Settings(FontVariation.weight(600)),
-    ),
-)
+// ══════════════════════════════════════════════════════════════════════
+// FONT FAMILIES
+// ══════════════════════════════════════════════════════════════════════
+
+private val SupportsVariableFonts =
+    Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+
+private val DisplayWeight = FontWeight(350)
+
+// Source Sans 3
+// Functional typography for everyday interaction.
 
 @OptIn(ExperimentalTextApi::class)
-private val SourceSerif = FontFamily(
+private fun sourceSansFont(weight: FontWeight): Font =
     Font(
-        R.font.source_serif4_variable,
-        weight = FontWeight.Light,
+        resId = R.font.source_sans3_variable,
+        weight = weight,
         variationSettings = FontVariation.Settings(
-            FontVariation.weight(300),
-            FontVariation.opticalSizing(16.sp),
+            FontVariation.weight(weight.weight),
         ),
-    ),
-    Font(
-        R.font.source_serif4_variable,
-        weight = FontWeight(350),
-        variationSettings = FontVariation.Settings(
-            FontVariation.weight(350),
-            FontVariation.opticalSizing(16.sp),
-        ),
-    ),
-    Font(
-        R.font.source_serif4_variable,
-        weight = FontWeight.Normal,
-        variationSettings = FontVariation.Settings(
-            FontVariation.weight(400),
-            FontVariation.opticalSizing(20.sp),
-        ),
-    ),
-    Font(
-        R.font.source_serif4_variable,
-        weight = FontWeight.Medium,
-        variationSettings = FontVariation.Settings(
-            FontVariation.weight(500),
-            FontVariation.opticalSizing(24.sp),
-        ),
-    ),
-)
+    )
+
+private val SourceSans =
+    if (SupportsVariableFonts) {
+        FontFamily(
+            sourceSansFont(FontWeight.Light),
+            sourceSansFont(FontWeight.Normal),
+            sourceSansFont(FontWeight.Medium),
+            sourceSansFont(FontWeight.SemiBold),
+            sourceSansFont(FontWeight.Bold),
+        )
+    } else {
+        FontFamily.SansSerif
+    }
+
+// Source Serif 4
+// Expressive typography for reflection and meaningful moments.
+
+@OptIn(ExperimentalTextApi::class)
+private fun sourceSerifFamily(
+    weight: FontWeight,
+    opticalSize: TextUnit,
+): FontFamily =
+    if (SupportsVariableFonts) {
+        FontFamily(
+            Font(
+                resId = R.font.source_serif4_variable,
+                weight = weight,
+                variationSettings = FontVariation.Settings(
+                    FontVariation.weight(weight.weight),
+                    FontVariation.opticalSizing(opticalSize),
+                ),
+            ),
+        )
+    } else {
+        FontFamily.Serif
+    }
+
+// Display — large optical sizes.
+
+private val SerifDisplayLarge =
+    sourceSerifFamily(DisplayWeight, 56.sp)
+
+private val SerifDisplayMedium =
+    sourceSerifFamily(DisplayWeight, 48.sp)
+
+private val SerifDisplaySmall =
+    sourceSerifFamily(DisplayWeight, 36.sp)
+
+// Headlines — balanced optical sizes.
+
+private val SerifHeadlineLarge =
+    sourceSerifFamily(FontWeight.Normal, 32.sp)
+
+private val SerifHeadlineMedium =
+    sourceSerifFamily(FontWeight.Normal, 28.sp)
+
+private val SerifHeadlineSmall =
+    sourceSerifFamily(FontWeight.Normal, 24.sp)
+
+// Titles — compact optical size.
+
+private val SerifTitle =
+    sourceSerifFamily(FontWeight.Medium, 22.sp)
+
+// ══════════════════════════════════════════════════════════════════════
+// MATERIAL 3 TYPOGRAPHY
+// ══════════════════════════════════════════════════════════════════════
 
 val Typography = Typography(
 
-    // ── DISPLAY — hero moments only. Serif Light. ─────────────────────
+    // ── DISPLAY ──────────────────────────────────────────────────────
+    // Prayer moments, prominent statements, and large time displays.
+
     displayLarge = TextStyle(
-        fontFamily = SourceSerif,
-        fontWeight = FontWeight.Light,
+        fontFamily = SerifDisplayLarge,
+        fontWeight = DisplayWeight,
         fontSize = 56.sp,
         lineHeight = 64.sp,
-        letterSpacing = (-0.5f).sp,
-    ),
-    displayMedium = TextStyle(
-        fontFamily = SourceSerif,
-        fontWeight = FontWeight.Light,
-        fontSize = 48.sp,
-        lineHeight = 56.sp,
-        letterSpacing = (-0.25f).sp,
-    ),
-    displaySmall = TextStyle(
-        fontFamily = SourceSerif,
-        fontWeight = FontWeight.Light,
-        fontSize = 36.sp,
-        lineHeight = 44.sp,
-        letterSpacing = 0.sp,
+        letterSpacing = (-0.75f).sp,
     ),
 
-    // ── HEADLINE — secondary ceremony. Serif Regular. ─────────────────
+    displayMedium = TextStyle(
+        fontFamily = SerifDisplayMedium,
+        fontWeight = DisplayWeight,
+        fontSize = 48.sp,
+        lineHeight = 56.sp,
+        letterSpacing = (-0.5f).sp,
+    ),
+
+    displaySmall = TextStyle(
+        fontFamily = SerifDisplaySmall,
+        fontWeight = DisplayWeight,
+        fontSize = 36.sp,
+        lineHeight = 44.sp,
+        letterSpacing = (-0.25f).sp,
+    ),
+
+    // ── HEADLINE ─────────────────────────────────────────────────────
+    // Reflective headings and meaningful section introductions.
+
     headlineLarge = TextStyle(
-        fontFamily = SourceSerif,
+        fontFamily = SerifHeadlineLarge,
         fontWeight = FontWeight.Normal,
         fontSize = 32.sp,
         lineHeight = 40.sp,
-        letterSpacing = 0.sp,
+        letterSpacing = (-0.25f).sp,
     ),
+
     headlineMedium = TextStyle(
-        fontFamily = SourceSerif,
+        fontFamily = SerifHeadlineMedium,
         fontWeight = FontWeight.Normal,
         fontSize = 28.sp,
         lineHeight = 36.sp,
         letterSpacing = 0.sp,
     ),
+
     headlineSmall = TextStyle(
-        fontFamily = SourceSerif,
+        fontFamily = SerifHeadlineSmall,
         fontWeight = FontWeight.Normal,
         fontSize = 24.sp,
         lineHeight = 32.sp,
         letterSpacing = 0.sp,
     ),
 
-    // ── TITLE — page titles are serif, utility titles are sans. ───────
+    // ── TITLE ────────────────────────────────────────────────────────
+    // Serif page titles and functional sans-serif titles.
+
     titleLarge = TextStyle(
-        fontFamily = SourceSerif,
+        fontFamily = SerifTitle,
         fontWeight = FontWeight.Medium,
         fontSize = 22.sp,
         lineHeight = 28.sp,
         letterSpacing = 0.sp,
     ),
+
     titleMedium = TextStyle(
         fontFamily = SourceSans,
         fontWeight = FontWeight.Medium,
         fontSize = 16.sp,
         lineHeight = 24.sp,
-        letterSpacing = 0.15.sp,
+        letterSpacing = 0.1.sp,
     ),
+
     titleSmall = TextStyle(
         fontFamily = SourceSans,
         fontWeight = FontWeight.Medium,
@@ -140,7 +185,9 @@ val Typography = Typography(
         letterSpacing = 0.1.sp,
     ),
 
-    // ── BODY — sans, quiet, readable. ─────────────────────────────────
+    // ── BODY ─────────────────────────────────────────────────────────
+    // Quiet, readable typography for everyday information.
+
     bodyLarge = TextStyle(
         fontFamily = SourceSans,
         fontWeight = FontWeight.Normal,
@@ -148,22 +195,26 @@ val Typography = Typography(
         lineHeight = 24.sp,
         letterSpacing = 0.15.sp,
     ),
+
     bodyMedium = TextStyle(
         fontFamily = SourceSans,
         fontWeight = FontWeight.Normal,
         fontSize = 14.sp,
         lineHeight = 20.sp,
-        letterSpacing = 0.2.sp,
+        letterSpacing = 0.15.sp,
     ),
+
     bodySmall = TextStyle(
         fontFamily = SourceSans,
         fontWeight = FontWeight.Normal,
         fontSize = 12.sp,
         lineHeight = 16.sp,
-        letterSpacing = 0.4.sp,
+        letterSpacing = 0.2.sp,
     ),
 
-    // ── LABEL — sans, functional. ─────────────────────────────────────
+    // ── LABEL ────────────────────────────────────────────────────────
+    // Buttons, navigation, metadata, and compact controls.
+
     labelLarge = TextStyle(
         fontFamily = SourceSans,
         fontWeight = FontWeight.Medium,
@@ -171,18 +222,20 @@ val Typography = Typography(
         lineHeight = 20.sp,
         letterSpacing = 0.1.sp,
     ),
+
     labelMedium = TextStyle(
         fontFamily = SourceSans,
         fontWeight = FontWeight.Medium,
         fontSize = 12.sp,
         lineHeight = 16.sp,
-        letterSpacing = 0.5.sp,
+        letterSpacing = 0.25.sp,
     ),
+
     labelSmall = TextStyle(
         fontFamily = SourceSans,
         fontWeight = FontWeight.Medium,
         fontSize = 11.sp,
         lineHeight = 16.sp,
-        letterSpacing = 0.5.sp,
+        letterSpacing = 0.3.sp,
     ),
 )

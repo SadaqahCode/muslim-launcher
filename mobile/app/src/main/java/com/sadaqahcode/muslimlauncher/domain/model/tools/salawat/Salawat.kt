@@ -1,29 +1,40 @@
 package com.sadaqahcode.muslimlauncher.domain.model.tools.salawat
 
+import com.sadaqahcode.muslimlauncher.util.localized
+
 /**
- * A single salawat.
- *
- * Localized fields are maps keyed by language code ("en", "id", "ar", …).
- * No language is privileged — callers resolve with [title]/[text]/[context].
+ * A single salawat with multilingual translations.
  */
 data class Salawat(
     val id: Int,
-    val titles: Map<String, String>,
     val arabic: String,
-    val texts: Map<String, String>,
-    val latin: String?,
+    val transliteration: String?,
     val reference: String?,
-    /** Optional: background of the narration. */
-    val contexts: Map<String, String>,
+    val translations: Map<String, SalawatTranslation>,
 )
 
-/** Resolve the title for [language], falling back to English, then any entry. */
+fun Salawat.translation(language: String): SalawatTranslation? =
+    translations.localized(language)
+
 fun Salawat.title(language: String): String =
-    titles[language] ?: titles["en"] ?: titles.values.firstOrNull().orEmpty()
+    translation(language)?.title.orEmpty()
 
-fun Salawat.text(language: String): String? = texts.resolve(language)
+fun Salawat.text(language: String): String? =
+    translation(language)?.text
 
-fun Salawat.context(language: String): String? = contexts.resolve(language)
+fun Salawat.context(language: String): String? =
+    translation(language)?.context
 
-private fun Map<String, String>.resolve(language: String): String? =
-    this[language] ?: this["en"] ?: values.firstOrNull()
+fun Salawat.transliteration(language: String): String? =
+    translation(language)?.transliteration
+        ?.takeIf { it.isNotBlank() }
+        ?: transliteration
+
+fun Salawat.displayTitle(language: String): String =
+    title(language).ifBlank { arabic }
+
+fun Salawat.latinText(language: String): String =
+    transliteration(language).orEmpty()
+
+fun Salawat.referenceText(): String =
+    reference.orEmpty()

@@ -5,44 +5,35 @@ import com.sadaqahcode.muslimlauncher.domain.model.tools.dhikr.DhikrItem
 import kotlinx.coroutines.flow.Flow
 
 /**
- * Data access contract for dhikr content.
+ * Data access contract for multilingual dhikr content.
  *
- * Cache policy lives in the implementation. Callers interact with three
- * entry points:
+ * Each dhikr item contains localized translations and ordered
+ * dhikr entries with their repetition counts.
  *
- *  - [getDhikrItems]      reactive: cache first, then network refresh
- *  - [refreshDhikrItems]  one-shot: clear, fetch, save, return
- *  - [getCachedOnly]      one-shot: read the cache without touching the network
- *
- * A "dhikr item" is a named group (e.g. "Dhikr After Salat (2)") containing
- * one or more [DhikrEntry] phrases with their repetition counts. Language
- * resolution happens at the UI edge: every phrase carries a
- * `Map<String, String>` per localized field, so the repository never needs
- * a `language` parameter and one cache serves every locale.
+ * Language resolution is handled at the presentation layer.
+ * A single cache serves all supported locales.
  */
 interface DhikrRepository {
 
     /**
-     * Emits the catalogue.
+     * Observes the dhikr catalogue using the selected cache policy.
      *
-     * When [tryOnlineFirst] is `false` (default):
-     *   1. If a cache exists, it is emitted immediately — even if stale.
-     *   2. The network is always attempted next; a successful fetch is saved
-     *      and emitted as a second [Result.Success].
-     *   3. A network failure after a successful cache emission is swallowed,
-     *      because the user already has content on screen.
+     * Cache-first:
+     * - Valid cache: emit immediately without a network request.
+     * - Stale cache: emit immediately, then attempt a network refresh.
+     * - Missing cache: emit Loading, then fetch from the network.
+     * - Failed refresh: preserve existing cached content.
      *
-     * When [tryOnlineFirst] is `true`:
-     *   1. [Result.Loading] is emitted immediately.
-     *   2. Network fetch is attempted. On success, the cache is written and
-     *      [Result.Success] is emitted.
-     *   3. On failure, cached content is emitted if present; otherwise
-     *      [Result.Error] with a user-facing message.
+     * Online-first:
+     * - Emit Loading, then attempt a network fetch.
+     * - Fall back to cached content on failure.
+     * - Emit Error if no usable data is available.
      *
-     * @param cacheValiditySeconds how old the cached copy may be before it is
-     *   considered stale. Stale cache is still emitted, but signals that a
-     *   refresh is worth waiting on. `0` = always stale, negative = never
-     *   stale (cache-only reads with no refresh attempt).
+     * @param tryOnlineFirst Whether to prioritize the network.
+     * @param cacheValiditySeconds Cache freshness threshold:
+     *   - Positive: maximum cache age in seconds.
+     *   - Zero: always stale.
+     *   - Negative: no expiration for a compatible, non-empty cache.
      */
     fun getDhikrItems(
         tryOnlineFirst: Boolean = false,
@@ -50,31 +41,26 @@ interface DhikrRepository {
     ): Flow<Result<List<DhikrItem>>>
 
     /**
-     * Hard refresh: clears the cache, fetches from the network, saves, and
-     * returns the fresh list.
+     * Forces a network refresh regardless of cache freshness.
      *
-     * On network failure, the previous cache is preserved and returned as
-     * [Result.Success]; only when both the network and the cache are empty
-     * does this return [Result.Error].
+     * Existing cache is preserved until fresh data is successfully saved.
+     * Falls back to cached content if the network request fails.
      */
     suspend fun refreshDhikrItems(): Result<List<DhikrItem>>
 
     /**
-     * Reads the cache without any network access. Returns [Result.Error] with
-     * a user-facing message when nothing has been cached yet.
+     * Reads cached content without accessing the network.
+     * Returns Error when no usable cache is available.
      */
     suspend fun getCachedOnly(): Result<List<DhikrItem>>
 
-    /** Wipes the cache. Nothing else changes. */
+    /**
+     * Removes all locally cached dhikr content.
+     */
     suspend fun clearCache()
 
     companion object {
-        /**
-         * Default freshness window for the catalogue. Dhikr content changes
-         * rarely, and each fetch re-downloads the full multi-language payload,
-         * so the default is deliberately generous. Screens that need fresher
-         * data pass a lower value to [getDhikrItems] explicitly.
-         */
+        /** Default cache freshness window: 1 hour. */
         const val DEFAULT_CACHE_VALIDITY_SECONDS = 3_600L
     }
 }

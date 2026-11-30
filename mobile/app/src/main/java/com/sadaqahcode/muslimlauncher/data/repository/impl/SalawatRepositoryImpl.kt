@@ -8,12 +8,12 @@ import com.sadaqahcode.muslimlauncher.di.IoDispatcher
 import com.sadaqahcode.muslimlauncher.domain.model.Result
 import com.sadaqahcode.muslimlauncher.domain.model.tools.salawat.Salawat
 import com.sadaqahcode.muslimlauncher.domain.repository.SalawatRepository
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -28,124 +28,252 @@ class SalawatRepositoryImpl @Inject constructor(
 
     private companion object {
         const val TAG = "SalawatRepo"
+
         const val ERROR_NETWORK_NO_CACHE =
             "Failed to connect to the network & no salawat data is available."
+
         const val ERROR_NO_CACHE =
             "No salawat data is available."
+
         const val ERROR_REFRESH_FAILED =
             "Failed to load salawat data & no cache is available."
     }
+
+    // ──────────────────────────────────────────────
+    // Get salawat
+    // ──────────────────────────────────────────────
 
     override fun getSalawat(
         tryOnlineFirst: Boolean,
         cacheValiditySeconds: Long,
     ): Flow<Result<List<Salawat>>> = flow {
-        dlog.d(TAG, "getSalawat() called, tryOnlineFirst=$tryOnlineFirst")
+
+        dlog.d(
+            TAG,
+            "getSalawat: onlineFirst=$tryOnlineFirst",
+        )
+
+        // Online-first mode
 
         if (tryOnlineFirst) {
-            dlog.d(TAG, "🔄 Online-first mode")
             emit(Result.Loading)
-            try {
-                val fresh = fetchFromNetwork()
-                dlog.i(TAG, "Network SUCCESS, items: ${fresh.size}")
-                localDataSource.saveCache(fresh)
-                emit(Result.Success(fresh))
-            } catch (e: Exception) {
-                dlog.e(TAG, "Network FAILED: ${e.message}")
-                val cached = loadFromCache()
-                if (cached != null && cached.isNotEmpty()) {
-                    dlog.i(TAG, "📦 Fallback to cache, items: ${cached.size}")
-                    emit(Result.Success(cached))
-                } else {
-                    emit(Result.Error(e, ERROR_NETWORK_NO_CACHE))
-                }
-            }
+
+            val result = fetchAndCacheWithFallback(
+                errorMessage = ERROR_NETWORK_NO_CACHE,
+            )
+
+            emit(result)
+
             return@flow
         }
 
-        // Cache-first
-        val isValid = localDataSource.isCacheValid(cacheValiditySeconds)
-        val cacheAge = localDataSource.getCacheAgeSeconds()
-        dlog.d(TAG, "📦 age=${cacheAge ?: "N/A"}s valid=$isValid")
+        // Cache-first mode
 
-        if (isValid) {
-            var emittedValid = false
-            localDataSource.getCachedContent().map { cachedItems ->
-                if (!cachedItems.isNullOrEmpty()) {
-                    emit(Result.Success(cachedItems))
-                    emittedValid = true
-                }
-            }.first()
-            if (emittedValid) {
-                dlog.d(TAG, "🛑 Valid cache hit, skip network")
-                return@flow
-            }
+        val cachedData = loadFromCache()
+
+        val isCacheValid = if (cachedData != null) {
+            checkCacheValidity(cacheValiditySeconds)
+        } else {
+            false
         }
 
-        // Stale or missing
-        val staleCache = loadFromCache()
-        if (!staleCache.isNullOrEmpty()) {
-            emit(Result.Success(staleCache))
+        // Fresh cache: skip network
+
+        if (cachedData != null && isCacheValid) {
+            dlog.i(
+                TAG,
+                "Valid cache hit: ${cachedData.size} items",
+            )
+
+            emit(Result.Success(cachedData))
+
+            return@flow
+        }
+
+        // Stale cache: display immediately
+
+        if (cachedData != null) {
+            dlog.i(
+                TAG,
+                "Emitting stale cache: ${cachedData.size} items",
+            )
+
+            emit(Result.Success(cachedData))
         } else {
             emit(Result.Loading)
         }
 
-        try {
-            val fresh = fetchFromNetwork()
-            dlog.i(TAG, "✅ Network SUCCESS, items: ${fresh.size}")
-            localDataSource.saveCache(fresh)
-            emit(Result.Success(fresh))
+        // Refresh from network
+
+        val freshData = try {
+            fetchAndCache()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
-            dlog.e(TAG, "❌ Network FAILED: ${e.message}")
-            if (staleCache.isNullOrEmpty()) {
-                emit(Result.Error(e, ERROR_NETWORK_NO_CACHE))
+            dlog.e(TAG, "Network refresh failed: ${e.message}")
+
+            if (cachedData == null) {
+                emit(
+                    Result.Error(
+                        e,
+                        ERROR_NETWORK_NO_CACHE,
+                    )
+                )
+            } else {
+                dlog.i(TAG, "Keeping stale cache")
             }
+
+            return@flow
         }
+
+        emit(Result.Success(freshData))
+
     }.flowOn(dispatcher)
 
-    override suspend fun refreshSalawat(): Result<List<Salawat>> = withContext(dispatcher) {
-        return@withContext try {
-            val fresh = fetchFromNetwork()
-            localDataSource.saveCache(fresh)
-            Result.Success(fresh)
-        } catch (e: Exception) {
-            val cached = loadFromCache()
-            if (!cached.isNullOrEmpty()) {
-                Result.Success(cached)
-            } else {
-                Result.Error(e, ERROR_REFRESH_FAILED)
-            }
-        }
+    // ──────────────────────────────────────────────
+    // Force refresh
+    // ──────────────────────────────────────────────
+
+    override suspend fun refreshSalawat():
+            Result<List<Salawat>> = withContext(dispatcher) {
+
+        dlog.d(TAG, "refreshSalawat")
+
+        fetchAndCacheWithFallback(
+            errorMessage = ERROR_REFRESH_FAILED,
+        )
     }
 
-    override suspend fun getCachedOnly(): Result<List<Salawat>> = withContext(dispatcher) {
-        val cached = loadFromCache()
-        if (cached != null) Result.Success(cached)
-        else Result.Error(IllegalStateException(ERROR_NO_CACHE))
+    // ──────────────────────────────────────────────
+    // Cache only
+    // ──────────────────────────────────────────────
+
+    override suspend fun getCachedOnly():
+            Result<List<Salawat>> = withContext(dispatcher) {
+
+        val cachedData = loadFromCache()
+
+        if (cachedData != null) {
+            Result.Success(cachedData)
+        } else {
+            Result.Error(
+                IllegalStateException(ERROR_NO_CACHE),
+            )
+        }
     }
 
     override suspend fun clearCache() = withContext(dispatcher) {
         localDataSource.clearCache()
+
         dlog.i(TAG, "Cache cleared")
     }
 
-    private suspend fun fetchFromNetwork(): List<Salawat> {
-        val start = System.currentTimeMillis()
+    // ──────────────────────────────────────────────
+    // Network + cache
+    // ──────────────────────────────────────────────
+
+    private suspend fun fetchAndCacheWithFallback(
+        errorMessage: String,
+    ): Result<List<Salawat>> {
+
         return try {
-            val response = apiService.getSalawat()
-            val result = dtoMapper.toDomain(response)
-            dlog.d(TAG, "API ${System.currentTimeMillis() - start}ms, items: ${result.size}")
-            result
-        } catch (e: Exception) {
-            dlog.e(TAG, "API failed ${System.currentTimeMillis() - start}ms: ${e.message}")
+            Result.Success(fetchAndCache())
+        } catch (e: CancellationException) {
             throw e
+        } catch (e: Exception) {
+            dlog.e(TAG, "Fetch failed: ${e.message}")
+
+            val cachedData = loadFromCache()
+
+            if (cachedData != null) {
+                dlog.i(TAG, "Using cached data as fallback")
+
+                Result.Success(cachedData)
+            } else {
+                Result.Error(e, errorMessage)
+            }
         }
     }
 
-    private suspend fun loadFromCache(): List<Salawat>? = try {
-        localDataSource.getCachedContent().first()
-    } catch (e: Exception) {
-        dlog.e(TAG, "cache read failed: ${e.message}")
-        null
+    private suspend fun fetchAndCache(): List<Salawat> {
+        val freshData = fetchFromNetwork()
+
+        try {
+            localDataSource.saveCache(freshData)
+
+            dlog.i(
+                TAG,
+                "Cache updated: ${freshData.size} items",
+            )
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            dlog.e(
+                TAG,
+                "Failed to save cache: ${e.message}",
+            )
+        }
+
+        return freshData
+    }
+
+    // ──────────────────────────────────────────────
+    // Network
+    // ──────────────────────────────────────────────
+
+    private suspend fun fetchFromNetwork(): List<Salawat> {
+        dlog.d(TAG, "Fetching from API")
+
+        val startTime = System.currentTimeMillis()
+
+        val response = apiService.getSalawat()
+        val items = dtoMapper.toDomain(response)
+
+        require(items.isNotEmpty()) {
+            "API returned empty salawat items"
+        }
+
+        val duration =
+            System.currentTimeMillis() - startTime
+
+        dlog.i(
+            TAG,
+            "API completed in ${duration}ms, items=${items.size}",
+        )
+
+        return items
+    }
+
+    // ──────────────────────────────────────────────
+    // Local cache
+    // ──────────────────────────────────────────────
+
+    private suspend fun loadFromCache(): List<Salawat>? {
+        return try {
+            localDataSource
+                .getCachedContent()
+                .first()
+                ?.takeIf { it.isNotEmpty() }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            dlog.e(TAG, "Cache load failed: ${e.message}")
+
+            null
+        }
+    }
+
+    private suspend fun checkCacheValidity(
+        maxAgeSeconds: Long,
+    ): Boolean {
+        return try {
+            localDataSource.isCacheValid(maxAgeSeconds)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            dlog.e(TAG, "Cache validation failed: ${e.message}")
+
+            false
+        }
     }
 }

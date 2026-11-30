@@ -24,7 +24,7 @@ import com.sadaqahcode.muslimlauncher.domain.model.tools.salawat.title
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.components.LibraryRow
 import com.sadaqahcode.muslimlauncher.ui.common.layout.rememberSoftScrollbarSettings
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.salawat.SalawatUiState
-import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.tr
+import com.sadaqahcode.muslimlauncher.util.tr
 import my.nanihadesuka.compose.LazyColumnScrollbar
 
 @Composable

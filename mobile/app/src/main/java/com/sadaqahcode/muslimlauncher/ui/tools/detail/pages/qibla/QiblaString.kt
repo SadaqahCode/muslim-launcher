@@ -1,8 +1,7 @@
 package com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla
 
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.components.CompassLabels
-
-fun tr(language: String, id: String, en: String) = if (language == "id") id else en
+import com.sadaqahcode.muslimlauncher.util.tr
 
 fun statusText(state: QiblaUiState, language: String): String = when {
     state.location == null -> tr(language, "Tentukan lokasi dulu", "Set your location first")

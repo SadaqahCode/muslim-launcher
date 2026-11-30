@@ -19,7 +19,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.ui.components.ScrimDialog
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.SensorStatus
-import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.tr
+import com.sadaqahcode.muslimlauncher.util.tr
 
 
 @Composable

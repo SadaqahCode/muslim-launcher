@@ -10,12 +10,16 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.sadaqahcode.muslimlauncher.R
 import com.sadaqahcode.muslimlauncher.data.local.icon.toolIcon
 import com.sadaqahcode.muslimlauncher.domain.model.AppTextSize
 import com.sadaqahcode.muslimlauncher.domain.model.ToolId
@@ -25,12 +29,21 @@ import com.sadaqahcode.muslimlauncher.ui.common.layout.AppBarPage
 import com.sadaqahcode.muslimlauncher.ui.common.layout.PageMaxWidthScreen
 import com.sadaqahcode.muslimlauncher.ui.common.layout.ThreeColumnMinWidth
 import com.sadaqahcode.muslimlauncher.ui.common.layout.rememberSoftScrollbarSettings
+import com.sadaqahcode.muslimlauncher.ui.components.LauncherSnackbarHost
+import com.sadaqahcode.muslimlauncher.ui.components.LauncherSnackbarType
+import com.sadaqahcode.muslimlauncher.ui.components.showLauncherSnackbar
 import com.sadaqahcode.muslimlauncher.ui.home.helper.doubleTapGesture
 import com.sadaqahcode.muslimlauncher.ui.theme.LocalLegibleColors
 import com.sadaqahcode.muslimlauncher.ui.tools.components.ReorderToolsList
 import com.sadaqahcode.muslimlauncher.ui.tools.components.ToolCard
+import com.sadaqahcode.muslimlauncher.ui.tools.components.ToolsFooter
+import com.sadaqahcode.muslimlauncher.ui.tools.components.toolAccent
+import com.sadaqahcode.muslimlauncher.util.AppLinks
+import com.sadaqahcode.muslimlauncher.util.AppUtils
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import my.nanihadesuka.compose.LazyVerticalGridScrollbar
+
 
 @Composable
 fun ToolsPage(
@@ -42,18 +55,48 @@ fun ToolsPage(
     onDoubleTapHome: () -> Unit,
     onBack: () -> Unit,
     pageActive: Boolean = true,
-    viewModel: ToolsViewModel = hiltViewModel()
+    viewModel: ToolsViewModel = hiltViewModel(),
 ) {
+    // ── STATE ──────────────────────────────────────────────────────
+
     val prefs by viewModel.prefs.collectAsStateWithLifecycle()
     val today by viewModel.today.collectAsStateWithLifecycle()
 
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+
+    val colors = MaterialTheme.colorScheme
+    val lc = LocalLegibleColors.current
+    val isDark = colors.surface.luminance() < 0.5f
+
+    val snackbarHostState = remember { SnackbarHostState() }
+    var snackbarJob by remember { mutableStateOf<Job?>(null) }
+
+    val gridState = rememberLazyGridState()
     val softScrollbar = rememberSoftScrollbarSettings()
 
-    var isReorderMode by remember { mutableStateOf(false) }
-    var latestDraftOrder by remember { mutableStateOf<List<ToolId>?>(null) }
-    var latestDraftEnabled by remember { mutableStateOf<Map<ToolId, Boolean>?>(null) }
+    val linkErrorMessage = stringResource(R.string.error_open_link)
 
-    val resolved = remember(prefs, today) { resolveTools(prefs, today) }
+    // ── REORDER STATE ──────────────────────────────────────────────
+
+    var isReorderMode by remember {
+        mutableStateOf(false)
+    }
+
+    var latestDraftOrder by remember {
+        mutableStateOf<List<ToolId>?>(null)
+    }
+
+    var latestDraftEnabled by remember {
+        mutableStateOf<Map<ToolId, Boolean>?>(null)
+    }
+
+    // ── RESOLVED TOOLS ─────────────────────────────────────────────
+
+    val resolved = remember(prefs, today) {
+        resolveTools(prefs, today)
+    }
+
     val banner = resolved.banner
     val tools = resolved.tools
 
@@ -63,38 +106,92 @@ fun ToolsPage(
             .mapNotNull { ToolRegistry.byId[it] }
     }
 
-    val gridState = rememberLazyGridState()
+    // ── ACTIONS ────────────────────────────────────────────────────
+
+    fun openExternalLink(url: String) {
+        val opened = AppUtils.openLink(
+            context = context,
+            url = url,
+        )
+
+        if (opened) return
+
+        snackbarJob?.cancel()
+        snackbarHostState.currentSnackbarData?.dismiss()
+
+        snackbarJob = scope.launch {
+            snackbarHostState.showLauncherSnackbar(
+                linkErrorMessage,
+                LauncherSnackbarType.Info,
+            )
+        }
+    }
 
     fun saveAndClose() {
-        val order = latestDraftOrder ?: allTools.map { it.id }
-        val enabled = latestDraftEnabled ?: allTools.associate { it.id to prefs.isEnabled(it.id) }
+        val order = latestDraftOrder
+            ?: allTools.map { it.id }
+
+        val enabled = latestDraftEnabled
+            ?: allTools.associate {
+                it.id to prefs.isEnabled(it.id)
+            }
+
         viewModel.setOrder(order)
-        enabled.forEach { (id, isEnabled) -> viewModel.setEnabled(id, isEnabled) }
+
+        enabled.forEach { (id, isEnabled) ->
+            viewModel.setEnabled(id, isEnabled)
+        }
+
+        latestDraftOrder = null
+        latestDraftEnabled = null
+
         isReorderMode = false
     }
 
     fun enterReorder() {
+        snackbarJob?.cancel()
+        snackbarHostState.currentSnackbarData?.dismiss()
+
         latestDraftOrder = allTools.map { it.id }
-        latestDraftEnabled = allTools.associate { it.id to prefs.isEnabled(it.id) }
+
+        latestDraftEnabled = allTools.associate {
+            it.id to prefs.isEnabled(it.id)
+        }
+
         isReorderMode = true
     }
 
+    // ── LIFECYCLE ──────────────────────────────────────────────────
+
     LaunchedEffect(pageActive) {
         if (!pageActive) {
+            snackbarJob?.cancel()
+            snackbarHostState.currentSnackbarData?.dismiss()
+
             if (isReorderMode) {
                 saveAndClose()
             }
-            launch { gridState.scrollToItem(0) }
+
+            gridState.scrollToItem(0)
         }
     }
 
-    BackHandler(enabled = isReorderMode) {
+    BackHandler(enabled = isReorderMode && pageActive) {
         saveAndClose()
     }
 
+    // ── REORDER MODE ───────────────────────────────────────────────
+
     if (isReorderMode) {
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-            Box(Modifier.widthIn(max = PageMaxWidthScreen).fillMaxSize()) {
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.TopCenter,
+        ) {
+            Box(
+                modifier = Modifier
+                    .widthIn(max = PageMaxWidthScreen)
+                    .fillMaxSize(),
+            ) {
                 ReorderToolsList(
                     textScale = textScale,
                     tools = allTools,
@@ -106,21 +203,25 @@ fun ToolsPage(
                     onDone = { orderedIds, enabled ->
                         latestDraftOrder = orderedIds
                         latestDraftEnabled = enabled
+
                         saveAndClose()
                     },
                 )
             }
         }
+
         return
     }
 
-    val lc = LocalLegibleColors.current
+    // ── TOOLS PAGE ─────────────────────────────────────────────────
 
     AppBarPage(
         title = {
             Text(
                 text = "Tools",
-                style = textScale.scaled(MaterialTheme.typography.titleLarge),
+                style = textScale.scaled(
+                    MaterialTheme.typography.titleLarge,
+                ),
                 fontWeight = FontWeight.Medium,
                 color = lc.scheme.onBackground,
             )
@@ -128,21 +229,30 @@ fun ToolsPage(
         subtitle = {
             Text(
                 text = "Daily Islamic essentials",
-                style = textScale.scaled(MaterialTheme.typography.bodySmall),
-                color = lc.scheme.onBackground.copy(alpha = 0.72f),
+                style = textScale.scaled(
+                    MaterialTheme.typography.bodySmall,
+                ),
+                color = lc.scheme.onBackground.copy(
+                    alpha = 0.72f,
+                ),
             )
         },
         navigationIcon = {
-            IconButton(onClick = onBack) {
+            IconButton(
+                onClick = onBack,
+            ) {
                 Icon(
-                    imageVector = Icons.AutoMirrored.Outlined.ArrowBackIos,
+                    imageVector =
+                        Icons.AutoMirrored.Outlined.ArrowBackIos,
                     contentDescription = "Back to home",
                     tint = lc.scheme.onBackground,
                 )
             }
         },
         actions = {
-            IconButton(onClick = { enterReorder() }) {
+            IconButton(
+                onClick = { enterReorder() },
+            ) {
                 Icon(
                     imageVector = Icons.Outlined.UnfoldMore,
                     contentDescription = "Manage tools",
@@ -158,13 +268,21 @@ fun ToolsPage(
             isGatingOk = { true },
         ),
     ) { innerPadding ->
+
         BoxWithConstraints(
-            Modifier
+            modifier = Modifier
                 .padding(innerPadding)
-                .fillMaxSize()
+                .fillMaxSize(),
         ) {
-            val columns = if (maxWidth >= ThreeColumnMinWidth) 3 else 2
-            LazyVerticalGridScrollbar(state = gridState, settings = softScrollbar) {
+            val columns =
+                if (maxWidth >= ThreeColumnMinWidth) 3 else 2
+
+            // ── SCROLLABLE CONTENT ─────────────────────────────────
+
+            LazyVerticalGridScrollbar(
+                state = gridState,
+                settings = softScrollbar,
+            ) {
                 LazyVerticalGrid(
                     state = gridState,
                     columns = GridCells.Fixed(columns),
@@ -175,34 +293,85 @@ fun ToolsPage(
                         top = 8.dp,
                         bottom = 38.dp,
                     ),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    horizontalArrangement =
+                        Arrangement.spacedBy(12.dp),
+                    verticalArrangement =
+                        Arrangement.spacedBy(12.dp),
                 ) {
+
+                    // Contextual banner.
+
                     banner?.let { b ->
                         item(
                             key = "banner-${b.id.key}",
-                            span = { GridItemSpan(maxLineSpan) },
+                            span = {
+                                GridItemSpan(maxLineSpan)
+                            },
                         ) {
                             ToolCard(
                                 icon = toolIcon(b.id),
                                 title = stringResource(b.titleRes),
-                                liveValue = stringResource(b.subtitleRes),
+                                liveValue = stringResource(
+                                    b.subtitleRes,
+                                ),
                                 context = "",
-                                onClick = { onOpenTool(b.id) },
+                                accentColor = toolAccent(b.id)
+                                    .resolve(isDark),
+                                onClick = {
+                                    onOpenTool(b.id)
+                                },
                             )
                         }
                     }
-                    items(tools, key = { it.id.key }) { tool ->
+
+                    // Available tools.
+
+                    items(
+                        items = tools,
+                        key = { it.id.key },
+                    ) { tool ->
                         ToolCard(
                             icon = toolIcon(tool.id),
                             title = stringResource(tool.titleRes),
-                            liveValue = stringResource(tool.subtitleRes),
+                            liveValue = stringResource(
+                                tool.subtitleRes,
+                            ),
                             context = "",
-                            onClick = { onOpenTool(tool.id) },
+                            accentColor = toolAccent(tool.id)
+                                .resolve(isDark),
+                            onClick = {
+                                onOpenTool(tool.id)
+                            },
+                        )
+                    }
+
+                    // Development and contribution footer.
+
+                    item(
+                        key = "tools_footer",
+                        span = {
+                            GridItemSpan(maxLineSpan)
+                        },
+                    ) {
+                        ToolsFooter(
+                            textScale = textScale,
+                            onContribute = {
+                                openExternalLink(
+                                    AppLinks.TOOLS,
+                                )
+                            },
                         )
                     }
                 }
             }
+
+            LauncherSnackbarHost(
+                hostState = snackbarHostState,
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(bottom = 52.dp)
+                    .zIndex(100f),
+            )
         }
     }
 }

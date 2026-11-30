@@ -1,37 +1,66 @@
 package com.sadaqahcode.muslimlauncher.data.remote.mapper
 
 import com.sadaqahcode.muslimlauncher.data.remote.dto.DhikrDto
+import com.sadaqahcode.muslimlauncher.data.remote.dto.DhikrItemTranslationDto
 import com.sadaqahcode.muslimlauncher.data.remote.dto.DhikrResponseDto
+import com.sadaqahcode.muslimlauncher.data.remote.dto.DhikrTranslationDto
 import com.sadaqahcode.muslimlauncher.domain.model.tools.dhikr.Dhikr
 import com.sadaqahcode.muslimlauncher.domain.model.tools.dhikr.DhikrEntry
 import com.sadaqahcode.muslimlauncher.domain.model.tools.dhikr.DhikrItem
+import com.sadaqahcode.muslimlauncher.domain.model.tools.dhikr.DhikrItemTranslation
+import com.sadaqahcode.muslimlauncher.domain.model.tools.dhikr.DhikrTranslation
 import javax.inject.Inject
 
 /**
- * Resolves the normalized DTO (flat dhikrs list + dhikr_items referencing
- * them by id) into the denormalized domain shape: each item already carries
- * its full [DhikrEntry] list with the [Dhikr] object embedded.
+ * Resolves normalized API data into denormalized domain models.
  */
 class DhikrDtoMapper @Inject constructor() {
 
     fun toDomain(dto: DhikrResponseDto): List<DhikrItem> {
-        val byId: Map<Int, Dhikr> = dto.dhikrs.associate { it.id to it.toDomain() }
+        val byId: Map<Int, Dhikr> =
+            dto.dhikrs.associate { it.id to it.toDomain() }
+
+        require(byId.size == dto.dhikrs.size) {
+            "Duplicate dhikr IDs"
+        }
+
+        require(dto.dhikrItems.distinctBy { it.id }.size == dto.dhikrItems.size) {
+            "Duplicate dhikr item IDs"
+        }
 
         return dto.dhikrItems
-            .mapNotNull { item ->
-                val entries = item.dhikrIds.mapIndexedNotNull { index, dhikrId ->
-                    val dhikr = byId[dhikrId] ?: return@mapIndexedNotNull null
+            .map { item ->
+
+                require(item.dhikrIds.isNotEmpty()) {
+                    "Dhikr item ${item.id} has no entries"
+                }
+
+                require(item.dhikrIds.size == item.repetitions.size) {
+                    "Invalid repetitions count for dhikr item ${item.id}"
+                }
+
+                val entries = item.dhikrIds.mapIndexed { index, dhikrId ->
+                    val dhikr = requireNotNull(byId[dhikrId]) {
+                        "Dhikr $dhikrId not found for item ${item.id}"
+                    }
+
+                    val repetitions = item.repetitions[index]
+
+                    require(repetitions > 0) {
+                        "Invalid repetitions for dhikr $dhikrId"
+                    }
+
                     DhikrEntry(
                         dhikr = dhikr,
-                        repetitions = item.repetitions.getOrNull(index) ?: 1,
+                        repetitions = repetitions,
                     )
                 }
-                if (entries.isEmpty()) return@mapNotNull null
 
                 DhikrItem(
                     id = item.id,
-                    names = item.names,
-                    texts = item.texts,
+                    translations = item.translations.mapValues {
+                        it.value.toDomain()
+                    },
                     position = item.position,
                     entries = entries,
                 )
@@ -41,10 +70,24 @@ class DhikrDtoMapper @Inject constructor() {
 
     private fun DhikrDto.toDomain(): Dhikr = Dhikr(
         id = id,
-        titles = titles,
         arabic = arabic,
-        texts = texts,
-        latin = latin,
+        transliteration = transliteration,
         reference = reference,
+        translations = translations.mapValues {
+            it.value.toDomain()
+        },
     )
+
+    private fun DhikrTranslationDto.toDomain(): DhikrTranslation =
+        DhikrTranslation(
+            title = title,
+            text = text,
+            transliteration = transliteration,
+        )
+
+    private fun DhikrItemTranslationDto.toDomain(): DhikrItemTranslation =
+        DhikrItemTranslation(
+            name = name,
+            text = text,
+        )
 }

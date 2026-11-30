@@ -38,9 +38,9 @@ import com.sadaqahcode.muslimlauncher.ui.home.components.AccessibilityDialogKind
 import com.sadaqahcode.muslimlauncher.ui.home.helper.AutoHomeLayout
 import com.sadaqahcode.muslimlauncher.ui.home.helper.ShadeOpenResult
 import com.sadaqahcode.muslimlauncher.ui.home.helper.isAccessibilityServiceEnabled
-import com.sadaqahcode.muslimlauncher.ui.settings.isDarkColor
-import com.sadaqahcode.muslimlauncher.ui.settings.isDarkGradient
-import com.sadaqahcode.muslimlauncher.ui.settings.isDarkImage
+import com.sadaqahcode.muslimlauncher.util.isDarkColor
+import com.sadaqahcode.muslimlauncher.util.isDarkGradient
+import com.sadaqahcode.muslimlauncher.util.isDarkImage
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow

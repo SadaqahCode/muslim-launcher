@@ -34,12 +34,13 @@ import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.domain.model.tools.salawat.context
 import com.sadaqahcode.muslimlauncher.domain.model.tools.salawat.text
 import com.sadaqahcode.muslimlauncher.domain.model.tools.salawat.title
+import com.sadaqahcode.muslimlauncher.domain.model.tools.salawat.transliteration
 import com.sadaqahcode.muslimlauncher.ui.common.layout.rememberSoftScrollbarSettings
 import com.sadaqahcode.muslimlauncher.ui.theme.ArabicType
 import com.sadaqahcode.muslimlauncher.ui.theme.glass
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.components.PageHeader
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.salawat.SalawatUiState
-import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.tr
+import com.sadaqahcode.muslimlauncher.util.tr
 import my.nanihadesuka.compose.LazyColumnScrollbar
 
 @Composable
@@ -94,7 +95,7 @@ fun SalawatDetailPane(
 
         val arabic = selected.arabic.takeIf { it.isNotBlank() }
         val translation = selected.text(language)?.takeIf { it.isNotBlank() }
-        val latin = selected.latin?.takeIf { it.isNotBlank() }
+        val latin = selected.transliteration(language)?.takeIf { it.isNotBlank() }
         val context = selected.context(language)?.takeIf { it.isNotBlank() }
         val reference = selected.reference?.takeIf { it.isNotBlank() }
 

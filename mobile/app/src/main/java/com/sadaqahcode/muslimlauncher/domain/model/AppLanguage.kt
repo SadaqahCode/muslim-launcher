@@ -12,9 +12,4 @@ enum class AppLanguage(
     Urdu("ur", "اردو", isRtl = true),
     Hindi("hi", "हिन्दी"),
     ;
-
-    companion object {
-        fun fromCode(code: String?): AppLanguage =
-            entries.firstOrNull { it.code.equals(code, ignoreCase = true) } ?: English
-    }
 }

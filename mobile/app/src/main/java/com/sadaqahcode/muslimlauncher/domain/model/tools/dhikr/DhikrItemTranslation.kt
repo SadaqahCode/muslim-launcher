@@ -1,4 +1,6 @@
 package com.sadaqahcode.muslimlauncher.domain.model.tools.dhikr
 
-class DhikrItemTranslation {
-}
+data class DhikrItemTranslation(
+    val name: String,
+    val text: String,
+)

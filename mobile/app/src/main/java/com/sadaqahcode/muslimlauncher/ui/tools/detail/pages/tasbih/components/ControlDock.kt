@@ -13,9 +13,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.ui.theme.glass
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.Actions
-import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.DefaulDhikrTargets
+import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.DefaultDhikrTargets
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.TasbihUiState
-import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.tr
+import com.sadaqahcode.muslimlauncher.util.tr
 
 
 @Composable
@@ -54,9 +54,9 @@ fun ControlDock(
             )
         } else {
             SegmentedPicker(
-                labels = DefaulDhikrTargets.map { if (it == 0) tr(language, "Bebas", "Free") else "$it" },
-                selectedIndex = DefaulDhikrTargets.indexOf(state.freeTarget),
-                onSelect = { i -> actions.onSelectTarget(DefaulDhikrTargets[i]) },
+                labels = DefaultDhikrTargets.map { if (it == 0) tr(language, "Bebas", "Free") else "$it" },
+                selectedIndex = DefaultDhikrTargets.indexOf(state.freeTarget),
+                onSelect = { i -> actions.onSelectTarget(DefaultDhikrTargets[i]) },
                 scheme = scheme,
                 modifier = Modifier.weight(1f),
             )

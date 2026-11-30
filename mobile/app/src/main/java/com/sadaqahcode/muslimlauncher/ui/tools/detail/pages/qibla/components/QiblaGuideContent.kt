@@ -24,7 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.ui.common.layout.rememberSoftScrollbarSettings
-import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.tr
+import com.sadaqahcode.muslimlauncher.util.tr
 import my.nanihadesuka.compose.LazyColumnScrollbar
 
 @Composable

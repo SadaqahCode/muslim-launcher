@@ -1,19 +1,20 @@
 package com.sadaqahcode.muslimlauncher.domain.model.tools.dhikr
 
-/**
- * A group of dhikr ("Daily Istighfar 100x", "Dhikr After Salat (3)", …).
- * Localized fields are maps keyed by language code, same as [Dhikr].
- */
+import com.sadaqahcode.muslimlauncher.util.localized
+
+
 data class DhikrItem(
     val id: Long,
-    val names: Map<String, String>,
-    val texts: Map<String, String>,
+    val translations: Map<String, DhikrItemTranslation>,
     val position: Int,
     val entries: List<DhikrEntry>,
 )
 
+fun DhikrItem.translation(language: String): DhikrItemTranslation? =
+    translations.localized(language)
+
 fun DhikrItem.name(language: String): String =
-    names[language] ?: names["en"] ?: names.values.firstOrNull().orEmpty()
+    translation(language)?.name.orEmpty()
 
 fun DhikrItem.text(language: String): String? =
-    texts[language] ?: texts["en"] ?: texts.values.firstOrNull()
+    translation(language)?.text

@@ -33,7 +33,7 @@ import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.PermissionStat
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.QiblaUiState
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.SensorStatus
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.statusText
-import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.tr
+import com.sadaqahcode.muslimlauncher.util.tr
 import java.text.DateFormat
 import java.text.NumberFormat
 import java.util.Date

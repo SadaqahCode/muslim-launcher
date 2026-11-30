@@ -1,4 +1,6 @@
 package com.sadaqahcode.muslimlauncher.domain.model.tools.duas
 
-class DuaItemTranslation {
-}
+data class DuaItemTranslation(
+    val title: String,
+    val description: String?,
+)

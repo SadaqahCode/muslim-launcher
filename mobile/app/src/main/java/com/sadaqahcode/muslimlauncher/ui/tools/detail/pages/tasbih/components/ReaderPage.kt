@@ -18,18 +18,22 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.domain.model.tools.dhikr.Dhikr
+import com.sadaqahcode.muslimlauncher.domain.model.tools.dhikr.displayTitle
+import com.sadaqahcode.muslimlauncher.domain.model.tools.dhikr.referenceText
 import com.sadaqahcode.muslimlauncher.domain.model.tools.dhikr.text
+import com.sadaqahcode.muslimlauncher.domain.model.tools.dhikr.transliteration
 import com.sadaqahcode.muslimlauncher.ui.theme.ArabicType
-import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.displayTitle
-import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.latinText
-import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.referenceText
 
 @Composable
-fun ReaderPage(d: Dhikr, language: String) {
+fun ReaderPage(
+    d: Dhikr,
+    language: String,
+) {
     val colors = MaterialTheme.colorScheme
+
     val title = d.displayTitle(language)
     val arabic = d.arabic
-    val latin = d.latinText()
+    val transliteration = d.transliteration(language)
     val meaning = d.text(language)
     val reference = d.referenceText()
 
@@ -41,40 +45,54 @@ fun ReaderPage(d: Dhikr, language: String) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
+        // Title
         Text(
             text = title,
             style = MaterialTheme.typography.titleMedium,
             color = colors.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )
-        if (arabic.isNotEmpty()) {
+
+        // Arabic
+        if (arabic.isNotBlank()) {
             Text(
                 text = arabic,
-                style = if (arabic.length < 80) ArabicType.headlineMedium else ArabicType.headlineSmall,
+                style = if (arabic.length < 80) {
+                    ArabicType.headlineMedium
+                } else {
+                    ArabicType.headlineSmall
+                },
                 color = colors.onSurface,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
-
             )
         }
-        if (latin.isNotEmpty()) {
+
+        // Localized transliteration
+        if (!transliteration.isNullOrBlank()) {
             Text(
-                text = latin,
+                text = transliteration,
                 style = MaterialTheme.typography.bodyMedium,
                 fontStyle = FontStyle.Italic,
                 color = colors.onSurfaceVariant,
                 textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth(),
             )
         }
-        if (!meaning.isNullOrEmpty()) {
+
+        // Localized meaning
+        if (!meaning.isNullOrBlank()) {
             Text(
                 text = meaning,
                 style = MaterialTheme.typography.bodyLarge,
                 color = colors.onSurface,
                 textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth(),
             )
         }
-        if (reference.isNotEmpty()) {
+
+        // Reference
+        if (reference.isNotBlank()) {
             Text(
                 text = reference,
                 style = MaterialTheme.typography.labelMedium,
@@ -82,6 +100,7 @@ fun ReaderPage(d: Dhikr, language: String) {
                 textAlign = TextAlign.Center,
             )
         }
+
         Spacer(Modifier.height(8.dp))
     }
 }

@@ -20,7 +20,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.domain.model.Tool
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.components.PageHeader
-import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.tr
+import com.sadaqahcode.muslimlauncher.util.tr
+
 @Composable
 fun HeaderQibla(
     lcScheme: ColorScheme,

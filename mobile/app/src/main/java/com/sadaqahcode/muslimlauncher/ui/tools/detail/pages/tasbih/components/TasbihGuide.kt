@@ -7,7 +7,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import com.sadaqahcode.muslimlauncher.ui.common.layout.PageMaxWidthScreen
-import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.tr
+import com.sadaqahcode.muslimlauncher.util.tr
 import io.github.tharukack.guidekit.GuideKit
 import io.github.tharukack.guidekit.GuideKitAnchor
 import io.github.tharukack.guidekit.GuideKitArrowConfig

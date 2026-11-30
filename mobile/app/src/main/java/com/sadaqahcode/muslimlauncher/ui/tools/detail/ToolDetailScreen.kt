@@ -2,7 +2,6 @@ package com.sadaqahcode.muslimlauncher.ui.tools.detail
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.unit.Dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sadaqahcode.muslimlauncher.domain.model.Tool
@@ -15,6 +14,7 @@ import com.sadaqahcode.muslimlauncher.ui.theme.LocalLegibleColors
 import com.sadaqahcode.muslimlauncher.ui.theme.ProvideLegibleColors
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.components.NotFoundPage
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.components.PlaceholderToolPage
+import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.adhkar.AdhkarPage
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.QiblaPage
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.salawat.SalawatPage
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.TasbihPage
@@ -34,6 +34,9 @@ private val ToolPages: Map<ToolId, ToolPageContent> = mapOf(
     },
     ToolId.Salawat to { tool, onClose, screenLayout ->
         SalawatPage(tool, onClose, screenLayout)
+    },
+    ToolId.Adhkar to { tool, onClose, screenLayout ->
+        AdhkarPage(tool, onClose, screenLayout)
     },
     // add more
 )

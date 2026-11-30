@@ -16,6 +16,10 @@ annotation class SalawatDataStore
 
 @Qualifier
 @Retention(AnnotationRetention.BINARY)
+annotation class AdhkarDataStore
+
+@Qualifier
+@Retention(AnnotationRetention.BINARY)
 annotation class TasbihDataStore
 
 @Qualifier

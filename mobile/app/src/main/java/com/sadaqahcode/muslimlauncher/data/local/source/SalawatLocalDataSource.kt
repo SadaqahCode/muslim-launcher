@@ -12,6 +12,7 @@ import com.sadaqahcode.muslimlauncher.domain.model.tools.salawat.Salawat
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -22,25 +23,34 @@ class SalawatLocalDataSource @Inject constructor(
     private val json: Json,
     private val cacheMapper: SalawatCacheMapper,
 ) {
+
     companion object {
-        private val CACHE_KEY = stringPreferencesKey("salawat_cache")
-        private val LAST_UPDATED_KEY = longPreferencesKey("salawat_cache_last_updated")
+        private val CACHE_KEY =
+            stringPreferencesKey("salawat_cache")
+
+        private val LAST_UPDATED_KEY =
+            longPreferencesKey("salawat_cache_last_updated")
     }
 
     fun getCachedContent(): Flow<List<Salawat>?> =
         dataStore.data.map { prefs ->
-            prefs[CACHE_KEY]?.let { raw ->
-                try {
-                    cacheMapper.toDomain(json.decodeFromString<SalawatCacheEntity>(raw))
-                } catch (e: Exception) {
-                    null
-                }
+            decodeCache(prefs[CACHE_KEY])?.let {
+                cacheMapper.toDomain(it)
             }
         }
 
     suspend fun saveCache(items: List<Salawat>) {
+        require(items.isNotEmpty()) {
+            "Cannot save empty salawat catalogue"
+        }
+
         val entity = cacheMapper.toEntity(items)
-        val raw = json.encodeToString(SalawatCacheEntity.serializer(), entity)
+
+        val raw = json.encodeToString(
+            SalawatCacheEntity.serializer(),
+            entity,
+        )
+
         dataStore.edit { prefs ->
             prefs[CACHE_KEY] = raw
             prefs[LAST_UPDATED_KEY] = entity.lastUpdated
@@ -55,20 +65,55 @@ class SalawatLocalDataSource @Inject constructor(
     }
 
     suspend fun getLastUpdated(): Long? =
-        dataStore.data.map { it[LAST_UPDATED_KEY] }.first()
+        dataStore.data.first()[LAST_UPDATED_KEY]
 
     suspend fun getCacheAgeSeconds(): Long? {
         val lastUpdated = getLastUpdated() ?: return null
+
         return (System.currentTimeMillis() - lastUpdated) / 1000
     }
 
     suspend fun isCacheValid(maxAgeSeconds: Long): Boolean {
-        if (maxAgeSeconds < 0) return getLastUpdated() != null
+        val prefs = dataStore.data.first()
 
-        val lastUpdated = getLastUpdated() ?: return false
+        val entity = decodeCache(prefs[CACHE_KEY])
+            ?: return false
+
+        if (
+            entity.schemaVersion !=
+            SalawatCacheEntity.CURRENT_SCHEMA_VERSION
+        ) {
+            return false
+        }
+
+        if (entity.items.isEmpty()) return false
+
+        val lastUpdated = prefs[LAST_UPDATED_KEY]
+            ?: return false
+
+        val elapsed = System.currentTimeMillis() - lastUpdated
+
+        if (elapsed < 0L) return false
+        if (maxAgeSeconds < 0L) return true
         if (maxAgeSeconds == 0L) return false
 
-        val ageSeconds = (System.currentTimeMillis() - lastUpdated) / 1000
-        return ageSeconds < maxAgeSeconds
+        return elapsed / 1000 < maxAgeSeconds
+    }
+
+    private fun decodeCache(raw: String?): SalawatCacheEntity? {
+        if (raw.isNullOrBlank()) return null
+
+        return try {
+            val entity = json.decodeFromString<SalawatCacheEntity>(raw)
+
+            entity.takeIf {
+                it.schemaVersion in
+                        1..SalawatCacheEntity.CURRENT_SCHEMA_VERSION
+            }
+        } catch (e: SerializationException) {
+            null
+        } catch (e: IllegalArgumentException) {
+            null
+        }
     }
 }

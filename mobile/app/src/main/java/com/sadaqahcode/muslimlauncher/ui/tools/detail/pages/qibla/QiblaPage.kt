@@ -37,7 +37,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.unit.dp
 import androidx.core.app.ActivityCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -58,6 +57,7 @@ import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.components.Inf
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.components.dialog.PermissionStatusDialog
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.components.QiblaCompass
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.components.QiblaGuideContent
+import com.sadaqahcode.muslimlauncher.util.tr
 
 private const val PERMISSION_COARSE = Manifest.permission.ACCESS_COARSE_LOCATION
 private const val PERMISSION_FINE = Manifest.permission.ACCESS_FINE_LOCATION
@@ -77,7 +77,7 @@ internal fun QiblaPage(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val haptic = LocalHapticFeedback.current
     val context = LocalContext.current
-    val language = LocalLocale.current.platformLocale.language
+    val language = userSettings.language.code
     var showGuide by remember { mutableStateOf(false) }
 
     LaunchedEffect(viewModel) {

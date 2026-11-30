@@ -1,24 +1,34 @@
 package com.sadaqahcode.muslimlauncher.domain.model.tools.dhikr
 
-/**
- * A single dhikr phrase.
- *
- * Localized fields are maps keyed by language code ("en", "id", "ar", …).
- * No language is privileged — callers resolve with [title]/[text].
- */
+import com.sadaqahcode.muslimlauncher.util.localized
+
+
 data class Dhikr(
     val id: Int,
-    val titles: Map<String, String>,
     val arabic: String,
-    val texts: Map<String, String>,
-    val latin: String?,
+    val transliteration: String?,
     val reference: String?,
+    val translations: Map<String, DhikrTranslation>,
 )
 
-/** Resolve the title for [language], falling back to English, then any entry. */
-fun Dhikr.title(language: String): String =
-    titles[language] ?: titles["en"] ?: titles.values.firstOrNull().orEmpty()
+fun Dhikr.translation(language: String): DhikrTranslation? =
+    translations.localized(language)
 
-/** Resolve the body text for [language], same fallback chain. */
+fun Dhikr.title(language: String): String =
+    translation(language)?.title.orEmpty()
+
 fun Dhikr.text(language: String): String? =
-    texts[language] ?: texts["en"] ?: texts.values.firstOrNull()
+    translation(language)?.text
+
+fun Dhikr.transliteration(language: String): String? =
+    translation(language)?.transliteration
+        ?: transliteration
+
+fun Dhikr.displayTitle(language: String): String =
+    title(language).ifBlank { arabic }
+
+fun Dhikr.latinText(language: String): String =
+    transliteration(language).orEmpty()
+
+fun Dhikr.referenceText(): String =
+    reference.orEmpty()

@@ -132,6 +132,7 @@ fun HomeScreen(
     val personalApps by viewModel.personalApps.collectAsStateWithLifecycle()
 
     val snackbarHostState = remember { SnackbarHostState() }
+
     val sheet = rememberDrawerSheetState(
         open = drawerVisible,
         onOpenRequested = viewModel::openDrawer,

@@ -34,7 +34,7 @@ import com.sadaqahcode.muslimlauncher.ui.components.ScrimDialog
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.LocationPrecision
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.LocationProblem
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.PermissionState
-import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.tr
+import com.sadaqahcode.muslimlauncher.util.tr
 
 @Composable
 fun PermissionStatusDialog(

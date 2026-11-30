@@ -11,7 +11,11 @@ class GetDhikrItemsUseCase @Inject constructor(
 ) {
     operator fun invoke(
         tryOnlineFirst: Boolean = false,
-        cacheValiditySeconds: Long = DhikrRepository.DEFAULT_CACHE_VALIDITY_SECONDS,
+        cacheValiditySeconds: Long =
+            DhikrRepository.DEFAULT_CACHE_VALIDITY_SECONDS,
     ): Flow<Result<List<DhikrItem>>> =
-        repository.getDhikrItems(tryOnlineFirst, cacheValiditySeconds)
+        repository.getDhikrItems(
+            tryOnlineFirst,
+            cacheValiditySeconds,
+        )
 }
