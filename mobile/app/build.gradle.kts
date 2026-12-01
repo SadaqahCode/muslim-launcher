@@ -124,7 +124,7 @@ android {
     configurations.all {
         resolutionStrategy {
             force(
-                "org.jetbrains.kotlin:kotlin-metadata-jvm:2.4.0"
+                "org.jetbrains.kotlin:kotlin-metadata-jvm:2.4.21"
             )
         }
     }
@@ -202,7 +202,7 @@ dependencies {
     implementation("com.google.dagger:hilt-android:2.59.2")
 
     ksp("com.google.dagger:hilt-android-compiler:2.59.2")
-    ksp("org.jetbrains.kotlin:kotlin-metadata-jvm:2.4.0")
+    ksp("org.jetbrains.kotlin:kotlin-metadata-jvm:2.4.21")
 
     // ── Persistence / Room ────────────────────────────────────────────
 
