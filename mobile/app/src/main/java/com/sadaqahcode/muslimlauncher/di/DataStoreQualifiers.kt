@@ -20,6 +20,14 @@ annotation class AdhkarDataStore
 
 @Qualifier
 @Retention(AnnotationRetention.BINARY)
+annotation class DuaDataStore
+
+@Qualifier
+@Retention(AnnotationRetention.BINARY)
+annotation class CountdownDataStore
+
+@Qualifier
+@Retention(AnnotationRetention.BINARY)
 annotation class TasbihDataStore
 
 @Qualifier

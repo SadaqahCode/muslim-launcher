@@ -1,12 +1,18 @@
 package com.sadaqahcode.muslimlauncher.di
 
 import com.sadaqahcode.muslimlauncher.data.repository.impl.AdhkarRepositoryImpl
+import com.sadaqahcode.muslimlauncher.data.repository.impl.AsmaulHusnaRepositoryImpl
 import com.sadaqahcode.muslimlauncher.data.repository.impl.ChallengeRepositoryImpl
+import com.sadaqahcode.muslimlauncher.data.repository.impl.CountdownRepositoryImpl
 import com.sadaqahcode.muslimlauncher.data.repository.impl.DhikrRepositoryImpl
+import com.sadaqahcode.muslimlauncher.data.repository.impl.DuaRepositoryImpl
 import com.sadaqahcode.muslimlauncher.data.repository.impl.SalawatRepositoryImpl
 import com.sadaqahcode.muslimlauncher.domain.repository.AdhkarRepository
+import com.sadaqahcode.muslimlauncher.domain.repository.AsmaulHusnaRepository
 import com.sadaqahcode.muslimlauncher.domain.repository.ChallengeRepository
+import com.sadaqahcode.muslimlauncher.domain.repository.CountdownRepository
 import com.sadaqahcode.muslimlauncher.domain.repository.DhikrRepository
+import com.sadaqahcode.muslimlauncher.domain.repository.DuaRepository
 import com.sadaqahcode.muslimlauncher.domain.repository.SalawatRepository
 import dagger.Binds
 import dagger.Module
@@ -42,4 +48,24 @@ abstract class RepositoryModule {
     abstract fun bindAdhkarRepository(
         impl: AdhkarRepositoryImpl
     ): AdhkarRepository
+
+
+    @Binds
+    @Singleton
+    abstract fun bindDuaRepository(
+        implementation: DuaRepositoryImpl,
+    ): DuaRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindAsmaulHusnaRepository(
+        impl: AsmaulHusnaRepositoryImpl,
+    ): AsmaulHusnaRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindCountdownRepository(
+        impl: CountdownRepositoryImpl,
+    ): CountdownRepository
+
 }

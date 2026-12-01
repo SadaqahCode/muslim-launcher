@@ -8,6 +8,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.domain.model.tools.dhikr.Dhikr
@@ -44,7 +45,9 @@ fun WordsText(
         if (arabic.isNotEmpty()) {
             Text(
                 text = arabic,
-                style = if (arabic.length < 60) ArabicType.headlineMedium else ArabicType.headlineSmall,
+                style = if (arabic.length < 60) ArabicType.headlineMedium else ArabicType.headlineSmall.copy(
+                    textDirection = TextDirection.Rtl,
+                ),
                 color = scheme.onSurface,
                 textAlign = TextAlign.Center,
                 maxLines = 4,

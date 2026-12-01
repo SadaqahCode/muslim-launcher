@@ -7,7 +7,6 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.LauncherApps
-import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Handler
@@ -20,10 +19,11 @@ import androidx.compose.ui.unit.Density
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.flagodna.debugprint.debugPrint
-import com.sadaqahcode.muslimlauncher.data.repository.InstalledAppsRepository
 import com.sadaqahcode.muslimlauncher.data.local.store.SettingsDataStore
 import com.sadaqahcode.muslimlauncher.data.repository.AppPreferencesRepository
+import com.sadaqahcode.muslimlauncher.data.repository.InstalledAppsRepository
 import com.sadaqahcode.muslimlauncher.domain.model.AppCategory
+import com.sadaqahcode.muslimlauncher.domain.model.DefaultLauncherStatus
 import com.sadaqahcode.muslimlauncher.domain.model.LauncherApp
 import com.sadaqahcode.muslimlauncher.domain.model.UserSettings
 import com.sadaqahcode.muslimlauncher.domain.model.WallpaperMode
@@ -38,11 +38,15 @@ import com.sadaqahcode.muslimlauncher.ui.home.components.AccessibilityDialogKind
 import com.sadaqahcode.muslimlauncher.ui.home.helper.AutoHomeLayout
 import com.sadaqahcode.muslimlauncher.ui.home.helper.ShadeOpenResult
 import com.sadaqahcode.muslimlauncher.ui.home.helper.isAccessibilityServiceEnabled
+import com.sadaqahcode.muslimlauncher.util.DefaultLauncherDetector
 import com.sadaqahcode.muslimlauncher.util.isDarkColor
 import com.sadaqahcode.muslimlauncher.util.isDarkGradient
 import com.sadaqahcode.muslimlauncher.util.isDarkImage
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -50,12 +54,20 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
+// ──────────────────────────────────────────────────
+// Prayer hero
+// ──────────────────────────────────────────────────
+
+// Dummy state until prayer schedule integration.
 data class PrayerHeroState(
     val hijriDate: String = "2 Jumada al-Thani 1448 AH",
     val gregorianDate: String = "Thursday, 12 November 2026",
@@ -70,10 +82,15 @@ data class PrayerHeroState(
         "Maghrib" to "17:36",
         "Isha" to "18:50",
     ),
-    val windowLine: String = "Dhuhr began 3h 03m ago · Surakarta (Solo)",
+    val windowLine: String =
+        "Dhuhr began 3h 03m ago · Surakarta (Solo)",
 )
 
 private const val TAG = "HomeViewModel"
+
+private const val APPS_RELOAD_DEBOUNCE_MS = 450L
+
+private const val DEFAULT_LAUNCHER_CONFIRMATION_MS = 600L
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
@@ -83,153 +100,496 @@ class HomeViewModel @Inject constructor(
     private val settingsDs: SettingsDataStore,
 ) : AndroidViewModel(app) {
 
-    private val togglePinUseCase = TogglePinUseCase(prefsRepository)
-    private val toggleDockUseCase = ToggleDockUseCase(prefsRepository)
-    private val setCategoryUseCase = SetCategoryUseCase(prefsRepository)
+    // ──────────────────────────────────────────────
+    // Use cases
+    // ──────────────────────────────────────────────
 
-    val heroState = MutableStateFlow(PrayerHeroState())
+    private val togglePinUseCase =
+        TogglePinUseCase(prefsRepository)
 
-    private val _installedApps = MutableStateFlow<List<LauncherApp>>(emptyList())
-    private val _loading = MutableStateFlow(true)
-    private val _drawerVisible = MutableStateFlow(false)
-    private val _searchQuery = MutableStateFlow("")
-    private val _selectedApp = MutableStateFlow<LauncherApp?>(null)
-    private val _message = MutableStateFlow<String?>(null)
-    private val _showAccessibilityDialog = MutableStateFlow(false)
-    private val _dialogKind = MutableStateFlow(AccessibilityDialogKind.Shade)
+    private val toggleDockUseCase =
+        ToggleDockUseCase(prefsRepository)
 
-    private val _accessibilityEnabled = MutableStateFlow(false)
-    private val _deviceAdminEnabled = MutableStateFlow(false)
-    private val _notificationShadeReady = MutableStateFlow(false)
-    private val _shadeAccessibilityEnabled = MutableStateFlow(false)
+    private val setCategoryUseCase =
+        SetCategoryUseCase(prefsRepository)
 
-    private val _hasWorkProfile = MutableStateFlow(false)
-    private val _isWorkPaused = MutableStateFlow(false)
+    // ──────────────────────────────────────────────
+    // Prayer hero
+    // ──────────────────────────────────────────────
 
-    val loading: StateFlow<Boolean> = _loading.asStateFlow()
-    val drawerVisible: StateFlow<Boolean> = _drawerVisible.asStateFlow()
-    val searchQuery: StateFlow<String> = _searchQuery.asStateFlow()
-    val selectedApp: StateFlow<LauncherApp?> = _selectedApp.asStateFlow()
-    val message: StateFlow<String?> = _message.asStateFlow()
-    val showAccessibilityDialog: StateFlow<Boolean> = _showAccessibilityDialog.asStateFlow()
-    val dialogKind: StateFlow<AccessibilityDialogKind> = _dialogKind.asStateFlow()
-    val accessibilityEnabled: StateFlow<Boolean> = _accessibilityEnabled.asStateFlow()
-    val deviceAdminEnabled: StateFlow<Boolean> = _deviceAdminEnabled.asStateFlow()
-    val shadeAccessibilityEnabled: StateFlow<Boolean> = _shadeAccessibilityEnabled.asStateFlow()
-    val hasWorkProfile: StateFlow<Boolean> = _hasWorkProfile.asStateFlow()
-    val isWorkPaused: StateFlow<Boolean> = _isWorkPaused.asStateFlow()
+    val heroState = MutableStateFlow(
+        PrayerHeroState(),
+    )
 
-    private data class ScreenSize(val widthDp: Int = 360, val heightDp: Int = 720)
-    private val _screenSize = MutableStateFlow(ScreenSize())
+    // ──────────────────────────────────────────────
+    // Installed apps
+    // ──────────────────────────────────────────────
 
-    fun onScreenSizeChanged(widthDp: Int, heightDp: Int) {
-        _screenSize.value = ScreenSize(widthDp, heightDp)
+    private val initialAppsSnapshot =
+        appRepository.getCachedApps()
+
+    private val _installedApps =
+        MutableStateFlow<List<LauncherApp>>(
+            initialAppsSnapshot.orEmpty(),
+        )
+
+    /**
+     * Loading is reserved for the initial catalogue load.
+     *
+     * Once the catalogue has loaded successfully,
+     * background refreshes must not hide existing apps.
+     */
+    private val _loading = MutableStateFlow(
+        initialAppsSnapshot == null,
+    )
+
+    val loading: StateFlow<Boolean> =
+        _loading.asStateFlow()
+
+    /**
+     * Indicates an active background catalogue refresh.
+     *
+     * This state must not replace readable home content
+     * with a full loading screen.
+     */
+    private val _refreshing = MutableStateFlow(false)
+
+    val refreshing: StateFlow<Boolean> =
+        _refreshing.asStateFlow()
+
+    private val _hasLoadedApps = MutableStateFlow(
+        initialAppsSnapshot != null,
+    )
+
+    val hasLoadedApps: StateFlow<Boolean> =
+        _hasLoadedApps.asStateFlow()
+
+    private val _appsLoadError =
+        MutableStateFlow<String?>(null)
+
+    val appsLoadError: StateFlow<String?> =
+        _appsLoadError.asStateFlow()
+
+    private val pendingIconInvalidations =
+        mutableSetOf<Pair<String, Int>>()
+
+    // All reload requests are coordinated here.
+    private var appsReloadJob: Job? = null
+
+    private var appsReloadGeneration = 0L
+
+    private val appsReloadMutex = Mutex()
+
+    // ──────────────────────────────────────────────
+    // Drawer and interaction state
+    // ──────────────────────────────────────────────
+
+    private val _drawerVisible =
+        MutableStateFlow(false)
+
+    private val _searchQuery =
+        MutableStateFlow("")
+
+    private val _selectedApp =
+        MutableStateFlow<LauncherApp?>(null)
+
+    private val _message =
+        MutableStateFlow<String?>(null)
+
+    val drawerVisible: StateFlow<Boolean> =
+        _drawerVisible.asStateFlow()
+
+    val searchQuery: StateFlow<String> =
+        _searchQuery.asStateFlow()
+
+    val selectedApp: StateFlow<LauncherApp?> =
+        _selectedApp.asStateFlow()
+
+    val message: StateFlow<String?> =
+        _message.asStateFlow()
+
+    // ──────────────────────────────────────────────
+    // Default launcher
+    // ──────────────────────────────────────────────
+
+    private val _defaultLauncherStatus =
+        MutableStateFlow(
+            DefaultLauncherStatus.Unknown,
+        )
+
+    val defaultLauncherStatus: StateFlow<DefaultLauncherStatus> =
+        _defaultLauncherStatus.asStateFlow()
+
+    private var defaultLauncherCheckJob: Job? = null
+
+    // ──────────────────────────────────────────────
+    // Accessibility and device administration
+    // ──────────────────────────────────────────────
+
+    private val _showAccessibilityDialog =
+        MutableStateFlow(false)
+
+    private val _dialogKind =
+        MutableStateFlow(AccessibilityDialogKind.Shade)
+
+    private val _accessibilityEnabled =
+        MutableStateFlow(false)
+
+    private val _deviceAdminEnabled =
+        MutableStateFlow(false)
+
+    private val _notificationShadeReady =
+        MutableStateFlow(false)
+
+    private val _shadeAccessibilityEnabled =
+        MutableStateFlow(false)
+
+    val showAccessibilityDialog: StateFlow<Boolean> =
+        _showAccessibilityDialog.asStateFlow()
+
+    val dialogKind: StateFlow<AccessibilityDialogKind> =
+        _dialogKind.asStateFlow()
+
+    val accessibilityEnabled: StateFlow<Boolean> =
+        _accessibilityEnabled.asStateFlow()
+
+    val deviceAdminEnabled: StateFlow<Boolean> =
+        _deviceAdminEnabled.asStateFlow()
+
+    val shadeAccessibilityEnabled: StateFlow<Boolean> =
+        _shadeAccessibilityEnabled.asStateFlow()
+
+    // ──────────────────────────────────────────────
+    // Work profile
+    // ──────────────────────────────────────────────
+
+    private val _hasWorkProfile =
+        MutableStateFlow(false)
+
+    private val _isWorkPaused =
+        MutableStateFlow(false)
+
+    val hasWorkProfile: StateFlow<Boolean> =
+        _hasWorkProfile.asStateFlow()
+
+    val isWorkPaused: StateFlow<Boolean> =
+        _isWorkPaused.asStateFlow()
+
+    // ──────────────────────────────────────────────
+    // Screen layout
+    // ──────────────────────────────────────────────
+
+    private data class ScreenSize(
+        val widthDp: Int = 360,
+        val heightDp: Int = 720,
+    )
+
+    private val _screenSize =
+        MutableStateFlow(ScreenSize())
+
+    fun onScreenSizeChanged(
+        widthDp: Int,
+        heightDp: Int,
+    ) {
+        if (widthDp <= 0 || heightDp <= 0) {
+            return
+        }
+
+        _screenSize.value = ScreenSize(
+            widthDp = widthDp,
+            heightDp = heightDp,
+        )
     }
 
-    private val _imageIsDark = MutableStateFlow<Boolean?>(null)
+    // ──────────────────────────────────────────────
+    // Wallpaper state
+    // ──────────────────────────────────────────────
 
-    // Package listener - no service needed
-    private var launcherAppsCallback: LauncherApps.Callback? = null
+    private val _imageIsDark =
+        MutableStateFlow<Boolean?>(null)
 
+    // ──────────────────────────────────────────────
+    // Package listener
+    // ──────────────────────────────────────────────
+
+    private var launcherAppsCallback:
+            LauncherApps.Callback? = null
+
+    // ──────────────────────────────────────────────
+    // Settings
+    // ──────────────────────────────────────────────
+
+    /**
+     * Keep core launcher settings active for the
+     * lifetime of this ViewModel.
+     */
     val settings: StateFlow<UserSettings> = combine(
         settingsDs.settings,
         _screenSize,
     ) { raw, size ->
-        val layout = AutoHomeLayout.resolve(raw, size.widthDp, size.heightDp)
+
+        val layout = AutoHomeLayout.resolve(
+            raw,
+            size.widthDp,
+            size.heightDp,
+        )
+
         raw.copy(
             homeColumns = layout.homeColumns,
             drawerColumns = layout.drawerColumns,
             maxPinned = layout.maxPinned,
         )
-    }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), UserSettings())
 
-    private val appsWithPrefs =
-        combine(_installedApps, prefsRepository.observeAll()) { installed, prefMap ->
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.Eagerly,
+        initialValue = UserSettings(),
+    )
+
+    // ──────────────────────────────────────────────
+    // Shared app catalogue with preferences
+    // ──────────────────────────────────────────────
+
+    /**
+     * Merge installed apps and preferences once.
+     *
+     * Home, dock, drawer and profile lists all observe
+     * the same shared catalogue.
+     */
+    private val appsWithPrefs: StateFlow<List<LauncherApp>> =
+        combine(
+            _installedApps,
+            prefsRepository.observeAll(),
+        ) { installed, prefMap ->
+
             installed.map { app ->
-                val pref = prefMap[app.packageName to app.userId]
+
+                val pref = prefMap[
+                    app.packageName to app.userId
+                ]
+
                 app.copy(
                     category = pref?.category
-                        ?.let { runCatching { AppCategory.valueOf(it) }.getOrNull() }
+                        ?.let {
+                            runCatching {
+                                AppCategory.valueOf(it)
+                            }.getOrNull()
+                        }
                         ?: AppCategory.DUNYA_OPTIONAL,
+
                     isPinned = pref?.isPinned ?: false,
+
                     isDocked = pref?.isDocked ?: false,
                 )
             }
-        }
 
-    val homeApps: StateFlow<List<LauncherApp>> = appsWithPrefs
-        .combine(settings) { apps, s ->
-            apps.filter { it.isPinned }
-                .sortedBy { it.label.lowercase() }
-                .take(s.maxPinned)
-        }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+        }.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Eagerly,
+            initialValue = emptyList(),
+        )
 
-    val dockAppList: StateFlow<List<LauncherApp>> = appsWithPrefs
-        .map { apps -> apps.filter { it.isDocked }.sortedBy { it.label.lowercase() } }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    // ──────────────────────────────────────────────
+    // Home apps
+    // ──────────────────────────────────────────────
 
-    val drawerApps: StateFlow<List<LauncherApp>> = appsWithPrefs
-        .combine(_searchQuery) { apps, q ->
-            val filtered = if (q.isBlank()) apps
-            else apps.filter { it.label.contains(q, ignoreCase = true) }
-            filtered.sortedWith(
-                compareBy<LauncherApp> { categoryRank(it.category) }
-                    .thenBy { it.label.lowercase() }
-            )
-        }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    val homeApps: StateFlow<List<LauncherApp>> =
+        appsWithPrefs
+            .combine(
+                settings
+                    .map { it.maxPinned }
+                    .distinctUntilChanged(),
+            ) { apps, maxPinned ->
 
-    val workApps: StateFlow<List<LauncherApp>> = appsWithPrefs
-        .map { apps -> apps.filter { it.isWork }.sortedBy { it.label.lowercase() } }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-
-    val personalApps: StateFlow<List<LauncherApp>> = appsWithPrefs
-        .map { apps -> apps.filter { !it.isWork }.sortedBy { it.label.lowercase() } }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-
-    val wallpaperIsDark: StateFlow<Boolean> = settingsDs.settings
-        .combine(_imageIsDark) { s, imageDark ->
-            when (s.wallpaperMode) {
-                WallpaperMode.Color -> isDarkColor(s.wallpaperColor)
-                WallpaperMode.Gradient -> isDarkGradient(
-                    s.wallpaperGradientStart, s.wallpaperGradientEnd,
-                )
-                WallpaperMode.Image -> imageDark ?: true
-                WallpaperMode.System -> false
+                apps
+                    .filter { it.isPinned }
+                    .sortedBy { it.label.lowercase() }
+                    .take(maxPinned.coerceAtLeast(0))
             }
-        }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.Eagerly,
+                initialValue = emptyList(),
+            )
+
+    // ──────────────────────────────────────────────
+    // Dock apps
+    // ──────────────────────────────────────────────
+
+    val dockAppList: StateFlow<List<LauncherApp>> =
+        appsWithPrefs
+            .map { apps ->
+                apps
+                    .filter { it.isDocked }
+                    .sortedBy { it.label.lowercase() }
+            }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.Eagerly,
+                initialValue = emptyList(),
+            )
+
+    // ──────────────────────────────────────────────
+    // Drawer apps
+    // ──────────────────────────────────────────────
+
+    val drawerApps: StateFlow<List<LauncherApp>> =
+        appsWithPrefs
+            .combine(_searchQuery) { apps, query ->
+
+                val filtered = if (query.isBlank()) {
+                    apps
+                } else {
+                    apps.filter {
+                        it.label.contains(
+                            query,
+                            ignoreCase = true,
+                        )
+                    }
+                }
+
+                filtered.sortedWith(
+                    compareBy<LauncherApp> {
+                        categoryRank(it.category)
+                    }.thenBy {
+                        it.label.lowercase()
+                    },
+                )
+            }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.Eagerly,
+                initialValue = emptyList(),
+            )
+
+    // ──────────────────────────────────────────────
+    // Profile app lists
+    // ──────────────────────────────────────────────
+
+    val workApps: StateFlow<List<LauncherApp>> =
+        appsWithPrefs
+            .map { apps ->
+                apps
+                    .filter { it.isWork }
+                    .sortedBy { it.label.lowercase() }
+            }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.Eagerly,
+                initialValue = emptyList(),
+            )
+
+    val personalApps: StateFlow<List<LauncherApp>> =
+        appsWithPrefs
+            .map { apps ->
+                apps
+                    .filter { !it.isWork }
+                    .sortedBy { it.label.lowercase() }
+            }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.Eagerly,
+                initialValue = emptyList(),
+            )
+
+    // ──────────────────────────────────────────────
+    // Wallpaper appearance
+    // ──────────────────────────────────────────────
+
+    val wallpaperIsDark: StateFlow<Boolean> =
+        settingsDs.settings
+            .combine(_imageIsDark) { settings, imageDark ->
+
+                when (settings.wallpaperMode) {
+                    WallpaperMode.Color -> {
+                        isDarkColor(
+                            settings.wallpaperColor,
+                        )
+                    }
+
+                    WallpaperMode.Gradient -> {
+                        isDarkGradient(
+                            settings.wallpaperGradientStart,
+                            settings.wallpaperGradientEnd,
+                        )
+                    }
+
+                    WallpaperMode.Image -> {
+                        imageDark ?: true
+                    }
+
+                    WallpaperMode.System -> {
+                        false
+                    }
+                }
+            }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.Eagerly,
+                initialValue = false,
+            )
+
+    // ──────────────────────────────────────────────
+    // Initialization
+    // ──────────────────────────────────────────────
 
     init {
+        debugPrint.d(
+            TAG,
+            "init: pid=${Process.myPid()} " +
+                    "vm=${System.identityHashCode(this)}",
+        )
+
+        observeIconShape()
+        observeWallpaperImage()
+
+        startPackageListener()
+
+        refreshAccessibilityState()
+        refreshWorkProfileState()
+        refreshDefaultLauncherState()
+    }
+
+    // ──────────────────────────────────────────────
+    // Settings observers
+    // ──────────────────────────────────────────────
+
+    /**
+     * Icon shape changes use the same reload pipeline
+     * as package callbacks.
+     *
+     * The first emission also triggers the initial load.
+     */
+    private fun observeIconShape() {
         viewModelScope.launch {
             settingsDs.settings
                 .map { it.iconShape }
                 .distinctUntilChanged()
-                .collectLatest { shape ->
-                    _loading.value = true
-                    val density = Density(
-                        getApplication<Application>().resources.displayMetrics.density,
-                        1f,
+                .collect {
+                    reloadApps(
+                        immediate = true,
+                        reason = "icon_shape",
                     )
-                    val loaded = withContext(Dispatchers.IO) {
-                        appRepository.loadLaunchableApps(shape, density)
-                    }
-                    _installedApps.value = loaded
-                    _loading.value = false
-                    refreshWorkProfileState()
                 }
         }
+    }
 
+    private fun observeWallpaperImage() {
         viewModelScope.launch {
             settingsDs.settings
                 .map { it.wallpaperImageUri }
                 .distinctUntilChanged()
                 .collectLatest { uri ->
+
                     _imageIsDark.value = if (uri != null) {
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
-                            isDarkImage(getApplication(), uri)
+                        if (
+                            Build.VERSION.SDK_INT >=
+                            Build.VERSION_CODES.O_MR1
+                        ) {
+                            isDarkImage(
+                                getApplication(),
+                                uri,
+                            )
                         } else {
                             true
                         }
@@ -238,162 +598,692 @@ class HomeViewModel @Inject constructor(
                     }
                 }
         }
-
-        startPackageListener()
-        refreshAccessibilityState()
-        refreshWorkProfileState()
     }
 
-    override fun onCleared() {
-        val launcherApps = getApplication<Application>()
-            .getSystemService(Context.LAUNCHER_APPS_SERVICE) as LauncherApps
-        launcherAppsCallback?.let { runCatching { launcherApps.unregisterCallback(it) } }
-        launcherAppsCallback = null
-        super.onCleared()
-    }
+    // ──────────────────────────────────────────────
+    // Installed apps reload pipeline
+    // ──────────────────────────────────────────────
 
-    // ---- Package listener ----
-    private fun startPackageListener() {
-        val ctx = getApplication<Application>()
-        val launcherApps = ctx.getSystemService(Context.LAUNCHER_APPS_SERVICE) as LauncherApps
-        val cb = object : LauncherApps.Callback() {
-            override fun onPackageAdded(packageName: String, user: UserHandle) { reloadApps() }
-            override fun onPackageRemoved(packageName: String, user: UserHandle) { reloadApps() }
-            override fun onPackageChanged(packageName: String, user: UserHandle) { reloadApps() }
-            override fun onPackagesAvailable(packageNames: Array<String>, user: UserHandle, replacing: Boolean) { reloadApps() }
-            override fun onPackagesUnavailable(packageNames: Array<String>, user: UserHandle, replacing: Boolean) { reloadApps() }
-        }
-        launcherAppsCallback = cb
-        runCatching { launcherApps.registerCallback(cb, Handler(Looper.getMainLooper())) }
-    }
+    /**
+     * Request a full installed-app catalogue refresh.
+     *
+     * - Package events are debounced.
+     * - Superseded requests are cancelled.
+     * - Repository calls are serialized.
+     * - Stale results cannot overwrite current data.
+     * - Existing apps remain visible during refresh.
+     *
+     * Called on the main thread by the settings observer,
+     * package callback or UI actions.
+     */
+    private fun reloadApps(
+        immediate: Boolean = false,
+        reason: String = "package_changed",
+    ) {
+        val generation = ++appsReloadGeneration
 
-    private fun reloadApps() {
-        viewModelScope.launch {
-            _loading.value = true
-            val shape = settings.value.iconShape
-            val density = Density(
-                getApplication<Application>().resources.displayMetrics.density,
-                1f,
-            )
-            val loaded = withContext(Dispatchers.IO) {
-                appRepository.loadLaunchableApps(shape, density)
+        appsReloadJob?.cancel()
+
+        appsReloadJob = viewModelScope.launch {
+
+            try {
+                if (!immediate) {
+                    delay(APPS_RELOAD_DEBOUNCE_MS)
+                }
+
+                appsReloadMutex.withLock {
+
+                    // A newer request may have arrived
+                    // while this request was waiting.
+                    if (generation != appsReloadGeneration) {
+                        return@withLock
+                    }
+
+                    val initialLoad = !_hasLoadedApps.value
+
+                    _loading.value = initialLoad
+                    _refreshing.value = !initialLoad
+                    _appsLoadError.value = null
+
+                    debugPrint.d(
+                        TAG,
+                        "appsReload start: " +
+                                "reason=$reason " +
+                                "generation=$generation " +
+                                "initial=$initialLoad " +
+                                "existing=${_installedApps.value.size}",
+                    )
+
+                    // Read actual persisted settings.
+                    // Do not use a default or stale icon shape.
+                    val shape = settingsDs.settings
+                        .first()
+                        .iconShape
+
+                    val density = Density(
+                        density = getApplication<Application>()
+                            .resources
+                            .displayMetrics
+                            .density,
+                        fontScale = 1f,
+                    )
+
+                    val invalidations =
+                        pendingIconInvalidations.toList()
+
+                    val loaded = withContext(Dispatchers.IO) {
+
+                        invalidations.forEach { (packageName, userId) ->
+
+                            appRepository.invalidatePackage(
+                                packageName = packageName,
+                                userId = userId,
+                            )
+                        }
+
+                        appRepository.loadLaunchableApps(
+                            shape,
+                            density,
+                        )
+                    }
+
+                    if (generation != appsReloadGeneration) {
+                        return@withLock
+                    }
+
+                    // Only consume invalidations after a successful,
+                    // non-superseded reload.
+                    pendingIconInvalidations.removeAll(
+                        invalidations.toSet(),
+                    )
+
+                    // Never publish a superseded result.
+                    if (generation != appsReloadGeneration) {
+                        return@withLock
+                    }
+
+                    _installedApps.value = loaded
+                    _hasLoadedApps.value = true
+
+                    debugPrint.d(
+                        TAG,
+                        "appsReload success: " +
+                                "generation=$generation " +
+                                "count=${loaded.size}",
+                    )
+                }
+
+                if (generation == appsReloadGeneration) {
+                    refreshWorkProfileState()
+                }
+
+            } catch (e: CancellationException) {
+
+                debugPrint.d(
+                    TAG,
+                    "appsReload cancelled: " +
+                            "generation=$generation " +
+                            "reason=$reason",
+                )
+
+                throw e
+
+            } catch (e: Exception) {
+
+                if (generation == appsReloadGeneration) {
+                    _appsLoadError.value =
+                        e.message ?: e.javaClass.simpleName
+                }
+
+                debugPrint.e(
+                    TAG,
+                    "appsReload failed: " +
+                            "generation=$generation " +
+                            "reason=$reason " +
+                            "error=${e.message}",
+                )
+
+                // Preserve the previous installed-app list.
+                // Do not clear existing pinned or dock apps.
+
+            } finally {
+
+                // An older cancelled request must not
+                // change the flags of a newer request.
+                if (generation == appsReloadGeneration) {
+                    _loading.value = false
+                    _refreshing.value = false
+                }
             }
-            _installedApps.value = loaded
-            _loading.value = false
-            refreshWorkProfileState()
         }
     }
 
-    private fun categoryRank(c: AppCategory): Int = when (c) {
+    /**
+     * Optional manual refresh or retry.
+     *
+     * Do not automatically call this on every ON_RESUME.
+     */
+    fun refreshApps() {
+        reloadApps(
+            immediate = true,
+            reason = "manual_refresh",
+        )
+    }
+
+    fun retryApps() {
+        reloadApps(
+            immediate = true,
+            reason = "retry",
+        )
+    }
+
+    private fun onPackagesChanged(
+        packageNames: Collection<String>,
+        user: UserHandle,
+        reason: String,
+    ) {
+        val userId = user.hashCode()
+
+        packageNames.forEach { packageName ->
+            pendingIconInvalidations.add(
+                packageName to userId,
+            )
+        }
+
+        reloadApps(reason = reason)
+    }
+
+    // ──────────────────────────────────────────────
+    // Package listener
+    // ──────────────────────────────────────────────
+
+    private fun startPackageListener() {
+
+        if (launcherAppsCallback != null) {
+            return
+        }
+
+        val context = getApplication<Application>()
+
+        val launcherApps = context.getSystemService(
+            Context.LAUNCHER_APPS_SERVICE,
+        ) as? LauncherApps ?: return
+
+        val callback = object : LauncherApps.Callback() {
+
+            override fun onPackageAdded(
+                packageName: String,
+                user: UserHandle,
+            ) {
+                onPackagesChanged(
+                    packageNames = listOf(packageName),
+                    user = user,
+                    reason = "added:$packageName",
+                )
+            }
+
+            override fun onPackageRemoved(
+                packageName: String,
+                user: UserHandle,
+            ) {
+                onPackagesChanged(
+                    packageNames = listOf(packageName),
+                    user = user,
+                    reason = "removed:$packageName",
+                )
+            }
+
+            override fun onPackageChanged(
+                packageName: String,
+                user: UserHandle,
+            ) {
+                onPackagesChanged(
+                    packageNames = listOf(packageName),
+                    user = user,
+                    reason = "changed:$packageName",
+                )
+            }
+
+            override fun onPackagesAvailable(
+                packageNames: Array<String>,
+                user: UserHandle,
+                replacing: Boolean,
+            ) {
+                onPackagesChanged(
+                    packageNames = packageNames.toList(),
+                    user = user,
+                    reason = "available:replacing=$replacing",
+                )
+            }
+
+            override fun onPackagesUnavailable(
+                packageNames: Array<String>,
+                user: UserHandle,
+                replacing: Boolean,
+            ) {
+                onPackagesChanged(
+                    packageNames = packageNames.toList(),
+                    user = user,
+                    reason = "unavailable:replacing=$replacing",
+                )
+            }
+        }
+
+        runCatching {
+            launcherApps.registerCallback(
+                callback,
+                Handler(Looper.getMainLooper()),
+            )
+        }.onSuccess {
+
+            launcherAppsCallback = callback
+
+            debugPrint.d(
+                TAG,
+                "package listener registered",
+            )
+
+        }.onFailure {
+
+            debugPrint.e(
+                TAG,
+                "package listener registration failed: " +
+                        it.message,
+            )
+        }
+    }
+
+    private fun stopPackageListener() {
+
+        val callback = launcherAppsCallback ?: return
+
+        launcherAppsCallback = null
+
+        val context = getApplication<Application>()
+
+        val launcherApps = context.getSystemService(
+            Context.LAUNCHER_APPS_SERVICE,
+        ) as? LauncherApps ?: return
+
+        runCatching {
+            launcherApps.unregisterCallback(callback)
+        }.onFailure {
+            debugPrint.e(
+                TAG,
+                "package listener unregister failed: " +
+                        it.message,
+            )
+        }
+    }
+
+    // ──────────────────────────────────────────────
+    // Default launcher detection
+    // ──────────────────────────────────────────────
+
+    /**
+     * Perform a fresh system-level check.
+     *
+     * This method does not depend on the cached UI state.
+     */
+    fun detectDefaultLauncher(): DefaultLauncherStatus =
+        DefaultLauncherDetector.detect(
+            getApplication<Application>(),
+        )
+
+    /**
+     * Backward-compatible API.
+     *
+     * New UI code should use DefaultLauncherStatus
+     * instead of negating this Boolean.
+     */
+    fun isDefaultLauncher(): Boolean =
+        detectDefaultLauncher() ==
+                DefaultLauncherStatus.Default
+
+    /**
+     * Refresh the observable default-launcher status.
+     *
+     * Positive results can be published immediately.
+     * Negative results require a second confirmation.
+     */
+    fun refreshDefaultLauncherState() {
+
+        defaultLauncherCheckJob?.cancel()
+
+        defaultLauncherCheckJob = viewModelScope.launch {
+
+            val first = detectDefaultLauncher()
+
+            debugPrint.d(
+                TAG,
+                "defaultLauncher first=$first",
+            )
+
+            if (first == DefaultLauncherStatus.Default) {
+                _defaultLauncherStatus.value = first
+
+                return@launch
+            }
+
+            // Avoid exposing a temporary negative result.
+            _defaultLauncherStatus.value =
+                DefaultLauncherStatus.Unknown
+
+            delay(DEFAULT_LAUNCHER_CONFIRMATION_MS)
+
+            val second = detectDefaultLauncher()
+
+            val confirmed = when {
+
+                second == DefaultLauncherStatus.Default -> {
+                    DefaultLauncherStatus.Default
+                }
+
+                first == DefaultLauncherStatus.NotDefault &&
+                        second == DefaultLauncherStatus.NotDefault -> {
+                    DefaultLauncherStatus.NotDefault
+                }
+
+                else -> {
+                    DefaultLauncherStatus.Unknown
+                }
+            }
+
+            _defaultLauncherStatus.value = confirmed
+
+            debugPrint.d(
+                TAG,
+                "defaultLauncher confirmed: " +
+                        "first=$first " +
+                        "second=$second " +
+                        "status=$confirmed",
+            )
+        }
+    }
+
+    /**
+     * Cancel an in-flight role check when HomeScreen
+     * loses its active lifecycle.
+     */
+    fun invalidateDefaultLauncherState() {
+
+        defaultLauncherCheckJob?.cancel()
+        defaultLauncherCheckJob = null
+
+        _defaultLauncherStatus.value =
+            DefaultLauncherStatus.Unknown
+    }
+
+    // ──────────────────────────────────────────────
+    // App categories
+    // ──────────────────────────────────────────────
+
+    private fun categoryRank(
+        category: AppCategory,
+    ): Int = when (category) {
+
         AppCategory.DEEN -> 0
+
         AppCategory.DUNYA_NECESSARY -> 1
+
         AppCategory.DUNYA_OPTIONAL -> 2
+
         AppCategory.FITNAH_RISK -> 3
     }
 
+    // ──────────────────────────────────────────────
+    // Work profile
+    // ──────────────────────────────────────────────
+
     fun refreshWorkProfileState() {
-        val ctx = getApplication<Application>()
-        val userManager = ctx.getSystemService(Context.USER_SERVICE) as UserManager
-        val workHandle = userManager.userProfiles.firstOrNull { isWorkProfile(userManager, it) }
-        val hasWork = workHandle != null
-        val paused = if (workHandle != null) {
-            isQuietModeEnabledSafe(userManager, workHandle)
-        } else false
-        debugPrint.d(TAG, "workProfile: hasWork=$hasWork paused=$paused")
-        _hasWorkProfile.value = hasWork
-        _isWorkPaused.value = paused
+
+        val context = getApplication<Application>()
+
+        val userManager = context.getSystemService(
+            Context.USER_SERVICE,
+        ) as? UserManager ?: return
+
+        runCatching {
+
+            val workHandle = userManager.userProfiles
+                .firstOrNull {
+                    isWorkProfile(userManager, it)
+                }
+
+            val hasWork = workHandle != null
+
+            val paused = if (workHandle != null) {
+                isQuietModeEnabledSafe(
+                    userManager,
+                    workHandle,
+                )
+            } else {
+                false
+            }
+
+            _hasWorkProfile.value = hasWork
+            _isWorkPaused.value = paused
+
+            debugPrint.d(
+                TAG,
+                "workProfile: " +
+                        "hasWork=$hasWork paused=$paused",
+            )
+
+        }.onFailure {
+
+            debugPrint.e(
+                TAG,
+                "refreshWorkProfileState failed: " +
+                        it.message,
+            )
+        }
     }
 
     fun setWorkPaused(paused: Boolean) {
+
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
-            _message.value = "Pausing work requires Android 9+"
+            _message.value =
+                "Pausing work requires Android 9+"
+
             return
         }
-        val ctx = getApplication<Application>()
-        val userManager = ctx.getSystemService(Context.USER_SERVICE) as UserManager
-        val workHandle = userManager.userProfiles.firstOrNull { isWorkProfile(userManager, it) } ?: return
-        val ok = runCatching { requestQuietModeEnabledSafe(userManager, paused, workHandle) }.getOrDefault(false)
-        debugPrint.d(TAG, "setWorkPaused($paused) result=$ok")
-        if (ok) _isWorkPaused.value = paused
-        else _message.value = "Set Muslim Launcher as default launcher to pause work"
+
+        val context = getApplication<Application>()
+
+        val userManager = context.getSystemService(
+            Context.USER_SERVICE,
+        ) as? UserManager ?: return
+
+        val workHandle = userManager.userProfiles
+            .firstOrNull {
+                isWorkProfile(userManager, it)
+            } ?: return
+
+        val ok = runCatching {
+            requestQuietModeEnabledSafe(
+                userManager,
+                paused,
+                workHandle,
+            )
+        }.getOrDefault(false)
+
+        debugPrint.d(
+            TAG,
+            "setWorkPaused($paused) result=$ok",
+        )
+
+        if (ok) {
+            _isWorkPaused.value = paused
+        } else {
+
+            // Do not incorrectly blame the launcher role
+            // when the system request failed for another reason.
+            _message.value = when (detectDefaultLauncher()) {
+
+                DefaultLauncherStatus.NotDefault -> {
+                    "Set Muslim Launcher as default launcher to pause work"
+                }
+
+                DefaultLauncherStatus.Default,
+                DefaultLauncherStatus.Unknown -> {
+                    "Unable to change work profile state"
+                }
+            }
+        }
     }
 
-    fun toggleWorkPaused() = setWorkPaused(!_isWorkPaused.value)
+    fun toggleWorkPaused() {
+        setWorkPaused(!_isWorkPaused.value)
+    }
 
-    private fun isWorkProfile(userManager: UserManager, profile: UserHandle): Boolean {
+    private fun isWorkProfile(
+        userManager: UserManager,
+        profile: UserHandle,
+    ): Boolean {
+
         val userId = profile.hashCode()
-        if (userId == Process.myUserHandle().hashCode()) return false
+
+        if (userId == Process.myUserHandle().hashCode()) {
+            return false
+        }
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             return runCatching {
                 UserManager::class.java
-                    .getMethod("isManagedProfile", Int::class.javaPrimitiveType)
-                    .invoke(userManager, userId) as? Boolean
+                    .getMethod(
+                        "isManagedProfile",
+                        Int::class.javaPrimitiveType,
+                    )
+                    .invoke(
+                        userManager,
+                        userId,
+                    ) as? Boolean
             }.getOrNull() ?: (userId != 0)
         }
+
         return userId != 0
     }
 
-    private fun isQuietModeEnabledSafe(userManager: UserManager, workHandle: UserHandle): Boolean {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return false
+    private fun isQuietModeEnabledSafe(
+        userManager: UserManager,
+        workHandle: UserHandle,
+    ): Boolean {
+
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
+            return false
+        }
+
         return runCatching {
             UserManager::class.java
-                .getMethod("isQuietModeEnabled", UserHandle::class.java)
-                .invoke(userManager, workHandle) as? Boolean
+                .getMethod(
+                    "isQuietModeEnabled",
+                    UserHandle::class.java,
+                )
+                .invoke(
+                    userManager,
+                    workHandle,
+                ) as? Boolean
         }.getOrNull() ?: false
     }
 
     private fun requestQuietModeEnabledSafe(
         userManager: UserManager,
         enabled: Boolean,
-        workHandle: UserHandle
+        workHandle: UserHandle,
     ): Boolean {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return false
+
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
+            return false
+        }
+
         return runCatching {
             UserManager::class.java
                 .getMethod(
                     "requestQuietModeEnabled",
                     Boolean::class.javaPrimitiveType,
-                    UserHandle::class.java
+                    UserHandle::class.java,
                 )
-                .invoke(userManager, enabled, workHandle) as? Boolean
+                .invoke(
+                    userManager,
+                    enabled,
+                    workHandle,
+                ) as? Boolean
         }.getOrNull() ?: false
     }
 
-    fun isDefaultLauncher(): Boolean {
-        val app = getApplication<Application>()
-        val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
-        val resolve = app.packageManager.resolveActivity(
-            intent, PackageManager.MATCH_DEFAULT_ONLY
-        )
-        return resolve?.activityInfo?.packageName == app.packageName
-    }
+    // ──────────────────────────────────────────────
+    // Accessibility state
+    // ──────────────────────────────────────────────
 
     fun isDeviceAdminActive(): Boolean {
-        val ctx = getApplication<Application>()
-        val component = ComponentName(ctx, LauncherDeviceAdminReceiver::class.java)
-        val dpm = ctx.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
+
+        val context = getApplication<Application>()
+
+        val component = ComponentName(
+            context,
+            LauncherDeviceAdminReceiver::class.java,
+        )
+
+        val dpm = context.getSystemService(
+            Context.DEVICE_POLICY_SERVICE,
+        ) as DevicePolicyManager
+
         return dpm.isAdminActive(component)
     }
 
     fun refreshAccessibilityState() {
-        val ctx = getApplication<Application>()
-        val lockEnabled = isAccessibilityServiceEnabled(ctx, LauncherAccessibilityService::class.java)
-        val shadeEnabled = isAccessibilityServiceEnabled(ctx, NotificationShadeService::class.java)
-        val instanceRunning = LauncherAccessibilityService.instance != null
-        val shadeRunning = NotificationShadeService.instance != null
-        debugPrint.d(TAG, "refresh: lock=$lockEnabled shade=$shadeEnabled shadeRunning=$shadeRunning")
-        _accessibilityEnabled.value = lockEnabled || instanceRunning
-        _shadeAccessibilityEnabled.value = shadeEnabled || shadeRunning
-        _deviceAdminEnabled.value = isDeviceAdminActive()
-        _notificationShadeReady.value = shadeRunning
+
+        val context = getApplication<Application>()
+
+        val lockEnabled = isAccessibilityServiceEnabled(
+            context,
+            LauncherAccessibilityService::class.java,
+        )
+
+        val shadeEnabled = isAccessibilityServiceEnabled(
+            context,
+            NotificationShadeService::class.java,
+        )
+
+        val instanceRunning =
+            LauncherAccessibilityService.instance != null
+
+        val shadeRunning =
+            NotificationShadeService.instance != null
+
+        debugPrint.d(
+            TAG,
+            "refresh: " +
+                    "lock=$lockEnabled " +
+                    "shade=$shadeEnabled " +
+                    "shadeRunning=$shadeRunning",
+        )
+
+        _accessibilityEnabled.value =
+            lockEnabled || instanceRunning
+
+        _shadeAccessibilityEnabled.value =
+            shadeEnabled || shadeRunning
+
+        _deviceAdminEnabled.value =
+            isDeviceAdminActive()
+
+        _notificationShadeReady.value =
+            shadeRunning
     }
 
     fun openAccessibilitySettings() {
-        val ctx = getApplication<Application>()
-        val intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).apply {
+
+        val context = getApplication<Application>()
+
+        val intent = Intent(
+            Settings.ACTION_ACCESSIBILITY_SETTINGS,
+        ).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
-        ctx.startActivity(intent)
+
+        context.startActivity(intent)
     }
 
     fun dismissAccessibilityDialog() {
@@ -402,157 +1292,443 @@ class HomeViewModel @Inject constructor(
 
     fun onAccessibilityDialogConfirm() {
         _showAccessibilityDialog.value = false
+
         openAccessibilitySettings()
     }
 
+    // ──────────────────────────────────────────────
+    // Device administration
+    // ──────────────────────────────────────────────
+
     fun requestDeviceAdmin(activity: Activity) {
-        val component = ComponentName(activity, LauncherDeviceAdminReceiver::class.java)
-        val dpm = activity.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
+
+        val component = ComponentName(
+            activity,
+            LauncherDeviceAdminReceiver::class.java,
+        )
+
+        val dpm = activity.getSystemService(
+            Context.DEVICE_POLICY_SERVICE,
+        ) as DevicePolicyManager
+
         if (!dpm.isAdminActive(component)) {
-            val intent = Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN).apply {
-                putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, component)
-                putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION, "Allow Muslim Launcher to lock screen on double-tap")
+
+            val intent = Intent(
+                DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN,
+            ).apply {
+
+                putExtra(
+                    DevicePolicyManager.EXTRA_DEVICE_ADMIN,
+                    component,
+                )
+
+                putExtra(
+                    DevicePolicyManager.EXTRA_ADD_EXPLANATION,
+                    "Allow Muslim Launcher to lock screen on double-tap",
+                )
             }
+
             activity.startActivity(intent)
         }
     }
 
-    fun lockWithDeviceAdmin(context: Context): Boolean {
-        val component = ComponentName(context, LauncherDeviceAdminReceiver::class.java)
-        val dpm = context.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
-        if (!dpm.isAdminActive(component)) return false
+    fun lockWithDeviceAdmin(
+        context: Context,
+    ): Boolean {
+
+        val component = ComponentName(
+            context,
+            LauncherDeviceAdminReceiver::class.java,
+        )
+
+        val dpm = context.getSystemService(
+            Context.DEVICE_POLICY_SERVICE,
+        ) as DevicePolicyManager
+
+        if (!dpm.isAdminActive(component)) {
+            return false
+        }
+
         dpm.lockNow()
+
         return true
     }
 
-    fun openNotificationShade(context: Context): ShadeOpenResult {
+    // ──────────────────────────────────────────────
+    // Notification shade
+    // ──────────────────────────────────────────────
+
+    fun openNotificationShade(
+        context: Context,
+    ): ShadeOpenResult {
+
         if (NotificationShadeService.instance != null) {
-            return if (NotificationShadeService.expandNotificationShade())
+            return if (
+                NotificationShadeService.expandNotificationShade()
+            ) {
                 ShadeOpenResult.OpenedViaAccessibility
-            else ShadeOpenResult.Failed
+            } else {
+                ShadeOpenResult.Failed
+            }
         }
+
         try {
-            val statusBar = context.getSystemService("statusbar")
-            val method = statusBar?.javaClass?.getMethod("expandNotificationsPanel")
-            method?.invoke(statusBar)
-            return ShadeOpenResult.OpenedSilently
+            val statusBar =
+                context.getSystemService("statusbar")
+
+            val method = statusBar
+                ?.javaClass
+                ?.getMethod("expandNotificationsPanel")
+
+            if (statusBar != null && method != null) {
+                method.invoke(statusBar)
+
+                return ShadeOpenResult.OpenedSilently
+            }
+
         } catch (e: Exception) {
-            debugPrint.d("Shade", "reflection failed: ${e::class.simpleName}")
-            val enabled = isAccessibilityServiceEnabled(context, NotificationShadeService::class.java)
-            return if (enabled) ShadeOpenResult.EnabledButNotBound
-            else ShadeOpenResult.NeedsAccessibilityPermission
+
+            debugPrint.d(
+                "Shade",
+                "reflection failed: ${e::class.simpleName}",
+            )
+        }
+
+        val enabled = isAccessibilityServiceEnabled(
+            context,
+            NotificationShadeService::class.java,
+        )
+
+        return if (enabled) {
+            ShadeOpenResult.EnabledButNotBound
+        } else {
+            ShadeOpenResult.NeedsAccessibilityPermission
         }
     }
 
+    // ──────────────────────────────────────────────
+    // Double-tap screen lock
+    // ──────────────────────────────────────────────
+
     fun onDoubleTapHome() {
+
         refreshAccessibilityState()
-        debugPrint.d(TAG, "onDoubleTapHome called, sdk=${Build.VERSION.SDK_INT}, accessibility=${_accessibilityEnabled.value}, deviceAdmin=${_deviceAdminEnabled.value}")
+
+        debugPrint.d(
+            TAG,
+            "onDoubleTapHome called, " +
+                    "sdk=${Build.VERSION.SDK_INT}, " +
+                    "accessibility=${_accessibilityEnabled.value}, " +
+                    "deviceAdmin=${_deviceAdminEnabled.value}",
+        )
+
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
-            debugPrint.d(TAG, "ignored, API < 28")
+            debugPrint.d(
+                TAG,
+                "ignored, API < 28",
+            )
+
             return
         }
+
         if (_accessibilityEnabled.value) {
-            debugPrint.d(TAG, "calling lockScreen() via Accessibility")
-            val locked = LauncherAccessibilityService.lockScreen()
-            debugPrint.d(TAG, "lockScreen result=$locked")
-            if (locked) return
+
+            debugPrint.d(
+                TAG,
+                "calling lockScreen() via Accessibility",
+            )
+
+            val locked =
+                LauncherAccessibilityService.lockScreen()
+
+            debugPrint.d(
+                TAG,
+                "lockScreen result=$locked",
+            )
+
+            if (locked) {
+                return
+            }
         }
+
         if (_deviceAdminEnabled.value) {
-            debugPrint.d(TAG, "calling lockNow() via Device Admin")
-            val locked = lockWithDeviceAdmin(getApplication())
-            debugPrint.d(TAG, "deviceAdmin lock result=$locked")
-            if (locked) return
+
+            debugPrint.d(
+                TAG,
+                "calling lockNow() via Device Admin",
+            )
+
+            val locked = lockWithDeviceAdmin(
+                getApplication(),
+            )
+
+            debugPrint.d(
+                TAG,
+                "deviceAdmin lock result=$locked",
+            )
+
+            if (locked) {
+                return
+            }
         }
-        debugPrint.d(TAG, "both off, show dialog")
-        _dialogKind.value = AccessibilityDialogKind.Lock
+
+        debugPrint.d(
+            TAG,
+            "both unavailable, show dialog",
+        )
+
+        _dialogKind.value =
+            AccessibilityDialogKind.Lock
+
         _showAccessibilityDialog.value = true
     }
 
     fun requestAccessibility() {
-        _dialogKind.value = AccessibilityDialogKind.Lock
+        _dialogKind.value =
+            AccessibilityDialogKind.Lock
+
         _showAccessibilityDialog.value = true
     }
 
     fun requestShadeAccessibility() {
-        _dialogKind.value = AccessibilityDialogKind.Shade
+        _dialogKind.value =
+            AccessibilityDialogKind.Shade
+
         _showAccessibilityDialog.value = true
     }
 
+    // ──────────────────────────────────────────────
+    // App preferences
+    // ──────────────────────────────────────────────
+
     fun toggleFavorite(app: LauncherApp) {
+
         viewModelScope.launch {
+
             val max = settings.value.maxPinned
-            when (val r = togglePinUseCase(app, max)) {
+
+            when (val result = togglePinUseCase(app, max)) {
+
                 is ToggleResult.Success -> Unit
-                is ToggleResult.Rejected -> _message.value = r.reason
+
+                is ToggleResult.Rejected -> {
+                    _message.value = result.reason
+                }
             }
+
             _selectedApp.value = null
         }
     }
 
     fun toggleDock(app: LauncherApp) {
+
         viewModelScope.launch {
-            when (val r = toggleDockUseCase(app)) {
+
+            when (val result = toggleDockUseCase(app)) {
+
                 is ToggleResult.Success -> Unit
-                is ToggleResult.Rejected -> _message.value = r.reason
+
+                is ToggleResult.Rejected -> {
+                    _message.value = result.reason
+                }
             }
+
             _selectedApp.value = null
         }
     }
 
-    fun setCategory(app: LauncherApp, category: AppCategory) {
+    fun setCategory(
+        app: LauncherApp,
+        category: AppCategory,
+    ) {
         viewModelScope.launch {
-            setCategoryUseCase(app, category)
+
+            setCategoryUseCase(
+                app,
+                category,
+            )
+
             _selectedApp.value = null
         }
     }
 
-    fun consumeMessage() { _message.value = null }
+    // ──────────────────────────────────────────────
+    // Messages
+    // ──────────────────────────────────────────────
+
+    fun consumeMessage() {
+        _message.value = null
+    }
+
+    // ──────────────────────────────────────────────
+    // Launch app
+    // ──────────────────────────────────────────────
 
     fun launch(app: LauncherApp) {
-        val ctx = getApplication<Application>()
-        if (app.isWork && app.userHandle != null && app.componentName.isNotBlank()) {
-            val launcherApps = ctx.getSystemService(Context.LAUNCHER_APPS_SERVICE) as LauncherApps
-            val component = ComponentName.unflattenFromString(app.componentName) ?: return
+
+        val context = getApplication<Application>()
+
+        if (
+            app.isWork &&
+            app.userHandle != null &&
+            app.componentName.isNotBlank()
+        ) {
+
+            val launcherApps = context.getSystemService(
+                Context.LAUNCHER_APPS_SERVICE,
+            ) as LauncherApps
+
+            val component =
+                ComponentName.unflattenFromString(
+                    app.componentName,
+                ) ?: return
+
             runCatching {
-                launcherApps.startMainActivity(component, app.userHandle, null, null)
-            }.onFailure { debugPrint.d(TAG, "launch work failed: ${it.message}") }
+                launcherApps.startMainActivity(
+                    component,
+                    app.userHandle,
+                    null,
+                    null,
+                )
+            }.onFailure {
+                debugPrint.d(
+                    TAG,
+                    "launch work failed: ${it.message}",
+                )
+            }
+
             return
         }
-        val intent = ctx.packageManager.getLaunchIntentForPackage(app.packageName) ?: return
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        ctx.startActivity(intent)
+
+        val intent = context.packageManager
+            .getLaunchIntentForPackage(
+                app.packageName,
+            ) ?: return
+
+        intent.addFlags(
+            Intent.FLAG_ACTIVITY_NEW_TASK,
+        )
+
+        context.startActivity(intent)
     }
 
-    fun openDrawer() { _drawerVisible.value = true }
+    // ──────────────────────────────────────────────
+    // Drawer
+    // ──────────────────────────────────────────────
+
+    fun openDrawer() {
+        _drawerVisible.value = true
+    }
+
     fun closeDrawer() {
         _drawerVisible.value = false
         _searchQuery.value = ""
     }
-    fun onSearchQueryChange(q: String) { _searchQuery.value = q }
-    fun selectAppForMenu(app: LauncherApp) { _selectedApp.value = app }
-    fun dismissMenu() { _selectedApp.value = null }
 
-    fun openAppInfo(app: LauncherApp) {
-        val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
-            data = Uri.parse("package:${app.packageName}")
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            if (app.isWork && app.userHandle != null) {
-                putExtra(Intent.EXTRA_USER, app.userHandle)
-            }
-        }
-        getApplication<Application>().startActivity(intent)
+    fun onSearchQueryChange(query: String) {
+        _searchQuery.value = query
+    }
+
+    // ──────────────────────────────────────────────
+    // App context menu
+    // ──────────────────────────────────────────────
+
+    fun selectAppForMenu(app: LauncherApp) {
+        _selectedApp.value = app
+    }
+
+    fun dismissMenu() {
         _selectedApp.value = null
     }
 
-    fun requestUninstall(app: LauncherApp) {
-        val intent = Intent(Intent.ACTION_DELETE).apply {
-            data = Uri.parse("package:${app.packageName}")
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    // ──────────────────────────────────────────────
+    // App information
+    // ──────────────────────────────────────────────
+
+    fun openAppInfo(app: LauncherApp) {
+
+        val intent = Intent(
+            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+        ).apply {
+
+            data = Uri.parse(
+                "package:${app.packageName}",
+            )
+
+            addFlags(
+                Intent.FLAG_ACTIVITY_NEW_TASK,
+            )
+
             if (app.isWork && app.userHandle != null) {
-                putExtra(Intent.EXTRA_USER, app.userHandle)
+                putExtra(
+                    Intent.EXTRA_USER,
+                    app.userHandle,
+                )
             }
         }
-        getApplication<Application>().startActivity(intent)
+
+        getApplication<Application>()
+            .startActivity(intent)
+
         _selectedApp.value = null
+    }
+
+    // ──────────────────────────────────────────────
+    // Uninstall
+    // ──────────────────────────────────────────────
+
+    fun requestUninstall(app: LauncherApp) {
+
+        val intent = Intent(
+            Intent.ACTION_DELETE,
+        ).apply {
+
+            data = Uri.parse(
+                "package:${app.packageName}",
+            )
+
+            addFlags(
+                Intent.FLAG_ACTIVITY_NEW_TASK,
+            )
+
+            if (app.isWork && app.userHandle != null) {
+                putExtra(
+                    Intent.EXTRA_USER,
+                    app.userHandle,
+                )
+            }
+        }
+
+        getApplication<Application>()
+            .startActivity(intent)
+
+        _selectedApp.value = null
+    }
+
+    // ──────────────────────────────────────────────
+    // Cleanup
+    // ──────────────────────────────────────────────
+
+    override fun onCleared() {
+
+        debugPrint.d(
+            TAG,
+            "onCleared: " +
+                    "pid=${Process.myPid()} " +
+                    "vm=${System.identityHashCode(this)}",
+        )
+
+        // Invalidate any outstanding catalogue result.
+        appsReloadGeneration++
+
+        appsReloadJob?.cancel()
+        appsReloadJob = null
+
+        defaultLauncherCheckJob?.cancel()
+        defaultLauncherCheckJob = null
+
+        stopPackageListener()
+
+        super.onCleared()
     }
 }

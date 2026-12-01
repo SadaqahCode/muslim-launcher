@@ -10,6 +10,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.Process
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -22,8 +23,11 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.core.graphics.drawable.toDrawable
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
 import com.flagodna.debugprint.debugPrint
@@ -38,9 +42,9 @@ import com.sadaqahcode.muslimlauncher.ui.theme.NightColorScheme
 import com.sadaqahcode.muslimlauncher.ui.theme.ParchmentColorScheme
 import com.sadaqahcode.muslimlauncher.ui.theme.rememberColorSchemeFromSeed
 import com.sadaqahcode.muslimlauncher.ui.widgets.LauncherAppWidgetHost
+import com.sadaqahcode.muslimlauncher.util.applyTransparentSystemBars
 import com.sadaqahcode.muslimlauncher.util.i18n.rememberLocalizedContext
-import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.unit.LayoutDirection
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -48,9 +52,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import androidx.core.graphics.drawable.toDrawable
-import com.sadaqahcode.muslimlauncher.util.applyTransparentSystemBars
-import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
 private const val TAG = "MainActivity"
@@ -82,6 +83,15 @@ class MainActivity : ComponentActivity() {
 
     private var wallpaperDebounceJob: Job? = null
 
+    private fun logLifecycle(event: String, details: String = "") {
+        debugPrint.d(
+            TAG,
+            "$event: pid=${Process.myPid()} " +
+                    "activity=${System.identityHashCode(this)} " +
+                    "taskId=$taskId $details",
+        )
+    }
+
     private val wallpaperColorsListener: WallpaperManager.OnColorsChangedListener? =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
             WallpaperManager.OnColorsChangedListener { colors, which ->
@@ -105,6 +115,12 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        logLifecycle(
+            "onCreate",
+            "restored=${savedInstanceState != null} " +
+                    "homeIntent=${intent?.action == Intent.ACTION_MAIN && intent?.hasCategory(Intent.CATEGORY_HOME) == true}",
+        )
 
         applyTransparentSystemBars(darkTheme = isSystemDark())
         window.setBackgroundDrawable(Color.TRANSPARENT.toDrawable())
@@ -140,7 +156,6 @@ class MainActivity : ComponentActivity() {
             }
 
             val colorScheme: ColorScheme = when (settings.colorSource) {
-
                 ColorSource.LauncherDefault -> {
                     if (darkTheme) NightColorScheme else ParchmentColorScheme
                 }
@@ -170,7 +185,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
-            // Update icons again when settings.darkMode changes, helper already set the rest in onCreate
+            // Update system bar icons when the user's dark mode changes.
             SideEffect {
                 if (!view.isInEditMode) {
                     WindowCompat.getInsetsController(window, view).apply {
@@ -197,29 +212,70 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        if (intent.action == Intent.ACTION_MAIN &&
-            intent.hasCategory(Intent.CATEGORY_HOME)
-        ) {
-            debugPrint.d(TAG, "HOME intent received, bumping counter")
+
+        val isHomeIntent = intent.action == Intent.ACTION_MAIN &&
+                intent.hasCategory(Intent.CATEGORY_HOME)
+
+        logLifecycle("onNewIntent", "homeIntent=$isHomeIntent")
+
+        if (isHomeIntent) {
             _homePressCount.update { it + 1 }
+            debugPrint.d(TAG, "HOME intent received, count=${_homePressCount.value}")
         }
     }
 
     override fun onStart() {
         super.onStart()
-        runCatching { appWidgetHost.startListening() }
-            .onFailure { debugPrint.e(TAG, "onStart: startListening failed: ${it.message}") }
-        debugPrint.d(TAG, "host listening")
+        logLifecycle("onStart")
+
+        runCatching {
+            appWidgetHost.startListening()
+        }.onSuccess {
+            debugPrint.d(TAG, "host listening")
+        }.onFailure {
+            debugPrint.e(TAG, "onStart: startListening failed: ${it.message}")
+        }
+    }
+
+    override fun onRestart() {
+        super.onRestart()
+        logLifecycle("onRestart")
+    }
+
+    override fun onResume() {
+        super.onResume()
+        logLifecycle("onResume")
+    }
+
+    override fun onPause() {
+        logLifecycle("onPause")
+        super.onPause()
     }
 
     override fun onStop() {
         super.onStop()
-        runCatching { appWidgetHost.stopListening() }
-            .onFailure { debugPrint.e(TAG, "onStop: stopListening failed: ${it.message}") }
-        debugPrint.d(TAG, "host stopped")
+        logLifecycle("onStop", "finishing=$isFinishing")
+
+        runCatching {
+            appWidgetHost.stopListening()
+        }.onSuccess {
+            debugPrint.d(TAG, "host stopped")
+        }.onFailure {
+            debugPrint.e(TAG, "onStop: stopListening failed: ${it.message}")
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        logLifecycle("onSaveInstanceState")
     }
 
     override fun onDestroy() {
+        logLifecycle(
+            "onDestroy",
+            "finishing=$isFinishing changingConfigurations=$isChangingConfigurations",
+        )
+
         wallpaperDebounceJob?.cancel()
         wallpaperDebounceJob = null
 

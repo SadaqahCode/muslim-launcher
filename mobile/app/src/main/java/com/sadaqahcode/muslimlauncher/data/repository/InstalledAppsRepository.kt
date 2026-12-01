@@ -11,11 +11,13 @@ import android.os.UserManager
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Density
+import com.flagodna.debugprint.debugPrint
 import com.sadaqahcode.muslimlauncher.data.local.icon.shapeFor
 import com.sadaqahcode.muslimlauncher.data.local.icon.toShapedBitmap
 import com.sadaqahcode.muslimlauncher.domain.model.AppIconShape
 import com.sadaqahcode.muslimlauncher.domain.model.LauncherApp
 import dagger.hilt.android.qualifiers.ApplicationContext
+import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.math.roundToInt
@@ -25,100 +27,544 @@ class InstalledAppsRepository @Inject constructor(
     @ApplicationContext private val context: Context,
 ) {
 
-    private val iconCache = mutableMapOf<String, ImageBitmap>()
-    private var cachedShape: AppIconShape? = null
-
-    fun loadLaunchableApps(shape: AppIconShape, density: Density): List<LauncherApp> {
-        if (cachedShape != shape) {
-            iconCache.clear()
-            cachedShape = shape
-        }
-        val sizePx = (ICON_RENDER_DP * density.density).roundToInt()
-        val composeShape = shapeFor(shape)
-
-        val viaLauncherApps = runCatching { loadViaLauncherApps(shape, density, sizePx, composeShape) }.getOrNull()
-        if (!viaLauncherApps.isNullOrEmpty()) return viaLauncherApps
-
-        return loadViaPackageManager(shape, density, sizePx, composeShape)
+    private companion object {
+        const val TAG = "InstalledAppsRepository"
+        const val ICON_RENDER_DP = 96
     }
 
-    private fun loadViaLauncherApps(
-        shape: AppIconShape, density: Density, sizePx: Int, composeShape: Shape
-    ): List<LauncherApp> {
-        val launcherApps = context.getSystemService(Context.LAUNCHER_APPS_SERVICE) as LauncherApps
-        val userManager = context.getSystemService(Context.USER_SERVICE) as UserManager
-        val profiles = userManager.userProfiles
+    // ──────────────────────────────────────────────
+    // Cache models
+    // ──────────────────────────────────────────────
 
-        val densityDpi = context.resources.displayMetrics.densityDpi
+    private data class IconConfig(
+        val shape: AppIconShape,
+        val sizePx: Int,
+        val density: Float,
+        val densityDpi: Int,
+    )
+
+    private data class IconKey(
+        val packageName: String,
+        val userId: Int,
+        val componentName: String,
+    )
+
+    private data class CatalogueSnapshot(
+        val apps: List<LauncherApp>,
+        val config: IconConfig,
+        val source: CatalogueSource,
+    )
+
+    private enum class CatalogueSource {
+        LauncherApps,
+        PackageManager,
+    }
+
+    private data class CatalogueResult(
+        val apps: List<LauncherApp>,
+        val source: CatalogueSource,
+    )
+
+    // ──────────────────────────────────────────────
+    // Memory cache
+    // ──────────────────────────────────────────────
+
+    private val cacheLock = Any()
+
+    private val iconCache =
+        mutableMapOf<IconKey, ImageBitmap>()
+
+    private var cachedIconConfig: IconConfig? = null
+
+    private var catalogueSnapshot:
+            CatalogueSnapshot? = null
+
+    // ──────────────────────────────────────────────
+    // Public catalogue API
+    // ──────────────────────────────────────────────
+
+    /**
+     * Returns the last successfully loaded catalogue.
+     *
+     * Memory-only: survives ViewModel recreation,
+     * but not process death.
+     */
+    fun getCachedApps(): List<LauncherApp>? =
+        synchronized(cacheLock) {
+            catalogueSnapshot?.apps
+        }
+
+    /**
+     * Loads and reconciles installed launcher apps.
+     *
+     * Throws when refreshing an existing catalogue
+     * fails, allowing the caller to retain old data.
+     *
+     * Must be called from a background dispatcher.
+     */
+    fun loadLaunchableApps(
+        shape: AppIconShape,
+        density: Density,
+    ): List<LauncherApp> =
+        synchronized(cacheLock) {
+
+            val config = IconConfig(
+                shape = shape,
+                sizePx = (
+                        ICON_RENDER_DP * density.density
+                        ).roundToInt().coerceAtLeast(1),
+                density = density.density,
+                densityDpi = context.resources
+                    .displayMetrics
+                    .densityDpi,
+            )
+
+            prepareIconCache(config)
+
+            val composeShape = shapeFor(shape)
+
+            val previous = catalogueSnapshot
+
+            debugPrint.d(
+                TAG,
+                "load start: " +
+                        "previous=${previous?.apps?.size ?: 0} " +
+                        "icons=${iconCache.size} " +
+                        "sizePx=${config.sizePx}",
+            )
+
+            val result = try {
+
+                CatalogueResult(
+                    apps = loadViaLauncherApps(
+                        config = config,
+                        density = density,
+                        composeShape = composeShape,
+                    ),
+                    source = CatalogueSource.LauncherApps,
+                )
+
+            } catch (e: Exception) {
+
+                debugPrint.e(
+                    TAG,
+                    "LauncherApps query failed: " +
+                            "${e.javaClass.simpleName}: " +
+                            e.message,
+                )
+
+                // Do not silently replace an existing
+                // multi-profile catalogue with a
+                // personal-only fallback.
+                if (
+                    previous?.source ==
+                    CatalogueSource.LauncherApps
+                ) {
+                    throw e
+                }
+
+                debugPrint.d(
+                    TAG,
+                    "using PackageManager fallback",
+                )
+
+                CatalogueResult(
+                    apps = loadViaPackageManager(
+                        config = config,
+                        density = density,
+                        composeShape = composeShape,
+                    ),
+                    source = CatalogueSource.PackageManager,
+                )
+            }
+
+            val apps = result.apps.toList()
+
+            pruneIconCache(apps)
+
+            catalogueSnapshot = CatalogueSnapshot(
+                apps = apps,
+                config = config,
+                source = result.source,
+            )
+
+            debugPrint.d(
+                TAG,
+                "load success: " +
+                        "source=${result.source} " +
+                        "apps=${apps.size} " +
+                        "icons=${iconCache.size}",
+            )
+
+            apps
+        }
+
+    // ──────────────────────────────────────────────
+    // Cache invalidation
+    // ──────────────────────────────────────────────
+
+    private fun prepareIconCache(
+        config: IconConfig,
+    ) {
+        if (cachedIconConfig == config) {
+            return
+        }
+
+        iconCache.clear()
+        cachedIconConfig = config
+
+        debugPrint.d(
+            TAG,
+            "icon cache reset: config=$config",
+        )
+    }
+
+    /**
+     * Invalidates icons belonging to one package.
+     *
+     * If userId is null, invalidates the package
+     * across all accessible profiles.
+     */
+    fun invalidatePackage(
+        packageName: String,
+        userId: Int? = null,
+    ) {
+        synchronized(cacheLock) {
+
+            iconCache.keys.removeAll { key ->
+                key.packageName == packageName &&
+                        (
+                                userId == null ||
+                                        key.userId == userId
+                                )
+            }
+
+            debugPrint.d(
+                TAG,
+                "icon invalidated: " +
+                        "package=$packageName " +
+                        "user=$userId",
+            )
+        }
+    }
+
+    /**
+     * Invalidates multiple packages within one profile.
+     */
+    fun invalidatePackages(
+        packageNames: Collection<String>,
+        userId: Int? = null,
+    ) {
+        if (packageNames.isEmpty()) {
+            return
+        }
+
+        val packages = packageNames.toHashSet()
+
+        synchronized(cacheLock) {
+
+            iconCache.keys.removeAll { key ->
+                key.packageName in packages &&
+                        (
+                                userId == null ||
+                                        key.userId == userId
+                                )
+            }
+        }
+    }
+
+    /**
+     * Clears rendered icons without removing
+     * the existing catalogue snapshot.
+     */
+    fun clearIconCache() {
+        synchronized(cacheLock) {
+            iconCache.clear()
+            cachedIconConfig = null
+        }
+    }
+
+    /**
+     * Clears all repository memory state.
+     *
+     * Do not call during normal activity resume.
+     */
+    fun clearCache() {
+        synchronized(cacheLock) {
+            iconCache.clear()
+            cachedIconConfig = null
+            catalogueSnapshot = null
+        }
+    }
+
+    private fun pruneIconCache(
+        apps: List<LauncherApp>,
+    ) {
+        val activeKeys = apps.mapTo(HashSet()) { app ->
+            IconKey(
+                packageName = app.packageName,
+                userId = app.userId,
+                componentName = app.componentName,
+            )
+        }
+
+        iconCache.keys.retainAll(activeKeys)
+    }
+
+    // ──────────────────────────────────────────────
+    // LauncherApps primary source
+    // ──────────────────────────────────────────────
+
+    private fun loadViaLauncherApps(
+        config: IconConfig,
+        density: Density,
+        composeShape: Shape,
+    ): List<LauncherApp> {
+
+        val launcherApps = context.getSystemService(
+            Context.LAUNCHER_APPS_SERVICE,
+        ) as? LauncherApps
+            ?: error("LauncherApps service unavailable")
+
+        val userManager = context.getSystemService(
+            Context.USER_SERVICE,
+        ) as? UserManager
+            ?: error("UserManager service unavailable")
+
+        val profiles = if (
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+        ) {
+            launcherApps.profiles
+        } else {
+            userManager.userProfiles
+        }
 
         val result = mutableListOf<LauncherApp>()
+
         for (profile in profiles) {
-            val userId = profile.hashCode() // UserHandle.hashCode() == userId, works on min 24
-            val isWork = isWorkProfile(userManager, profile, userId)
-            val activities = try {
-                launcherApps.getActivityList(null, profile)
-            } catch (e: SecurityException) {
-                continue
-            }
+
+            val userId = profile.hashCode()
+
+            val isWork = isWorkProfile(
+                userManager = userManager,
+                profile = profile,
+                userId = userId,
+            )
+
+            // Do not silently skip failed profile queries.
+            // A partial catalogue must not replace a
+            // previously successful catalogue.
+            val activities = launcherApps.getActivityList(
+                null,
+                profile,
+            )
+
+            debugPrint.d(
+                TAG,
+                "profile query: " +
+                        "user=$userId " +
+                        "work=$isWork " +
+                        "activities=${activities.size}",
+            )
+
             for (info in activities) {
-                if (info.componentName.packageName == context.packageName) continue
-                val cacheKey = "${info.componentName.packageName}|$userId|${info.componentName.className}"
-                val icon = iconCache.getOrPut(cacheKey) {
-                    info.getBadgedIcon(densityDpi).toShapedBitmap(sizePx, composeShape, density)
+
+                val component = info.componentName
+
+                val packageName = component.packageName
+
+                if (packageName == context.packageName) {
+                    continue
                 }
+
+                val componentName =
+                    component.flattenToString()
+
+                val cacheKey = IconKey(
+                    packageName = packageName,
+                    userId = userId,
+                    componentName = componentName,
+                )
+
+                val icon = iconCache.getOrPut(cacheKey) {
+
+                    info
+                        .getBadgedIcon(config.densityDpi)
+                        .toShapedBitmap(
+                            config.sizePx,
+                            composeShape,
+                            density,
+                        )
+                }
+
                 result.add(
                     LauncherApp(
-                        packageName = info.componentName.packageName,
+                        packageName = packageName,
                         label = info.label.toString(),
                         icon = icon,
                         userId = userId,
                         isWork = isWork,
-                        componentName = info.componentName.flattenToString(),
+                        componentName = componentName,
                         userHandle = profile,
-                    )
+                    ),
                 )
             }
         }
-        return result.distinctBy { it.packageName + "|" + it.userId + "|" + it.componentName }
-            .sortedBy { it.label.lowercase() }
+
+        return normalizeCatalogue(result)
     }
 
-    // use reflection so it still compiles + runs on min 24
-    private fun isWorkProfile(userManager: UserManager, profile: UserHandle, userId: Int): Boolean {
-        if (userId == Process.myUserHandle().hashCode()) return false
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            return runCatching {
-                UserManager::class.java
-                    .getMethod("isManagedProfile", Int::class.javaPrimitiveType)
-                    .invoke(userManager, userId) as? Boolean
-            }.getOrNull() ?: (userId != 0)
-        }
-        // API 24-29: no isManagedProfile(userId), Private Space doesn't exist yet,
-        // so any non-personal profile is work
-        return userId != 0
-    }
+    // ──────────────────────────────────────────────
+    // PackageManager fallback
+    // ──────────────────────────────────────────────
 
     private fun loadViaPackageManager(
-        shape: AppIconShape, density: Density, sizePx: Int, composeShape: Shape
+        config: IconConfig,
+        density: Density,
+        composeShape: Shape,
     ): List<LauncherApp> {
+
         val pm = context.packageManager
+
+        val profile = Process.myUserHandle()
+
+        val userId = profile.hashCode()
+
         val intent = Intent(Intent.ACTION_MAIN).apply {
             addCategory(Intent.CATEGORY_LAUNCHER)
         }
-        val resolved = pm.queryIntentActivities(intent, PackageManager.MATCH_ALL)
-        return resolved.asSequence()
-            .filter { it.activityInfo.packageName != context.packageName }
-            .map { ri ->
-                val pkg = ri.activityInfo.packageName
-                val icon = iconCache.getOrPut("$pkg|0") {
-                    ri.activityInfo.loadIcon(pm).toShapedBitmap(sizePx, composeShape, density)
-                }
-                LauncherApp(packageName = pkg, label = ri.loadLabel(pm).toString(), icon = icon, userId = 0, isWork = false)
+
+        val resolved = if (
+            Build.VERSION.SDK_INT >=
+            Build.VERSION_CODES.TIRAMISU
+        ) {
+            pm.queryIntentActivities(
+                intent,
+                PackageManager.ResolveInfoFlags.of(
+                    PackageManager.MATCH_ALL.toLong(),
+                ),
+            )
+        } else {
+            @Suppress("DEPRECATION")
+            pm.queryIntentActivities(
+                intent,
+                PackageManager.MATCH_ALL,
+            )
+        }
+
+        val apps = resolved
+            .asSequence()
+            .filter {
+                it.activityInfo.packageName !=
+                        context.packageName
             }
-            .distinctBy { it.packageName }
-            .sortedBy { it.label.lowercase() }
+            .map { info ->
+
+                val activity = info.activityInfo
+
+                val packageName =
+                    activity.packageName
+
+                val componentName =
+                    android.content.ComponentName(
+                        packageName,
+                        activity.name,
+                    ).flattenToString()
+
+                val cacheKey = IconKey(
+                    packageName = packageName,
+                    userId = userId,
+                    componentName = componentName,
+                )
+
+                val icon = iconCache.getOrPut(cacheKey) {
+
+                    activity
+                        .loadIcon(pm)
+                        .toShapedBitmap(
+                            config.sizePx,
+                            composeShape,
+                            density,
+                        )
+                }
+
+                LauncherApp(
+                    packageName = packageName,
+                    label = info.loadLabel(pm).toString(),
+                    icon = icon,
+                    userId = userId,
+                    isWork = false,
+                    componentName = componentName,
+                    userHandle = profile,
+                )
+            }
             .toList()
+
+        return normalizeCatalogue(apps)
     }
 
-    private companion object { const val ICON_RENDER_DP = 96 }
+    // ──────────────────────────────────────────────
+    // Catalogue normalization
+    // ──────────────────────────────────────────────
+
+    private fun normalizeCatalogue(
+        apps: List<LauncherApp>,
+    ): List<LauncherApp> =
+        apps
+            .distinctBy {
+                IconKey(
+                    packageName = it.packageName,
+                    userId = it.userId,
+                    componentName = it.componentName,
+                )
+            }
+            .sortedWith(
+                compareBy<LauncherApp> {
+                    it.label.lowercase(Locale.ROOT)
+                }.thenBy {
+                    it.packageName
+                }.thenBy {
+                    it.userId
+                }.thenBy {
+                    it.componentName
+                },
+            )
+
+    // ──────────────────────────────────────────────
+    // Work profile detection
+    // ──────────────────────────────────────────────
+
+    /**
+     * Preserves the existing profile detection
+     * strategy for minimum API 24.
+     */
+    private fun isWorkProfile(
+        userManager: UserManager,
+        profile: UserHandle,
+        userId: Int,
+    ): Boolean {
+
+        if (profile == Process.myUserHandle()) {
+            return false
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+
+            return runCatching {
+
+                UserManager::class.java
+                    .getMethod(
+                        "isManagedProfile",
+                        Int::class.javaPrimitiveType,
+                    )
+                    .invoke(
+                        userManager,
+                        userId,
+                    ) as? Boolean
+
+            }.getOrNull() ?: (userId != 0)
+        }
+
+        return userId != 0
+    }
 }

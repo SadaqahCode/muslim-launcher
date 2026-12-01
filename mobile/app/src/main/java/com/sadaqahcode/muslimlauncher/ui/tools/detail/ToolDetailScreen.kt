@@ -2,6 +2,7 @@ package com.sadaqahcode.muslimlauncher.ui.tools.detail
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sadaqahcode.muslimlauncher.domain.model.Tool
@@ -15,6 +16,9 @@ import com.sadaqahcode.muslimlauncher.ui.theme.ProvideLegibleColors
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.components.NotFoundPage
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.components.PlaceholderToolPage
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.adhkar.AdhkarPage
+import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.asmaulhusna.AsmaulHusnaPage
+import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.countdown.CountdownPage
+import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.duas.DuaPage
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.QiblaPage
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.salawat.SalawatPage
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.TasbihPage
@@ -38,6 +42,16 @@ private val ToolPages: Map<ToolId, ToolPageContent> = mapOf(
     ToolId.Adhkar to { tool, onClose, screenLayout ->
         AdhkarPage(tool, onClose, screenLayout)
     },
+    ToolId.DuaCollection to { tool, onClose, screenLayout ->
+        DuaPage(tool, onClose, screenLayout)
+    },
+    ToolId.AsmaulHusna to { tool, onClose, screenLayout ->
+        AsmaulHusnaPage(tool, onClose, screenLayout)
+    },
+    ToolId.IslamicCountdown to { tool, onClose, screenLayout ->
+        CountdownPage(tool, onClose, screenLayout)
+    },
+
     // add more
 )
 
@@ -80,7 +94,11 @@ fun ToolDetailScreen(
             return@ProvideLegibleColors
         }
         val page = ToolPages[tool.id]
-        if (page != null) page(tool, onClose, screen)
+        if (page != null) {
+            key(tool.id) {
+                page(tool, onClose, screen)
+            }
+        }
         else PlaceholderToolPage(
             tool = tool,
             onClose = onClose,

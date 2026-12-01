@@ -1,5 +1,6 @@
 package com.sadaqahcode.muslimlauncher.ui.components
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -17,15 +18,26 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.drop
+
+enum class AdaptiveSidebarMode {
+    Drawer,
+    ListDetail,
+}
+
+enum class AdaptiveSidebarRoute {
+    List,
+    Detail,
+}
 
 @Composable
 fun AdaptiveSidebarLayout(
+    modifier: Modifier = Modifier,
     isTablet: Boolean,
     permanentSidebar: Boolean,
     drawerOpen: Boolean,
@@ -36,45 +48,232 @@ fun AdaptiveSidebarLayout(
     contentWindowInsets: WindowInsets = WindowInsets(0),
     sidebarContent: @Composable () -> Unit,
     content: @Composable () -> Unit,
-    modifier: Modifier = Modifier,
     gesturesEnabled: Boolean = true,
+
+    // Optional internal navigation.
+    mode: AdaptiveSidebarMode = AdaptiveSidebarMode.Drawer,
+    route: AdaptiveSidebarRoute = AdaptiveSidebarRoute.List,
+    onRouteChange: ((AdaptiveSidebarRoute) -> Unit)? = null,
 ) {
-    if (isTablet && permanentSidebar) {
-        Row(modifier.fillMaxSize()) {
-            Box(
-                Modifier
-                    .width(sidebarWidth)
-                    .fillMaxHeight()
-                    .background(MaterialTheme.colorScheme.background)
-                    .windowInsetsPadding(sidebarWindowInsets),
-            ) {
-                sidebarContent()
-            }
+    val expanded = isTablet && permanentSidebar
 
-            Box(
-                Modifier
-                    .width(1.dp)
-                    .fillMaxHeight()
-                    .background(
-                        MaterialTheme.colorScheme.outline.copy(
-                            alpha = 0.15f,
-                        )
-                    ),
-            )
-
-            Box(
-                Modifier
-                    .weight(1f)
-                    .fillMaxHeight()
-                    .windowInsetsPadding(contentWindowInsets),
-            ) {
-                content()
-            }
+    if (mode == AdaptiveSidebarMode.ListDetail) {
+        requireNotNull(onRouteChange) {
+            "ListDetail mode requires onRouteChange"
         }
+
+        AdaptiveListDetailLayout(
+            expanded = expanded,
+            route = route,
+            onRouteChange = onRouteChange,
+            sidebarWidth = sidebarWidth,
+            sidebarWindowInsets = sidebarWindowInsets,
+            contentWindowInsets = contentWindowInsets,
+            sidebarContent = sidebarContent,
+            content = content,
+            modifier = modifier,
+        )
 
         return
     }
 
+    // Existing drawer navigation.
+
+    if (expanded) {
+        PermanentSidebarLayout(
+            sidebarWidth = sidebarWidth,
+            sidebarWindowInsets = sidebarWindowInsets,
+            contentWindowInsets = contentWindowInsets,
+            sidebarContent = sidebarContent,
+            content = content,
+            modifier = modifier,
+        )
+
+        return
+    }
+
+    AdaptiveModalSidebarLayout(
+        drawerOpen = drawerOpen,
+        onDrawerClose = onDrawerClose,
+        onDrawerOpen = onDrawerOpen,
+        gesturesEnabled = gesturesEnabled,
+        sidebarWidth = sidebarWidth,
+        sidebarWindowInsets = sidebarWindowInsets,
+        contentWindowInsets = contentWindowInsets,
+        sidebarContent = sidebarContent,
+        content = content,
+        modifier = modifier,
+    )
+}
+
+// ──────────────────────────────────────────────
+// Internal list-detail navigation
+// ──────────────────────────────────────────────
+
+@Composable
+private fun AdaptiveListDetailLayout(
+    expanded: Boolean,
+    route: AdaptiveSidebarRoute,
+    onRouteChange: (AdaptiveSidebarRoute) -> Unit,
+    sidebarWidth: Dp,
+    sidebarWindowInsets: WindowInsets,
+    contentWindowInsets: WindowInsets,
+    sidebarContent: @Composable () -> Unit,
+    content: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val stateHolder = rememberSaveableStateHolder()
+
+    val currentOnRouteChange by rememberUpdatedState(
+        onRouteChange
+    )
+
+    // Consume system back only when displaying
+    // a standalone detail page.
+    BackHandler(
+        enabled = !expanded &&
+                route == AdaptiveSidebarRoute.Detail,
+    ) {
+        currentOnRouteChange(
+            AdaptiveSidebarRoute.List
+        )
+    }
+
+    if (expanded) {
+        PermanentSidebarLayout(
+            sidebarWidth = sidebarWidth,
+            sidebarWindowInsets = sidebarWindowInsets,
+            contentWindowInsets = contentWindowInsets,
+            sidebarContent = {
+                stateHolder.SaveableStateProvider(
+                    key = AdaptiveSidebarRoute.List.name,
+                ) {
+                    sidebarContent()
+                }
+            },
+            content = {
+                stateHolder.SaveableStateProvider(
+                    key = AdaptiveSidebarRoute.Detail.name,
+                ) {
+                    content()
+                }
+            },
+            modifier = modifier,
+        )
+
+        return
+    }
+
+    // Compact screen:
+    // render only the currently active route.
+
+    when (route) {
+
+        AdaptiveSidebarRoute.List -> {
+            Box(
+                modifier = modifier
+                    .fillMaxSize()
+                    .windowInsetsPadding(
+                        sidebarWindowInsets
+                    ),
+            ) {
+                stateHolder.SaveableStateProvider(
+                    key = AdaptiveSidebarRoute.List.name,
+                ) {
+                    sidebarContent()
+                }
+            }
+        }
+
+        AdaptiveSidebarRoute.Detail -> {
+            Box(
+                modifier = modifier
+                    .fillMaxSize()
+                    .windowInsetsPadding(
+                        contentWindowInsets
+                    ),
+            ) {
+                stateHolder.SaveableStateProvider(
+                    key = AdaptiveSidebarRoute.Detail.name,
+                ) {
+                    content()
+                }
+            }
+        }
+    }
+}
+
+// ──────────────────────────────────────────────
+// Permanent sidebar
+// ──────────────────────────────────────────────
+
+@Composable
+private fun PermanentSidebarLayout(
+    sidebarWidth: Dp,
+    sidebarWindowInsets: WindowInsets,
+    contentWindowInsets: WindowInsets,
+    sidebarContent: @Composable () -> Unit,
+    content: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = MaterialTheme.colorScheme
+
+    Row(
+        modifier = modifier.fillMaxSize(),
+    ) {
+        Box(
+            modifier = Modifier
+                .width(sidebarWidth)
+                .fillMaxHeight()
+                .background(colors.background)
+                .windowInsetsPadding(
+                    sidebarWindowInsets
+                ),
+        ) {
+            sidebarContent()
+        }
+
+        Box(
+            modifier = Modifier
+                .width(1.dp)
+                .fillMaxHeight()
+                .background(
+                    colors.outline.copy(
+                        alpha = 0.15f,
+                    )
+                ),
+        )
+
+        Box(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxHeight()
+                .windowInsetsPadding(
+                    contentWindowInsets
+                ),
+        ) {
+            content()
+        }
+    }
+}
+
+// ──────────────────────────────────────────────
+// Modal sidebar — existing drawer behavior
+// ──────────────────────────────────────────────
+
+@Composable
+private fun AdaptiveModalSidebarLayout(
+    drawerOpen: Boolean,
+    onDrawerClose: () -> Unit,
+    onDrawerOpen: () -> Unit,
+    gesturesEnabled: Boolean,
+    sidebarWidth: Dp,
+    sidebarWindowInsets: WindowInsets,
+    contentWindowInsets: WindowInsets,
+    sidebarContent: @Composable () -> Unit,
+    content: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val drawerState = rememberDrawerState(
         initialValue = if (drawerOpen) {
             DrawerValue.Open
@@ -83,9 +282,27 @@ fun AdaptiveSidebarLayout(
         },
     )
 
-    val currentDrawerOpen by rememberUpdatedState(drawerOpen)
-    val currentOnClose by rememberUpdatedState(onDrawerClose)
-    val currentOnOpen by rememberUpdatedState(onDrawerOpen)
+    val currentDrawerOpen by rememberUpdatedState(
+        drawerOpen
+    )
+
+    val currentOnClose by rememberUpdatedState(
+        onDrawerClose
+    )
+
+    val currentOnOpen by rememberUpdatedState(
+        onDrawerOpen
+    )
+
+    // System back must close the drawer before
+    // allowing the parent page to handle navigation.
+    BackHandler(
+        enabled = drawerOpen || drawerState.isOpen,
+    ) {
+        currentOnClose()
+    }
+
+    // Caller -> drawer.
 
     LaunchedEffect(drawerOpen) {
         if (drawerOpen) {
@@ -95,8 +312,13 @@ fun AdaptiveSidebarLayout(
         }
     }
 
+    // Drawer -> caller.
+    // Handles gesture and internal drawer dismissals.
+
     LaunchedEffect(drawerState) {
-        snapshotFlow { drawerState.currentValue }
+        snapshotFlow {
+            drawerState.currentValue
+        }
             .drop(1)
             .collect { value ->
                 when (value) {
@@ -128,15 +350,27 @@ fun AdaptiveSidebarLayout(
                     .fillMaxHeight(),
             ) {
                 Box(
-                    Modifier
+                    modifier = Modifier
                         .fillMaxSize()
-                        .windowInsetsPadding(sidebarWindowInsets),
+                        .windowInsetsPadding(
+                            sidebarWindowInsets
+                        ),
                 ) {
                     sidebarContent()
                 }
             }
         },
         modifier = modifier,
-        content = content,
+        content = {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .windowInsetsPadding(
+                        contentWindowInsets
+                    ),
+            ) {
+                content()
+            }
+        },
     )
 }

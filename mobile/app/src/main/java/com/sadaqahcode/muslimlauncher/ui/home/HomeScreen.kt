@@ -50,8 +50,10 @@ import androidx.compose.ui.zIndex
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sadaqahcode.muslimlauncher.MainActivity
+import com.sadaqahcode.muslimlauncher.domain.model.DefaultLauncherStatus
 import com.sadaqahcode.muslimlauncher.domain.model.ToolId
 import com.sadaqahcode.muslimlauncher.domain.model.WallpaperMode
 import com.sadaqahcode.muslimlauncher.domain.model.WallpaperTextMode
@@ -79,7 +81,6 @@ import com.sadaqahcode.muslimlauncher.ui.widgets.WidgetPage
 import com.sadaqahcode.muslimlauncher.ui.widgets.WidgetPageViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlin.time.Duration.Companion.milliseconds
 
 private const val WIDGET_PAGE = 0
 private const val HOME_PAGE = 1
@@ -88,6 +89,7 @@ private const val PAGE_COUNT = 3
 
 private val SHADE_SWIPE_THRESHOLD = 80.dp
 private const val SHEET_PROGRESS_EPSILON = 0.01f
+private const val DEFAULT_LAUNCHER_PROMPT_DELAY_MS = 400L
 
 @SuppressLint("UnusedBoxWithConstraintsScope")
 @Composable
@@ -132,6 +134,17 @@ fun HomeScreen(
     val personalApps by viewModel.personalApps.collectAsStateWithLifecycle()
 
     val snackbarHostState = remember { SnackbarHostState() }
+
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val lifecycleState by lifecycleOwner.lifecycle.currentStateFlow.collectAsState()
+    val isResumed = lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
+
+    val defaultLauncherStatus by viewModel.defaultLauncherStatus
+        .collectAsStateWithLifecycle()
+
+    var defaultLauncherPromptShown by rememberSaveable {
+        androidx.compose.runtime.mutableStateOf(false)
+    }
 
     val sheet = rememberDrawerSheetState(
         open = drawerVisible,
@@ -205,6 +218,11 @@ fun HomeScreen(
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         viewModel.refreshAccessibilityState()
         viewModel.refreshWorkProfileState()
+        viewModel.refreshDefaultLauncherState()
+    }
+
+    LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) {
+        viewModel.invalidateDefaultLauncherState()
     }
 
     val activity = LocalActivity.current as? MainActivity
@@ -220,20 +238,64 @@ fun HomeScreen(
         }
     }
 
-    LaunchedEffect(pagerState.currentPage, drawerVisible, selectedApp) {
-        if (pagerState.currentPage != homePageIndex) return@LaunchedEffect
-        if (drawerVisible) return@LaunchedEffect
-        if (selectedApp != null) return@LaunchedEffect
-        if (viewModel.isDefaultLauncher()) return@LaunchedEffect
+    // A role prompt is only valid while the home destination is active.
+    LaunchedEffect(
+        isResumed,
+        defaultLauncherStatus,
+        pagerState.currentPage,
+        homePageIndex,
+        drawerVisible,
+        drawerShown,
+        selectedApp,
+        showDialog,
+    ) {
+        if (defaultLauncherStatus == DefaultLauncherStatus.Default) {
+            defaultLauncherPromptShown = false
+            return@LaunchedEffect
+        }
 
-        delay(400.milliseconds)
+        if (!isResumed ||
+            defaultLauncherStatus != DefaultLauncherStatus.NotDefault ||
+            pagerState.currentPage != homePageIndex ||
+            drawerVisible ||
+            drawerShown ||
+            selectedApp != null ||
+            showDialog ||
+            defaultLauncherPromptShown
+        ) return@LaunchedEffect
+
+        delay(DEFAULT_LAUNCHER_PROMPT_DELAY_MS)
+
+        // Check live values again after the delay.
+        if (!lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+            return@LaunchedEffect
+        }
+
+        if (pagerState.currentPage != homePageIndex ||
+            viewModel.drawerVisible.value ||
+            sheet.progress > SHEET_PROGRESS_EPSILON ||
+            viewModel.selectedApp.value != null ||
+            viewModel.showAccessibilityDialog.value
+        ) return@LaunchedEffect
+
+        if (viewModel.detectDefaultLauncher() != DefaultLauncherStatus.NotDefault) {
+            viewModel.refreshDefaultLauncherState()
+            return@LaunchedEffect
+        }
+
         if (snackbarHostState.currentSnackbarData != null) return@LaunchedEffect
+
+        defaultLauncherPromptShown = true
 
         snackbarHostState.showLauncherSnackbar(
             message = currentSnackbarStrings.defaultLauncherMsg,
             actionLabel = currentSnackbarStrings.defaultLauncherAction,
             onAction = {
-                context.startActivity(Intent(Settings.ACTION_HOME_SETTINGS))
+                if (lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+                    viewModel.detectDefaultLauncher() == DefaultLauncherStatus.NotDefault
+                ) {
+                    context.startActivity(Intent(Settings.ACTION_HOME_SETTINGS))
+                }
             },
         )
     }
@@ -245,7 +307,10 @@ fun HomeScreen(
             pagerState.currentPage != homePageIndex ->
                 scope.launch { pagerState.animateScrollToPage(homePageIndex) }
             else -> {
-                if (!viewModel.isDefaultLauncher()) {
+                // Unknown or transient results must not background the launcher.
+                if (viewModel.defaultLauncherStatus.value == DefaultLauncherStatus.NotDefault &&
+                    viewModel.detectDefaultLauncher() == DefaultLauncherStatus.NotDefault
+                ) {
                     activity?.moveTaskToBack(true)
                 }
             }

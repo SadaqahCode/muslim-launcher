@@ -28,6 +28,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
@@ -124,7 +125,9 @@ fun SalawatDetailPane(
                             if (arabic != null) {
                                 Text(
                                     text = arabic,
-                                    style = ArabicType.headlineSmall,
+                                    style = ArabicType.headlineSmall.copy(
+                                        textDirection = TextDirection.Rtl,
+                                    ),
                                     color = defaultColors.onSurface,
                                     textAlign = TextAlign.Justify,
                                     modifier = Modifier.fillMaxWidth(),
