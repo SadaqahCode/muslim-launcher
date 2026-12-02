@@ -1,6 +1,7 @@
 package com.sadaqahcode.muslimlauncher.di
 
 import com.sadaqahcode.muslimlauncher.data.repository.impl.AdhkarRepositoryImpl
+import com.sadaqahcode.muslimlauncher.data.repository.impl.AsmaulHusnaDetailRepositoryImpl
 import com.sadaqahcode.muslimlauncher.data.repository.impl.AsmaulHusnaRepositoryImpl
 import com.sadaqahcode.muslimlauncher.data.repository.impl.ChallengeRepositoryImpl
 import com.sadaqahcode.muslimlauncher.data.repository.impl.CountdownRepositoryImpl
@@ -8,6 +9,7 @@ import com.sadaqahcode.muslimlauncher.data.repository.impl.DhikrRepositoryImpl
 import com.sadaqahcode.muslimlauncher.data.repository.impl.DuaRepositoryImpl
 import com.sadaqahcode.muslimlauncher.data.repository.impl.SalawatRepositoryImpl
 import com.sadaqahcode.muslimlauncher.domain.repository.AdhkarRepository
+import com.sadaqahcode.muslimlauncher.domain.repository.AsmaulHusnaDetailRepository
 import com.sadaqahcode.muslimlauncher.domain.repository.AsmaulHusnaRepository
 import com.sadaqahcode.muslimlauncher.domain.repository.ChallengeRepository
 import com.sadaqahcode.muslimlauncher.domain.repository.CountdownRepository
@@ -67,5 +69,11 @@ abstract class RepositoryModule {
     abstract fun bindCountdownRepository(
         impl: CountdownRepositoryImpl,
     ): CountdownRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindAsmaulHusnaDetailRepository(
+        impl: AsmaulHusnaDetailRepositoryImpl,
+    ): AsmaulHusnaDetailRepository
 
 }

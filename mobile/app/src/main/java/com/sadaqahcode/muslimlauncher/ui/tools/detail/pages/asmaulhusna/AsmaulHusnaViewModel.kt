@@ -3,12 +3,16 @@ package com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.asmaulhusna
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sadaqahcode.muslimlauncher.data.local.store.SettingsDataStore
+import com.sadaqahcode.muslimlauncher.domain.model.Result
 import com.sadaqahcode.muslimlauncher.domain.model.UserSettings
 import com.sadaqahcode.muslimlauncher.domain.model.tools.asmaulhusna.AsmaulHusna
+import com.sadaqahcode.muslimlauncher.domain.model.tools.asmaulhusna.AsmaulHusnaDetail
 import com.sadaqahcode.muslimlauncher.domain.model.tools.asmaulhusna.meaning
 import com.sadaqahcode.muslimlauncher.domain.model.tools.asmaulhusna.transliteration
+import com.sadaqahcode.muslimlauncher.domain.usecase.tools.GetAsmaulHusnaDetailUseCase
 import com.sadaqahcode.muslimlauncher.domain.usecase.tools.GetAsmaulHusnaUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -23,6 +27,7 @@ data class AsmaulHusnaUiState(
     val items: List<AsmaulHusna> = emptyList(),
     val selectedId: Int? = null,
     val searchQuery: String = "",
+    val detailResult: Result<AsmaulHusnaDetail>? = null,
 ) {
     val totalCount: Int
         get() = items.size
@@ -126,6 +131,7 @@ data class AsmaulHusnaUiState(
 @HiltViewModel
 class AsmaulHusnaViewModel @Inject constructor(
     getAsmaulHusna: GetAsmaulHusnaUseCase,
+    private val getAsmaulHusnaDetail: GetAsmaulHusnaDetailUseCase,
     private val settingsDs: SettingsDataStore,
 ) : ViewModel() {
 
@@ -161,6 +167,19 @@ class AsmaulHusnaViewModel @Inject constructor(
     val state: StateFlow<AsmaulHusnaUiState> =
         _state.asStateFlow()
 
+    // ──────────────────────────────────────────────
+    // Remote detail
+    // ──────────────────────────────────────────────
+
+    private data class DetailRequest(
+        val id: Int,
+        val language: String,
+    )
+
+    private var detailJob: Job? = null
+
+    private var activeDetailRequest: DetailRequest? = null
+
     init {
         observeSettings()
     }
@@ -185,76 +204,143 @@ class AsmaulHusnaViewModel @Inject constructor(
     }
 
     // ──────────────────────────────────────────────
+    // Remote detail request
+    // ──────────────────────────────────────────────
+
+    fun onDetailRequestChanged(
+        id: Int?,
+        language: String,
+    ) {
+        if (id == null) {
+            cancelDetailRequest()
+
+            _state.update {
+                it.copy(
+                    detailResult = null,
+                )
+            }
+
+            return
+        }
+
+        val current = _state.value
+
+        if (current.isSettingsLoading) return
+        if (current.selectedId != id) return
+
+        val request = DetailRequest(
+            id = id,
+            language = language,
+        )
+
+        // Do not restart the same active request.
+        if (activeDetailRequest == request) return
+
+        cancelDetailRequest()
+
+        activeDetailRequest = request
+
+        _state.update {
+            it.copy(
+                detailResult = Result.Loading,
+            )
+        }
+
+        detailJob = viewModelScope.launch {
+
+            getAsmaulHusnaDetail(
+                id = request.id,
+                language = request.language,
+            ).collect { result ->
+
+                // Ignore results from an obsolete request.
+                if (activeDetailRequest != request) {
+                    return@collect
+                }
+
+                _state.update { currentState ->
+
+                    if (currentState.selectedId != request.id) {
+                        currentState
+                    } else {
+                        currentState.copy(
+                            detailResult = result,
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    private fun cancelDetailRequest() {
+        activeDetailRequest = null
+
+        detailJob?.cancel()
+        detailJob = null
+    }
+
+    // ──────────────────────────────────────────────
     // Selection
     // ──────────────────────────────────────────────
 
     fun select(id: Int) {
-        _state.update { current ->
+        val current = _state.value
 
-            if (current.selectedId == id) {
-                return@update current
-            }
+        if (current.selectedId == id) return
+        if (current.items.none { it.id == id }) return
 
-            if (current.items.none { it.id == id }) {
-                return@update current
-            }
-
-            current.copy(
-                selectedId = id,
-            )
-        }
+        updateSelection(id)
     }
 
     fun selectPrevious() {
-        _state.update { current ->
+        val current = _state.value
+        val index = current.selectedIndex
 
-            val index = current.selectedIndex
+        if (index <= 0) return
 
-            if (index <= 0) {
-                return@update current
-            }
-
-            current.copy(
-                selectedId = current.items[index - 1].id,
-            )
-        }
+        updateSelection(
+            current.items[index - 1].id,
+        )
     }
 
     fun selectNext() {
-        _state.update { current ->
+        val current = _state.value
+        val index = current.selectedIndex
 
-            val index = current.selectedIndex
-
-            if (index < 0 || index >= current.items.lastIndex) {
-                return@update current
-            }
-
-            current.copy(
-                selectedId = current.items[index + 1].id,
-            )
+        if (index < 0 || index >= current.items.lastIndex) {
+            return
         }
+
+        updateSelection(
+            current.items[index + 1].id,
+        )
     }
 
     fun selectFirst() {
-        _state.update { current ->
-            current.copy(
-                selectedId = current.items.firstOrNull()?.id,
-            )
-        }
+        updateSelection(
+            _state.value.items.firstOrNull()?.id,
+        )
     }
 
     fun selectLast() {
-        _state.update { current ->
-            current.copy(
-                selectedId = current.items.lastOrNull()?.id,
-            )
-        }
+        updateSelection(
+            _state.value.items.lastOrNull()?.id,
+        )
     }
 
     fun clearSelection() {
+        updateSelection(null)
+    }
+
+    private fun updateSelection(id: Int?) {
+        if (_state.value.selectedId == id) return
+
+        cancelDetailRequest()
+
         _state.update {
             it.copy(
-                selectedId = null,
+                selectedId = id,
+                detailResult = null,
             )
         }
     }
@@ -284,12 +370,11 @@ class AsmaulHusnaViewModel @Inject constructor(
     // ──────────────────────────────────────────────
 
     fun reset() {
-        _state.update { current ->
-            current.copy(
-                selectedId = current.items.firstOrNull()?.id,
-                searchQuery = "",
-            )
-        }
+        updateSelection(
+            _state.value.items.firstOrNull()?.id,
+        )
+
+        clearSearch()
     }
 }
 

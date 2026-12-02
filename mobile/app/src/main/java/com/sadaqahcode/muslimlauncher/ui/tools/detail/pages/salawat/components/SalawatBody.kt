@@ -10,7 +10,7 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -19,6 +19,8 @@ import com.sadaqahcode.muslimlauncher.ui.common.layout.PageMaxWidthLargeScreen
 import com.sadaqahcode.muslimlauncher.ui.common.layout.PageMaxWidthScreen
 import com.sadaqahcode.muslimlauncher.ui.common.layout.ScreenLayout
 import com.sadaqahcode.muslimlauncher.ui.components.AdaptiveSidebarLayout
+import com.sadaqahcode.muslimlauncher.ui.components.AdaptiveSidebarMode
+import com.sadaqahcode.muslimlauncher.ui.components.AdaptiveSidebarRoute
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.salawat.SalawatActions
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.salawat.SalawatUiState
 
@@ -33,54 +35,96 @@ fun SalawatBody(
     lcColors: ColorScheme,
     defaultColors: ColorScheme,
 ) {
-    var showList by remember { mutableStateOf(false) }
+    var route by rememberSaveable {
+        mutableStateOf(AdaptiveSidebarRoute.List)
+    }
 
     val isTablet = screen.isTablet
     val isSplit = screen.isSplit
     val isLargeLandscape = screen.isLargeLandscape
-    val permanentSidebar = isTablet && isLargeLandscape
-    val contentMaxWidth =
-        if (isLargeLandscape) PageMaxWidthLargeScreen else PageMaxWidthScreen
+
+    val expanded =
+        isTablet && isLargeLandscape
+
+    val contentMaxWidth = if (isLargeLandscape) {
+        PageMaxWidthLargeScreen
+    } else {
+        PageMaxWidthScreen
+    }
 
     val onPick: (Int) -> Unit = { id ->
         actions.onSelect(id)
-        if (!permanentSidebar) showList = false
+
+        route = AdaptiveSidebarRoute.Detail
     }
 
-    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-        Box(Modifier.widthIn(max = contentMaxWidth).fillMaxSize()) {
+    val onDetailBack: () -> Unit = {
+        if (expanded) {
+            onClose()
+        } else {
+            route = AdaptiveSidebarRoute.List
+        }
+    }
+
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.TopCenter,
+    ) {
+        Box(
+            modifier = Modifier
+                .widthIn(max = contentMaxWidth)
+                .fillMaxSize(),
+        ) {
             AdaptiveSidebarLayout(
                 isTablet = isTablet,
-                permanentSidebar = permanentSidebar,
-                drawerOpen = showList,
-                onDrawerClose = { showList = false },
-                onDrawerOpen = { showList = true },
+                permanentSidebar = expanded,
+
+                // Drawer is not used in ListDetail mode.
+                drawerOpen = false,
+                onDrawerClose = {},
+
+                mode = AdaptiveSidebarMode.ListDetail,
+                route = route,
+                onRouteChange = { newRoute ->
+                    route = newRoute
+                },
+
                 sidebarWidth = 320.dp,
                 sidebarWindowInsets = WindowInsets.systemBars,
                 contentWindowInsets = WindowInsets(0),
+                gesturesEnabled = false,
+
                 sidebarContent = {
                     SalawatListContent(
+                        toolTitle = toolTitle,
                         state = state,
                         language = language,
+                        expanded = expanded,
                         onPick = onPick,
-                        onToggleFavorite = actions.onToggleFavorite,
-                        onToggleFavoritesOnly = actions.onToggleFavoritesOnly,
+                        onToggleFavorite =
+                            actions.onToggleFavorite,
+                        onToggleFavoritesOnly =
+                            actions.onToggleFavoritesOnly,
+                        onClose = onClose,
                         modifier = Modifier.fillMaxSize(),
                         lcColors = lcColors,
                         defaultColors = defaultColors,
                     )
                 },
+
                 content = {
                     SalawatDetailPane(
                         toolTitle = toolTitle,
                         state = state,
                         language = language,
-                        showSidebar = permanentSidebar,
-                        onToggleFavorite = actions.onToggleFavorite,
+                        showSidebar = expanded,
+                        onToggleFavorite =
+                            actions.onToggleFavorite,
                         onRefresh = actions.onRefresh,
-                        onOpenList = if (!permanentSidebar) ({ showList = true }) else null,
-                        onClose = onClose,
-                        modifier = Modifier.fillMaxSize().safeDrawingPadding(),
+                        onClose = onDetailBack,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .safeDrawingPadding(),
                         lcColors = lcColors,
                         defaultColors = defaultColors,
                         split = isTablet || isSplit,

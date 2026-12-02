@@ -28,6 +28,10 @@ annotation class CountdownDataStore
 
 @Qualifier
 @Retention(AnnotationRetention.BINARY)
+annotation class AsmaulHusnaDetailDataStore
+
+@Qualifier
+@Retention(AnnotationRetention.BINARY)
 annotation class TasbihDataStore
 
 @Qualifier

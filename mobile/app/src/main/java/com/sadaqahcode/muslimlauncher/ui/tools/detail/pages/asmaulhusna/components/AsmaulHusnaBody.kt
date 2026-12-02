@@ -8,8 +8,10 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -53,6 +55,42 @@ fun AsmaulHusnaBody(
         PageMaxWidthScreen
     }
 
+    // ──────────────────────────────────────────────
+    // Remote detail lifecycle
+    // ──────────────────────────────────────────────
+
+    val isDetailVisible =
+        expanded || route == AdaptiveSidebarRoute.Detail
+
+    val detailId = state.selectedId?.takeIf {
+        isDetailVisible && !state.isSettingsLoading
+    }
+
+    val onDetailRequestChanged by rememberUpdatedState(
+        actions.onDetailRequestChanged,
+    )
+
+    if (detailId != null) {
+        DisposableEffect(detailId, language) {
+
+            onDetailRequestChanged(
+                detailId,
+                language,
+            )
+
+            onDispose {
+                onDetailRequestChanged(
+                    null,
+                    language,
+                )
+            }
+        }
+    }
+
+    // ──────────────────────────────────────────────
+    // Navigation
+    // ──────────────────────────────────────────────
+
     val onPick: (Int) -> Unit = { id ->
         focusManager.clearFocus()
         keyboardController?.hide()
@@ -69,6 +107,10 @@ fun AsmaulHusnaBody(
             route = AdaptiveSidebarRoute.List
         }
     }
+
+    // ──────────────────────────────────────────────
+    // Content
+    // ──────────────────────────────────────────────
 
     Box(
         modifier = Modifier.fillMaxSize(),

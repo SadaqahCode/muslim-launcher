@@ -1,6 +1,7 @@
 package com.sadaqahcode.muslimlauncher.data.remote.api
 
 import com.sadaqahcode.muslimlauncher.data.remote.dto.AdhkarResponseDto
+import com.sadaqahcode.muslimlauncher.data.remote.dto.AsmaulHusnaDetailResponseDto
 import com.sadaqahcode.muslimlauncher.data.remote.dto.ChallengeResponseDto
 import com.sadaqahcode.muslimlauncher.data.remote.dto.CountdownCalendarsResponseDto
 import com.sadaqahcode.muslimlauncher.data.remote.dto.CountdownDetailResponseDto
@@ -29,7 +30,6 @@ interface ApiService {
     suspend fun getSalawat(
         @Tag authType: AuthType = AuthType.SESSION,
     ): SalawatResponseDto
-
 
     @GET(ApiConfig.API_VERSION + "/muslim-launcher/adhkar/get")
     suspend fun getAdhkar(
@@ -60,4 +60,10 @@ interface ApiService {
         @Tag authType: AuthType = AuthType.SESSION,
     ): CountdownDetailResponseDto
 
+    @GET(ApiConfig.API_VERSION + "/muslim-launcher/asmaulhusna/detail")
+    suspend fun getAsmaulHusnaDetail(
+        @Query("id") id: Int,
+        @Query("lang") language: String,
+        @Tag authType: AuthType = AuthType.SESSION,
+    ): AsmaulHusnaDetailResponseDto
 }

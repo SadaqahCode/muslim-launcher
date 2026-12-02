@@ -240,34 +240,25 @@ fun DuaListContent(
                                     item.id in state.favorites
 
                                 LibraryRow(
-                                    title =
-                                        item.displayTitle(language),
-
+                                    title = item.displayTitle(language),
                                     subtitle = duaReadingCountLabel(
                                         count = item.count,
                                         language = language,
                                     ),
-
                                     badge = null,
-
                                     selected = expanded &&
                                             item.slug == state.selectedSlug,
-
                                     favorite = favorite,
-
                                     favLabel = duaFavoriteLabel(
                                         favorite = favorite,
                                         language = language,
                                     ),
-
                                     onClick = {
                                         onPick(item.slug)
                                     },
-
                                     onToggleFavorite = {
                                         actions.onToggleFavorite(item.id)
                                     },
-
                                     scheme = defaultColors,
                                 )
                             }

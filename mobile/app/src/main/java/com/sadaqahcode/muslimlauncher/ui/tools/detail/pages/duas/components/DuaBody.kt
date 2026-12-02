@@ -146,7 +146,9 @@ fun DuaBody(
                             expanded = expanded,
                             compact = compactHeight,
                             onClose = onDetailBack,
-                            modifier = Modifier.fillMaxSize(),
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .safeDrawingPadding(),
                             lcColors = lcColors,
                             defaultColors = defaultColors,
                         )

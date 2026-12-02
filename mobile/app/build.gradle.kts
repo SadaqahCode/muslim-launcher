@@ -1,5 +1,18 @@
+import java.io.File
 import java.io.FileInputStream
 import java.util.Properties
+import javax.inject.Inject
+
+import org.gradle.api.DefaultTask
+import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.file.RegularFileProperty
+import org.gradle.api.provider.Property
+import org.gradle.api.tasks.Input
+import org.gradle.api.tasks.Internal
+import org.gradle.api.tasks.OutputDirectory
+import org.gradle.api.tasks.TaskAction
+import org.gradle.api.tasks.UntrackedTask
+import org.gradle.process.ExecOperations
 
 plugins {
     alias(libs.plugins.android.application)
@@ -16,7 +29,9 @@ val localProperties = Properties().apply {
     val file = rootProject.file("local.properties")
 
     if (file.exists()) {
-        load(FileInputStream(file))
+        FileInputStream(file).use {
+            load(it)
+        }
     }
 }
 
@@ -25,6 +40,8 @@ val localProperties = Properties().apply {
 android {
 
     namespace = "com.sadaqahcode.muslimlauncher"
+
+    ndkVersion = "28.2.13676358"
 
     compileSdk {
         version = release(37)
@@ -38,15 +55,6 @@ android {
 
         versionCode = 261126
         versionName = "0.26.16"
-
-        // Empty -> fail closed at runtime.
-        val hmacKey = localProperties.getProperty("HMACK") ?: ""
-
-        buildConfigField(
-            "String",
-            "HMACK",
-            "\"$hmacKey\"",
-        )
 
         testInstrumentationRunner =
             "androidx.test.runner.AndroidJUnitRunner"
@@ -145,6 +153,178 @@ android {
     }
 }
 
+// ── Rust native security ──────────────────────────────────────────────
+
+@UntrackedTask(
+    because = "Cargo manages native build fingerprints and incremental compilation"
+)
+abstract class BuildRustSecurityTask : DefaultTask() {
+
+    @get:Internal
+    abstract val crateDirectory: DirectoryProperty
+
+    @get:Internal
+    abstract val localPropertiesFile: RegularFileProperty
+
+    @get:Internal
+    abstract val ndkDirectory: DirectoryProperty
+
+    @get:Internal
+    abstract val cargoTargetDirectory: DirectoryProperty
+
+    @get:Input
+    abstract val minSdkVersion: Property<Int>
+
+    @get:OutputDirectory
+    abstract val outputDirectory: DirectoryProperty
+
+    @get:Inject
+    abstract val execOperations: ExecOperations
+
+    @TaskAction
+    fun buildNativeLibrary() {
+
+        val properties = Properties().apply {
+            val file = localPropertiesFile.get().asFile
+
+            if (file.exists()) {
+                file.inputStream().use {
+                    load(it)
+                }
+            }
+        }
+
+        // Empty -> fail closed at runtime.
+        val hmacKey = properties.getProperty("HMACK") ?: ""
+
+        // Resolve Cargo independently of the IDE process PATH.
+        val cargoHome = System.getenv("CARGO_HOME")
+            ?.let { File(it) }
+            ?: File(System.getProperty("user.home"), ".cargo")
+
+        val cargoBinDirectory = File(cargoHome, "bin")
+        val cargoExecutable = File(cargoBinDirectory, "cargo")
+
+        val executable = if (cargoExecutable.isFile) {
+            cargoExecutable.absolutePath
+        } else {
+            "cargo"
+        }
+
+        val path = listOf(
+            cargoBinDirectory.absolutePath,
+            System.getenv("PATH").orEmpty(),
+        ).joinToString(File.pathSeparator)
+
+        val output = outputDirectory.get().asFile
+
+        output.mkdirs()
+
+        execOperations.exec {
+
+            workingDir(crateDirectory.get().asFile)
+
+            // Provide the key only to the native build process.
+            environment("HMACK", hmacKey)
+
+            environment(
+                "ANDROID_NDK_HOME",
+                ndkDirectory.get().asFile.absolutePath,
+            )
+
+            environment(
+                "CARGO_TARGET_DIR",
+                cargoTargetDirectory.get().asFile.absolutePath,
+            )
+
+            environment("PATH", path)
+
+            commandLine(
+                executable,
+                "ndk",
+                "--platform",
+                minSdkVersion.get().toString(),
+                "-t",
+                "arm64-v8a",
+                "-t",
+                "armeabi-v7a",
+                "-t",
+                "x86_64",
+                "-t",
+                "x86",
+                "-o",
+                output.absolutePath,
+                "build",
+                "--release",
+                "--locked",
+            )
+        }
+    }
+}
+
+// ── Native build variants ─────────────────────────────────────────────
+
+androidComponents {
+
+    val nativeCrateDirectory =
+        rootProject.layout.projectDirectory.dir("native/security")
+
+    val propertiesFile =
+        rootProject.layout.projectDirectory.file("local.properties")
+
+    val androidNdkDirectory =
+        sdkComponents.ndkDirectory
+
+    val appBuildDirectory =
+        project.layout.buildDirectory
+
+    onVariants(selector().all()) { variant ->
+
+        val variantName = variant.name
+
+        val taskSuffix = variantName.replaceFirstChar {
+            it.uppercaseChar()
+        }
+
+        val nativeBuildTask =
+            tasks.register<BuildRustSecurityTask>(
+                "build${taskSuffix}RustSecurity"
+            ) {
+
+                group = "build"
+
+                description =
+                    "Build Rust security library for $variantName"
+
+                crateDirectory.set(nativeCrateDirectory)
+
+                localPropertiesFile.set(propertiesFile)
+
+                ndkDirectory.set(androidNdkDirectory)
+
+                minSdkVersion.set(variant.minSdk.apiLevel)
+
+                cargoTargetDirectory.set(
+                    appBuildDirectory.dir(
+                        "rust/security/$variantName/target"
+                    )
+                )
+
+                outputDirectory.set(
+                    appBuildDirectory.dir(
+                        "generated/jniLibs/security/$variantName"
+                    )
+                )
+            }
+
+        requireNotNull(variant.sources.jniLibs)
+            .addGeneratedSourceDirectory(
+                nativeBuildTask,
+                BuildRustSecurityTask::outputDirectory,
+            )
+    }
+}
+
 // ── Dependencies ──────────────────────────────────────────────────────
 
 dependencies {
@@ -211,7 +391,7 @@ dependencies {
 
     ksp(libs.androidx.room.compiler)
 
-    // ── Persistence / DataStore ───────────────────────────────────────
+    // ── Persistence / DataStore ────────────────────────────────────────
 
     implementation(libs.androidx.datastore.preferences)
 
@@ -233,7 +413,7 @@ dependencies {
     implementation(libs.androidx.ui)
     implementation(libs.material)
 
-    // ── UI / Dynamic colors ───────────────────────────────────────────
+    // ── UI / Dynamic colors ────────────────────────────────────────────
 
     implementation("com.materialkolor:material-color-utilities:6.0.0")
     implementation("com.materialkolor:material-kolor-material3:6.0.0")
@@ -250,7 +430,7 @@ dependencies {
 
     implementation(libs.aboutlibraries.compose.m3)
 
-    // ── Logging ───────────────────────────────────────────────────────
+    // ── Logging ────────────────────────────────────────────────────────
 
     implementation("com.flagodna:debugprint:0.1.1")
 

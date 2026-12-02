@@ -28,6 +28,7 @@ class AsmaulHusnaActions(
     val onClearSearch: () -> Unit,
     val onPrevious: () -> Unit,
     val onNext: () -> Unit,
+    val onDetailRequestChanged: (Int?, String) -> Unit,
 )
 
 @Composable
@@ -52,6 +53,7 @@ internal fun AsmaulHusnaPage(
             onClearSearch = viewModel::clearSearch,
             onPrevious = viewModel::selectPrevious,
             onNext = viewModel::selectNext,
+            onDetailRequestChanged = viewModel::onDetailRequestChanged,
         )
     }
 

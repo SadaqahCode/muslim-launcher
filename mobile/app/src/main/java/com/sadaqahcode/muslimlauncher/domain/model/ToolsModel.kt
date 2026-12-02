@@ -61,9 +61,9 @@ object ToolRegistry {
         Tool(ToolId.Salawat, ToolGroup.Worship, R.string.tool_salawat_title, R.string.tool_salawat_sub), // DONE: API-backed salawat collection.
         Tool(ToolId.Adhkar, ToolGroup.Worship, R.string.tool_adhkar_title, R.string.tool_adhkar_sub), // DONE: API-backed remembrance collection.
 
-        Tool(ToolId.AsmaulHusna, ToolGroup.Knowledge, R.string.tool_asmaul_husna_title, R.string.tool_asmaul_husna_sub), // TODO: Replace placeholder with sourced names, meanings, and explanations.
-        Tool(ToolId.IslamCalculator, ToolGroup.Finance, R.string.tool_islam_calculator_title, R.string.tool_islam_calculator_sub), // TODO: Unified calculator for supported Islamic obligations.
-        Tool(ToolId.PrayerFocus, ToolGroup.Worship, R.string.tool_prayer_focus_title, R.string.tool_prayer_focus_sub), // PLANNED: Launcher-wide focus mode with DND and temporary UI changes.
+        Tool(ToolId.AsmaulHusna, ToolGroup.Knowledge, R.string.tool_asmaul_husna_title, R.string.tool_asmaul_husna_sub),
+        Tool(ToolId.IslamCalculator, ToolGroup.Finance, R.string.tool_islam_calculator_title, R.string.tool_islam_calculator_sub),
+        // Tool(ToolId.PrayerFocus, ToolGroup.Worship, R.string.tool_prayer_focus_title, R.string.tool_prayer_focus_sub), // PLANNED: Launcher-wide focus mode with DND and temporary UI changes.
 
         // Tool(ToolId.IslamicKnowledge, ToolGroup.Knowledge, R.string.tool_islamic_knowledge_title, R.string.tool_islamic_knowledge_sub), // REVIEW: Limit scope to practical references; avoid a general content portal.
         // Tool(ToolId.Hijri, ToolGroup.Seasonal, R.string.tool_hijri_title, R.string.tool_hijri_sub), // REVIEW: Useful only if extended with calendar navigation or date conversion.

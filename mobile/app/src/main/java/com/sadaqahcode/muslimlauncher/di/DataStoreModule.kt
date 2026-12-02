@@ -29,9 +29,11 @@ preferencesDataStore(name = "adhkar_cache")
 private val Context.duasDataStore: DataStore<Preferences> by
 preferencesDataStore(name = "duas_cache")
 
-
 private val Context.countdownDataStore: DataStore<Preferences> by
 preferencesDataStore(name = "countdown_cache")
+
+private val Context.asmaulHusnaDetailDataStore: DataStore<Preferences> by
+preferencesDataStore(name = "asmaul_husna_detail_cache")
 
 private val Context.toolsPreferencesDataStore: DataStore<Preferences> by
 preferencesDataStore(name = "tools_prefs")
@@ -61,14 +63,12 @@ object DataStoreModule {
         @ApplicationContext context: Context,
     ): DataStore<Preferences> = context.salawatDataStore
 
-
     @Provides
     @Singleton
     @AdhkarDataStore
     fun provideAdhkarDataStore(
         @ApplicationContext context: Context,
     ): DataStore<Preferences> = context.adkharDataStore
-
 
     @Provides
     @Singleton
@@ -77,7 +77,6 @@ object DataStoreModule {
         @ApplicationContext context: Context,
     ): DataStore<Preferences> = context.duasDataStore
 
-
     @Provides
     @Singleton
     @CountdownDataStore
@@ -85,6 +84,12 @@ object DataStoreModule {
         @ApplicationContext context: Context,
     ): DataStore<Preferences> = context.countdownDataStore
 
+    @Provides
+    @Singleton
+    @AsmaulHusnaDetailDataStore
+    fun provideAsmaulHusnaDetailDataStore(
+        @ApplicationContext context: Context,
+    ): DataStore<Preferences> = context.asmaulHusnaDetailDataStore
 
     @Provides
     @Singleton

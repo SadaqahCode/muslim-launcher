@@ -27,9 +27,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.sadaqahcode.muslimlauncher.ui.theme.GlassEmphasis
 import com.sadaqahcode.muslimlauncher.ui.theme.glass
-
 
 @Composable
 fun LibraryRow(
@@ -41,36 +39,52 @@ fun LibraryRow(
     favLabel: String,
     onClick: () -> Unit,
     onToggleFavorite: () -> Unit,
-    scheme: ColorScheme
+    scheme: ColorScheme,
 ) {
+    val shape = RoundedCornerShape(16.dp)
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 64.dp)
-            .glass(
-                shape = RoundedCornerShape(16.dp),
-                emphasis = if (!selected) GlassEmphasis.Selected else GlassEmphasis.Regular,
-            ),
+            .glass(shape = shape)
+            .heightIn(min = 64.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Row(
             modifier = Modifier
                 .weight(1f)
-                .clip(RoundedCornerShape(16.dp))
-                .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-                .padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 4.dp),
+                .clip(shape)
+                .selectable(
+                    selected = selected,
+                    role = Role.RadioButton,
+                    onClick = onClick,
+                )
+                .padding(
+                    start = 16.dp,
+                    top = 12.dp,
+                    bottom = 12.dp,
+                    end = 4.dp,
+                ),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleSmall,
-                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                    fontWeight = if (selected) {
+                        FontWeight.SemiBold
+                    } else {
+                        FontWeight.Medium
+                    },
                     color = scheme.onSurface,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
+
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall,
@@ -79,14 +93,21 @@ fun LibraryRow(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
+
             if (badge != null) {
                 Text(
                     text = badge,
-                    style = MaterialTheme.typography.labelLarge.copy(fontFeatureSettings = "tnum"),
+                    style = MaterialTheme.typography.labelLarge.copy(
+                        fontFeatureSettings = "tnum",
+                    ),
                     color = scheme.onSurfaceVariant,
                 )
             }
-            Box(Modifier.size(20.dp), contentAlignment = Alignment.Center) {
+
+            Box(
+                modifier = Modifier.size(20.dp),
+                contentAlignment = Alignment.Center,
+            ) {
                 if (selected) {
                     Icon(
                         imageVector = Icons.Default.Check,
@@ -97,11 +118,22 @@ fun LibraryRow(
                 }
             }
         }
-        IconButton(onClick = onToggleFavorite) {
+
+        IconButton(
+            onClick = onToggleFavorite,
+        ) {
             Icon(
-                imageVector = if (favorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                imageVector = if (favorite) {
+                    Icons.Default.Favorite
+                } else {
+                    Icons.Default.FavoriteBorder
+                },
                 contentDescription = favLabel,
-                tint = if (favorite) scheme.onSurface else scheme.onSurfaceVariant,
+                tint = if (favorite) {
+                    scheme.onSurface
+                } else {
+                    scheme.onSurfaceVariant
+                },
                 modifier = Modifier.size(22.dp),
             )
         }

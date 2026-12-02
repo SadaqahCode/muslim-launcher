@@ -7,13 +7,14 @@ import dagger.hilt.android.HiltAndroidApp
 
 @HiltAndroidApp
 class MuslimLauncherApplication : Application() {
+
     override fun onCreate() {
         super.onCreate()
-        val bytes = HmacKeyManager.getKeyBytes()
-        if (bytes == null) {
-            DebugPrint.e("Hmac", "HMACK missing / invalid, HMAC disabled")
+
+        if (HmacKeyManager.isKeyValid()) {
+            DebugPrint.d("Hmac", "Native HMAC ready")
         } else {
-            DebugPrint.d("Hmac", "HMACK OK, bytes=${bytes.size} (expected 64)")
+            DebugPrint.e("Hmac", "Native HMAC unavailable")
         }
     }
 }

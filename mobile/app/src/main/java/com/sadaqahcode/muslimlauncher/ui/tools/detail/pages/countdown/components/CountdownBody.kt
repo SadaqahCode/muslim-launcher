@@ -196,11 +196,7 @@ private fun CountdownSidebar(
             if (compact) 12.dp else 16.dp
 
         CountdownScroll(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(
-                    horizontal = horizontalPadding,
-                ),
+            modifier = Modifier.fillMaxSize(),
             compact = compact,
         ) {
             if (state.calendars.isNotEmpty()) {
@@ -380,11 +376,7 @@ private fun CountdownContentPane(
 
                     permanentSidebar -> {
                         CountdownScroll(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .padding(
-                                    horizontal = horizontalPadding,
-                                ),
+                            modifier = Modifier.fillMaxSize(),
                             compact = compact,
                         ) {
                             item(key = "events") {
@@ -476,11 +468,7 @@ private fun CountdownContentPane(
 
                     else -> {
                         CountdownScroll(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .padding(
-                                    horizontal = horizontalPadding,
-                                ),
+                            modifier = Modifier.fillMaxSize(),
                             compact = compact,
                         ) {
                             item(key = "calendar") {
@@ -557,6 +545,9 @@ private fun CountdownScroll(
     val listState = rememberLazyListState()
     val scrollbar = rememberSoftScrollbarSettings()
 
+    val horizontalPadding =
+        if (compact) 12.dp else 16.dp
+
     LazyColumnScrollbar(
         state = listState,
         settings = scrollbar,
@@ -566,6 +557,8 @@ private fun CountdownScroll(
             state = listState,
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
+                start = horizontalPadding,
+                end = horizontalPadding,
                 top = 4.dp,
                 bottom = if (compact) 12.dp else 24.dp,
             ),
