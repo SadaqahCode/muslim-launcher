@@ -24,9 +24,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.sadaqahcode.muslimlauncher.ui.common.layout.rememberSoftScrollbarSettings
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.components.PageHeader
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.asmaulhusna.AsmaulHusnaActions
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.asmaulhusna.AsmaulHusnaUiState
+import my.nanihadesuka.compose.LazyVerticalGridScrollbar
 
 @Composable
 fun AsmaulHusnaGrid(
@@ -49,6 +51,8 @@ fun AsmaulHusnaGrid(
 
     val gridState = rememberLazyGridState()
 
+    val scrollbar = rememberSoftScrollbarSettings()
+
     val display = remember(
         state.items,
         state.searchQuery,
@@ -70,6 +74,7 @@ fun AsmaulHusnaGrid(
     }
 
     Column(modifier) {
+
         AsmaulHusnaGridHeader(
             toolTitle = toolTitle,
             language = language,
@@ -78,128 +83,148 @@ fun AsmaulHusnaGrid(
             colors = colors,
         )
 
-        LazyVerticalGrid(
-            columns = gridColumns,
+        LazyVerticalGridScrollbar(
             state = gridState,
+            settings = scrollbar,
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth(),
-            contentPadding = PaddingValues(
-                start = horizontalPadding,
-                end = horizontalPadding,
-                top = 8.dp,
-                bottom = 24.dp,
-            ),
-            horizontalArrangement =
-                Arrangement.spacedBy(10.dp),
-            verticalArrangement =
-                Arrangement.spacedBy(verticalSpacing),
         ) {
-            // Full-width search field.
-            item(
-                key = "asmaul-husna-search",
-                span = { GridItemSpan(maxLineSpan) },
-                contentType = "search",
-            ) {
-                AsmaulHusnaSearchField(
-                    query = state.searchQuery,
-                    language = language,
-                    onQueryChange = actions.onSearchQueryChange,
-                    onClear = actions.onClearSearch,
-                    colors = defaultColors,
-                )
-            }
 
-            // Full-width result count.
-            item(
-                key = "asmaul-husna-count",
-                span = { GridItemSpan(maxLineSpan) },
-                contentType = "count",
+            LazyVerticalGrid(
+                columns = gridColumns,
+                state = gridState,
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(
+                    start = horizontalPadding,
+                    end = horizontalPadding,
+                    top = 8.dp,
+                    bottom = 24.dp,
+                ),
+                horizontalArrangement =
+                    Arrangement.spacedBy(10.dp),
+                verticalArrangement =
+                    Arrangement.spacedBy(verticalSpacing),
             ) {
-                Text(
-                    text = if (state.isSearching) {
-                        asmaulHusnaResultCountLabel(
-                            count = display.size,
-                            total = state.totalCount,
-                            language = language,
-                        )
-                    } else {
-                        asmaulHusnaCountLabel(
-                            count = state.totalCount,
-                            language = language,
-                        )
-                    },
-                    style = MaterialTheme.typography.labelMedium,
-                    color = colors.onSurfaceVariant,
-                    modifier = Modifier.padding(
-                        horizontal = 4.dp,
-                        vertical = 4.dp,
-                    ),
-                )
-            }
 
-            // Empty catalogue or search results.
-            if (display.isEmpty()) {
+                // Full-width search field.
                 item(
-                    key = "asmaul-husna-empty",
-                    span = { GridItemSpan(maxLineSpan) },
-                    contentType = "empty",
+                    key = "asmaul-husna-search",
+                    span = {
+                        GridItemSpan(maxLineSpan)
+                    },
+                    contentType = "search",
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(24.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(
-                            text = asmaulHusnaEmptyLabel(
-                                searching = state.isSearching,
+                    AsmaulHusnaSearchField(
+                        query = state.searchQuery,
+                        language = language,
+                        onQueryChange = actions.onSearchQueryChange,
+                        onClear = actions.onClearSearch,
+                        colors = defaultColors,
+                    )
+                }
+
+                // Full-width result count.
+                item(
+                    key = "asmaul-husna-count",
+                    span = {
+                        GridItemSpan(maxLineSpan)
+                    },
+                    contentType = "count",
+                ) {
+                    Text(
+                        text = if (state.isSearching) {
+                            asmaulHusnaResultCountLabel(
+                                count = display.size,
+                                total = state.totalCount,
                                 language = language,
-                            ),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = colors.onSurfaceVariant,
-                            textAlign = TextAlign.Center,
-                        )
+                            )
+                        } else {
+                            asmaulHusnaCountLabel(
+                                count = state.totalCount,
+                                language = language,
+                            )
+                        },
+                        style = MaterialTheme.typography.labelMedium,
+                        color = colors.onSurfaceVariant,
+                        modifier = Modifier.padding(
+                            horizontal = 4.dp,
+                            vertical = 4.dp,
+                        ),
+                    )
+                }
+
+                // Empty catalogue or search results.
+                if (display.isEmpty()) {
+
+                    item(
+                        key = "asmaul-husna-empty",
+                        span = {
+                            GridItemSpan(maxLineSpan)
+                        },
+                        contentType = "empty",
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(24.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                text = asmaulHusnaEmptyLabel(
+                                    searching = state.isSearching,
+                                    language = language,
+                                ),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = colors.onSurfaceVariant,
+                                textAlign = TextAlign.Center,
+                            )
+                        }
                     }
                 }
-            }
 
-            // Adaptive catalogue items.
-            items(
-                items = display,
-                key = { it.id },
-                contentType = {
+                // Adaptive catalogue items.
+                items(
+                    items = display,
+                    key = {
+                        it.id
+                    },
+                    contentType = {
+                        if (expanded) {
+                            "asmaul-husna-row"
+                        } else {
+                            "asmaul-husna-card"
+                        }
+                    },
+                ) { item ->
+
                     if (expanded) {
-                        "asmaul-husna-row"
-                    } else {
-                        "asmaul-husna-card"
-                    }
-                },
-            ) { item ->
 
-                if (expanded) {
-                    // Compact navigation row for permanent sidebar.
-                    AsmaulHusnaSidebarRow(
-                        item = item,
-                        language = language,
-                        selected = state.selectedId == item.id,
-                        onClick = {
-                            onPick(item.id)
-                        },
-                        colors = defaultColors,
-                    )
-                } else {
-                    // Full visual card for standalone catalogue.
-                    AsmaulHusnaCard(
-                        item = item,
-                        language = language,
-                        selected = false,
-                        compact = false,
-                        onClick = {
-                            onPick(item.id)
-                        },
-                        colors = defaultColors,
-                    )
+                        // Compact navigation row for permanent sidebar.
+                        AsmaulHusnaSidebarRow(
+                            item = item,
+                            language = language,
+                            selected = state.selectedId == item.id,
+                            onClick = {
+                                onPick(item.id)
+                            },
+                            colors = defaultColors,
+                        )
+
+                    } else {
+
+                        // Full visual card for standalone catalogue.
+                        AsmaulHusnaCard(
+                            item = item,
+                            language = language,
+                            selected = false,
+                            compact = false,
+                            onClick = {
+                                onPick(item.id)
+                            },
+                            colors = defaultColors,
+                        )
+                    }
                 }
             }
         }
@@ -221,6 +246,7 @@ private fun AsmaulHusnaGridHeader(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (expanded) {
+
             Text(
                 text = toolTitle,
                 style = MaterialTheme.typography.titleLarge,
@@ -235,17 +261,21 @@ private fun AsmaulHusnaGridHeader(
                         vertical = 16.dp,
                     ),
             )
+
         } else {
+
             Row(
                 modifier = Modifier.weight(1f),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+
                 PageHeader(
                     language = language,
                     onClose = onClose,
                     showSidebar = false,
                     scheme = colors,
                 ) {
+
                     Text(
                         text = toolTitle,
                         style = MaterialTheme.typography.titleMedium,

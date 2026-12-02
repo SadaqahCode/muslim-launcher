@@ -22,4 +22,24 @@ object AppLinks {
     const val RELEASES = "$BASE_URL/releases"
 
     const val TRANSLATE = "$BASE_URL/translate"
+
+    // Islamic Calculator educational resources
+
+    const val ISLAMIC_CALCULATOR =
+        "$TOOLS/islamic-calculator"
+
+    const val INCOME_ZAKAT =
+        "$ISLAMIC_CALCULATOR/income-zakat"
+
+    const val WEALTH_ZAKAT =
+        "$ISLAMIC_CALCULATOR/wealth-zakat"
+
+    const val ZAKAT_AL_FITR =
+        "$ISLAMIC_CALCULATOR/zakat-al-fitr"
+
+    const val FIDYA =
+        "$ISLAMIC_CALCULATOR/fidya"
+
+    const val KAFFARAH =
+        "$ISLAMIC_CALCULATOR/kaffarah"
 }

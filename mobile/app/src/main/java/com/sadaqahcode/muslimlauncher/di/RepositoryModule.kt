@@ -7,6 +7,7 @@ import com.sadaqahcode.muslimlauncher.data.repository.impl.ChallengeRepositoryIm
 import com.sadaqahcode.muslimlauncher.data.repository.impl.CountdownRepositoryImpl
 import com.sadaqahcode.muslimlauncher.data.repository.impl.DhikrRepositoryImpl
 import com.sadaqahcode.muslimlauncher.data.repository.impl.DuaRepositoryImpl
+import com.sadaqahcode.muslimlauncher.data.repository.impl.IslamicCalculatorPreferencesRepositoryImpl
 import com.sadaqahcode.muslimlauncher.data.repository.impl.SalawatRepositoryImpl
 import com.sadaqahcode.muslimlauncher.domain.repository.AdhkarRepository
 import com.sadaqahcode.muslimlauncher.domain.repository.AsmaulHusnaDetailRepository
@@ -15,6 +16,7 @@ import com.sadaqahcode.muslimlauncher.domain.repository.ChallengeRepository
 import com.sadaqahcode.muslimlauncher.domain.repository.CountdownRepository
 import com.sadaqahcode.muslimlauncher.domain.repository.DhikrRepository
 import com.sadaqahcode.muslimlauncher.domain.repository.DuaRepository
+import com.sadaqahcode.muslimlauncher.domain.repository.IslamicCalculatorPreferencesRepository
 import com.sadaqahcode.muslimlauncher.domain.repository.SalawatRepository
 import dagger.Binds
 import dagger.Module
@@ -29,28 +31,26 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindChallengeRepository(
-        impl: ChallengeRepositoryImpl
+        impl: ChallengeRepositoryImpl,
     ): ChallengeRepository
 
     @Binds
     @Singleton
     abstract fun bindDhikrRepository(
-        impl: DhikrRepositoryImpl
+        impl: DhikrRepositoryImpl,
     ): DhikrRepository
 
     @Binds
     @Singleton
     abstract fun bindSalawatRepository(
-        impl: SalawatRepositoryImpl
+        impl: SalawatRepositoryImpl,
     ): SalawatRepository
-
 
     @Binds
     @Singleton
     abstract fun bindAdhkarRepository(
-        impl: AdhkarRepositoryImpl
+        impl: AdhkarRepositoryImpl,
     ): AdhkarRepository
-
 
     @Binds
     @Singleton
@@ -76,4 +76,9 @@ abstract class RepositoryModule {
         impl: AsmaulHusnaDetailRepositoryImpl,
     ): AsmaulHusnaDetailRepository
 
+    @Binds
+    @Singleton
+    abstract fun bindIslamicCalculatorPreferencesRepository(
+        impl: IslamicCalculatorPreferencesRepositoryImpl,
+    ): IslamicCalculatorPreferencesRepository
 }

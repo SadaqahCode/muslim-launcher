@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBackIos
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -20,12 +21,19 @@ import com.mikepenz.aboutlibraries.ui.compose.android.produceLibraries
 import com.mikepenz.aboutlibraries.ui.compose.m3.LibrariesContainer
 import com.sadaqahcode.muslimlauncher.R
 import com.sadaqahcode.muslimlauncher.ui.common.layout.PageMaxWidthScreen
+import com.sadaqahcode.muslimlauncher.ui.common.layout.rememberSoftScrollbarSettings
+import my.nanihadesuka.compose.LazyColumnScrollbar
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LicensesScreen(onBack: () -> Unit) {
-    // Android: pass the generated file, do not call with no args
+fun LicensesScreen(
+    onBack: () -> Unit,
+) {
     val libraries by produceLibraries(R.raw.aboutlibraries)
+
+    val listState = rememberLazyListState()
+
+    val scrollbar = rememberSoftScrollbarSettings()
 
     Box(
         modifier = Modifier.fillMaxSize(),
@@ -37,21 +45,38 @@ fun LicensesScreen(onBack: () -> Unit) {
                 .fillMaxSize(),
             topBar = {
                 TopAppBar(
-                    title = { Text("Open source licenses") },
+                    title = {
+                        Text("Open source licenses")
+                    },
                     navigationIcon = {
-                        IconButton(onClick = onBack) {
-                            Icon(Icons.AutoMirrored.Outlined.ArrowBackIos, "Back")
+                        IconButton(
+                            onClick = onBack,
+                        ) {
+                            Icon(
+                                imageVector =
+                                    Icons.AutoMirrored.Outlined.ArrowBackIos,
+                                contentDescription = "Back",
+                            )
                         }
                     },
                 )
             },
         ) { padding ->
-            LibrariesContainer(
-                libraries = libraries,
+
+            LazyColumnScrollbar(
+                state = listState,
+                settings = scrollbar,
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(padding),
-            )
+            ) {
+
+                LibrariesContainer(
+                    libraries = libraries,
+                    lazyListState = listState,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
         }
     }
 }

@@ -19,6 +19,7 @@ import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.adhkar.AdhkarPage
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.asmaulhusna.AsmaulHusnaPage
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.countdown.CountdownPage
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.duas.DuaPage
+import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.islamiccalculator.IslamicCalculatorPage
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.QiblaPage
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.salawat.SalawatPage
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.TasbihPage
@@ -50,6 +51,9 @@ private val ToolPages: Map<ToolId, ToolPageContent> = mapOf(
     },
     ToolId.IslamicCountdown to { tool, onClose, screenLayout ->
         CountdownPage(tool, onClose, screenLayout)
+    },
+    ToolId.IslamCalculator to { tool, onClose, screenLayout ->
+        IslamicCalculatorPage(tool, onClose, screenLayout)
     },
 
     // add more

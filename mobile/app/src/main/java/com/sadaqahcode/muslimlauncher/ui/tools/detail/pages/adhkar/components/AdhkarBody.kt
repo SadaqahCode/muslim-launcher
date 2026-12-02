@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -50,7 +51,7 @@ fun AdhkarBody(
     }
 
     var scrollGeneration by remember {
-        mutableStateOf(0L)
+        mutableLongStateOf(0L)
     }
 
     val isTablet = screen.isTablet
