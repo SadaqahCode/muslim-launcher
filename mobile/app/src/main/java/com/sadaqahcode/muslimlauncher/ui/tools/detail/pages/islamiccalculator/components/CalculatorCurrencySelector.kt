@@ -166,14 +166,50 @@ private fun CalculatorCurrencyDialog(
 ) {
     val colors = MaterialTheme.colorScheme
 
-    val currencies = remember {
+    val currencies = remember(locale) {
+
+        val preferredCurrency = when (locale.language) {
+            "en" -> "USD"
+            "id", "in" -> "IDR"
+            "ar" -> "SAR"
+            "ms" -> "MYR"
+            "ur" -> "PKR"
+            "hi" -> "INR"
+            else -> null
+        }
+
+        val priorityCodes = (
+                listOfNotNull(preferredCurrency) +
+                        listOf(
+                            "USD",
+                            "IDR",
+                            "SAR",
+                            "MYR",
+                            "PKR",
+                            "INR",
+                        )
+                ).distinct()
+
         Currency.getAvailableCurrencies()
             .filter {
                 it.defaultFractionDigits >= 0
             }
-            .sortedBy {
-                it.currencyCode
-            }
+            .sortedWith(
+                compareBy<Currency> { currency ->
+
+                    val index = priorityCodes.indexOf(
+                        currency.currencyCode,
+                    )
+
+                    if (index >= 0) {
+                        index
+                    } else {
+                        Int.MAX_VALUE
+                    }
+                }.thenBy {
+                    it.currencyCode
+                },
+            )
     }
 
     var query by remember {

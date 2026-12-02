@@ -81,6 +81,7 @@ import com.sadaqahcode.muslimlauncher.ui.widgets.WidgetPage
 import com.sadaqahcode.muslimlauncher.ui.widgets.WidgetPageViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 private const val WIDGET_PAGE = 0
 private const val HOME_PAGE = 1
@@ -264,7 +265,7 @@ fun HomeScreen(
             defaultLauncherPromptShown
         ) return@LaunchedEffect
 
-        delay(DEFAULT_LAUNCHER_PROMPT_DELAY_MS)
+        delay(DEFAULT_LAUNCHER_PROMPT_DELAY_MS.milliseconds)
 
         // Check live values again after the delay.
         if (!lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {

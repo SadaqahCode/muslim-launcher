@@ -15,7 +15,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
-import androidx.compose.material.icons.outlined.OpenInNew
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.Icon
@@ -30,7 +30,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -43,6 +43,7 @@ import com.sadaqahcode.muslimlauncher.ui.tools.detail.components.PageHeader
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.islamiccalculator.IslamicCalculatorActions
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.islamiccalculator.IslamicCalculatorUiState
 import com.sadaqahcode.muslimlauncher.util.AppLinks
+import com.sadaqahcode.muslimlauncher.util.AppUtils
 import my.nanihadesuka.compose.ColumnScrollbar
 
 @Composable
@@ -326,7 +327,7 @@ private fun IslamicCalculatorLearnMoreCard(
     language: String,
     colors: ColorScheme,
 ) {
-    val uriHandler = LocalUriHandler.current
+    val context = LocalContext.current
 
     var hasOpenError by remember(item) {
         mutableStateOf(false)
@@ -350,11 +351,10 @@ private fun IslamicCalculatorLearnMoreCard(
                         hasOpenError = false
 
                         try {
-
-                            uriHandler.openUri(
-                                item.calculatorArticleUrl(),
+                            AppUtils.openLink(
+                                context = context,
+                                url = item.calculatorArticleUrl() + "?lang=" +language,
                             )
-
                         } catch (_: IllegalArgumentException) {
 
                             hasOpenError = true
@@ -402,7 +402,7 @@ private fun IslamicCalculatorLearnMoreCard(
             }
 
             Icon(
-                imageVector = Icons.Outlined.OpenInNew,
+                imageVector = Icons.AutoMirrored.Outlined.OpenInNew,
                 contentDescription = null,
                 tint = colors.onSurfaceVariant,
                 modifier = Modifier.size(18.dp),

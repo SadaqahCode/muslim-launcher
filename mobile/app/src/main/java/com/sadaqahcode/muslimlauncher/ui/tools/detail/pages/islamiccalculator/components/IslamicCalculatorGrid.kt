@@ -80,7 +80,7 @@ fun IslamicCalculatorGrid(
                 language = language,
                 expanded = expanded,
                 onClose = onClose,
-                colors = lcColors,
+                colors = if(expanded) defaultColors else lcColors,
             )
 
             LazyVerticalGridScrollbar(
@@ -127,7 +127,7 @@ fun IslamicCalculatorGrid(
                                     IslamicCalculatorCategoryHeader(
                                         category = category,
                                         language = language,
-                                        colors = lcColors,
+                                        colors = if(expanded) defaultColors else lcColors,
                                     )
                                 }
 

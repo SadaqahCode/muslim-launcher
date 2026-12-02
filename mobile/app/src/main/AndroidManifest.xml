@@ -92,6 +92,20 @@
 
         </activity>
 
+        <!-- Independent Islamic Tools task -->
+        <activity
+            android:name=".ui.tools.detail.ToolDetailActivity"
+            android:exported="false"
+            android:theme="@style/Theme.MuslimLauncher"
+            android:windowSoftInputMode="adjustResize"
+            android:launchMode="singleTask"
+            android:documentLaunchMode="never"
+            android:taskAffinity="${applicationId}.tools"
+            android:excludeFromRecents="false"
+            android:autoRemoveFromRecents="true"
+            android:resizeableActivity="true"
+            android:maxRecents="1" />
+
         <!-- Shade fallback only -->
         <service
             android:name=".service.NotificationShadeService"

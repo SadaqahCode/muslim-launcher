@@ -130,7 +130,7 @@ private fun IslamicCalculatorIcon(
     Icon(
         imageVector = item.calculatorIcon(),
         contentDescription = null,
-        tint = colors.primary,
+        tint = colors.onSurface,
         modifier = modifier,
     )
 }
