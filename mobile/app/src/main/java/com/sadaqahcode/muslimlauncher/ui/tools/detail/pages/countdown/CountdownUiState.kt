@@ -35,6 +35,7 @@ data class CountdownUiState(
 
     val events: List<CountdownEvent>
         get() = detail?.events.orEmpty()
+            .filterNot { it.event == "dhul-hijjah-start" }
 
     val isLoading: Boolean
         get() = isSettingsLoading || isPrefsLoading ||

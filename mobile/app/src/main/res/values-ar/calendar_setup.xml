@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calendar_salat">مواقيت الصلاة</string>
+    <string name="calendar_hijri">التاريخ الهجري</string>
+    <string name="calendar_next_prayer">الصلاة التالية</string>
+    <string name="calendar_time_remaining">خلال %1$s</string>
+    <string name="calendar_provider">المزوّد</string>
+    <string name="calendar_loading">جارٍ التحميل…</string>
+    <string name="calendar_apply">حفظ وتحميل</string>
+    <string name="calendar_location_required">اختر موقعًا يتضمن البلد والمنطقة الزمنية.</string>
+    <string name="calendar_provider_error">تعذّر تحميل المزوّدين.</string>
+    <string name="calendar_no_providers">لا يوجد مزوّدون لهذا البلد.</string>
+    <string name="calendar_method">طريقة الحساب</string>
+    <string name="calendar_asr">طريقة حساب العصر</string>
+    <string name="calendar_high_latitude">قاعدة خطوط العرض العليا</string>
+    <string name="calendar_timezone">المنطقة الزمنية</string>
+    <string name="calendar_rule_unavailable">هذا الخيار غير متاح للسنة المحددة.</string>
+    <string name="calendar_apply_error">تعذّر تحميل التقويم. أعد المحاولة.</string>
+    <string name="calendar_cached">تم الحفظ من %1$s إلى %2$s</string>
+    <string name="calendar_partial">تم حفظ بيانات جزئية من %1$s إلى %2$s</string>
+    <string name="calendar_provider_cached_warning">تعذّر تحديث قائمة المزوّدين. تُعرض القائمة المحفوظة.</string>
+    <string name="calendar_saved_notice">تم حفظ التقويم.</string>
+    <string name="calendar_partial_notice">تم حفظ جزء من بيانات التقويم.</string>
+</resources>

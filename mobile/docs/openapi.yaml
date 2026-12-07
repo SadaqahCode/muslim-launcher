@@ -1,0 +1,2372 @@
+openapi: 3.0.0
+info:
+  title: openapi2
+  version: 1.0.0
+paths:
+  /muslim-launcher/tools:
+    get:
+      summary: muslim-launcher/tools
+      operationId: home_wayang_documents_bruno_sadaqahcode_links_muslim-launcher-tools_yml
+      description: Redirects API
+      tags:
+        - links
+      responses:
+        '200':
+          description: ''
+      servers:
+        - url: https://links.sadaqahcode.com
+  /v1/muslim-launcher:
+    get:
+      summary: BASE
+      operationId: home_wayang_documents_bruno_sadaqahcode_v1_dev_muslim-launcher_base_yml
+      description: ''
+      tags:
+        - v1 DEV
+      responses:
+        '200':
+          description: ''
+      parameters:
+        - name: x-platform
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: android
+        - name: x-app-version
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: 1.0.0
+        - name: X-Nonce
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: XXXXX
+      servers:
+        - url: http://localhost:8787
+  /v1/muslim-launcher/adhkar/get:
+    get:
+      summary: /adhkar
+      operationId: >-
+        home_wayang_documents_bruno_sadaqahcode_v1_dev_muslim-launcher_adhkar_yml
+      description: ''
+      tags:
+        - v1 DEV
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                properties:
+                  adhkar:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        time_slot:
+                          type: string
+                        arabic:
+                          type: string
+                        transliteration:
+                          type: string
+                        reference:
+                          type: string
+                        translations:
+                          type: object
+                          properties:
+                            en:
+                              type: object
+                              properties:
+                                title:
+                                  type: string
+                                transliteration:
+                                  type: string
+                                text:
+                                  type: string
+                                hadith:
+                                  type: string
+                            id:
+                              type: object
+                              properties:
+                                title:
+                                  type: string
+                                transliteration:
+                                  type: string
+                                text:
+                                  type: string
+                                hadith:
+                                  type: string
+              example:
+                adhkar:
+                  - id: 1
+                    time_slot: ...
+                    arabic: ...
+                    transliteration: ...
+                    reference: ...
+                    translations:
+                      en:
+                        title: ...
+                        transliteration: ...
+                        text: ...
+                        hadith: ...
+                      id:
+                        title: ...
+                        transliteration: ...
+                        text: ...
+                        hadith: ...
+        '401':
+          description: Unauthorized
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  error:
+                    type: string
+              examples:
+                401_MISSING:
+                  value:
+                    success: false
+                    error: Missing session
+                  summary: 401 MISSING
+                401_INVALID:
+                  value:
+                    success: false
+                    error: Invalid session
+                  summary: 401 INVALID
+      parameters:
+        - name: x-platform
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: android
+        - name: x-app-version
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: 1.0.0
+        - name: X-Nonce
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: 17770a8a-3a22-46cf-b60d-57147b18837a
+      servers:
+        - url: http://localhost:8787
+  /v1/muslim-launcher/asmaulhusna/detail:
+    get:
+      summary: /asmaulhusna/detail
+      operationId: >-
+        home_wayang_documents_bruno_sadaqahcode_v1_dev_muslim-launcher_asmaulhusna-detail_yml
+      description: ''
+      tags:
+        - v1 DEV
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                properties:
+                  asmaul_husna_id:
+                    type: integer
+                  language:
+                    type: string
+                  description:
+                    type: string
+                  references:
+                    type: array
+                    items:
+                      type: string
+              example:
+                asmaul_husna_id: 1
+                language: id
+                description: ...
+                references:
+                  - ...
+      parameters:
+        - name: id
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '1'
+        - name: lang
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: id
+        - name: x-platform
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: android
+        - name: x-app-version
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: 1.0.0
+        - name: X-Nonce
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: a8f7eb7c-6eaa-4bcd-9dd6-d0a8e2dc821e
+      servers:
+        - url: http://localhost:8787
+  /v1/muslim-launcher/challenge/get:
+    get:
+      summary: /challenge
+      operationId: >-
+        home_wayang_documents_bruno_sadaqahcode_v1_dev_muslim-launcher_challenge_yml
+      description: ''
+      tags:
+        - v1 DEV
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      sessionNonce:
+                        type: string
+                      expiresAt:
+                        type: integer
+                      ttlSeconds:
+                        type: integer
+              example:
+                success: true
+                message: Success
+                data:
+                  sessionNonce: ab65fe57-589d-45fe-a25d-9822d3742a64
+                  expiresAt: 1796563975
+                  ttlSeconds: 900
+        '401':
+          description: Unauthorized
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  error:
+                    type: string
+              example:
+                success: false
+                error: Missing signature
+        '403':
+          description: Forbidden
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  error:
+                    type: string
+              example:
+                success: false
+                error: Access denied
+        '429':
+          description: Too Many Requests
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  error:
+                    type: string
+              example:
+                success: false
+                error: Too many requests
+      parameters:
+        - name: x-platform
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: android
+        - name: x-app-version
+          in: header
+          description: sample
+          required: true
+          schema:
+            type: string
+          example: 1.0.0
+        - name: X-Hmac-Dev
+          in: header
+          description: ''
+          required: false
+          schema:
+            type: string
+          example: '{{HMAC_DEV_KEY}}'
+      servers:
+        - url: http://localhost:8787
+      x-bruno-variants:
+        - summary: challenge
+          operationId: >-
+            home_wayang_documents_bruno_sadaqahcode_v1_prod_muslim-launcher_challenge_yml
+          description: ''
+          tags:
+            - v1 PROD
+          responses:
+            '200':
+              description: OK
+              content:
+                application/json; charset=utf-8:
+                  schema:
+                    type: object
+                    properties:
+                      success:
+                        type: boolean
+                      message:
+                        type: string
+                      data:
+                        type: object
+                        properties:
+                          sessionNonce:
+                            type: string
+                          expiresAt:
+                            type: integer
+                          ttlSeconds:
+                            type: integer
+                  example:
+                    success: true
+                    message: Success
+                    data:
+                      sessionNonce: ef685d97-dc8c-407b-ba5b-ab44bae6b0ec
+                      expiresAt: 1796565829
+                      ttlSeconds: 900
+            '401':
+              description: Unauthorized
+              content:
+                application/json; charset=utf-8:
+                  schema:
+                    type: object
+                    properties:
+                      success:
+                        type: boolean
+                      error:
+                        type: string
+                  example:
+                    success: false
+                    error: Missing signature
+            '403':
+              description: Forbidden
+              content:
+                application/json; charset=utf-8:
+                  schema:
+                    type: object
+                    properties:
+                      success:
+                        type: boolean
+                      error:
+                        type: string
+                  example:
+                    success: false
+                    error: Access denied
+          parameters:
+            - name: x-platform
+              in: header
+              description: ''
+              required: true
+              schema:
+                type: string
+              example: android
+            - name: x-app-version
+              in: header
+              description: sample
+              required: true
+              schema:
+                type: string
+              example: 1.0.0
+            - name: X-Hmac-Dev
+              in: header
+              description: ''
+              required: false
+              schema:
+                type: string
+              example: '{{HMAC_DEV_KEY}}'
+          servers:
+            - url: https://api.sadaqahcode.com
+  /v1/muslim-launcher/countdown/detail:
+    get:
+      summary: /countdown/detail
+      operationId: >-
+        home_wayang_documents_bruno_sadaqahcode_v1_dev_muslim-launcher_countdown-detail_yml
+      description: ''
+      tags:
+        - v1 DEV
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                properties:
+                  calendar:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                      name:
+                        type: string
+                      authority:
+                        type: string
+                      country_code:
+                        type: string
+                      method:
+                        type: string
+                      website:
+                        type: string
+                      default_timezone:
+                        type: string
+                      position:
+                        type: integer
+                  start_date:
+                    type: string
+                  end_date:
+                    type: string
+                  events:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        event:
+                          type: string
+                        hijri_year:
+                          type: integer
+                        hijri_month:
+                          type: integer
+                        hijri_day:
+                          type: integer
+                        date:
+                          type: string
+                        status:
+                          type: string
+                        source_url:
+                          type: string
+                        notes:
+                          type: string
+                        updated_at:
+                          type: string
+              example:
+                calendar:
+                  id: ...
+                  name: ...
+                  authority: ...
+                  country_code: ...
+                  method: ...
+                  website: ...
+                  default_timezone: Asia/Jakarta
+                  position: 0
+                start_date: '2026-01-01'
+                end_date: '2027-12-31'
+                events:
+                  - event: ...
+                    hijri_year: 1447
+                    hijri_month: 9
+                    hijri_day: 1
+                    date: '2026-02-19'
+                    status: confirmed
+                    source_url: ...
+                    notes: ...
+                    updated_at: '2026-12-05 14:07:43'
+      parameters:
+        - name: calendar
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: id-kemenag
+        - name: start_date
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: '2026-01-01'
+        - name: end_date
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: '2027-12-31'
+        - name: x-platform
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: android
+        - name: x-app-version
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: 1.0.0
+        - name: X-Nonce
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: a8f7eb7c-6eaa-4bcd-9dd6-d0a8e2dc821e
+      servers:
+        - url: http://localhost:8787
+  /v1/muslim-launcher/countdown/get:
+    get:
+      summary: /countdown/get
+      operationId: >-
+        home_wayang_documents_bruno_sadaqahcode_v1_dev_muslim-launcher_countdown-get_yml
+      description: ''
+      tags:
+        - v1 DEV
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                properties:
+                  calendars:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                        name:
+                          type: string
+                        authority:
+                          type: string
+                        country_code:
+                          type: string
+                        method:
+                          type: string
+                        website:
+                          type: string
+                        default_timezone:
+                          type: string
+                        position:
+                          type: integer
+              example:
+                calendars:
+                  - id: ...
+                    name: ...
+                    authority: ...
+                    country_code: ...
+                    method: ...
+                    website: ...
+                    default_timezone: ...
+                    position: 0
+      parameters:
+        - name: x-platform
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: android
+        - name: x-app-version
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: 1.0.0
+        - name: X-Nonce
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: a8f7eb7c-6eaa-4bcd-9dd6-d0a8e2dc821e
+      servers:
+        - url: http://localhost:8787
+  /v1/muslim-launcher/dhikr/get:
+    get:
+      summary: /dhikr
+      operationId: home_wayang_documents_bruno_sadaqahcode_v1_dev_muslim-launcher_dhikr_yml
+      description: ''
+      tags:
+        - v1 DEV
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json; charset=utf-8:
+              example: |-
+                {
+                  "dhikrs": [
+                    {
+                      "id": 1,
+                      "arabic": "...",
+                      "transliteration":  "...",
+                      "reference":  "...",
+                      "translations": {
+                        "en": {
+                          "title":  "...",
+                          "text":  "...",
+                          "transliteration":  "..."
+                        },
+                        "id": {
+                          "title":  "...",
+                          "text":  "...",
+                          "transliteration":  "..."
+                        }
+                      }
+                    }
+                  ],
+                  "dhikr_items": [
+                    {
+                      "id": 1,
+                      "position": 0,
+                      "translations": {
+                        "en": {
+                          "name":  "..."",
+                          "text":  "..."
+                        },
+                        "id": {
+                          "name":  "...",
+                          "text":  "..."
+                        }
+                      },
+                      "dhikr_ids": [
+                        1
+                      ],
+                      "repetitions": [
+                        1
+                      ]
+                    }
+                    ]
+                }
+      parameters:
+        - name: x-platform
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: android
+        - name: x-app-version
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: 1.0.0
+        - name: X-Nonce
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: 0ff32de8-0b14-4070-800e-cb96a70ae0ad
+      servers:
+        - url: http://localhost:8787
+  /v1/muslim-launcher/duas/detail:
+    get:
+      summary: /duas/detail
+      operationId: >-
+        home_wayang_documents_bruno_sadaqahcode_v1_dev_muslim-launcher_duas-detail_yml
+      description: ''
+      tags:
+        - v1 DEV
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                properties:
+                  dua_item:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                      slug:
+                        type: string
+                      image:
+                        type: string
+                        nullable: true
+                      position:
+                        type: integer
+                      count:
+                        type: integer
+                      translations:
+                        type: object
+                        properties:
+                          en:
+                            type: object
+                            properties:
+                              title:
+                                type: string
+                              description:
+                                type: string
+                                nullable: true
+                          id:
+                            type: object
+                            properties:
+                              title:
+                                type: string
+                              description:
+                                type: string
+                                nullable: true
+                  duas:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        position:
+                          type: integer
+                        arabic:
+                          type: string
+                        transliteration:
+                          type: string
+                        reference:
+                          type: string
+                        translations:
+                          type: object
+                          properties:
+                            en:
+                              type: object
+                              properties:
+                                title:
+                                  type: string
+                                transliteration:
+                                  type: string
+                                text:
+                                  type: string
+                                hadith:
+                                  type: string
+                            id:
+                              type: object
+                              properties:
+                                title:
+                                  type: string
+                                transliteration:
+                                  type: string
+                                text:
+                                  type: string
+                                hadith:
+                                  type: string
+              example:
+                dua_item:
+                  id: 1
+                  slug: ...
+                  image: null
+                  position: 0
+                  count: 1
+                  translations:
+                    en:
+                      title: ...
+                      description: null
+                    id:
+                      title: ...
+                      description: null
+                duas:
+                  - id: 1
+                    position: 0
+                    arabic: ...
+                    transliteration: ...
+                    reference: ...
+                    translations:
+                      en:
+                        title: ...
+                        transliteration: ...
+                        text: ...
+                        hadith: ...
+                      id:
+                        title: ...
+                        transliteration: ...
+                        text: ...
+                        hadith: ...
+      parameters:
+        - name: slug
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: goodness-world-hereafter
+        - name: x-platform
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: android
+        - name: x-app-version
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: 1.0.0
+        - name: X-Nonce
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: a8f7eb7c-6eaa-4bcd-9dd6-d0a8e2dc821e
+      servers:
+        - url: http://localhost:8787
+  /v1/muslim-launcher/duas/get:
+    get:
+      summary: /duas/get
+      operationId: >-
+        home_wayang_documents_bruno_sadaqahcode_v1_dev_muslim-launcher_duas-get_yml
+      description: ''
+      tags:
+        - v1 DEV
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                properties:
+                  dua_items:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        slug:
+                          type: string
+                        image:
+                          type: string
+                          nullable: true
+                        position:
+                          type: integer
+                        count:
+                          type: integer
+                        translations:
+                          type: object
+                          properties:
+                            en:
+                              type: object
+                              properties:
+                                title:
+                                  type: string
+                                description:
+                                  type: string
+                                  nullable: true
+                            id:
+                              type: object
+                              properties:
+                                title:
+                                  type: string
+                                description:
+                                  type: string
+                                  nullable: true
+              example:
+                dua_items:
+                  - id: 1
+                    slug: ...
+                    image: null
+                    position: 0
+                    count: 1
+                    translations:
+                      en:
+                        title: ...
+                        description: null
+                      id:
+                        title: ...
+                        description: null
+      parameters:
+        - name: x-platform
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: android
+        - name: x-app-version
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: 1.0.0
+        - name: X-Nonce
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: 0ff32de8-0b14-4070-800e-cb96a70ae0ad
+      servers:
+        - url: http://localhost:8787
+  /v1/muslim-launcher/hijri/get:
+    post:
+      summary: /hijri/get
+      operationId: >-
+        home_wayang_documents_bruno_sadaqahcode_v1_dev_muslim-launcher_hijri-get_yml
+      description: ''
+      tags:
+        - v1 DEV
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      schema_version:
+                        type: integer
+                      provider:
+                        type: string
+                      year:
+                        type: integer
+                      configuration:
+                        type: object
+                        properties:
+                          method:
+                            type: string
+                      calendar_method:
+                        type: string
+                      reference_key:
+                        type: string
+                      data_encoding:
+                        type: string
+                      coverage_start:
+                        type: string
+                      coverage_end:
+                        type: string
+                      complete:
+                        type: boolean
+                      day_count:
+                        type: integer
+                      data:
+                        type: array
+                        items:
+                          type: string
+                      checksum:
+                        type: string
+                      revision:
+                        type: integer
+                  meta:
+                    type: object
+                    properties:
+                      unchanged:
+                        type: boolean
+                      stale:
+                        type: boolean
+              example:
+                data:
+                  schema_version: 1
+                  provider: aladhan
+                  year: 2027
+                  configuration:
+                    method: UAQ
+                  calendar_method: UAQ
+                  reference_key: aladhan:UAQ
+                  data_encoding: hijri_month_boundaries
+                  coverage_start: '2027-01-01'
+                  coverage_end: '2027-12-31'
+                  complete: true
+                  day_count: 365
+                  data: []
+                  checksum: >-
+                    8f538c4167d40f9717561fb59c5446b7cbf55a69cba8924325664a44c589fe4b
+                  revision: 1
+                meta:
+                  unchanged: false
+                  stale: false
+      parameters:
+        - name: x-platform
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: android
+        - name: x-app-version
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: 1.0.0
+        - name: X-Nonce
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: 249e52b8-ed85-4754-8717-43f4354e0100
+      requestBody:
+        $ref: '#/components/requestBodies/hijri_get'
+      servers:
+        - url: http://localhost:8787
+  /v1/muslim-launcher/hijri/patch:
+    get:
+      summary: /hijri/patch
+      operationId: >-
+        home_wayang_documents_bruno_sadaqahcode_v1_dev_muslim-launcher_hijri-patch_yml
+      description: ''
+      tags:
+        - v1 DEV
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      country:
+                        type: string
+                      provider:
+                        type: string
+                      calendar_method:
+                        type: string
+                      year:
+                        type: integer
+                      patches:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            calendar_id:
+                              type: string
+                            event_id:
+                              type: string
+                            hijri_year:
+                              type: integer
+                            hijri_month:
+                              type: integer
+                            gregorian_start:
+                              type: string
+                            status:
+                              type: string
+                            source_url:
+                              type: string
+                            updated_at:
+                              type: string
+                      checksum:
+                        type: string
+              example:
+                data:
+                  country: ID
+                  provider: muhammadiyah
+                  calendar_method: khgt_default
+                  year: 2026
+                  patches:
+                    - calendar_id: id-muhammadiyah
+                      event_id: eid-al-fitr
+                      hijri_year: 1447
+                      hijri_month: 10
+                      gregorian_start: '2026-03-20'
+                      status: confirmed
+                      source_url: >-
+                        https://muhammadiyah.or.id/2025/10/maklumat-pp-muhammadiyah-tentang-penetapan-hasil-hisab-ramadan-syawal-dan-zulhijah-1447-h/
+                      updated_at: '2026-12-05 14:07:43'
+                  checksum: >-
+                    8d2f82e5d61047e64eb29e5c08d4e6d046a7e5341bfbf9b4689676273dabac62
+      parameters:
+        - name: country
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: ID
+        - name: provider
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: muhammadiyah
+        - name: method
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: khgt_default
+        - name: year
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '2026'
+        - name: x-platform
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: android
+        - name: x-app-version
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: 1.0.0
+        - name: X-Nonce
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: 249e52b8-ed85-4754-8717-43f4354e0100
+      servers:
+        - url: http://localhost:8787
+  /v1/muslim-launcher/hijri/provider:
+    get:
+      summary: /hijri/provider
+      operationId: >-
+        home_wayang_documents_bruno_sadaqahcode_v1_dev_muslim-launcher_hijri-provider_yml
+      description: ''
+      tags:
+        - v1 DEV
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                        name:
+                          type: string
+                        description:
+                          type: string
+                        calendar_method:
+                          type: string
+                        scope:
+                          type: string
+                        recommended_configuration:
+                          type: object
+                          properties:
+                            method:
+                              type: string
+                        configuration_options:
+                          type: object
+                          properties:
+                            method:
+                              type: array
+                              items:
+                                type: string
+              example:
+                data:
+                  - id: aladhan
+                    name: AlAdhan
+                    description: >-
+                      Layanan kalender Hijriah dengan berbagai metode
+                      penanggalan.
+                    calendar_method: UAQ
+                    scope: global
+                    recommended_configuration:
+                      method: UAQ
+                    configuration_options:
+                      method: []
+      parameters:
+        - name: country
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: ID
+        - name: lang
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: id
+        - name: x-platform
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: android
+        - name: x-app-version
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: 1.0.0
+        - name: X-Nonce
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: 249e52b8-ed85-4754-8717-43f4354e0100
+      servers:
+        - url: http://localhost:8787
+  /v1/muslim-launcher/location/directory:
+    get:
+      summary: /location/directory
+      operationId: >-
+        home_wayang_documents_bruno_sadaqahcode_v1_dev_muslim-launcher_location-directory_yml
+      description: ''
+      tags:
+        - v1 DEV
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      country:
+                        type: string
+                      regions:
+                        type: array
+                        items:
+                          type: string
+                      timezones:
+                        type: array
+                        items:
+                          type: string
+                      locations:
+                        type: array
+                        items:
+                          type: string
+              example:
+                data:
+                  country: ID
+                  regions:
+                    - Aceh
+                    - Bali
+                    - Banten
+                    - Bengkulu
+                  timezones:
+                    - Asia/Jakarta
+                    - Asia/Jayapura
+                    - Asia/Makassar
+                    - Asia/Pontianak
+                  locations: []
+      parameters:
+        - name: country
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: ID
+        - name: x-platform
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: android
+        - name: x-app-version
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: 1.0.0
+        - name: X-Nonce
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: 3f138ae1-bd48-4360-80ed-4ceddf822104
+      servers:
+        - url: http://localhost:8787
+  /v1/muslim-launcher/location/reverse:
+    get:
+      summary: /location/reverse
+      operationId: >-
+        home_wayang_documents_bruno_sadaqahcode_v1_dev_muslim-launcher_location-reverse_yml
+      description: ''
+      tags:
+        - v1 DEV
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                      city:
+                        type: string
+                        nullable: true
+                      locality:
+                        type: string
+                        nullable: true
+                      district:
+                        type: string
+                      county:
+                        type: string
+                      state:
+                        type: string
+                      country:
+                        type: string
+                      countryCode:
+                        type: string
+                      latitude:
+                        type: number
+                      longitude:
+                        type: number
+                      timezone:
+                        type: string
+                      administrativeAreas:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            name:
+                              type: string
+                            level:
+                              type: integer
+                            code:
+                              type: string
+                            id:
+                              type: string
+                              nullable: true
+                            geonameId:
+                              type: integer
+                            wikidataId:
+                              type: string
+                      resolution:
+                        type: string
+                      source:
+                        type: object
+                        properties:
+                          provider:
+                            type: string
+                          method:
+                            type: string
+                          id:
+                            type: string
+                            nullable: true
+                          attribution:
+                            type: string
+                            nullable: true
+              example:
+                data:
+                  name: Gunungkidul
+                  city: null
+                  locality: null
+                  district: Wonosari
+                  county: Gunungkidul
+                  state: Yogyakarta
+                  country: Indonesia
+                  countryCode: ID
+                  latitude: -7.965
+                  longitude: 110.6
+                  timezone: Asia/Jakarta
+                  administrativeAreas:
+                    - name: Indonesia
+                      level: 2
+                      code: ID
+                      id: null
+                      geonameId: 1643084
+                      wikidataId: Q252
+                  resolution: boundary
+                  source:
+                    provider: bigdatacloud
+                    method: reverse-geocode-with-timezone
+                    id: null
+                    attribution: null
+      parameters:
+        - name: lat
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: number
+            format: double
+          example: '-7.965'
+        - name: lon
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: number
+            format: double
+          example: '110.6'
+        - name: lang
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: id
+        - name: x-platform
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: android
+        - name: x-app-version
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: 1.0.0
+        - name: X-Nonce
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: f920225e-04f5-4a4f-9322-015a1f21fd49
+      servers:
+        - url: http://localhost:8787
+  /v1/muslim-launcher/location/search:
+    get:
+      summary: /location/search
+      operationId: >-
+        home_wayang_documents_bruno_sadaqahcode_v1_dev_muslim-launcher_location-search_yml
+      description: ''
+      tags:
+        - v1 DEV
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        name:
+                          type: string
+                        city:
+                          type: string
+                        locality:
+                          type: string
+                          nullable: true
+                        district:
+                          type: string
+                          nullable: true
+                        county:
+                          type: string
+                        state:
+                          type: string
+                        country:
+                          type: string
+                        countryCode:
+                          type: string
+                        latitude:
+                          type: number
+                        longitude:
+                          type: number
+                        timezone:
+                          type: string
+                        administrativeAreas:
+                          type: array
+                          items:
+                            type: string
+                        resolution:
+                          type: string
+                        source:
+                          type: object
+                          properties:
+                            provider:
+                              type: string
+                            method:
+                              type: string
+                            id:
+                              type: string
+                            attribution:
+                              type: object
+              example:
+                data:
+                  - name: Jember
+                    city: Jember
+                    locality: null
+                    district: null
+                    county: Jember
+                    state: Jawa Timur
+                    country: Indonesia
+                    countryCode: ID
+                    latitude: -8.1688563
+                    longitude: 113.7021772
+                    timezone: Asia/Jakarta
+                    administrativeAreas: []
+                    resolution: search
+                    source:
+                      provider: geoapify
+                      method: geocode/search
+                      id: ...
+                      attribution: {}
+      parameters:
+        - name: q
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: Jember
+        - name: country
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: ID
+        - name: lang
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: id
+        - name: limit
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '10'
+        - name: x-platform
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: android
+        - name: x-app-version
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: 1.0.0
+        - name: X-Nonce
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: f920225e-04f5-4a4f-9322-015a1f21fd49
+      servers:
+        - url: http://localhost:8787
+  /v1/muslim-launcher/salat/get:
+    post:
+      summary: /salat/get (jakim)
+      operationId: >-
+        home_wayang_documents_bruno_sadaqahcode_v1_dev_muslim-launcher_salat-get_jakim_yml
+      description: ''
+      tags:
+        - v1 DEV
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      schema_version:
+                        type: integer
+                      source_id:
+                        type: string
+                      provider:
+                        type: string
+                      source_type:
+                        type: string
+                      reference_key:
+                        type: string
+                      country_code:
+                        type: string
+                      timezone:
+                        type: string
+                      year:
+                        type: integer
+                      calculation_method:
+                        type: string
+                        nullable: true
+                      calculation_version:
+                        type: string
+                        nullable: true
+                      asr_method:
+                        type: string
+                      time_encoding:
+                        type: string
+                      prayer_keys:
+                        type: array
+                        items:
+                          type: string
+                      coverage_start:
+                        type: string
+                      coverage_end:
+                        type: string
+                      complete:
+                        type: boolean
+                      day_count:
+                        type: integer
+                      months:
+                        type: object
+                        properties:
+                          2027-01:
+                            type: object
+                            properties:
+                              day_count:
+                                type: integer
+                              checksum:
+                                type: string
+                              data:
+                                type: array
+                                items:
+                                  type: array
+                                  items:
+                                    type: integer
+                      checksum:
+                        type: string
+                      revision:
+                        type: integer
+                      created_at:
+                        type: string
+                      updated_at:
+                        type: string
+                  meta:
+                    type: object
+                    properties:
+                      unchanged:
+                        type: boolean
+                      stale:
+                        type: boolean
+              example:
+                data:
+                  schema_version: 1
+                  source_id: jakim
+                  provider: jakim
+                  source_type: published
+                  reference_key: jakim:JHR02
+                  country_code: MY
+                  timezone: Asia/Kuala_Lumpur
+                  year: 2027
+                  calculation_method: null
+                  calculation_version: null
+                  asr_method: fixed
+                  time_encoding: utc_relative_minutes
+                  prayer_keys:
+                    - Fajr
+                    - Sunrise
+                    - Dhuhr
+                    - Asr
+                    - Maghrib
+                    - Isha
+                    - Imsak
+                    - Dhuha
+                  coverage_start: '2027-01-01'
+                  coverage_end: '2027-12-31'
+                  complete: true
+                  day_count: 365
+                  months:
+                    2027-01:
+                      day_count: 31
+                      checksum: >-
+                        d7d325e27830fc1aca1c2535dc3c6e20cd6aa0f9321a2a1fc3c85f264cd3fad5
+                      data:
+                        - - -126
+                          - -52
+                          - 311
+                          - 515
+                          - 670
+                          - 745
+                          - -136
+                          - -27
+                  checksum: >-
+                    50a39f1193850e3785abe5efb8c004ca5100f8f63bef9caad7a12b894fe7c177
+                  revision: 1
+                  created_at: '2026-12-04T14:25:07.285Z'
+                  updated_at: '2026-12-04T14:25:07.285Z'
+                meta:
+                  unchanged: false
+                  stale: false
+      parameters:
+        - name: x-platform
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: android
+        - name: x-app-version
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: 1.0.0
+        - name: X-Nonce
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: ed0bfc9e-307c-4c71-bcfe-e896446fe91c
+      requestBody:
+        $ref: '#/components/requestBodies/salat_get_jakim'
+      servers:
+        - url: http://localhost:8787
+      x-bruno-variants:
+        - summary: /salat/get (myquran)
+          operationId: >-
+            home_wayang_documents_bruno_sadaqahcode_v1_dev_muslim-launcher_salat-get_myquran_yml
+          description: ''
+          tags:
+            - v1 DEV
+          responses:
+            '200':
+              description: OK
+              content:
+                application/json; charset=utf-8:
+                  schema:
+                    type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          schema_version:
+                            type: integer
+                          source_id:
+                            type: string
+                          provider:
+                            type: string
+                          source_type:
+                            type: string
+                          reference_key:
+                            type: string
+                          country_code:
+                            type: string
+                          timezone:
+                            type: string
+                          year:
+                            type: integer
+                          calculation_method:
+                            type: string
+                            nullable: true
+                          calculation_version:
+                            type: string
+                            nullable: true
+                          asr_method:
+                            type: string
+                            nullable: true
+                          time_encoding:
+                            type: string
+                          prayer_keys:
+                            type: array
+                            items:
+                              type: string
+                          coverage_start:
+                            type: string
+                          coverage_end:
+                            type: string
+                          complete:
+                            type: boolean
+                          day_count:
+                            type: integer
+                          months:
+                            type: object
+                            properties:
+                              2027-02:
+                                type: object
+                                properties:
+                                  day_count:
+                                    type: integer
+                                  checksum:
+                                    type: string
+                                  data:
+                                    type: array
+                                    items:
+                                      type: array
+                                      items:
+                                        type: integer
+                              checksum:
+                                type: string
+                              revision:
+                                type: integer
+                              created_at:
+                                type: string
+                              updated_at:
+                                type: string
+                          meta:
+                            type: object
+                            properties:
+                              unchanged:
+                                type: boolean
+                              stale:
+                                type: boolean
+                  example:
+                    data:
+                      schema_version: 1
+                      source_id: myquran
+                      provider: myquran
+                      source_type: published
+                      reference_key: myquran:e4a6222cdb5b34375400904f03d8e6a5
+                      country_code: ID
+                      timezone: Asia/Jakarta
+                      year: 2027
+                      calculation_method: null
+                      calculation_version: null
+                      asr_method: null
+                      time_encoding: utc_relative_minutes
+                      prayer_keys:
+                        - Fajr
+                        - Sunrise
+                        - Dhuhr
+                        - Asr
+                        - Maghrib
+                        - Isha
+                        - Imsak
+                        - Dhuha
+                      coverage_start: '2027-01-01'
+                      coverage_end: '2027-12-31'
+                      complete: true
+                      day_count: 365
+                      months:
+                        2027-02:
+                          day_count: 28
+                          checksum: >-
+                            ad977d0b66717cd50bffb8816f3b78d3589b26d6481c94ab824ff85bd5a455d8
+                          data:
+                            - - -175
+                              - -98
+                              - 282
+                              - 480
+                              - 656
+                              - 728
+                              - -185
+                              - -70
+                        checksum: >-
+                          b11b7d09e205be123c2a0a74de860b32d32a2c6337cabff3542c4a55c35c27e6
+                        revision: 1
+                        created_at: '2026-12-04T13:05:32.703Z'
+                        updated_at: '2026-12-04T13:05:32.703Z'
+                      meta:
+                        unchanged: false
+                        stale: false
+          parameters:
+            - name: x-platform
+              in: header
+              description: ''
+              required: true
+              schema:
+                type: string
+              example: android
+            - name: x-app-version
+              in: header
+              description: ''
+              required: true
+              schema:
+                type: string
+              example: 1.0.0
+            - name: X-Nonce
+              in: header
+              description: ''
+              required: true
+              schema:
+                type: string
+              example: dfaa0d8b-5658-48df-b85b-fa244d43e710
+          requestBody:
+            $ref: '#/components/requestBodies/salat_get_myquran'
+          servers:
+            - url: http://localhost:8787
+        - summary: /salat/get
+          operationId: >-
+            home_wayang_documents_bruno_sadaqahcode_v1_dev_muslim-launcher_salat-get_yml
+          description: ''
+          tags:
+            - v1 DEV
+          responses:
+            '200':
+              description: OK
+              content:
+                application/json; charset=utf-8:
+                  schema:
+                    type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          schema_version:
+                            type: integer
+                          source_id:
+                            type: string
+                          provider:
+                            type: string
+                          source_type:
+                            type: string
+                          reference_key:
+                            type: string
+                          country_code:
+                            type: string
+                          timezone:
+                            type: string
+                          year:
+                            type: integer
+                          calculation_method:
+                            type: string
+                          calculation_version:
+                            type: integer
+                          asr_method:
+                            type: string
+                          time_encoding:
+                            type: string
+                          prayer_keys:
+                            type: array
+                            items:
+                              type: string
+                          coverage_start:
+                            type: string
+                          coverage_end:
+                            type: string
+                          complete:
+                            type: boolean
+                          day_count:
+                            type: integer
+                          months:
+                            type: object
+                          checksum:
+                            type: string
+                          revision:
+                            type: integer
+                          created_at:
+                            type: string
+                          updated_at:
+                            type: string
+                      meta:
+                        type: object
+                        properties:
+                          unchanged:
+                            type: boolean
+                          stale:
+                            type: boolean
+                  example:
+                    data:
+                      schema_version: 1
+                      source_id: ...
+                      provider: ...
+                      source_type: ...
+                      reference_key: ...
+                      country_code: IS
+                      timezone: Atlantic/Reykjavik
+                      year: 2027
+                      calculation_method: default
+                      calculation_version: 1
+                      asr_method: fixed
+                      time_encoding: utc_relative_minutes
+                      prayer_keys:
+                        - Fajr
+                        - Sunrise
+                        - Dhuhr
+                        - Asr
+                        - Maghrib
+                        - Isha
+                      coverage_start: '2027-01-01'
+                      coverage_end: '2027-12-31'
+                      complete: true
+                      day_count: 365
+                      months: {}
+                      checksum: >-
+                        c3733e69f80e1cba9daf32ff40001aac1e68fff1204c341a8d2340a88c0e7ff8
+                      revision: 1
+                      created_at: '2026-12-05T06:57:13.797Z'
+                      updated_at: '2026-12-05T06:57:13.797Z'
+                    meta:
+                      unchanged: false
+                      stale: false
+          parameters:
+            - name: x-platform
+              in: header
+              description: ''
+              required: true
+              schema:
+                type: string
+              example: android
+            - name: x-app-version
+              in: header
+              description: ''
+              required: true
+              schema:
+                type: string
+              example: 1.0.0
+            - name: X-Nonce
+              in: header
+              description: ''
+              required: true
+              schema:
+                type: string
+              example: 249e52b8-ed85-4754-8717-43f4354e0100
+          requestBody:
+            $ref: '#/components/requestBodies/salat_get'
+          servers:
+            - url: http://localhost:8787
+  /v1/muslim-launcher/salat/provider:
+    get:
+      summary: /salat/provider
+      operationId: >-
+        home_wayang_documents_bruno_sadaqahcode_v1_dev_muslim-launcher_salat-provider_yml
+      description: ''
+      tags:
+        - v1 DEV
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                        name:
+                          type: string
+                        description:
+                          type: string
+                        source_type:
+                          type: string
+                        location_type:
+                          type: string
+                        capabilities:
+                          type: object
+                          properties:
+                            annual:
+                              type: boolean
+                            calculationMethod:
+                              type: boolean
+                            asrMethod:
+                              type: boolean
+                            highLatitudeRule:
+                              type: boolean
+                            timezone:
+                              type: boolean
+                        recommended_configuration:
+                          type: object
+                        configuration_options:
+                          type: object
+              example:
+                data:
+                  - id: ...
+                    name: ...
+                    description: ...
+                    source_type: ...
+                    location_type: ...
+                    capabilities:
+                      annual: true
+                      calculationMethod: false
+                      asrMethod: false
+                      highLatitudeRule: false
+                      timezone: true
+                    recommended_configuration: {}
+                    configuration_options: {}
+      parameters:
+        - name: country
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: ID
+        - name: lang
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: id
+        - name: x-platform
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: android
+        - name: x-app-version
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: 1.0.0
+        - name: X-Nonce
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: 249e52b8-ed85-4754-8717-43f4354e0100
+      servers:
+        - url: http://localhost:8787
+  /v1/muslim-launcher/salawat/get:
+    get:
+      summary: /salawat
+      operationId: >-
+        home_wayang_documents_bruno_sadaqahcode_v1_dev_muslim-launcher_salawat_yml
+      description: ''
+      tags:
+        - v1 DEV
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                properties:
+                  salawats:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        arabic:
+                          type: string
+                        transliteration:
+                          type: string
+                        reference:
+                          type: string
+                        translations:
+                          type: object
+                          properties:
+                            en:
+                              type: object
+                              properties:
+                                title:
+                                  type: string
+                                transliteration:
+                                  type: string
+                                text:
+                                  type: string
+                                context:
+                                  type: string
+                            id:
+                              type: object
+                              properties:
+                                title:
+                                  type: string
+                                transliteration:
+                                  type: string
+                                text:
+                                  type: string
+                                context:
+                                  type: string
+              example:
+                salawats:
+                  - id: 1
+                    arabic: ...
+                    transliteration: ...
+                    reference: ...
+                    translations:
+                      en:
+                        title: ...
+                        transliteration: ...
+                        text: ...
+                        context: ...
+                      id:
+                        title: ...
+                        transliteration: ...
+                        text: ...
+                        context: ...
+      parameters:
+        - name: x-platform
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: android
+        - name: x-app-version
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: 1.0.0
+        - name: X-Nonce
+          in: header
+          description: ''
+          required: true
+          schema:
+            type: string
+          example: 17770a8a-3a22-46cf-b60d-57147b18837a
+      servers:
+        - url: http://localhost:8787
+servers: []
+components:
+  schemas:
+    hijri_get:
+      type: object
+      properties:
+        provider:
+          type: string
+        year:
+          type: integer
+        configuration:
+          type: object
+          properties:
+            method:
+              type: string
+      example:
+        provider: aladhan
+        year: 2027
+        configuration:
+          method: UAQ
+    salat_get_jakim:
+      type: object
+      properties: {}
+    salat_get_myquran:
+      type: object
+      properties: {}
+    salat_get:
+      type: object
+      properties:
+        provider:
+          type: string
+        year:
+          type: integer
+        location:
+          type: object
+          properties:
+            latitude:
+              type: number
+            longitude:
+              type: number
+            countryCode:
+              type: string
+            timezone:
+              type: string
+        configuration:
+          type: object
+      example:
+        provider: ummulqura
+        year: 2027
+        location:
+          latitude: 64.1466
+          longitude: -21.9426
+          countryCode: IS
+          timezone: Atlantic/Reykjavik
+        configuration: {}
+  requestBodies:
+    hijri_get:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/hijri_get'
+      description: ''
+      required: true
+    salat_get_jakim:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/salat_get_jakim'
+      description: ''
+      required: true
+    salat_get_myquran:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/salat_get_myquran'
+      description: ''
+      required: true
+    salat_get:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/salat_get'
+      description: ''
+      required: true
+  securitySchemes: {}

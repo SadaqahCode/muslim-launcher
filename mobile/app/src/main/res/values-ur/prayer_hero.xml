@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prayer_hero_settings">نماز کارڈ</string>
+    <string name="prayer_countdown_interval">کاؤنٹ ڈاؤن اپ ڈیٹ کا وقفہ</string>
+    <string name="prayer_countdown_interval_hint">یہ طے کرتا ہے کہ باقی وقت کتنی بار اپ ڈیٹ ہو۔</string>
+    <string name="prayer_hero_display">ہوم کی نمائش</string>
+    <string name="prayer_hero_display_hint">تفصیلی موڈ میں نماز کے اوقات اور ہجری تاریخ کے ذرائع ہوم پر نظر آتے ہیں۔</string>
+    <string name="prayer_hero_clean">سادہ</string>
+    <string name="prayer_hero_detailed">تفصیلی</string>
+    <string name="prayer_hero_source">ماخذ: %1$s</string>
+    <string name="prayer_hero_prayer_zone">زون %1$s</string>
+    <plurals name="prayer_countdown_every_minutes">
+        <item quantity="one">ہر %1$d منٹ</item>
+        <item quantity="other">ہر %1$d منٹ</item>
+    </plurals>
+    <string name="prayer_hero_salat_setup_needed">نماز کے اوقات سیٹ نہیں کیے گئے</string>
+    <string name="prayer_hero_setup_salat">نماز کے اوقات سیٹ کریں</string>
+    <string name="prayer_hero_salat_loading">نماز کے اوقات لوڈ ہو رہے ہیں…</string>
+    <string name="prayer_hero_salat_unavailable">نماز کے اوقات دستیاب نہیں ہیں</string>
+    <string name="prayer_hero_hijri_setup_needed">ہجری تاریخ سیٹ نہیں کی گئی</string>
+    <string name="prayer_hero_setup_hijri">ہجری کیلنڈر سیٹ کریں</string>
+    <string name="prayer_hero_hijri_loading">ہجری تاریخ لوڈ ہو رہی ہے…</string>
+    <string name="prayer_hero_hijri_unavailable">ہجری تاریخ دستیاب نہیں ہے</string>
+</resources>

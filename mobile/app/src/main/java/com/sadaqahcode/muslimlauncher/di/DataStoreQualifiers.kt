@@ -37,3 +37,7 @@ annotation class TasbihDataStore
 @Qualifier
 @Retention(AnnotationRetention.BINARY)
 annotation class ToolsPreferencesDataStore
+
+@Qualifier
+@Retention(AnnotationRetention.BINARY)
+annotation class LocationPreferencesDataStore

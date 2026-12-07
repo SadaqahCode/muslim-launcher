@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="location_setup_title">Set up location</string>
+    <string name="location_setup_back">Back</string>
+    <string name="location_setup_gps">GPS</string>
+    <string name="location_setup_manual">Manual</string>
+    <string name="location_setup_country">Country</string>
+    <string name="location_setup_city">City</string>
+    <string name="location_setup_permission_title">Allow location access</string>
+    <string name="location_setup_permission_rationale">Allow approximate location to look up your area, or choose a city manually.</string>
+    <string name="location_setup_allow_location">Allow location</string>
+    <string name="location_setup_open_settings">Open settings</string>
+    <string name="location_setup_location_disabled">Turn on device location to use GPS.</string>
+    <string name="location_setup_gps_error">Could not get your device location.</string>
+    <string name="location_setup_finding_device">Finding your location…</string>
+    <string name="location_setup_resolving_place">Looking up your area…</string>
+    <string name="location_setup_reverse_error">Could not look up the area. Your coordinates are still available.</string>
+    <string name="location_setup_missing_timezone">Time zone unavailable for this location.</string>
+    <string name="location_setup_refresh_gps">Refresh GPS location</string>
+    <string name="location_setup_coordinates">%1$.4f, %2$.4f</string>
+    <string name="location_setup_find_country">Search countries</string>
+    <string name="location_setup_find_city">Search cities</string>
+    <string name="location_setup_loading_cities">Loading locations…</string>
+    <string name="location_setup_no_countries">No countries match your search.</string>
+    <string name="location_setup_no_cities">No locations match your search.</string>
+    <string name="location_setup_empty_directory">No locations are available for this country.</string>
+    <string name="location_setup_directory_error">Could not load locations.</string>
+    <string name="location_setup_retry">Try again</string>
+    <string name="location_setup_save">Save location</string>
+    <string name="location_setup_saved">Location saved</string>
+    <string name="location_setup_saving">Saving location…</string>
+    <string name="location_setup_restoring_location">Loading saved location…</string>
+    <string name="location_setup_save_error">Could not save the location. Try again.</string>
+</resources>

@@ -75,6 +75,14 @@ enum class WallpaperTextMode {
 }
 
 
+enum class PrayerCountdownInterval(val minutes: Int) {
+    OneMinute(1),
+    FiveMinutes(5),
+    TenMinutes(10),
+}
+
+enum class PrayerHeroDisplay { Clean, Detailed }
+
 data class UserSettings(
     val language: AppLanguage = AppLanguage.English,
     val iconSize: AppIconSize = AppIconSize.Medium,
@@ -99,4 +107,6 @@ data class UserSettings(
     val colorSource: ColorSource = ColorSource.LauncherDefault,
     val customSeedColor: String = "#FF2F5D50",
     val wallpaperTextMode: WallpaperTextMode = WallpaperTextMode.Auto,
+    val prayerCountdownInterval: PrayerCountdownInterval = PrayerCountdownInterval.OneMinute,
+    val prayerHeroDisplay: PrayerHeroDisplay = PrayerHeroDisplay.Clean,
 )

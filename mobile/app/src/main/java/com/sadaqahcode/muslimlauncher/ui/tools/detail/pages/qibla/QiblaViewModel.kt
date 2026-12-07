@@ -4,8 +4,11 @@ import android.hardware.GeomagneticField
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.flagodna.debugprint.debugPrint
+import com.sadaqahcode.muslimlauncher.data.local.source.DeviceLocationResult
+import com.sadaqahcode.muslimlauncher.data.local.source.DeviceLocationSource
 import com.sadaqahcode.muslimlauncher.data.local.store.SettingsDataStore
 import com.sadaqahcode.muslimlauncher.domain.model.UserSettings
+import com.sadaqahcode.muslimlauncher.domain.model.location.GeoPoint
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -258,7 +261,7 @@ class QiblaViewModel @Inject constructor(
             debugPrint.d(TAG, "refreshLocation skipped: already busy")
             return
         }
-        val sourceTimeout = if (firstAfterEnable) FIRST_FIX_TIMEOUT_MS else QiblaLocationSource.DEFAULT_TIMEOUT_MS
+        val sourceTimeout = if (firstAfterEnable) FIRST_FIX_TIMEOUT_MS else DeviceLocationSource.DEFAULT_TIMEOUT_MS
         val safetyLimit = sourceTimeout + SAFETY_MARGIN_MS
         debugPrint.d(
             TAG,
@@ -267,17 +270,17 @@ class QiblaViewModel @Inject constructor(
         )
         _state.update { it.copy(locationBusy = true, locationProblem = LocationProblem.None) }
         viewModelScope.launch {
-            var result: RefreshResult
+            var result: DeviceLocationResult
             try {
                 result = withTimeoutOrNull(safetyLimit.milliseconds) {
                     locationSource.refresh(timeoutMs = sourceTimeout)
-                } ?: RefreshResult.Unavailable
+                } ?: DeviceLocationResult.Unavailable
             } catch (e: CancellationException) {
                 debugPrint.d(TAG, "refreshLocation cancelled")
                 throw e
             } catch (e: Exception) {
                 debugPrint.e(TAG, "refreshLocation exception: ${e.message}")
-                result = RefreshResult.Unavailable
+                result = DeviceLocationResult.Unavailable
             } finally {
                 _state.update { it.copy(locationBusy = false) }
             }
@@ -286,21 +289,21 @@ class QiblaViewModel @Inject constructor(
         }
     }
 
-    private fun onRefreshResult(result: RefreshResult, userInitiated: Boolean) {
+    private fun onRefreshResult(result: DeviceLocationResult, userInitiated: Boolean) {
         debugPrint.d(TAG, "onRefreshResult result=$result userInitiated=$userInitiated")
         when (result) {
-            is RefreshResult.Success -> {
+            is DeviceLocationResult.Success -> {
                 debugPrint.d(TAG, "onRefreshResult success fresh")
                 _state.update { it.copy(locationProblem = LocationProblem.None) }
                 showPendingCalibration()
             }
 
-            RefreshResult.NoPermission -> {
+            DeviceLocationResult.NoPermission -> {
                 debugPrint.d(TAG, "onRefreshResult no permission")
                 syncPermission()
             }
 
-            RefreshResult.LocationOff -> {
+            DeviceLocationResult.LocationOff -> {
                 val interrupt = userInitiated || _state.value.location == null
                 debugPrint.d(TAG, "onRefreshResult location off interrupt=$interrupt")
                 _state.update {
@@ -312,7 +315,7 @@ class QiblaViewModel @Inject constructor(
                 }
             }
 
-            RefreshResult.Unavailable -> {
+            DeviceLocationResult.Unavailable -> {
                 val coarseOnly = _state.value.precision == LocationPrecision.Coarse
                 val showUpgrade = coarseOnly && userInitiated
                 debugPrint.d(

@@ -12,6 +12,8 @@ import com.sadaqahcode.muslimlauncher.domain.model.AppTextSize
 import com.sadaqahcode.muslimlauncher.domain.model.ColorSource
 import com.sadaqahcode.muslimlauncher.domain.model.DarkMode
 import com.sadaqahcode.muslimlauncher.domain.model.DrawerLayout
+import com.sadaqahcode.muslimlauncher.domain.model.PrayerCountdownInterval
+import com.sadaqahcode.muslimlauncher.domain.model.PrayerHeroDisplay
 import com.sadaqahcode.muslimlauncher.domain.model.UserSettings
 import com.sadaqahcode.muslimlauncher.domain.model.WallpaperMode
 import com.sadaqahcode.muslimlauncher.domain.model.WallpaperTextMode
@@ -39,6 +41,14 @@ class SettingsViewModel @Inject constructor(
     val wallpaperApplying: StateFlow<Boolean> = _wallpaperApplyCount
         .map { it > 0 }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+    fun setPrayerCountdownInterval(value: PrayerCountdownInterval) = viewModelScope.launch {
+        ds.setPrayerCountdownInterval(value)
+    }
+
+    fun setPrayerHeroDisplay(value: PrayerHeroDisplay) = viewModelScope.launch {
+        ds.setPrayerHeroDisplay(value)
+    }
 
     // Settings setters
     fun setIconSize(v: AppIconSize) = viewModelScope.launch { ds.setIconSize(v) }

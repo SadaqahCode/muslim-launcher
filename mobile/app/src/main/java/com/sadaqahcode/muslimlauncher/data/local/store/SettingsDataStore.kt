@@ -16,6 +16,8 @@ import com.sadaqahcode.muslimlauncher.domain.model.AppTextSize
 import com.sadaqahcode.muslimlauncher.domain.model.ColorSource
 import com.sadaqahcode.muslimlauncher.domain.model.DarkMode
 import com.sadaqahcode.muslimlauncher.domain.model.DrawerLayout
+import com.sadaqahcode.muslimlauncher.domain.model.PrayerCountdownInterval
+import com.sadaqahcode.muslimlauncher.domain.model.PrayerHeroDisplay
 import com.sadaqahcode.muslimlauncher.domain.model.UserSettings
 import com.sadaqahcode.muslimlauncher.domain.model.WallpaperMode
 import com.sadaqahcode.muslimlauncher.domain.model.WallpaperTextMode
@@ -42,6 +44,8 @@ class SettingsDataStore @Inject constructor(
         val darkMode = stringPreferencesKey("dark_mode")
         val maxPinned = intPreferencesKey("max_pinned")
         val paddingTopEnabled = booleanPreferencesKey("padding_top_enabled")
+        val prayerCountdownInterval = stringPreferencesKey("prayer_countdown_interval")
+        val prayerHeroDisplay = stringPreferencesKey("prayer_hero_display")
 
         // Color source
         val colorSource = stringPreferencesKey("color_source")
@@ -84,8 +88,16 @@ class SettingsDataStore @Inject constructor(
             wallpaperBlurEnabled = p[Keys.wallpaperBlurEnabled] ?: false,
             wallpaperBlurRadius = (p[Keys.wallpaperBlurRadius] ?: 20).coerceIn(1, 50),
             wallpaperTextMode = p.enumOr(Keys.wallpaperTextMode, WallpaperTextMode.Auto),
+            prayerCountdownInterval = p.enumOr(Keys.prayerCountdownInterval, PrayerCountdownInterval.OneMinute),
+            prayerHeroDisplay = p.enumOr(Keys.prayerHeroDisplay, PrayerHeroDisplay.Clean),
         )
     }
+
+    suspend fun setPrayerCountdownInterval(value: PrayerCountdownInterval) =
+        write { it[Keys.prayerCountdownInterval] = value.name }
+
+    suspend fun setPrayerHeroDisplay(value: PrayerHeroDisplay) =
+        write { it[Keys.prayerHeroDisplay] = value.name }
 
     suspend fun setLanguage(v: AppLanguage) = write { it[Keys.language] = v.name }
     suspend fun setIconSize(v: AppIconSize) = write { it[Keys.iconSize] = v.name }

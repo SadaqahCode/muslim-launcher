@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prayer_hero_settings">Kad solat</string>
+    <string name="prayer_countdown_interval">Selang kemas kini kira detik</string>
+    <string name="prayer_countdown_interval_hint">Menentukan kekerapan baki masa dikemas kini.</string>
+    <string name="prayer_hero_display">Paparan Utama</string>
+    <string name="prayer_hero_display_hint">Mod Terperinci memaparkan sumber waktu solat dan tarikh Hijrah di skrin utama.</string>
+    <string name="prayer_hero_clean">Ringkas</string>
+    <string name="prayer_hero_detailed">Terperinci</string>
+    <string name="prayer_hero_source">Sumber: %1$s</string>
+    <string name="prayer_hero_prayer_zone">Zon %1$s</string>
+    <plurals name="prayer_countdown_every_minutes">
+        <item quantity="other">Setiap %1$d minit</item>
+    </plurals>
+    <string name="prayer_hero_salat_setup_needed">Jadual solat belum ditetapkan</string>
+    <string name="prayer_hero_setup_salat">Tetapkan jadual solat</string>
+    <string name="prayer_hero_salat_loading">Memuatkan jadual solat…</string>
+    <string name="prayer_hero_salat_unavailable">Jadual solat belum tersedia</string>
+    <string name="prayer_hero_hijri_setup_needed">Tarikh Hijrah belum ditetapkan</string>
+    <string name="prayer_hero_setup_hijri">Tetapkan kalendar Hijrah</string>
+    <string name="prayer_hero_hijri_loading">Memuatkan tarikh Hijrah…</string>
+    <string name="prayer_hero_hijri_unavailable">Tarikh Hijrah belum tersedia</string>
+</resources>

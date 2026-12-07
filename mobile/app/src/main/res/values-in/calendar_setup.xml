@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calendar_salat">Jadwal salat</string>
+    <string name="calendar_hijri">Tanggal Hijriah</string>
+    <string name="calendar_next_prayer">Salat berikutnya</string>
+    <string name="calendar_time_remaining">%1$s lagi</string>
+    <string name="calendar_provider">Penyedia</string>
+    <string name="calendar_loading">Memuat…</string>
+    <string name="calendar_apply">Simpan dan muat</string>
+    <string name="calendar_location_required">Pilih lokasi yang memiliki negara dan zona waktu.</string>
+    <string name="calendar_provider_error">Daftar penyedia gagal dimuat.</string>
+    <string name="calendar_no_providers">Belum ada penyedia untuk negara ini.</string>
+    <string name="calendar_method">Metode perhitungan</string>
+    <string name="calendar_asr">Metode Asar</string>
+    <string name="calendar_high_latitude">Aturan lintang tinggi</string>
+    <string name="calendar_timezone">Zona waktu</string>
+    <string name="calendar_rule_unavailable">Opsi ini tidak tersedia untuk tahun yang dipilih.</string>
+    <string name="calendar_apply_error">Data kalender gagal dimuat. Coba lagi.</string>
+    <string name="calendar_cached">Tersimpan untuk %1$s hingga %2$s</string>
+    <string name="calendar_partial">Data parsial tersimpan untuk %1$s hingga %2$s</string>
+    <string name="calendar_provider_cached_warning">Daftar penyedia gagal diperbarui. Daftar tersimpan masih bisa digunakan.</string>
+    <string name="calendar_saved_notice">Kalender tersimpan.</string>
+    <string name="calendar_partial_notice">Sebagian data kalender tersimpan.</string>
+</resources>

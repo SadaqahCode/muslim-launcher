@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prayer_hero_settings">Kartu salat</string>
+    <string name="prayer_countdown_interval">Interval hitung mundur</string>
+    <string name="prayer_countdown_interval_hint">Mengatur seberapa sering sisa waktu diperbarui.</string>
+    <string name="prayer_hero_display">Tampilan Home</string>
+    <string name="prayer_hero_display_hint">Mode Detail menampilkan sumber jadwal salat dan tanggal Hijriah di Home.</string>
+    <string name="prayer_hero_clean">Minimal</string>
+    <string name="prayer_hero_detailed">Detail</string>
+    <string name="prayer_hero_source">Sumber: %1$s</string>
+    <string name="prayer_hero_prayer_zone">Zona %1$s</string>
+    <plurals name="prayer_countdown_every_minutes">
+        <item quantity="other">Setiap %1$d menit</item>
+    </plurals>
+    <string name="prayer_hero_salat_setup_needed">Jadwal salat belum disetel</string>
+    <string name="prayer_hero_setup_salat">Atur jadwal salat</string>
+    <string name="prayer_hero_salat_loading">Memuat jadwal salat…</string>
+    <string name="prayer_hero_salat_unavailable">Jadwal salat belum tersedia</string>
+    <string name="prayer_hero_hijri_setup_needed">Tanggal Hijriah belum disetel</string>
+    <string name="prayer_hero_setup_hijri">Atur kalender Hijriah</string>
+    <string name="prayer_hero_hijri_loading">Memuat tanggal Hijriah…</string>
+    <string name="prayer_hero_hijri_unavailable">Tanggal Hijriah belum tersedia</string>
+</resources>

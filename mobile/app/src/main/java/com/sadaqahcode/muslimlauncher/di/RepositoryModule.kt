@@ -5,18 +5,24 @@ import com.sadaqahcode.muslimlauncher.data.repository.impl.AsmaulHusnaDetailRepo
 import com.sadaqahcode.muslimlauncher.data.repository.impl.AsmaulHusnaRepositoryImpl
 import com.sadaqahcode.muslimlauncher.data.repository.impl.ChallengeRepositoryImpl
 import com.sadaqahcode.muslimlauncher.data.repository.impl.CountdownRepositoryImpl
+import com.sadaqahcode.muslimlauncher.data.repository.impl.CountryRepositoryImpl
 import com.sadaqahcode.muslimlauncher.data.repository.impl.DhikrRepositoryImpl
 import com.sadaqahcode.muslimlauncher.data.repository.impl.DuaRepositoryImpl
 import com.sadaqahcode.muslimlauncher.data.repository.impl.IslamicCalculatorPreferencesRepositoryImpl
+import com.sadaqahcode.muslimlauncher.data.repository.impl.LocationDirectoryRepositoryImpl
+import com.sadaqahcode.muslimlauncher.data.repository.impl.ReverseLocationRepositoryImpl
 import com.sadaqahcode.muslimlauncher.data.repository.impl.SalawatRepositoryImpl
 import com.sadaqahcode.muslimlauncher.domain.repository.AdhkarRepository
 import com.sadaqahcode.muslimlauncher.domain.repository.AsmaulHusnaDetailRepository
 import com.sadaqahcode.muslimlauncher.domain.repository.AsmaulHusnaRepository
 import com.sadaqahcode.muslimlauncher.domain.repository.ChallengeRepository
 import com.sadaqahcode.muslimlauncher.domain.repository.CountdownRepository
+import com.sadaqahcode.muslimlauncher.domain.repository.CountryRepository
 import com.sadaqahcode.muslimlauncher.domain.repository.DhikrRepository
 import com.sadaqahcode.muslimlauncher.domain.repository.DuaRepository
 import com.sadaqahcode.muslimlauncher.domain.repository.IslamicCalculatorPreferencesRepository
+import com.sadaqahcode.muslimlauncher.domain.repository.LocationDirectoryRepository
+import com.sadaqahcode.muslimlauncher.domain.repository.ReverseLocationRepository
 import com.sadaqahcode.muslimlauncher.domain.repository.SalawatRepository
 import dagger.Binds
 import dagger.Module
@@ -69,6 +75,24 @@ abstract class RepositoryModule {
     abstract fun bindCountdownRepository(
         impl: CountdownRepositoryImpl,
     ): CountdownRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindCountryRepository(
+        impl: CountryRepositoryImpl,
+    ): CountryRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindLocationDirectoryRepository(
+        impl: LocationDirectoryRepositoryImpl,
+    ): LocationDirectoryRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindReverseLocationRepository(
+        impl: ReverseLocationRepositoryImpl,
+    ): ReverseLocationRepository
 
     @Binds
     @Singleton

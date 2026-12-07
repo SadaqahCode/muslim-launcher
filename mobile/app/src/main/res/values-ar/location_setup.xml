@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="location_setup_title">إعداد الموقع</string>
+    <string name="location_setup_back">رجوع</string>
+    <string name="location_setup_gps">GPS</string>
+    <string name="location_setup_manual">يدوي</string>
+    <string name="location_setup_country">البلد</string>
+    <string name="location_setup_city">المدينة</string>
+    <string name="location_setup_permission_title">السماح بالوصول إلى الموقع</string>
+    <string name="location_setup_permission_rationale">اسمح باستخدام الموقع التقريبي لمعرفة منطقتك، أو اختر مدينة يدويًا.</string>
+    <string name="location_setup_allow_location">السماح بالموقع</string>
+    <string name="location_setup_open_settings">فتح الإعدادات</string>
+    <string name="location_setup_location_disabled">فعّل الموقع على جهازك لاستخدام GPS.</string>
+    <string name="location_setup_gps_error">تعذّر تحديد موقع جهازك.</string>
+    <string name="location_setup_finding_device">جارٍ تحديد موقعك…</string>
+    <string name="location_setup_resolving_place">جارٍ البحث عن منطقتك…</string>
+    <string name="location_setup_reverse_error">تعذّر العثور على المنطقة. إحداثياتك ما زالت متاحة.</string>
+    <string name="location_setup_missing_timezone">المنطقة الزمنية غير متاحة لهذا الموقع.</string>
+    <string name="location_setup_refresh_gps">تحديث موقع GPS</string>
+    <string name="location_setup_coordinates">%1$.4f، %2$.4f</string>
+    <string name="location_setup_find_country">البحث عن بلد</string>
+    <string name="location_setup_find_city">البحث عن مدينة</string>
+    <string name="location_setup_loading_cities">جارٍ تحميل المواقع…</string>
+    <string name="location_setup_no_countries">لا توجد بلدان تطابق البحث.</string>
+    <string name="location_setup_no_cities">لا توجد مواقع تطابق البحث.</string>
+    <string name="location_setup_empty_directory">لا توجد مواقع متاحة لهذا البلد.</string>
+    <string name="location_setup_directory_error">تعذّر تحميل المواقع.</string>
+    <string name="location_setup_retry">إعادة المحاولة</string>
+    <string name="location_setup_save">حفظ الموقع</string>
+    <string name="location_setup_saved">تم حفظ الموقع</string>
+    <string name="location_setup_saving">جارٍ حفظ الموقع…</string>
+    <string name="location_setup_restoring_location">جارٍ تحميل الموقع المحفوظ…</string>
+    <string name="location_setup_save_error">تعذّر حفظ الموقع. أعد المحاولة.</string>
+</resources>

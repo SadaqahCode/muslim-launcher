@@ -20,8 +20,11 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.sadaqahcode.muslimlauncher.domain.model.calendar.CalendarKind
+import com.sadaqahcode.muslimlauncher.ui.calendar.CalendarSetupScreen
 import com.sadaqahcode.muslimlauncher.ui.home.HomeScreen
 import com.sadaqahcode.muslimlauncher.ui.home.HomeViewModel
+import com.sadaqahcode.muslimlauncher.ui.location.LocationSetupRoute
 import com.sadaqahcode.muslimlauncher.ui.settings.LicensesScreen
 import com.sadaqahcode.muslimlauncher.ui.settings.SettingsScreen
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.ToolDetailActivity
@@ -136,6 +139,18 @@ fun AppNavHost(
                     }
                 },
 
+                onOpenSalatSetup = {
+                    navController.navigate("${AppRoutes.CALENDAR_SETUP}/${CalendarKind.Salat.name}") {
+                        launchSingleTop = true
+                    }
+                },
+
+                onOpenHijriSetup = {
+                    navController.navigate("${AppRoutes.CALENDAR_SETUP}/${CalendarKind.Hijri.name}") {
+                        launchSingleTop = true
+                    }
+                },
+
                 onOpenTool = {
                         toolId,
                         wallpaperIsDark,
@@ -167,6 +182,19 @@ fun AppNavHost(
         // ──────────────────────────────────────
         // Settings
         // ──────────────────────────────────────
+
+        composable("${AppRoutes.CALENDAR_SETUP}/{kind}") {
+            CalendarSetupScreen(
+                onBack = { navController.popBackStack() },
+                onOpenLocation = {
+                    navController.navigate(AppRoutes.LOCATION_SETUP) { launchSingleTop = true }
+                },
+            )
+        }
+
+        composable(AppRoutes.LOCATION_SETUP) {
+            LocationSetupRoute(onBack = { navController.popBackStack() })
+        }
 
         composable(
             AppRoutes.SETTINGS,

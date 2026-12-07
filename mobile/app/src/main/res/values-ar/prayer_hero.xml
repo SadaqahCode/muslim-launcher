@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prayer_hero_settings">بطاقة الصلاة</string>
+    <string name="prayer_countdown_interval">فاصل تحديث العد التنازلي</string>
+    <string name="prayer_countdown_interval_hint">يحدد عدد مرات تحديث الوقت المتبقي.</string>
+    <string name="prayer_hero_display">عرض الشاشة الرئيسية</string>
+    <string name="prayer_hero_display_hint">يعرض الوضع المفصّل مصادر مواقيت الصلاة والتاريخ الهجري على الشاشة الرئيسية.</string>
+    <string name="prayer_hero_clean">مختصر</string>
+    <string name="prayer_hero_detailed">مفصّل</string>
+    <string name="prayer_hero_source">المصدر: %1$s</string>
+    <string name="prayer_hero_prayer_zone">المنطقة %1$s</string>
+    <plurals name="prayer_countdown_every_minutes">
+        <item quantity="zero">كل %1$d دقيقة</item>
+        <item quantity="one">كل دقيقة</item>
+        <item quantity="two">كل دقيقتين</item>
+        <item quantity="few">كل %1$d دقائق</item>
+        <item quantity="many">كل %1$d دقيقة</item>
+        <item quantity="other">كل %1$d دقيقة</item>
+    </plurals>
+    <string name="prayer_hero_salat_setup_needed">لم يتم إعداد مواقيت الصلاة</string>
+    <string name="prayer_hero_setup_salat">إعداد مواقيت الصلاة</string>
+    <string name="prayer_hero_salat_loading">جارٍ تحميل مواقيت الصلاة…</string>
+    <string name="prayer_hero_salat_unavailable">مواقيت الصلاة غير متاحة</string>
+    <string name="prayer_hero_hijri_setup_needed">لم يتم إعداد التاريخ الهجري</string>
+    <string name="prayer_hero_setup_hijri">إعداد التقويم الهجري</string>
+    <string name="prayer_hero_hijri_loading">جارٍ تحميل التاريخ الهجري…</string>
+    <string name="prayer_hero_hijri_unavailable">التاريخ الهجري غير متاح</string>
+</resources>

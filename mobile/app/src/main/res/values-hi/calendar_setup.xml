@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calendar_salat">नमाज़ का समय</string>
+    <string name="calendar_hijri">हिजरी तारीख</string>
+    <string name="calendar_next_prayer">अगली नमाज़</string>
+    <string name="calendar_time_remaining">%1$s में</string>
+    <string name="calendar_provider">प्रदाता</string>
+    <string name="calendar_loading">लोड हो रहा है…</string>
+    <string name="calendar_apply">सहेजें और लोड करें</string>
+    <string name="calendar_location_required">देश और समय क्षेत्र वाला स्थान चुनें।</string>
+    <string name="calendar_provider_error">प्रदाता लोड नहीं हो सके।</string>
+    <string name="calendar_no_providers">इस देश के लिए कोई प्रदाता उपलब्ध नहीं है।</string>
+    <string name="calendar_method">गणना विधि</string>
+    <string name="calendar_asr">अस्र की विधि</string>
+    <string name="calendar_high_latitude">उच्च अक्षांश का नियम</string>
+    <string name="calendar_timezone">समय क्षेत्र</string>
+    <string name="calendar_rule_unavailable">यह विकल्प चुने गए वर्ष के लिए उपलब्ध नहीं है।</string>
+    <string name="calendar_apply_error">कैलेंडर लोड नहीं हो सका। फिर कोशिश करें।</string>
+    <string name="calendar_cached">%1$s से %2$s तक सहेजा गया</string>
+    <string name="calendar_partial">%1$s से %2$s तक आंशिक डेटा सहेजा गया</string>
+    <string name="calendar_provider_cached_warning">प्रदाताओं की सूची अपडेट नहीं हो सकी। सहेजी गई सूची दिखाई जा रही है।</string>
+    <string name="calendar_saved_notice">कैलेंडर सहेजा गया।</string>
+    <string name="calendar_partial_notice">कैलेंडर का कुछ डेटा सहेजा गया।</string>
+</resources>

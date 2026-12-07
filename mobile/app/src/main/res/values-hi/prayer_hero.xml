@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prayer_hero_settings">नमाज़ कार्ड</string>
+    <string name="prayer_countdown_interval">काउंटडाउन अपडेट का अंतराल</string>
+    <string name="prayer_countdown_interval_hint">तय करता है कि बचा हुआ समय कितनी बार अपडेट होगा।</string>
+    <string name="prayer_hero_display">होम का प्रदर्शन</string>
+    <string name="prayer_hero_display_hint">विस्तृत मोड में नमाज़ के समय और हिजरी तारीख के स्रोत होम पर दिखते हैं।</string>
+    <string name="prayer_hero_clean">सरल</string>
+    <string name="prayer_hero_detailed">विस्तृत</string>
+    <string name="prayer_hero_source">स्रोत: %1$s</string>
+    <string name="prayer_hero_prayer_zone">ज़ोन %1$s</string>
+    <plurals name="prayer_countdown_every_minutes">
+        <item quantity="one">हर %1$d मिनट</item>
+        <item quantity="other">हर %1$d मिनट</item>
+    </plurals>
+    <string name="prayer_hero_salat_setup_needed">नमाज़ का समय तय नहीं किया गया है</string>
+    <string name="prayer_hero_setup_salat">नमाज़ का समय सेट करें</string>
+    <string name="prayer_hero_salat_loading">नमाज़ का समय लोड हो रहा है…</string>
+    <string name="prayer_hero_salat_unavailable">नमाज़ का समय उपलब्ध नहीं है</string>
+    <string name="prayer_hero_hijri_setup_needed">हिजरी तारीख सेट नहीं की गई है</string>
+    <string name="prayer_hero_setup_hijri">हिजरी कैलेंडर सेट करें</string>
+    <string name="prayer_hero_hijri_loading">हिजरी तारीख लोड हो रही है…</string>
+    <string name="prayer_hero_hijri_unavailable">हिजरी तारीख उपलब्ध नहीं है</string>
+</resources>

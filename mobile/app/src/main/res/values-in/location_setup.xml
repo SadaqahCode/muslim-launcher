@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="location_setup_title">Atur lokasi</string>
+    <string name="location_setup_back">Kembali</string>
+    <string name="location_setup_gps">GPS</string>
+    <string name="location_setup_manual">Manual</string>
+    <string name="location_setup_country">Negara</string>
+    <string name="location_setup_city">Kota</string>
+    <string name="location_setup_permission_title">Izinkan akses lokasi</string>
+    <string name="location_setup_permission_rationale">Izinkan lokasi perkiraan untuk mencari wilayahmu, atau pilih kota secara manual.</string>
+    <string name="location_setup_allow_location">Izinkan lokasi</string>
+    <string name="location_setup_open_settings">Buka pengaturan</string>
+    <string name="location_setup_location_disabled">Aktifkan lokasi perangkat untuk memakai GPS.</string>
+    <string name="location_setup_gps_error">Lokasi perangkat gagal didapat.</string>
+    <string name="location_setup_finding_device">Mencari lokasi perangkat…</string>
+    <string name="location_setup_resolving_place">Mencari nama wilayah…</string>
+    <string name="location_setup_reverse_error">Wilayah gagal ditemukan. Koordinatmu masih tersedia.</string>
+    <string name="location_setup_missing_timezone">Zona waktu belum tersedia untuk lokasi ini.</string>
+    <string name="location_setup_refresh_gps">Perbarui lokasi GPS</string>
+    <string name="location_setup_coordinates">%1$.4f, %2$.4f</string>
+    <string name="location_setup_find_country">Cari negara</string>
+    <string name="location_setup_find_city">Cari kota</string>
+    <string name="location_setup_loading_cities">Memuat daftar lokasi…</string>
+    <string name="location_setup_no_countries">Tidak ada negara yang cocok dengan pencarian.</string>
+    <string name="location_setup_no_cities">Tidak ada lokasi yang cocok dengan pencarian.</string>
+    <string name="location_setup_empty_directory">Belum ada lokasi yang tersedia untuk negara ini.</string>
+    <string name="location_setup_directory_error">Daftar lokasi gagal dimuat.</string>
+    <string name="location_setup_retry">Coba lagi</string>
+    <string name="location_setup_save">Simpan lokasi</string>
+    <string name="location_setup_saved">Lokasi tersimpan</string>
+    <string name="location_setup_saving">Menyimpan lokasi…</string>
+    <string name="location_setup_restoring_location">Memuat lokasi tersimpan…</string>
+    <string name="location_setup_save_error">Lokasi gagal disimpan. Coba lagi.</string>
+</resources>

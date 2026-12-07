@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="location_setup_title">مقام سیٹ کریں</string>
+    <string name="location_setup_back">واپس</string>
+    <string name="location_setup_gps">GPS</string>
+    <string name="location_setup_manual">دستی</string>
+    <string name="location_setup_country">ملک</string>
+    <string name="location_setup_city">شہر</string>
+    <string name="location_setup_permission_title">مقام تک رسائی کی اجازت دیں</string>
+    <string name="location_setup_permission_rationale">اپنا علاقہ تلاش کرنے کے لیے اندازاً مقام کی اجازت دیں یا دستی طور پر شہر منتخب کریں۔</string>
+    <string name="location_setup_allow_location">مقام کی اجازت دیں</string>
+    <string name="location_setup_open_settings">ترتیبات کھولیں</string>
+    <string name="location_setup_location_disabled">GPS استعمال کرنے کے لیے ڈیوائس پر مقام آن کریں۔</string>
+    <string name="location_setup_gps_error">ڈیوائس کا مقام معلوم نہیں ہو سکا۔</string>
+    <string name="location_setup_finding_device">آپ کا مقام تلاش کیا جا رہا ہے…</string>
+    <string name="location_setup_resolving_place">آپ کا علاقہ تلاش کیا جا رہا ہے…</string>
+    <string name="location_setup_reverse_error">علاقہ تلاش نہیں ہو سکا۔ آپ کے نقاط اب بھی دستیاب ہیں۔</string>
+    <string name="location_setup_missing_timezone">اس مقام کے لیے ٹائم زون دستیاب نہیں ہے۔</string>
+    <string name="location_setup_refresh_gps">GPS مقام تازہ کریں</string>
+    <string name="location_setup_coordinates">%1$.4f، %2$.4f</string>
+    <string name="location_setup_find_country">ملک تلاش کریں</string>
+    <string name="location_setup_find_city">شہر تلاش کریں</string>
+    <string name="location_setup_loading_cities">مقامات لوڈ ہو رہے ہیں…</string>
+    <string name="location_setup_no_countries">آپ کی تلاش سے کوئی ملک نہیں ملا۔</string>
+    <string name="location_setup_no_cities">آپ کی تلاش سے کوئی مقام نہیں ملا۔</string>
+    <string name="location_setup_empty_directory">اس ملک کے لیے کوئی مقام دستیاب نہیں ہے۔</string>
+    <string name="location_setup_directory_error">مقامات لوڈ نہیں ہو سکے۔</string>
+    <string name="location_setup_retry">دوبارہ کوشش کریں</string>
+    <string name="location_setup_save">مقام محفوظ کریں</string>
+    <string name="location_setup_saved">مقام محفوظ ہو گیا</string>
+    <string name="location_setup_saving">مقام محفوظ کیا جا رہا ہے…</string>
+    <string name="location_setup_restoring_location">محفوظ مقام لوڈ ہو رہا ہے…</string>
+    <string name="location_setup_save_error">مقام محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔</string>
+</resources>

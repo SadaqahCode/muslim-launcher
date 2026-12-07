@@ -97,6 +97,8 @@ private const val DEFAULT_LAUNCHER_PROMPT_DELAY_MS = 400L
 fun HomeScreen(
     viewModel: HomeViewModel = hiltViewModel(),
     onOpenSettings: () -> Unit,
+    onOpenSalatSetup: () -> Unit,
+    onOpenHijriSetup: () -> Unit,
     onOpenTool: (
         toolId: ToolId,
         wallpaperIsDark: Boolean,
@@ -459,6 +461,9 @@ fun HomeScreen(
                                                     settings = userSettings,
                                                     onDoubleTapHome = viewModel::onDoubleTapHome,
                                                     onOpenSettings = onOpenSettings,
+                                                    onOpenSalatSetup = onOpenSalatSetup,
+                                                    onOpenHijriSetup = onOpenHijriSetup,
+                                                    onRetryCalendar = viewModel::retryCalendar,
                                                     onLaunch = viewModel::launch,
                                                     onAppLongClick = viewModel::selectAppForMenu,
                                                     onOpenDrawer = viewModel::openDrawer,
@@ -496,6 +501,9 @@ fun HomeScreen(
                                                     settings = userSettings,
                                                     onDoubleTapHome = viewModel::onDoubleTapHome,
                                                     onOpenSettings = onOpenSettings,
+                                                    onOpenSalatSetup = onOpenSalatSetup,
+                                                    onOpenHijriSetup = onOpenHijriSetup,
+                                                    onRetryCalendar = viewModel::retryCalendar,
                                                     onLaunch = viewModel::launch,
                                                     onAppLongClick = viewModel::selectAppForMenu,
                                                     onOpenDrawer = viewModel::openDrawer,

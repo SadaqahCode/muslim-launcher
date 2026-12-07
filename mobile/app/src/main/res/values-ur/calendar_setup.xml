@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calendar_salat">نماز کے اوقات</string>
+    <string name="calendar_hijri">ہجری تاریخ</string>
+    <string name="calendar_next_prayer">اگلی نماز</string>
+    <string name="calendar_time_remaining">%1$s میں</string>
+    <string name="calendar_provider">فراہم کنندہ</string>
+    <string name="calendar_loading">لوڈ ہو رہا ہے…</string>
+    <string name="calendar_apply">محفوظ اور لوڈ کریں</string>
+    <string name="calendar_location_required">ایسا مقام منتخب کریں جس میں ملک اور ٹائم زون ہو۔</string>
+    <string name="calendar_provider_error">فراہم کنندگان لوڈ نہیں ہو سکے۔</string>
+    <string name="calendar_no_providers">اس ملک کے لیے کوئی فراہم کنندہ دستیاب نہیں ہے۔</string>
+    <string name="calendar_method">حساب کا طریقہ</string>
+    <string name="calendar_asr">عصر کا طریقہ</string>
+    <string name="calendar_high_latitude">بلند عرض بلد کا ضابطہ</string>
+    <string name="calendar_timezone">ٹائم زون</string>
+    <string name="calendar_rule_unavailable">یہ اختیار منتخب سال کے لیے دستیاب نہیں ہے۔</string>
+    <string name="calendar_apply_error">تقویم لوڈ نہیں ہو سکی۔ دوبارہ کوشش کریں۔</string>
+    <string name="calendar_cached">%1$s سے %2$s تک محفوظ</string>
+    <string name="calendar_partial">%1$s سے %2$s تک جزوی ڈیٹا محفوظ</string>
+    <string name="calendar_provider_cached_warning">فراہم کنندگان کی فہرست تازہ نہیں ہو سکی۔ محفوظ فہرست دکھائی جا رہی ہے۔</string>
+    <string name="calendar_saved_notice">تقویم محفوظ ہو گئی۔</string>
+    <string name="calendar_partial_notice">تقویم کا کچھ ڈیٹا محفوظ ہو گیا۔</string>
+</resources>

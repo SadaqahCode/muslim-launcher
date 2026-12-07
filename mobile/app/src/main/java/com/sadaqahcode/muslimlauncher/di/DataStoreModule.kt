@@ -38,6 +38,9 @@ preferencesDataStore(name = "asmaul_husna_detail_cache")
 private val Context.toolsPreferencesDataStore: DataStore<Preferences> by
 preferencesDataStore(name = "tools_prefs")
 
+private val Context.locationPreferencesDataStore: DataStore<Preferences> by
+preferencesDataStore(name = "location_prefs")
+
 @Module
 @InstallIn(SingletonComponent::class)
 object DataStoreModule {
@@ -97,6 +100,13 @@ object DataStoreModule {
     fun provideTasbihDataStore(
         @ApplicationContext context: Context,
     ): DataStore<Preferences> = context.tasbihDataStore
+
+    @Provides
+    @Singleton
+    @LocationPreferencesDataStore
+    fun provideLocationPreferencesDataStore(
+        @ApplicationContext context: Context,
+    ): DataStore<Preferences> = context.locationPreferencesDataStore
 
     @Provides
     @Singleton

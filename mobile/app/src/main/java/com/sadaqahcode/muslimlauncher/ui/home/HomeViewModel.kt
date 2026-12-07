@@ -21,12 +21,14 @@ import androidx.lifecycle.viewModelScope
 import com.flagodna.debugprint.debugPrint
 import com.sadaqahcode.muslimlauncher.data.local.store.SettingsDataStore
 import com.sadaqahcode.muslimlauncher.data.repository.AppPreferencesRepository
+import com.sadaqahcode.muslimlauncher.data.repository.CalendarRepository
 import com.sadaqahcode.muslimlauncher.data.repository.InstalledAppsRepository
 import com.sadaqahcode.muslimlauncher.domain.model.AppCategory
 import com.sadaqahcode.muslimlauncher.domain.model.DefaultLauncherStatus
 import com.sadaqahcode.muslimlauncher.domain.model.LauncherApp
 import com.sadaqahcode.muslimlauncher.domain.model.UserSettings
 import com.sadaqahcode.muslimlauncher.domain.model.WallpaperMode
+import com.sadaqahcode.muslimlauncher.domain.model.calendar.CalendarKind
 import com.sadaqahcode.muslimlauncher.domain.usecase.SetCategoryUseCase
 import com.sadaqahcode.muslimlauncher.domain.usecase.ToggleDockUseCase
 import com.sadaqahcode.muslimlauncher.domain.usecase.TogglePinUseCase
@@ -34,6 +36,7 @@ import com.sadaqahcode.muslimlauncher.domain.usecase.ToggleResult
 import com.sadaqahcode.muslimlauncher.service.LauncherAccessibilityService
 import com.sadaqahcode.muslimlauncher.service.LauncherDeviceAdminReceiver
 import com.sadaqahcode.muslimlauncher.service.NotificationShadeService
+import com.sadaqahcode.muslimlauncher.ui.calendar.calendarZone
 import com.sadaqahcode.muslimlauncher.ui.home.components.AccessibilityDialogKind
 import com.sadaqahcode.muslimlauncher.ui.home.helper.AutoHomeLayout
 import com.sadaqahcode.muslimlauncher.ui.home.helper.ShadeOpenResult
@@ -45,6 +48,7 @@ import com.sadaqahcode.muslimlauncher.util.isDarkImage
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -55,36 +59,22 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import java.time.Instant
 import javax.inject.Inject
 
 // ──────────────────────────────────────────────────
 // Prayer hero
 // ──────────────────────────────────────────────────
 
-// Dummy state until prayer schedule integration.
-data class PrayerHeroState(
-    val hijriDate: String = "2 Jumada al-Thani 1448 AH",
-    val gregorianDate: String = "Thursday, 12 November 2026",
-    val nextPrayerName: String = "Asr",
-    val nextPrayerTime: String = "14:43",
-    val timeRemaining: String = "in 17m",
-    val currentWindow: String = "Dhuhr",
-    val prayerTimes: List<Pair<String, String>> = listOf(
-        "Fajr" to "03:47",
-        "Dhuhr" to "11:23",
-        "Asr" to "14:43",
-        "Maghrib" to "17:36",
-        "Isha" to "18:50",
-    ),
-    val windowLine: String =
-        "Dhuhr began 3h 03m ago · Surakarta (Solo)",
-)
+
 
 private const val TAG = "HomeViewModel"
 
@@ -98,6 +88,7 @@ class HomeViewModel @Inject constructor(
     private val appRepository: InstalledAppsRepository,
     private val prefsRepository: AppPreferencesRepository,
     private val settingsDs: SettingsDataStore,
+    private val calendarRepository: CalendarRepository,
 ) : AndroidViewModel(app) {
 
     // ──────────────────────────────────────────────
@@ -117,9 +108,44 @@ class HomeViewModel @Inject constructor(
     // Prayer hero
     // ──────────────────────────────────────────────
 
-    val heroState = MutableStateFlow(
-        PrayerHeroState(),
-    )
+    private val refreshingCalendars = MutableStateFlow(emptySet<CalendarKind>())
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val heroState = combine(
+        calendarRepository.activeData,
+        settingsDs.settings.map {
+            Triple(it.language.code, it.prayerCountdownInterval, it.prayerHeroDisplay)
+        }.distinctUntilChanged(),
+        refreshingCalendars,
+    ) { data, preferences, refreshing -> Triple(data, preferences, refreshing) }
+        .flatMapLatest { (data, preferences, refreshing) ->
+            val (language, interval, display) = preferences
+            flow {
+                val zone = data.calendarZone
+                while (true) {
+                    val now = Instant.now()
+                    val state = data.toHeroState(now, language, display, refreshing)
+                    emit(state)
+                    delay(nextHeroRefreshMillis(now, zone, interval, state.nextPrayerAt))
+                }
+            }
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), PrayerHeroState())
+
+    fun retryCalendar(kind: CalendarKind) {
+        if (kind in refreshingCalendars.value) return
+        refreshingCalendars.value += kind
+        viewModelScope.launch {
+            try {
+                calendarRepository.refreshCurrent(kind)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                android.util.Log.w(TAG, "Could not refresh ${kind.name} calendar: ${error.javaClass.simpleName}")
+            } finally {
+                refreshingCalendars.value -= kind
+            }
+        }
+    }
 
     // ──────────────────────────────────────────────
     // Installed apps

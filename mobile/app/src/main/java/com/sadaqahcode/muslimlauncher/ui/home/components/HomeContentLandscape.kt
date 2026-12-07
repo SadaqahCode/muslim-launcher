@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.domain.model.LauncherApp
 import com.sadaqahcode.muslimlauncher.domain.model.UserSettings
+import com.sadaqahcode.muslimlauncher.domain.model.calendar.CalendarKind
 import com.sadaqahcode.muslimlauncher.ui.components.PinnedAppItem
 import com.sadaqahcode.muslimlauncher.ui.home.PrayerHeroState
 import com.sadaqahcode.muslimlauncher.ui.home.helper.doubleTapGesture
@@ -42,6 +43,9 @@ internal fun HomeContentLandscape(
     loading: Boolean,
     settings: UserSettings,
     onOpenSettings: () -> Unit,
+    onOpenSalatSetup: () -> Unit,
+    onOpenHijriSetup: () -> Unit,
+    onRetryCalendar: (CalendarKind) -> Unit,
     onLaunch: (LauncherApp) -> Unit,
     onAppLongClick: (LauncherApp) -> Unit,
     onDoubleTapHome: () -> Unit,
@@ -58,6 +62,9 @@ internal fun HomeContentLandscape(
             HeroSection(
                 state = heroState,
                 onOpenSettings = onOpenSettings,
+                onOpenSalatSetup = onOpenSalatSetup,
+                onOpenHijriSetup = onOpenHijriSetup,
+                onRetryCalendar = onRetryCalendar,
                 textScale = settings.textSize
             )
         }
