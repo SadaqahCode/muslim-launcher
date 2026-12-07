@@ -21,4 +21,10 @@
     <string name="calendar_provider_cached_warning">Senarai penyedia tersimpan digunakan. Senarai gagal dikemas kini.</string>
     <string name="calendar_saved_notice">Kalendar disimpan.</string>
     <string name="calendar_partial_notice">Sebahagian data kalendar disimpan.</string>
+    <string name="calendar_feedback_salat">Penyedia jadual solat pilihan anda belum tersedia? Beritahu kami penyedia yang anda gunakan.</string>
+    <string name="calendar_feedback_hijri">Penyedia kalendar Hijrah pilihan anda belum tersedia? Beritahu kami penyedia yang anda gunakan.</string>
+    <string name="calendar_feedback_action">Cadangkan penyedia</string>
+    <string name="calendar_salat_saved_notice">Jadual solat disimpan.</string>
+    <string name="calendar_salat_partial_notice">Sebahagian jadual solat disimpan.</string>
+    <string name="calendar_salat_apply_error">Jadual solat gagal dimuatkan.</string>
 </resources>

@@ -3,16 +3,21 @@ package com.sadaqahcode.muslimlauncher.ui.home
 import com.sadaqahcode.muslimlauncher.data.repository.ActiveCalendarData
 import com.sadaqahcode.muslimlauncher.domain.model.PrayerCountdownInterval
 import com.sadaqahcode.muslimlauncher.domain.model.PrayerHeroDisplay
+import com.sadaqahcode.muslimlauncher.domain.model.calendar.AnnualCoverage
 import com.sadaqahcode.muslimlauncher.domain.model.calendar.CalendarChoice
 import com.sadaqahcode.muslimlauncher.domain.model.calendar.CalendarKind
+import com.sadaqahcode.muslimlauncher.domain.model.calendar.SalatSchedule
 import com.sadaqahcode.muslimlauncher.domain.model.location.GeoPoint
 import com.sadaqahcode.muslimlauncher.domain.model.location.LocationPreference
 import com.sadaqahcode.muslimlauncher.domain.model.location.LocationSetupMethod
 import kotlinx.serialization.json.JsonObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.Instant
+import java.time.LocalDate
+import java.time.YearMonth
 import java.time.ZoneId
 import java.util.Locale
 
@@ -50,6 +55,78 @@ class PrayerHeroStateTest {
         val retry = data.toHeroState(now, "id", PrayerHeroDisplay.Clean, setOf(CalendarKind.Salat))
         assertEquals(HeroCalendarStatus.Loading, retry.salatStatus)
         assertEquals(HeroCalendarStatus.NeedsSetup, retry.hijriStatus)
+    }
+
+    @Test
+    fun showsThePrayerForFifteenMinutesFromItsScheduledStart() {
+        val start = Instant.parse("2026-12-07T08:00:00Z")
+        val data = salatData("Asr" to 480, "Maghrib" to 660)
+
+        assertNull(data.toHeroState(start.minusSeconds(1), "id", PrayerHeroDisplay.Clean).recentlyStartedPrayer)
+        assertEquals(
+            RecentlyStartedPrayer("Asr", "15:00", 0, start.plusSeconds(900)),
+            data.toHeroState(start, "id", PrayerHeroDisplay.Clean).recentlyStartedPrayer,
+        )
+        val inRange = data.toHeroState(start.plusSeconds(899), "id", PrayerHeroDisplay.Clean)
+        assertEquals(14L, inRange.recentlyStartedPrayer?.minutesElapsed)
+        assertEquals("Maghrib", inRange.nextPrayerName)
+
+        val expired = data.toHeroState(start.plusSeconds(900), "id", PrayerHeroDisplay.Clean)
+        assertNull(expired.recentlyStartedPrayer)
+        assertEquals("Maghrib", expired.nextPrayerName)
+    }
+
+    @Test
+    fun anotherPrayerStartingWithinFifteenMinutesTakesOver() {
+        val data = salatData("Asr" to 480, "Maghrib" to 485)
+        val state = data.toHeroState(Instant.parse("2026-12-07T08:05:00Z"), "id", PrayerHeroDisplay.Clean)
+
+        assertEquals("Maghrib", state.recentlyStartedPrayer?.name)
+        assertEquals(HeroCalendarStatus.Ready, state.salatStatus)
+    }
+
+    @Test
+    fun aLatePrayerStaysVisibleAcrossMidnightWhileStillInRange() {
+        val data = salatData("Isha" to 1015)
+        val state = data.toHeroState(Instant.parse("2026-12-07T17:03:00Z"), "id", PrayerHeroDisplay.Clean)
+
+        assertEquals("Isha", state.recentlyStartedPrayer?.name)
+        assertEquals(8L, state.recentlyStartedPrayer?.minutesElapsed)
+        assertTrue(state.currentWindow.isEmpty())
+    }
+
+    @Test
+    fun refreshesAtTheFifteenMinuteBoundaryWithoutAnUpcomingPrayer() {
+        val now = Instant.parse("2026-12-07T08:14:00Z")
+        assertEquals(
+            60_000L,
+            nextHeroRefreshMillis(
+                now,
+                zone,
+                PrayerCountdownInterval.TenMinutes,
+                nextPrayerAt = null,
+                recentPrayerUntil = now.plusSeconds(60),
+            ),
+        )
+    }
+
+    private fun salatData(vararg prayers: Pair<String, Int>): ActiveCalendarData {
+        val date = LocalDate.of(2026, 12, 7)
+        val schedule = SalatSchedule(
+            provider = "test",
+            referenceKey = "test",
+            timezone = zone,
+            year = date.year,
+            coverage = AnnualCoverage(date, date, complete = false, dayCount = 1),
+            checksum = "",
+            revision = 1,
+            prayerKeys = prayers.map { it.first },
+            months = mapOf(YearMonth.from(date) to listOf(prayers.map { it.second })),
+        )
+        return ActiveCalendarData(
+            location = jember.copy(timezone = zone.id),
+            salat = mapOf(date.year to schedule),
+        )
     }
 
     @Test

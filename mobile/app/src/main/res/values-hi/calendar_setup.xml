@@ -21,4 +21,10 @@
     <string name="calendar_provider_cached_warning">प्रदाताओं की सूची अपडेट नहीं हो सकी। सहेजी गई सूची दिखाई जा रही है।</string>
     <string name="calendar_saved_notice">कैलेंडर सहेजा गया।</string>
     <string name="calendar_partial_notice">कैलेंडर का कुछ डेटा सहेजा गया।</string>
+    <string name="calendar_feedback_salat">क्या आपका नमाज़ का समय बताने वाला प्रदाता उपलब्ध नहीं है? हमें उसका नाम बताएँ।</string>
+    <string name="calendar_feedback_hijri">क्या आपका हिजरी कैलेंडर प्रदाता उपलब्ध नहीं है? हमें उसका नाम बताएँ।</string>
+    <string name="calendar_feedback_action">प्रदाता सुझाएँ</string>
+    <string name="calendar_salat_saved_notice">नमाज़ का समय सहेजा गया।</string>
+    <string name="calendar_salat_partial_notice">नमाज़ के समय का कुछ डेटा सहेजा गया।</string>
+    <string name="calendar_salat_apply_error">नमाज़ का समय लोड नहीं हो सका।</string>
 </resources>

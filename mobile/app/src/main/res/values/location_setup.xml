@@ -31,4 +31,14 @@
     <string name="location_setup_saving">Saving location…</string>
     <string name="location_setup_restoring_location">Loading saved location…</string>
     <string name="location_setup_save_error">Could not save the location. Try again.</string>
+    <string name="location_setup_feedback_manual">Can’t find your city? Let us know which location is missing.</string>
+    <string name="location_setup_feedback_gps">Did GPS show the wrong area? Tell us what location you expected.</string>
+    <string name="location_setup_feedback_action">Send feedback</string>
+    <string name="location_setup_gps_choose_manual">Choose manually</string>
+    <string name="location_setup_gps_disabled_title">Device location is off</string>
+    <string name="location_setup_gps_unavailable_hint">Try again or choose your city manually.</string>
+    <string name="location_setup_gps_permission_blocked">Allow location access in app settings, or choose your city manually.</string>
+    <string name="location_setup_gps_find_action">Use GPS</string>
+    <string name="location_setup_gps_area_unavailable_title">Area unavailable</string>
+    <string name="location_setup_gps_device_title">Device location</string>
 </resources>

@@ -25,4 +25,15 @@
     <string name="prayer_hero_setup_hijri">إعداد التقويم الهجري</string>
     <string name="prayer_hero_hijri_loading">جارٍ تحميل التاريخ الهجري…</string>
     <string name="prayer_hero_hijri_unavailable">التاريخ الهجري غير متاح</string>
+    <string name="prayer_name_fajr">الفجر</string>
+    <string name="prayer_name_dhuhr">الظهر</string>
+    <string name="prayer_name_asr">العصر</string>
+    <string name="prayer_name_maghrib">المغرب</string>
+    <string name="prayer_name_isha">العشاء</string>
+    <string name="prayer_status_passed">انقضى وقته</string>
+    <string name="prayer_status_current">وقت الصلاة الحالي</string>
+    <string name="prayer_status_upcoming">لم يحن بعد</string>
+    <string name="prayer_hero_current_prayer">وقت الصلاة</string>
+    <string name="prayer_hero_just_started">دخل الوقت للتو</string>
+    <string name="prayer_hero_elapsed">دخل الوقت قبل %1$s</string>
 </resources>

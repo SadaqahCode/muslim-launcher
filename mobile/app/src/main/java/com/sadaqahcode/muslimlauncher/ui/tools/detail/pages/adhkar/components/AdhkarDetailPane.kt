@@ -24,7 +24,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.sadaqahcode.muslimlauncher.domain.model.tools.adhkar.AdhkarTimeSlot
 import com.sadaqahcode.muslimlauncher.ui.common.layout.rememberSoftScrollbarSettings
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.adhkar.AdhkarUiState
 import com.sadaqahcode.muslimlauncher.util.tr
@@ -39,10 +38,8 @@ internal fun AdhkarDetailPane(
     showSidebar: Boolean,
     scrollRequest: AdhkarScrollRequest?,
     onScrollRequestConsumed: (AdhkarScrollRequest) -> Unit,
-    onSelectTimeSlot: (AdhkarTimeSlot) -> Unit,
     onToggleFavorite: (Int) -> Unit,
     onRefresh: () -> Unit,
-    onOpenList: (() -> Unit)?,
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
     lcColors: ColorScheme,
@@ -60,10 +57,8 @@ internal fun AdhkarDetailPane(
                 showSidebar = showSidebar,
                 scrollRequest = scrollRequest,
                 onScrollRequestConsumed = onScrollRequestConsumed,
-                onSelectTimeSlot = onSelectTimeSlot,
                 onToggleFavorite = onToggleFavorite,
                 onRefresh = onRefresh,
-                onOpenList = onOpenList,
                 onClose = onClose,
                 lcColors = lcColors,
                 defaultColors = defaultColors,
@@ -81,10 +76,8 @@ private fun AdhkarReaderContent(
     showSidebar: Boolean,
     scrollRequest: AdhkarScrollRequest?,
     onScrollRequestConsumed: (AdhkarScrollRequest) -> Unit,
-    onSelectTimeSlot: (AdhkarTimeSlot) -> Unit,
     onToggleFavorite: (Int) -> Unit,
     onRefresh: () -> Unit,
-    onOpenList: (() -> Unit)?,
     onClose: () -> Unit,
     lcColors: ColorScheme,
     defaultColors: ColorScheme,
@@ -94,18 +87,14 @@ private fun AdhkarReaderContent(
     val scope = rememberCoroutineScope()
 
     // Always preserve backend reading order.
-    // Favorites only affect the sidebar.
+    // Favorites only affect the catalogue.
     val items = state.activeItems
-
-    val showSelector = !showSidebar
 
     val showOfflineNotice =
         state.error != null && state.items.isNotEmpty()
 
     // Additional lazy items before the reading cards.
-    val leadingItems =
-        (if (showSelector) 1 else 0) +
-                (if (showOfflineNotice) 1 else 0)
+    val leadingItems = if (showOfflineNotice) 1 else 0
 
     // Explicit sidebar navigation.
     LaunchedEffect(
@@ -149,7 +138,6 @@ private fun AdhkarReaderContent(
             refreshing = state.isRefreshing,
             showSidebar = showSidebar,
             onRefresh = onRefresh,
-            onOpenList = onOpenList,
             onScrollToTop = {
                 scope.launch {
                     listState.scrollToItem(0)
@@ -180,23 +168,6 @@ private fun AdhkarReaderContent(
                     itemSpacing,
                 ),
             ) {
-
-                // Scrollable time slot selector.
-                if (showSelector) {
-                    item(
-                        key = "time-slot-selector",
-                        contentType = "selector",
-                    ) {
-                        AdhkarTimeSlotSelector(
-                            selected = state.timeSlot,
-                            morningCount = state.morningCount,
-                            eveningCount = state.eveningCount,
-                            language = language,
-                            onSelect = onSelectTimeSlot,
-                            colors = defaultColors,
-                        )
-                    }
-                }
 
                 // Notice is also scrollable, not fixed.
                 if (showOfflineNotice) {

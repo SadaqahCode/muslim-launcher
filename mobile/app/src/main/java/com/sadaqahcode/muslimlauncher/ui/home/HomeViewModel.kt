@@ -126,7 +126,15 @@ class HomeViewModel @Inject constructor(
                     val now = Instant.now()
                     val state = data.toHeroState(now, language, display, refreshing)
                     emit(state)
-                    delay(nextHeroRefreshMillis(now, zone, interval, state.nextPrayerAt))
+                    delay(
+                        nextHeroRefreshMillis(
+                            now = now,
+                            zone = zone,
+                            interval = interval,
+                            nextPrayerAt = state.nextPrayerAt,
+                            recentPrayerUntil = state.recentlyStartedPrayer?.showUntil,
+                        ),
+                    )
                 }
             }
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), PrayerHeroState())

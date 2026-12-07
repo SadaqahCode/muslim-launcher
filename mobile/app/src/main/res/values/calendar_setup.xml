@@ -21,4 +21,10 @@
     <string name="calendar_provider_cached_warning">Using your saved provider list. Could not refresh it.</string>
     <string name="calendar_saved_notice">Calendar saved.</string>
     <string name="calendar_partial_notice">Part of the calendar was saved.</string>
+    <string name="calendar_feedback_salat">Missing a prayer schedule provider for your country? Let us know which one you use.</string>
+    <string name="calendar_feedback_hijri">Missing a Hijri calendar provider for your country? Let us know which one you use.</string>
+    <string name="calendar_feedback_action">Suggest a provider</string>
+    <string name="calendar_salat_saved_notice">Prayer schedule saved.</string>
+    <string name="calendar_salat_partial_notice">Part of the prayer schedule was saved.</string>
+    <string name="calendar_salat_apply_error">Could not load the prayer schedule.</string>
 </resources>

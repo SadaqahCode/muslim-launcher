@@ -31,6 +31,8 @@ fun AppBarPage(
     paddingTopEnabled: Boolean = true,
     wrapperModifier: Modifier = Modifier,
     contentWindowInsets: WindowInsets = WindowInsets(0, 0, 0, 0),
+    snackbarHost: @Composable () -> Unit = {},
+    bottomBar: @Composable () -> Unit = {},
     content: @Composable (PaddingValues) -> Unit,
 ) {
     val lc = LocalLegibleColors.current
@@ -58,6 +60,8 @@ fun AppBarPage(
             modifier = scaffoldModifier,
             containerColor = Color.Transparent,
             contentWindowInsets = contentWindowInsets,
+            snackbarHost = snackbarHost,
+            bottomBar = bottomBar,
             topBar = {
                 val collapsed by remember(scrollBehavior) {
                     derivedStateOf { scrollBehavior.state.collapsedFraction > 0.5f }

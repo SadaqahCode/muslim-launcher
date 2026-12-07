@@ -9,39 +9,40 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
-import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.automirrored.outlined.ArrowBackIos
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.sadaqahcode.muslimlauncher.ui.common.layout.PageMaxWidthScreen
+import com.sadaqahcode.muslimlauncher.R
+import com.sadaqahcode.muslimlauncher.ui.common.layout.AppBarPage
+import com.sadaqahcode.muslimlauncher.ui.common.layout.ScreenTopPadding
+import com.sadaqahcode.muslimlauncher.ui.common.layout.rememberScreenLayout
 import com.sadaqahcode.muslimlauncher.ui.common.layout.rememberSoftScrollbarSettings
 import com.sadaqahcode.muslimlauncher.ui.settings.components.SettingsPageIntroduction
 import com.sadaqahcode.muslimlauncher.ui.settings.components.appearanceSettings
@@ -50,6 +51,7 @@ import com.sadaqahcode.muslimlauncher.ui.settings.components.languageSettings
 import com.sadaqahcode.muslimlauncher.ui.settings.components.layoutSettings
 import com.sadaqahcode.muslimlauncher.ui.settings.components.settingsOverview
 import com.sadaqahcode.muslimlauncher.ui.settings.components.wallpaperSettings
+import com.sadaqahcode.muslimlauncher.ui.theme.ProvideLegibleColors
 import my.nanihadesuka.compose.LazyColumnScrollbar
 
 private val ScreenGutter = 16.dp
@@ -106,6 +108,7 @@ fun SettingsScreen(
 
     val context = LocalContext.current
     val colors = MaterialTheme.colorScheme
+    val screen = rememberScreenLayout()
 
     var destination by rememberSaveable {
         mutableStateOf(SettingsDestination.Overview)
@@ -163,151 +166,111 @@ fun SettingsScreen(
         }
     }
 
-    BackHandler(
-        enabled = !isOverview,
-    ) {
-        destination = SettingsDestination.Overview
-    }
+    BackHandler(enabled = !isOverview, onBack = onBack)
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(colors.background),
-        contentAlignment = Alignment.TopCenter,
-    ) {
-
-        Scaffold(
-            modifier = Modifier
-                .widthIn(max = PageMaxWidthScreen)
-                .fillMaxSize(),
-            containerColor = colors.background,
-            contentColor = colors.onBackground,
-            topBar = {
-
-                TopAppBar(
+    CompositionLocalProvider(LocalContentColor provides colors.onBackground) {
+        ProvideLegibleColors(wallpaperIsDark = false, adaptToWallpaper = false, needsHalo = false) {
+            key(destination) {
+                AppBarPage(
                     title = {
                         Text(
                             text = destination.title,
-                            fontWeight = FontWeight.SemiBold,
+                            style = s.textSize.scaled(MaterialTheme.typography.titleLarge),
+                            fontWeight = FontWeight.Medium,
+                            color = colors.onSurface,
                         )
                     },
                     navigationIcon = {
-
-                        if (!isOverview) {
-
-                            IconButton(
-                                onClick = onBack,
-                            ) {
-                                Icon(
-                                    imageVector =
-                                        Icons.AutoMirrored.Filled.KeyboardArrowLeft,
-                                    contentDescription = "Back",
-                                )
-                            }
+                        IconButton(onClick = onBack) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Outlined.ArrowBackIos,
+                                contentDescription = stringResource(R.string.location_setup_back),
+                            )
                         }
                     },
-                    actions = {
-
-                        if (isOverview) {
-
-                            IconButton(
-                                onClick = onClose,
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Close,
-                                    contentDescription = "Close settings",
-                                )
-                            }
-                        }
-                    },
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = colors.background,
-                        scrolledContainerColor = colors.background,
-                        titleContentColor = colors.onBackground,
-                        navigationIconContentColor = colors.onBackground,
-                        actionIconContentColor = colors.onBackground,
-                    ),
-                )
-            },
-        ) { innerPadding ->
-
-            key(destination) {
-
-                LazyColumnScrollbar(
-                    state = listState,
-                    settings = scrollbar,
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(innerPadding),
-                ) {
-
-                    LazyColumn(
+                    useCollapsingBar = !screen.isLandscape || screen.isLargeLandscape,
+                    paddingTop = ScreenTopPadding.resolve(screen),
+                    paddingTopEnabled = s.paddingTopEnabled,
+                    wrapperModifier = Modifier.background(colors.background),
+                    contentWindowInsets = ScaffoldDefaults.contentWindowInsets,
+                ) { innerPadding ->
+                    LazyColumnScrollbar(
                         state = listState,
-                        modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(
-                            start = ScreenGutter,
-                            end = ScreenGutter,
-                            top = 8.dp,
-                            bottom = 32.dp,
-                        ),
-                        verticalArrangement =
-                            Arrangement.spacedBy(24.dp),
+                        settings = scrollbar,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(innerPadding)
+                            .consumeWindowInsets(innerPadding),
                     ) {
 
-                        if (!isOverview) {
+                        LazyColumn(
+                            state = listState,
+                            modifier = Modifier.fillMaxSize(),
+                            contentPadding = PaddingValues(
+                                start = ScreenGutter,
+                                end = ScreenGutter,
+                                top = 8.dp,
+                                bottom = 32.dp,
+                            ),
+                            verticalArrangement =
+                                Arrangement.spacedBy(24.dp),
+                        ) {
 
-                            item(key = "introduction") {
+                            if (!isOverview) {
 
-                                SettingsPageIntroduction(
-                                    description = destination.description,
+                                item(key = "introduction") {
+
+                                    SettingsPageIntroduction(
+                                        description = destination.description,
+                                    )
+                                }
+                            }
+
+                            when (destination) {
+                                SettingsDestination.Overview -> settingsOverview(
+                                    s = s,
+                                    onNavigate = { destination = it },
+                                    onOpenLicenses = onOpenLicenses,
+                                    colors = colors,
+                                )
+
+                                SettingsDestination.Appearance -> appearanceSettings(
+                                    s = s,
+                                    viewModel = viewModel,
+                                    atLeastAndroid12 = atLeastAndroid12,
+                                )
+
+                                SettingsDestination.Wallpaper -> wallpaperSettings(
+                                    s = s,
+                                    viewModel = viewModel,
+                                    atLeastAndroid12 = atLeastAndroid12,
+                                    wallpaperApplying = wallpaperApplying,
+                                    schemeBackground = schemeBackground,
+                                    colors = colors,
+                                    onPickImage = {
+                                        imagePicker.launch(
+                                            PickVisualMediaRequest(
+                                                ActivityResultContracts.PickVisualMedia.ImageOnly,
+                                            ),
+                                        )
+                                    },
+                                )
+
+                                SettingsDestination.Layout -> layoutSettings(
+                                    s = s,
+                                    viewModel = viewModel,
+                                )
+
+                                SettingsDestination.Icons -> iconSettings(
+                                    s = s,
+                                    viewModel = viewModel,
+                                )
+
+                                SettingsDestination.Language -> languageSettings(
+                                    s = s,
+                                    viewModel = viewModel,
                                 )
                             }
-                        }
-
-                        when (destination) {
-                            SettingsDestination.Overview -> settingsOverview(
-                                s = s,
-                                onNavigate = { destination = it },
-                                onOpenLicenses = onOpenLicenses,
-                                colors = colors,
-                            )
-
-                            SettingsDestination.Appearance -> appearanceSettings(
-                                s = s,
-                                viewModel = viewModel,
-                                atLeastAndroid12 = atLeastAndroid12,
-                            )
-
-                            SettingsDestination.Wallpaper -> wallpaperSettings(
-                                s = s,
-                                viewModel = viewModel,
-                                atLeastAndroid12 = atLeastAndroid12,
-                                wallpaperApplying = wallpaperApplying,
-                                schemeBackground = schemeBackground,
-                                colors = colors,
-                                onPickImage = {
-                                    imagePicker.launch(
-                                        PickVisualMediaRequest(
-                                            ActivityResultContracts.PickVisualMedia.ImageOnly,
-                                        ),
-                                    )
-                                },
-                            )
-
-                            SettingsDestination.Layout -> layoutSettings(
-                                s = s,
-                                viewModel = viewModel,
-                            )
-
-                            SettingsDestination.Icons -> iconSettings(
-                                s = s,
-                                viewModel = viewModel,
-                            )
-
-                            SettingsDestination.Language -> languageSettings(
-                                s = s,
-                                viewModel = viewModel,
-                            )
                         }
                     }
                 }

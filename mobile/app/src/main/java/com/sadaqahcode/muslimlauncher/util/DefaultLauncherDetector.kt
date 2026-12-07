@@ -5,6 +5,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
+import androidx.annotation.RequiresApi
+import com.flagodna.debugprint.debugPrint
 import com.sadaqahcode.muslimlauncher.domain.model.DefaultLauncherStatus
 
 object DefaultLauncherDetector {
@@ -12,44 +14,34 @@ object DefaultLauncherDetector {
     fun detect(context: Context): DefaultLauncherStatus {
         val appContext = context.applicationContext
 
-        // Android 10 and above:
-        // Prefer the official HOME role API.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            val roleStatus = detectHomeRole(appContext)
-
-            if (roleStatus != null) {
-                return roleStatus
-            }
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            return resolveHomeActivity(appContext)
         }
 
-        // Legacy Android or unavailable RoleManager.
-        return resolveHomeActivity(appContext)
+        val roleStatus = detectHomeRole(appContext)
+        if (roleStatus == DefaultLauncherStatus.Default) return roleStatus
+
+        val resolvedHome = resolveHomeActivity(appContext)
+        val confirmed = confirmHomeRole(roleStatus, resolvedHome)
+        debugPrint.d(
+            "DefaultLauncherDetector",
+            "role=$roleStatus resolvedHome=$resolvedHome confirmed=$confirmed",
+        )
+        return confirmed
     }
 
-    private fun detectHomeRole(
-        context: Context,
-    ): DefaultLauncherStatus? {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
-            return null
+    @RequiresApi(Build.VERSION_CODES.Q)
+    private fun detectHomeRole(context: Context): DefaultLauncherStatus = try {
+        val roleManager = context.getSystemService(RoleManager::class.java)
+        when {
+            roleManager == null || !roleManager.isRoleAvailable(RoleManager.ROLE_HOME) ->
+                DefaultLauncherStatus.Unknown
+
+            roleManager.isRoleHeld(RoleManager.ROLE_HOME) -> DefaultLauncherStatus.Default
+            else -> DefaultLauncherStatus.NotDefault
         }
-
-        return try {
-            val roleManager = context.getSystemService(
-                RoleManager::class.java,
-            ) ?: return null
-
-            if (!roleManager.isRoleAvailable(RoleManager.ROLE_HOME)) {
-                return null
-            }
-
-            if (roleManager.isRoleHeld(RoleManager.ROLE_HOME)) {
-                DefaultLauncherStatus.Default
-            } else {
-                DefaultLauncherStatus.NotDefault
-            }
-        } catch (_: Exception) {
-            null
-        }
+    } catch (_: Exception) {
+        DefaultLauncherStatus.Unknown
     }
 
     private fun resolveHomeActivity(
@@ -102,4 +94,15 @@ object DefaultLauncherDetector {
             DefaultLauncherStatus.Unknown
         }
     }
+}
+
+internal fun confirmHomeRole(
+    roleStatus: DefaultLauncherStatus,
+    resolvedHome: DefaultLauncherStatus,
+): DefaultLauncherStatus = when {
+    roleStatus == DefaultLauncherStatus.Default -> DefaultLauncherStatus.Default
+    roleStatus == DefaultLauncherStatus.NotDefault && resolvedHome == DefaultLauncherStatus.NotDefault ->
+        DefaultLauncherStatus.NotDefault
+
+    else -> DefaultLauncherStatus.Unknown
 }

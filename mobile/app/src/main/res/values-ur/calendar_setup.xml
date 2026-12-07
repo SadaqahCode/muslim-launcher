@@ -21,4 +21,10 @@
     <string name="calendar_provider_cached_warning">فراہم کنندگان کی فہرست تازہ نہیں ہو سکی۔ محفوظ فہرست دکھائی جا رہی ہے۔</string>
     <string name="calendar_saved_notice">تقویم محفوظ ہو گئی۔</string>
     <string name="calendar_partial_notice">تقویم کا کچھ ڈیٹا محفوظ ہو گیا۔</string>
+    <string name="calendar_feedback_salat">کیا نماز کے اوقات کے لیے آپ کا پسندیدہ فراہم کنندہ دستیاب نہیں ہے؟ ہمیں اس کا نام بتائیں۔</string>
+    <string name="calendar_feedback_hijri">کیا ہجری کیلنڈر کے لیے آپ کا پسندیدہ فراہم کنندہ دستیاب نہیں ہے؟ ہمیں اس کا نام بتائیں۔</string>
+    <string name="calendar_feedback_action">فراہم کنندہ تجویز کریں</string>
+    <string name="calendar_salat_saved_notice">نماز کے اوقات محفوظ ہو گئے۔</string>
+    <string name="calendar_salat_partial_notice">نماز کے کچھ اوقات محفوظ ہو گئے۔</string>
+    <string name="calendar_salat_apply_error">نماز کے اوقات لوڈ نہیں ہو سکے۔</string>
 </resources>

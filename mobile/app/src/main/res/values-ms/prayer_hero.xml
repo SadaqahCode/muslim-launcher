@@ -20,4 +20,15 @@
     <string name="prayer_hero_setup_hijri">Tetapkan kalendar Hijrah</string>
     <string name="prayer_hero_hijri_loading">Memuatkan tarikh Hijrah…</string>
     <string name="prayer_hero_hijri_unavailable">Tarikh Hijrah belum tersedia</string>
+    <string name="prayer_name_fajr">Subuh</string>
+    <string name="prayer_name_dhuhr">Zohor</string>
+    <string name="prayer_name_asr">Asar</string>
+    <string name="prayer_name_maghrib">Maghrib</string>
+    <string name="prayer_name_isha">Isyak</string>
+    <string name="prayer_status_passed">Sudah berlalu</string>
+    <string name="prayer_status_current">Waktu solat semasa</string>
+    <string name="prayer_status_upcoming">Belum tiba</string>
+    <string name="prayer_hero_current_prayer">Waktu solat</string>
+    <string name="prayer_hero_just_started">Baru masuk</string>
+    <string name="prayer_hero_elapsed">Masuk %1$s lalu</string>
 </resources>

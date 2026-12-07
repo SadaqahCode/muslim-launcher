@@ -15,7 +15,6 @@ data class LocationSetupUiState(
     val savedLocation: LocationPreference? = null,
     val isRestoringLocation: Boolean = true,
     val isSaving: Boolean = false,
-    val saveFailed: Boolean = false,
     val isGpsLoading: Boolean = false,
     val gpsIssue: GpsLocationIssue? = null,
     val isReverseLocationLoading: Boolean = false,

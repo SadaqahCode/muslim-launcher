@@ -31,4 +31,14 @@
     <string name="location_setup_saving">جارٍ حفظ الموقع…</string>
     <string name="location_setup_restoring_location">جارٍ تحميل الموقع المحفوظ…</string>
     <string name="location_setup_save_error">تعذّر حفظ الموقع. أعد المحاولة.</string>
+    <string name="location_setup_feedback_manual">ألا تجد مدينتك؟ أخبرنا بالموقع الذي ينبغي إضافته.</string>
+    <string name="location_setup_feedback_gps">هل عرض نظام GPS منطقة غير صحيحة؟ أخبرنا بالمنطقة المتوقعة.</string>
+    <string name="location_setup_feedback_action">أرسل ملاحظاتك</string>
+    <string name="location_setup_gps_choose_manual">اختر يدويًا</string>
+    <string name="location_setup_gps_disabled_title">الموقع معطّل على الجهاز</string>
+    <string name="location_setup_gps_unavailable_hint">حاول مرة أخرى أو اختر مدينتك يدويًا.</string>
+    <string name="location_setup_gps_permission_blocked">اسمح بالوصول إلى الموقع في إعدادات التطبيق أو اختر مدينتك يدويًا.</string>
+    <string name="location_setup_gps_find_action">استخدم GPS</string>
+    <string name="location_setup_gps_area_unavailable_title">لم يتم العثور على المنطقة</string>
+    <string name="location_setup_gps_device_title">موقع الجهاز</string>
 </resources>

@@ -1,6 +1,7 @@
 package com.sadaqahcode.muslimlauncher.ui.location.setup
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,50 +14,67 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.automirrored.outlined.ArrowBackIos
+import androidx.compose.material.icons.outlined.Place
+import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.SecondaryTabRow
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.R
+import com.sadaqahcode.muslimlauncher.domain.model.AppTextSize
+import com.sadaqahcode.muslimlauncher.domain.model.UserSettings
 import com.sadaqahcode.muslimlauncher.domain.model.location.DirectoryLocation
 import com.sadaqahcode.muslimlauncher.domain.model.location.LocationSetupMethod
+import com.sadaqahcode.muslimlauncher.ui.common.layout.AppBarPage
+import com.sadaqahcode.muslimlauncher.ui.common.layout.PageMaxWidthScreen
+import com.sadaqahcode.muslimlauncher.ui.common.layout.ScreenTopPadding
+import com.sadaqahcode.muslimlauncher.ui.common.layout.rememberScreenLayout
+import com.sadaqahcode.muslimlauncher.ui.common.layout.rememberSoftScrollbarSettings
+import com.sadaqahcode.muslimlauncher.ui.components.LauncherSnackbarHost
+import com.sadaqahcode.muslimlauncher.ui.components.LauncherSnackbarType
 import com.sadaqahcode.muslimlauncher.ui.components.ScrimBottomSheet
+import com.sadaqahcode.muslimlauncher.ui.components.SetupFeedbackFooter
+import com.sadaqahcode.muslimlauncher.ui.components.SetupPreferenceField
+import com.sadaqahcode.muslimlauncher.ui.components.showLauncherSnackbar
+import com.sadaqahcode.muslimlauncher.ui.theme.ProvideLegibleColors
+import com.sadaqahcode.muslimlauncher.util.AppLinks
+import com.sadaqahcode.muslimlauncher.util.AppUtils
+import kotlinx.coroutines.launch
+import my.nanihadesuka.compose.LazyColumnScrollbar
 
 private enum class ManualPicker { Country, City }
 
@@ -73,6 +91,8 @@ private val defaultCountryByLanguage = mapOf(
 @Composable
 internal fun LocationSetupScreen(
     state: LocationSetupUiState,
+    userSettings: UserSettings,
+    snackbarHost: SnackbarHostState,
     onBack: () -> Unit,
     onSelectGps: () -> Unit,
     onSelectManual: () -> Unit,
@@ -85,70 +105,152 @@ internal fun LocationSetupScreen(
     onSave: () -> Unit,
 ) {
     val method = state.method ?: LocationSetupMethod.Manual
+    val colors = MaterialTheme.colorScheme
+    val typography = MaterialTheme.typography
+    val textScale = userSettings.textSize
+    val screen = rememberScreenLayout()
+    val listState = rememberLazyListState()
+    val scrollbar = rememberSoftScrollbarSettings()
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val linkError = stringResource(R.string.error_open_link)
+
+    fun openLocationFeedback() {
+        val baseUrl = when (method) {
+            LocationSetupMethod.Manual -> AppLinks.CONTRIBUTE_LOCATION_MANUAL
+            LocationSetupMethod.Gps -> AppLinks.CONTRIBUTE_LOCATION_GPS
+        }
+        val url = "$baseUrl?lang=${userSettings.language.code}"
+        if (!AppUtils.openLink(context, url)) {
+            scope.launch {
+                snackbarHost.showLauncherSnackbar(linkError, LauncherSnackbarType.Error)
+            }
+        }
+    }
 
     BackHandler(enabled = state.isSaving) {}
     LaunchedEffect(state.isRestoringLocation, state.method) {
         if (!state.isRestoringLocation && state.method == null) onSelectManual()
     }
 
-    Scaffold(
-        topBar = {
-            Column {
-                TopAppBar(
-                    title = { Text(stringResource(R.string.location_setup_title)) },
-                    navigationIcon = {
-                        IconButton(enabled = !state.isSaving, onClick = onBack) {
-                            Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.location_setup_back))
-                        }
-                    },
+    ProvideLegibleColors(wallpaperIsDark = false, adaptToWallpaper = false, needsHalo = false) {
+        AppBarPage(
+            title = {
+                Text(
+                    text = stringResource(R.string.location_setup_title),
+                    style = textScale.scaled(typography.titleLarge),
+                    fontWeight = FontWeight.Medium,
+                    color = colors.onSurface,
                 )
-                SecondaryTabRow(selectedTabIndex = if (method == LocationSetupMethod.Manual) 0 else 1) {
-                    val enabled = !state.isRestoringLocation && !state.isSaving
-                    Tab(
-                        selected = method == LocationSetupMethod.Manual,
-                        onClick = onSelectManual,
-                        enabled = enabled,
-                        text = { Text(stringResource(R.string.location_setup_manual)) },
-                    )
-                    Tab(
-                        selected = method == LocationSetupMethod.Gps,
-                        onClick = { if (method != LocationSetupMethod.Gps) onSelectGps() },
-                        enabled = enabled,
-                        text = { Text(stringResource(R.string.location_setup_gps)) },
+            },
+            navigationIcon = {
+                IconButton(enabled = !state.isSaving, onClick = onBack) {
+                    Icon(
+                        Icons.AutoMirrored.Outlined.ArrowBackIos,
+                        contentDescription = stringResource(R.string.location_setup_back),
                     )
                 }
-            }
-        },
-        bottomBar = {
-            if (state.selection != null) LocationSaveBar(state, onSave)
-        },
-    ) { padding ->
-        Box(
-            modifier = Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding(),
-            contentAlignment = Alignment.TopCenter,
-        ) {
-            Column(
-                modifier = Modifier.widthIn(max = 640.dp).fillMaxWidth()
-                    .verticalScroll(rememberScrollState()).padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+            },
+            useCollapsingBar = !screen.isLandscape || screen.isLargeLandscape,
+            paddingTop = ScreenTopPadding.resolve(screen),
+            paddingTopEnabled = userSettings.paddingTopEnabled,
+            wrapperModifier = Modifier.background(colors.background),
+            contentWindowInsets = ScaffoldDefaults.contentWindowInsets,
+            snackbarHost = { LauncherSnackbarHost(snackbarHost) },
+            bottomBar = {
+                if (state.selection != null) {
+                    LocationSaveBar(
+                        state = state,
+                        textScale = textScale,
+                        showSurface = screen.widthDp.dp <= PageMaxWidthScreen,
+                        onSave = onSave,
+                    )
+                }
+            },
+        ) { padding ->
+            LazyColumnScrollbar(
+                state = listState,
+                settings = scrollbar,
+                modifier = Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding(),
             ) {
-                if (state.isRestoringLocation) {
-                    LoadingStatus(stringResource(R.string.location_setup_restoring_location))
-                } else {
-                    when (method) {
-                        LocationSetupMethod.Manual -> ManualSelection(
-                            state = state,
-                            onSelectCountry = onSelectCountry,
-                            onRetryDirectory = onRetryDirectory,
-                            onSelectLocation = onSelectLocation,
-                        )
+                LazyColumn(
+                    state = listState,
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    stickyHeader(key = "location_method") {
+                        SecondaryTabRow(
+                            selectedTabIndex = if (method == LocationSetupMethod.Manual) 0 else 1,
+                            containerColor = colors.background,
+                            contentColor = colors.onSurface,
+                        ) {
+                            val enabled = !state.isRestoringLocation && !state.isSaving
+                            Tab(
+                                selected = method == LocationSetupMethod.Manual,
+                                onClick = onSelectManual,
+                                enabled = enabled,
+                                text = {
+                                    Text(
+                                        stringResource(R.string.location_setup_manual),
+                                        style = textScale.scaled(typography.labelLarge),
+                                    )
+                                },
+                            )
+                            Tab(
+                                selected = method == LocationSetupMethod.Gps,
+                                onClick = { if (method != LocationSetupMethod.Gps) onSelectGps() },
+                                enabled = enabled,
+                                text = {
+                                    Text(
+                                        stringResource(R.string.location_setup_gps),
+                                        style = textScale.scaled(typography.labelLarge),
+                                    )
+                                },
+                            )
+                        }
+                    }
 
-                        LocationSetupMethod.Gps -> GpsSelection(
-                            state,
-                            permissionBlocked,
-                            onGpsAction,
-                            onRetryReverseLocation,
-                        )
+                    if (state.isRestoringLocation) {
+                        item {
+                            LoadingStatus(stringResource(R.string.location_setup_restoring_location), textScale)
+                        }
+                    } else {
+                        item(key = "location_form") {
+                            when (method) {
+                                LocationSetupMethod.Manual -> ManualSelection(
+                                    state = state,
+                                    textScale = textScale,
+                                    language = userSettings.language.code,
+                                    onSelectCountry = onSelectCountry,
+                                    onRetryDirectory = onRetryDirectory,
+                                    onSelectLocation = onSelectLocation,
+                                )
+
+                                LocationSetupMethod.Gps -> GpsSelection(
+                                    state = state,
+                                    textScale = textScale,
+                                    permissionBlocked = permissionBlocked,
+                                    onAction = onGpsAction,
+                                    onRetryReverseLocation = onRetryReverseLocation,
+                                    onSelectManual = onSelectManual,
+                                )
+                            }
+                        }
+                        item(key = "location_feedback") {
+                            SetupFeedbackFooter(
+                                description = stringResource(
+                                    when (method) {
+                                        LocationSetupMethod.Manual -> R.string.location_setup_feedback_manual
+                                        LocationSetupMethod.Gps -> R.string.location_setup_feedback_gps
+                                    },
+                                ),
+                                actionLabel = stringResource(R.string.location_setup_feedback_action),
+                                textScale = textScale,
+                                enabled = !state.isSaving,
+                                onFeedback = ::openLocationFeedback,
+                            )
+                        }
                     }
                 }
             }
@@ -159,12 +261,13 @@ internal fun LocationSetupScreen(
 @Composable
 private fun ManualSelection(
     state: LocationSetupUiState,
+    textScale: AppTextSize,
+    language: String,
     onSelectCountry: (String) -> Unit,
     onRetryDirectory: () -> Unit,
     onSelectLocation: (DirectoryLocation) -> Unit,
 ) {
     var picker by rememberSaveable { mutableStateOf<ManualPicker?>(null) }
-    val language = LocalResources.current.configuration.locales[0].language
     val countries = remember(state.countries, language) {
         val priority = listOfNotNull(defaultCountryByLanguage[language])
             .plus(defaultCountryByLanguage.values)
@@ -180,28 +283,38 @@ private fun ManualSelection(
     val countryLabel = stringResource(R.string.location_setup_country)
     val cityLabel = stringResource(R.string.location_setup_city)
 
-    LocationSelectField(
-        label = countryLabel,
-        value = selectedCountry?.name ?: countryCode,
-        enabled = !state.isSaving && state.method != null && countries.isNotEmpty(),
-        onClick = { picker = ManualPicker.Country },
-    )
-    LocationSelectField(
-        label = cityLabel,
-        value = selection?.name,
-        supportingText = selection?.region,
-        enabled = !state.isSaving && directory != null,
-        onClick = { picker = ManualPicker.City },
-    )
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        SetupPreferenceField(
+            icon = Icons.Outlined.Public,
+            label = countryLabel,
+            supportingText = null,
+            textScale = textScale,
+            value = selectedCountry?.name ?: countryCode,
+            enabled = !state.isSaving && state.method != null && countries.isNotEmpty(),
+            onClick = { picker = ManualPicker.Country },
+        )
+        SetupPreferenceField(
+            icon = Icons.Outlined.Place,
+            label = cityLabel,
+            textScale = textScale,
+            value = selection?.name,
+            supportingText = selection?.region,
+            enabled = !state.isSaving && directory != null,
+            onClick = { picker = ManualPicker.City },
+        )
 
-    if (state.isDirectoryLoading && directory == null) {
-        LoadingStatus(stringResource(R.string.location_setup_loading_cities))
-    }
-    if (state.directoryLoadFailed) {
-        Column {
-            Text(stringResource(R.string.location_setup_directory_error))
-            TextButton(onClick = onRetryDirectory, enabled = !state.isDirectoryLoading) {
-                Text(stringResource(R.string.location_setup_retry))
+        if (state.isDirectoryLoading && directory == null) {
+            LoadingStatus(stringResource(R.string.location_setup_loading_cities), textScale)
+        }
+        if (state.directoryLoadFailed) {
+            Column {
+                LocationMessage(stringResource(R.string.location_setup_directory_error), textScale)
+                LocationAction(
+                    text = stringResource(R.string.location_setup_retry),
+                    textScale = textScale,
+                    enabled = !state.isDirectoryLoading,
+                    onClick = onRetryDirectory,
+                )
             }
         }
     }
@@ -209,6 +322,7 @@ private fun ManualSelection(
     when (picker) {
         ManualPicker.Country -> LocationPickerSheet(
             title = countryLabel,
+            textScale = textScale,
             searchLabel = stringResource(R.string.location_setup_find_country),
             emptyMessage = stringResource(R.string.location_setup_no_countries),
             options = countries,
@@ -217,7 +331,7 @@ private fun ManualSelection(
             },
             onDismiss = { picker = null },
         ) { country ->
-            LocationOption(country.name, country.code, country.code == countryCode) {
+            LocationOption(country.name, country.code, country.code == countryCode, textScale) {
                 onSelectCountry(country.code)
                 picker = null
             }
@@ -226,6 +340,7 @@ private fun ManualSelection(
         ManualPicker.City -> if (directory != null) {
             LocationPickerSheet(
                 title = cityLabel,
+                textScale = textScale,
                 searchLabel = stringResource(R.string.location_setup_find_city),
                 emptyMessage = stringResource(
                     if (directory.locations.isEmpty()) R.string.location_setup_empty_directory
@@ -237,7 +352,12 @@ private fun ManualSelection(
                 },
                 onDismiss = { picker = null },
             ) { location ->
-                LocationOption(location.name, location.region, location.toPreference(directory.countryCode) == selection) {
+                LocationOption(
+                    title = location.name,
+                    subtitle = location.region,
+                    selected = location.toPreference(directory.countryCode) == selection,
+                    textScale = textScale,
+                ) {
                     onSelectLocation(location)
                     picker = null
                 }
@@ -248,39 +368,11 @@ private fun ManualSelection(
     }
 }
 
-@Composable
-private fun LocationSelectField(
-    label: String,
-    value: String?,
-    onClick: () -> Unit,
-    enabled: Boolean,
-    supportingText: String? = null,
-) {
-    OutlinedCard(onClick = onClick, enabled = enabled, modifier = Modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(
-                    label,
-                    style = if (value == null) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.labelMedium,
-                )
-                if (value != null) Text(value, style = MaterialTheme.typography.bodyLarge)
-                if (!supportingText.isNullOrBlank()) {
-                    Text(supportingText, style = MaterialTheme.typography.bodyMedium)
-                }
-            }
-            Icon(Icons.Filled.ArrowDropDown, contentDescription = null)
-        }
-    }
-}
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun <T> LocationPickerSheet(
     title: String,
+    textScale: AppTextSize,
     searchLabel: String,
     emptyMessage: String,
     options: List<T>,
@@ -290,60 +382,76 @@ private fun <T> LocationPickerSheet(
 ) {
     var query by rememberSaveable { mutableStateOf("") }
     val filter = query.trim()
-    val visible = options.filter { matches(it, filter) }
+    val visible = remember(options, filter) { options.filter { matches(it, filter) } }
+    val colors = MaterialTheme.colorScheme
+    val typography = MaterialTheme.typography
+    val listState = rememberLazyListState()
+    val scrollbar = rememberSoftScrollbarSettings()
 
     ScrimBottomSheet(onDismiss = onDismiss, heightFraction = 0.85f) {
         Text(
             title,
             modifier = Modifier.padding(horizontal = 20.dp),
-            style = MaterialTheme.typography.titleLarge,
+            style = textScale.scaled(typography.titleLarge),
+            color = colors.onSurface,
         )
         OutlinedTextField(
             value = query,
             onValueChange = { query = it },
-            label = { Text(searchLabel) },
+            label = { Text(searchLabel, style = textScale.scaled(typography.bodyMedium)) },
+            textStyle = textScale.scaled(typography.bodyLarge),
             modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
             singleLine = true,
         )
-        LazyColumn(
-            modifier = Modifier.weight(1f).imePadding(),
-            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+        LazyColumnScrollbar(
+            state = listState,
+            settings = scrollbar,
+            modifier = Modifier.weight(1f).fillMaxWidth().imePadding(),
         ) {
-            if (visible.isEmpty()) {
-                item { Text(emptyMessage, modifier = Modifier.padding(8.dp)) }
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+            ) {
+                if (visible.isEmpty()) {
+                    item { LocationMessage(emptyMessage, textScale, Modifier.padding(8.dp)) }
+                }
+                items(visible) { option(it) }
             }
-            items(visible) { option(it) }
         }
     }
 }
 
 @Composable
-private fun LocationSaveBar(state: LocationSetupUiState, onSave: () -> Unit) {
-    Surface(tonalElevation = 2.dp) {
-        Column(
-            modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 20.dp, vertical = 8.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+private fun LocationSaveBar(
+    state: LocationSetupUiState,
+    textScale: AppTextSize,
+    showSurface: Boolean,
+    onSave: () -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Surface(
+        color = if (showSurface) colors.surface else Color.Transparent,
+        tonalElevation = if (showSurface) 2.dp else 0.dp,
+    ) {
+        Box(
+            modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp),
+            contentAlignment = Alignment.Center,
         ) {
-            if (state.saveFailed) {
-                Text(
-                    text = stringResource(R.string.location_setup_save_error),
-                    color = MaterialTheme.colorScheme.error,
-                )
-            }
             Button(
                 onClick = onSave,
                 enabled = state.canSave,
-                modifier = Modifier.widthIn(max = 600.dp).fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(
-                    stringResource(
+                    text = stringResource(
                         when {
                             state.isSaving -> R.string.location_setup_saving
                             state.isSelectionSaved -> R.string.location_setup_saved
                             else -> R.string.location_setup_save
                         },
                     ),
+                    style = textScale.scaled(MaterialTheme.typography.labelLarge),
                 )
             }
         }
@@ -351,89 +459,41 @@ private fun LocationSaveBar(state: LocationSetupUiState, onSave: () -> Unit) {
 }
 
 @Composable
-private fun GpsSelection(
-    state: LocationSetupUiState,
-    permissionBlocked: Boolean,
-    onAction: () -> Unit,
-    onRetryReverseLocation: () -> Unit,
+private fun LocationOption(
+    title: String,
+    subtitle: String,
+    selected: Boolean,
+    textScale: AppTextSize,
+    onClick: () -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (state.isGpsLoading) {
-            LoadingStatus(stringResource(R.string.location_setup_finding_device))
-        }
-
-        val selection = state.selection?.takeIf { it.method == LocationSetupMethod.Gps }
-        if (selection != null) {
-            val coordinates = stringResource(
-                R.string.location_setup_coordinates,
-                selection.point.lat,
-                selection.point.lon,
-            )
-            val area = listOfNotNull(selection.region, selection.countryName)
-                .filter { it.isNotBlank() && it != selection.name }
-                .distinct()
-                .joinToString(", ")
-            LocationSummary(
-                title = selection.name ?: coordinates,
-                area = area,
-                timezone = selection.timezone,
-            )
-            if (state.isReverseLocationLoading) {
-                LoadingStatus(stringResource(R.string.location_setup_resolving_place))
-            } else if (state.reverseLocationLoadFailed) {
-                Text(stringResource(R.string.location_setup_reverse_error))
-                TextButton(onClick = onRetryReverseLocation) {
-                    Text(stringResource(R.string.location_setup_retry))
-                }
-            } else if (selection.timezone == null) {
-                Text(stringResource(R.string.location_setup_missing_timezone))
-            }
-        }
-
-        val issue = state.gpsIssue
-        if (issue != null) {
-            val message = when (issue) {
-                GpsLocationIssue.PermissionRequired -> R.string.location_setup_permission_rationale
-                GpsLocationIssue.LocationDisabled -> R.string.location_setup_location_disabled
-                GpsLocationIssue.Unavailable -> R.string.location_setup_gps_error
-            }
-            val action = when (issue) {
-                GpsLocationIssue.PermissionRequired ->
-                    if (permissionBlocked) R.string.location_setup_open_settings else R.string.location_setup_allow_location
-                GpsLocationIssue.LocationDisabled -> R.string.location_setup_open_settings
-                GpsLocationIssue.Unavailable -> R.string.location_setup_retry
-            }
-            Text(stringResource(message))
-            TextButton(onClick = onAction) { Text(stringResource(action)) }
-        } else if (selection != null && !state.isGpsLoading && !state.isReverseLocationLoading) {
-            TextButton(onClick = onAction) { Text(stringResource(R.string.location_setup_refresh_gps)) }
-        }
-    }
-}
-
-@Composable
-private fun LocationOption(title: String, subtitle: String, selected: Boolean, onClick: () -> Unit) {
+    val typography = MaterialTheme.typography
     ListItem(
-        headlineContent = { Text(title) },
-        supportingContent = { Text(subtitle) },
+        headlineContent = { Text(title, style = textScale.scaled(typography.bodyLarge)) },
+        supportingContent = { Text(subtitle, style = textScale.scaled(typography.bodyMedium)) },
         trailingContent = { RadioButton(selected, onClick = null) },
         modifier = Modifier.selectable(selected, role = Role.RadioButton, onClick = onClick),
     )
 }
 
 @Composable
-private fun LocationSummary(title: String, area: String, timezone: String?) {
-    Card(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
-            if (area.isNotBlank()) Text(area, style = MaterialTheme.typography.bodyMedium)
-            if (timezone != null) Text(timezone, style = MaterialTheme.typography.bodySmall)
-        }
+private fun LocationMessage(text: String, textScale: AppTextSize, modifier: Modifier = Modifier) {
+    Text(
+        text = text,
+        modifier = modifier,
+        style = textScale.scaled(MaterialTheme.typography.bodyMedium),
+        color = MaterialTheme.colorScheme.onSurface,
+    )
+}
+
+@Composable
+private fun LocationAction(text: String, textScale: AppTextSize, enabled: Boolean = true, onClick: () -> Unit) {
+    TextButton(onClick = onClick, enabled = enabled) {
+        Text(text, style = textScale.scaled(MaterialTheme.typography.labelLarge))
     }
 }
 
 @Composable
-private fun LoadingStatus(message: String) {
+private fun LoadingStatus(message: String, textScale: AppTextSize) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(
@@ -446,6 +506,6 @@ private fun LoadingStatus(message: String) {
             modifier = Modifier.size(20.dp),
             strokeWidth = 2.dp,
         )
-        Text(message, style = MaterialTheme.typography.bodyMedium)
+        LocationMessage(message, textScale)
     }
 }

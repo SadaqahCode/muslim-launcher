@@ -70,6 +70,7 @@ class CalendarSetupViewModel @Inject constructor(
     val kind = CalendarKind.valueOf(checkNotNull(savedState.get<String>("kind")))
     private val _state = MutableStateFlow(CalendarSetupState())
     val state = _state.asStateFlow()
+    val userSettings = settings.settings
     val activeSource = repository.activeData.map { data ->
         val today = LocalDate.now(data.calendarZone)
         when (kind) {
@@ -84,7 +85,7 @@ class CalendarSetupViewModel @Inject constructor(
     init {
         viewModelScope.launch {
             var lastRetry = reload.value
-            combine(locations.location, settings.settings, reload) { location, prefs, retry ->
+            combine(locations.location, userSettings, reload) { location, prefs, retry ->
                 Triple(location, prefs.language.code, retry)
             }.distinctUntilChanged().collectLatest { (location, language, retry) ->
                 val forceRefresh = retry != lastRetry

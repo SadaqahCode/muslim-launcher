@@ -11,7 +11,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.automirrored.outlined.ArrowBackIos
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material3.ColorScheme
@@ -24,10 +24,13 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.sadaqahcode.muslimlauncher.R
 import com.sadaqahcode.muslimlauncher.domain.model.tools.adhkar.AdhkarTimeSlot
 import com.sadaqahcode.muslimlauncher.domain.model.tools.adhkar.displayTitle
 import com.sadaqahcode.muslimlauncher.ui.common.layout.rememberSoftScrollbarSettings
@@ -45,7 +48,9 @@ fun AdhkarListContent(
     onSelectTimeSlot: (AdhkarTimeSlot) -> Unit,
     onToggleFavorite: (Int) -> Unit,
     onToggleFavoritesOnly: () -> Unit,
-    onClose: (() -> Unit)?,
+    expanded: Boolean,
+    onRefresh: () -> Unit,
+    onClose: () -> Unit,
     modifier: Modifier = Modifier,
     colors: ColorScheme,
 ) {
@@ -57,18 +62,27 @@ fun AdhkarListContent(
 
     Surface(
         modifier = modifier,
-        color = colors.background,
+        color = if (expanded) colors.background else Color.Transparent,
         contentColor = colors.onBackground,
     ) {
         Column(Modifier.fillMaxSize()) {
 
-            // Compact sidebar header.
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = 16.dp, end = 4.dp),
+                    .padding(start = if (expanded) 16.dp else 4.dp, end = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                if (!expanded) {
+                    IconButton(onClick = onClose) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Outlined.ArrowBackIos,
+                            contentDescription = stringResource(R.string.location_setup_back),
+                            tint = colors.onBackground,
+                        )
+                    }
+                }
+
                 Text(
                     text = toolTitle,
                     style = MaterialTheme.typography.titleLarge,
@@ -79,23 +93,8 @@ fun AdhkarListContent(
                     overflow = TextOverflow.Ellipsis,
                 )
 
-                // Explicit close button for modal drawer.
-                if (onClose != null) {
-                    IconButton(onClick = onClose) {
-                        Icon(
-                            imageVector = Icons.Default.Close,
-                            contentDescription = tr(
-                                language = language,
-                                en = "Close list",
-                                id = "Tutup daftar",
-                                ar = "إغلاق القائمة",
-                                ms = "Tutup senarai",
-                                ur = "فہرست بند کریں",
-                                hi = "सूची बंद करें",
-                            ),
-                            tint = colors.onSurfaceVariant,
-                        )
-                    }
+                if (!expanded) {
+                    AdhkarRefreshButton(language, state.isRefreshing, onRefresh, colors)
                 }
             }
 

@@ -42,4 +42,18 @@ object AppLinks {
 
     const val KAFFARAH =
         "$ISLAMIC_CALCULATOR/kaffarah"
+
+    // Contribute
+
+    const val CONTRIBUTE_HIJRI =
+        "$CONTRIBUTE/hijri"
+
+    const val CONTRIBUTE_SALAT =
+        "$CONTRIBUTE/salat"
+
+    const val CONTRIBUTE_LOCATION_MANUAL =
+        "$CONTRIBUTE/location/manual"
+
+    const val CONTRIBUTE_LOCATION_GPS =
+        "$CONTRIBUTE/location/gps"
 }

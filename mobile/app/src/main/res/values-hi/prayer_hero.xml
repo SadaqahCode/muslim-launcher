@@ -21,4 +21,15 @@
     <string name="prayer_hero_setup_hijri">हिजरी कैलेंडर सेट करें</string>
     <string name="prayer_hero_hijri_loading">हिजरी तारीख लोड हो रही है…</string>
     <string name="prayer_hero_hijri_unavailable">हिजरी तारीख उपलब्ध नहीं है</string>
+    <string name="prayer_name_fajr">फ़ज्र</string>
+    <string name="prayer_name_dhuhr">ज़ुहर</string>
+    <string name="prayer_name_asr">अस्र</string>
+    <string name="prayer_name_maghrib">मग़रिब</string>
+    <string name="prayer_name_isha">इशा</string>
+    <string name="prayer_status_passed">समय बीत गया</string>
+    <string name="prayer_status_current">नमाज़ का मौजूदा समय</string>
+    <string name="prayer_status_upcoming">समय अभी बाकी है</string>
+    <string name="prayer_hero_current_prayer">नमाज़ का समय</string>
+    <string name="prayer_hero_just_started">अभी शुरू हुआ</string>
+    <string name="prayer_hero_elapsed">%1$s पहले शुरू हुआ</string>
 </resources>

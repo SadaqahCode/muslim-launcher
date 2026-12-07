@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.FormatListBulleted
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.Icon
@@ -30,7 +29,6 @@ fun AdhkarHeader(
     refreshing: Boolean,
     showSidebar: Boolean,
     onRefresh: () -> Unit,
-    onOpenList: (() -> Unit)?,
     onScrollToTop: () -> Unit,
     onClose: () -> Unit,
     colors: ColorScheme,
@@ -87,42 +85,33 @@ fun AdhkarHeader(
             }
         }
 
-        IconButton(
-            onClick = onRefresh,
-            enabled = !refreshing,
-        ) {
-            Icon(
-                imageVector = Icons.Default.Refresh,
-                contentDescription = tr(
-                    language = language,
-                    en = "Refresh",
-                    id = "Muat ulang",
-                    ar = "تحديث",
-                    ms = "Muat semula",
-                    ur = "تازہ کریں",
-                    hi = "रीफ़्रेश करें",
-                ),
-                tint = colors.onSurfaceVariant,
-            )
-        }
+        AdhkarRefreshButton(language, refreshing, onRefresh, colors)
+    }
+}
 
-        if (onOpenList != null) {
-            IconButton(onClick = onOpenList) {
-                Icon(
-                    imageVector =
-                        Icons.AutoMirrored.Filled.FormatListBulleted,
-                    contentDescription = tr(
-                        language = language,
-                        en = "Open list",
-                        id = "Buka daftar",
-                        ar = "فتح القائمة",
-                        ms = "Buka senarai",
-                        ur = "فہرست کھولیں",
-                        hi = "सूची खोलें",
-                    ),
-                    tint = colors.onSurfaceVariant,
-                )
-            }
-        }
+@Composable
+internal fun AdhkarRefreshButton(
+    language: String,
+    refreshing: Boolean,
+    onRefresh: () -> Unit,
+    colors: ColorScheme,
+) {
+    IconButton(
+        onClick = onRefresh,
+        enabled = !refreshing,
+    ) {
+        Icon(
+            imageVector = Icons.Default.Refresh,
+            contentDescription = tr(
+                language = language,
+                en = "Refresh",
+                id = "Muat ulang",
+                ar = "تحديث",
+                ms = "Muat semula",
+                ur = "تازہ کریں",
+                hi = "रीफ़्रेश करें",
+            ),
+            tint = colors.onSurfaceVariant,
+        )
     }
 }

@@ -31,4 +31,14 @@
     <string name="location_setup_saving">مقام محفوظ کیا جا رہا ہے…</string>
     <string name="location_setup_restoring_location">محفوظ مقام لوڈ ہو رہا ہے…</string>
     <string name="location_setup_save_error">مقام محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔</string>
+    <string name="location_setup_feedback_manual">اپنا شہر نہیں مل رہا؟ ہمیں بتائیں کہ کون سا مقام شامل کیا جائے۔</string>
+    <string name="location_setup_feedback_gps">کیا GPS نے غلط علاقہ دکھایا؟ ہمیں صحیح علاقہ بتائیں۔</string>
+    <string name="location_setup_feedback_action">رائے بھیجیں</string>
+    <string name="location_setup_gps_choose_manual">دستی طور پر منتخب کریں</string>
+    <string name="location_setup_gps_disabled_title">ڈیوائس کی لوکیشن بند ہے</string>
+    <string name="location_setup_gps_unavailable_hint">دوبارہ کوشش کریں یا اپنا شہر دستی طور پر منتخب کریں۔</string>
+    <string name="location_setup_gps_permission_blocked">ایپ کی ترتیبات میں لوکیشن کی اجازت دیں یا اپنا شہر دستی طور پر منتخب کریں۔</string>
+    <string name="location_setup_gps_find_action">GPS استعمال کریں</string>
+    <string name="location_setup_gps_area_unavailable_title">علاقہ نہیں ملا</string>
+    <string name="location_setup_gps_device_title">ڈیوائس کی لوکیشن</string>
 </resources>

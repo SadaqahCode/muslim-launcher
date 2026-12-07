@@ -18,6 +18,7 @@ import com.sadaqahcode.muslimlauncher.service.CalendarSyncScheduler
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -27,10 +28,13 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onCompletion
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.io.IOException
 import javax.inject.Inject
+
+internal enum class LocationSaveNotice { Saved, Failed }
 
 @HiltViewModel
 class LocationSetupViewModel @Inject constructor(
@@ -45,11 +49,14 @@ class LocationSetupViewModel @Inject constructor(
 
     private val _uiState = MutableStateFlow(LocationSetupUiState())
     val uiState = _uiState.asStateFlow()
+    val userSettings = settingsDataStore.settings
+    private val saveNotices = Channel<LocationSaveNotice>(Channel.BUFFERED)
+    internal val notices = saveNotices.receiveAsFlow()
 
     private var gpsJob: Job? = null
     private var directoryJob: Job? = null
 
-    private val appLanguage = settingsDataStore.settings
+    private val appLanguage = userSettings
         .map { it.language }
         .catch { error ->
             if (error is IOException) emit(AppLanguage.English) else throw error
@@ -84,7 +91,7 @@ class LocationSetupViewModel @Inject constructor(
         val selection = state.selection ?: return
         if (!state.canSave) return
 
-        _uiState.update { it.copy(isSaving = true, saveFailed = false) }
+        _uiState.update { it.copy(isSaving = true) }
         viewModelScope.launch {
             try {
                 locationPrefs.save(selection)
@@ -92,9 +99,11 @@ class LocationSetupViewModel @Inject constructor(
             } catch (error: CancellationException) {
                 throw error
             } catch (_: Exception) {
-                _uiState.update { it.copy(isSaving = false, saveFailed = true) }
+                _uiState.update { it.copy(isSaving = false) }
+                saveNotices.trySend(LocationSaveNotice.Failed)
                 return@launch
             }
+            saveNotices.trySend(LocationSaveNotice.Saved)
             calendarSync.enqueueNow()
         }
     }

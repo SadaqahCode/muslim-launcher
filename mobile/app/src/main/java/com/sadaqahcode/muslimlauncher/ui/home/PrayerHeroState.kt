@@ -21,6 +21,13 @@ import java.util.Locale
 
 enum class HeroCalendarStatus { Loading, NeedsSetup, Ready, Unavailable }
 
+data class RecentlyStartedPrayer(
+    val name: String,
+    val time: String,
+    val minutesElapsed: Long,
+    val showUntil: Instant,
+)
+
 data class PrayerHeroState(
     val hijriDate: String? = null,
     val gregorianDate: String = "",
@@ -35,8 +42,10 @@ data class PrayerHeroState(
     val nextPrayerAt: Instant? = null,
     val salatStatus: HeroCalendarStatus = HeroCalendarStatus.Loading,
     val hijriStatus: HeroCalendarStatus = HeroCalendarStatus.Loading,
+    val recentlyStartedPrayer: RecentlyStartedPrayer? = null,
 )
 
+private val recentPrayerDuration = Duration.ofMinutes(15)
 private val heroPrayers = setOf("Fajr", "Dhuhr", "Asr", "Maghrib", "Isha")
 
 internal fun ActiveCalendarData.toHeroState(
@@ -57,6 +66,25 @@ internal fun ActiveCalendarData.toHeroState(
         .minByOrNull { it.value.toInstant() }
     val current = todayPrayers.entries.filter { !it.value.toInstant().isAfter(now) }
         .maxByOrNull { it.value.toInstant() }
+    // A prayer just before midnight can remain in the hero after the date changes.
+    val latestDate = if (current == null) localDate.minusDays(1) else localDate
+    val latest = current ?: salat[latestDate.year]?.timesOn(latestDate).orEmpty().entries
+        .filter { it.key in heroPrayers && !it.value.toInstant().isAfter(now) }
+        .maxByOrNull { it.value.toInstant() }
+    val recentlyStartedPrayer = latest?.let { prayer ->
+        val startedAt = prayer.value.toInstant()
+        val showUntil = startedAt.plus(recentPrayerDuration)
+        if (now.isBefore(showUntil)) {
+            RecentlyStartedPrayer(
+                name = prayer.key,
+                time = prayer.value.format(times),
+                minutesElapsed = Duration.between(startedAt, now).toMinutes(),
+                showUntil = showUntil,
+            )
+        } else {
+            null
+        }
+    }
     val calendar = hijri[localDate.year]
     val hijriDate = calendar?.dateOn(localDate, patches[calendar.calendarMethod].orEmpty())?.let {
         val numbers = NumberFormat.getIntegerInstance(locale).apply { isGroupingUsed = false }
@@ -66,7 +94,11 @@ internal fun ActiveCalendarData.toHeroState(
 
     val nextPrayerAt = next?.value?.toInstant()
     val showSource = display == PrayerHeroDisplay.Detailed
-    val salatSourceDate = if (next != null && next in tomorrowPrayers.entries) tomorrow else localDate
+    val salatSourceDate = when {
+        recentlyStartedPrayer != null -> latestDate
+        next != null && next in tomorrowPrayers.entries -> tomorrow
+        else -> localDate
+    }
     return PrayerHeroState(
         hijriDate = hijriDate,
         gregorianDate = localDate.format(gregorian),
@@ -79,8 +111,9 @@ internal fun ActiveCalendarData.toHeroState(
         salatSource = if (showSource) salatSourceOn(salatSourceDate) else null,
         hijriSource = if (showSource && hijriDate != null) hijriSourceOn(localDate) else null,
         nextPrayerAt = nextPrayerAt,
+        recentlyStartedPrayer = recentlyStartedPrayer,
         salatStatus = heroCalendarStatus(
-            ready = next != null,
+            ready = recentlyStartedPrayer != null || next != null,
             configured = salatChoice?.supports(localDate.year) == true,
             refreshing = CalendarKind.Salat in refreshing,
         ),
@@ -104,14 +137,16 @@ internal fun nextHeroRefreshMillis(
     zone: ZoneId,
     interval: PrayerCountdownInterval,
     nextPrayerAt: Instant?,
+    recentPrayerUntil: Instant? = null,
 ): Long {
     val midnight = now.atZone(zone).toLocalDate().plusDays(1).atStartOfDay(zone).toInstant()
     val midnightDelay = Duration.between(now, midnight).toMillis()
-    if (nextPrayerAt == null) return midnightDelay.coerceAtLeast(1L)
+    val nextTransition = listOfNotNull(nextPrayerAt, recentPrayerUntil).minOrNull()
+        ?: return midnightDelay.coerceAtLeast(1L)
 
     val intervalMillis = interval.minutes * 60_000L
     val intervalDelay = intervalMillis - Math.floorMod(now.toEpochMilli(), intervalMillis)
-    val prayerDelay = Duration.between(now, nextPrayerAt).toMillis()
+    val prayerDelay = Duration.between(now, nextTransition).toMillis()
     return minOf(intervalDelay, prayerDelay, midnightDelay).coerceAtLeast(1L)
 }
 

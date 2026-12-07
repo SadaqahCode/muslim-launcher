@@ -31,4 +31,14 @@
     <string name="location_setup_saving">Menyimpan lokasi…</string>
     <string name="location_setup_restoring_location">Memuat lokasi tersimpan…</string>
     <string name="location_setup_save_error">Lokasi gagal disimpan. Coba lagi.</string>
+    <string name="location_setup_feedback_manual">Kotamu belum tersedia? Beri tahu kami lokasi yang perlu ditambahkan.</string>
+    <string name="location_setup_feedback_gps">GPS menampilkan wilayah yang salah? Beri tahu kami wilayah yang seharusnya muncul.</string>
+    <string name="location_setup_feedback_action">Kirim masukan</string>
+    <string name="location_setup_gps_choose_manual">Pilih secara manual</string>
+    <string name="location_setup_gps_disabled_title">Lokasi perangkat nonaktif</string>
+    <string name="location_setup_gps_unavailable_hint">Coba lagi atau pilih kotamu secara manual.</string>
+    <string name="location_setup_gps_permission_blocked">Izinkan akses lokasi di pengaturan aplikasi, atau pilih kotamu secara manual.</string>
+    <string name="location_setup_gps_find_action">Gunakan GPS</string>
+    <string name="location_setup_gps_area_unavailable_title">Wilayah belum ditemukan</string>
+    <string name="location_setup_gps_device_title">Lokasi perangkat</string>
 </resources>

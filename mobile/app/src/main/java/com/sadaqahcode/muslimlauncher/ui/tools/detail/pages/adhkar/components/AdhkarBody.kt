@@ -22,6 +22,8 @@ import com.sadaqahcode.muslimlauncher.ui.common.layout.PageMaxWidthLargeScreen
 import com.sadaqahcode.muslimlauncher.ui.common.layout.PageMaxWidthScreen
 import com.sadaqahcode.muslimlauncher.ui.common.layout.ScreenLayout
 import com.sadaqahcode.muslimlauncher.ui.components.AdaptiveSidebarLayout
+import com.sadaqahcode.muslimlauncher.ui.components.AdaptiveSidebarMode
+import com.sadaqahcode.muslimlauncher.ui.components.AdaptiveSidebarRoute
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.adhkar.AdhkarActions
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.adhkar.AdhkarUiState
 
@@ -42,8 +44,8 @@ fun AdhkarBody(
     lcColors: ColorScheme,
     defaultColors: ColorScheme,
 ) {
-    var showList by rememberSaveable {
-        mutableStateOf(false)
+    var route by rememberSaveable {
+        mutableStateOf(AdaptiveSidebarRoute.List)
     }
 
     var scrollRequest by remember {
@@ -56,8 +58,7 @@ fun AdhkarBody(
 
     val isTablet = screen.isTablet
 
-    val permanentSidebar =
-        isTablet && screen.isLargeLandscape
+    val expanded = isTablet && screen.isLargeLandscape
 
     val contentMaxWidth = if (screen.isLargeLandscape) {
         PageMaxWidthLargeScreen
@@ -83,9 +84,7 @@ fun AdhkarBody(
             generation = scrollGeneration,
         )
 
-        if (!permanentSidebar) {
-            showList = false
-        }
+        route = AdaptiveSidebarRoute.Detail
     }
 
     Box(
@@ -99,14 +98,13 @@ fun AdhkarBody(
         ) {
             AdaptiveSidebarLayout(
                 isTablet = isTablet,
-                permanentSidebar = permanentSidebar,
-                drawerOpen = showList,
-                onDrawerClose = {
-                    showList = false
-                },
-                onDrawerOpen = {
-                    showList = true
-                },
+                permanentSidebar = expanded,
+                drawerOpen = false,
+                onDrawerClose = {},
+                gesturesEnabled = false,
+                mode = AdaptiveSidebarMode.ListDetail,
+                route = route,
+                onRouteChange = { route = it },
                 sidebarWidth = 320.dp,
                 sidebarWindowInsets = WindowInsets.systemBars,
                 contentWindowInsets = WindowInsets(0),
@@ -121,13 +119,11 @@ fun AdhkarBody(
                         onToggleFavorite = actions.onToggleFavorite,
                         onToggleFavoritesOnly =
                             actions.onToggleFavoritesOnly,
-                        onClose = if (!permanentSidebar) {
-                            { showList = false }
-                        } else {
-                            null
-                        },
+                        expanded = expanded,
+                        onRefresh = actions.onRefresh,
+                        onClose = onClose,
                         modifier = Modifier.fillMaxSize(),
-                        colors = defaultColors,
+                        colors = if (expanded) defaultColors else lcColors,
                     )
                 },
 
@@ -136,22 +132,18 @@ fun AdhkarBody(
                         toolTitle = toolTitle,
                         state = state,
                         language = language,
-                        showSidebar = permanentSidebar,
+                        showSidebar = expanded,
                         scrollRequest = scrollRequest,
                         onScrollRequestConsumed = { request ->
                             if (scrollRequest == request) {
                                 scrollRequest = null
                             }
                         },
-                        onSelectTimeSlot = onSelectTimeSlot,
                         onToggleFavorite = actions.onToggleFavorite,
                         onRefresh = actions.onRefresh,
-                        onOpenList = if (!permanentSidebar) {
-                            { showList = true }
-                        } else {
-                            null
+                        onClose = {
+                            if (expanded) onClose() else route = AdaptiveSidebarRoute.List
                         },
-                        onClose = onClose,
                         modifier = Modifier
                             .fillMaxSize()
                             .safeDrawingPadding(),
