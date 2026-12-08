@@ -29,9 +29,12 @@
 
     <string name="home_set_default_launcher">Set Muslim Launcher as your default home?</string>
     <string name="home_set_default_launcher_action">Set</string>
+    <string name="home_settings">ترتیبات</string>
 
-    <string name="tools_footer_description">Some tools are still under development. You can help shape the future of Muslim Launcher.</string>
-    <string name="tools_footer_contribute">Explore development &amp; contribute</string>
+    <string name="tools_footer_description">کیا کوئی اسلامی ٹول دستیاب نہیں ہے یا کسی ٹول میں بہتری کی ضرورت ہے؟ اپنی تجویز بھیجیں۔</string>
+    <string name="tools_footer_contribute">ٹولز کے لیے تجویز بھیجیں</string>
+    <string name="tools_empty_title">دکھانے کے لیے کوئی ٹول نہیں ہے</string>
+    <string name="tools_empty_hint">اپنی پسند کے ٹولز فعال کرنے کے لیے اوپر ٹولز کا انتظام کرنے والا بٹن استعمال کریں۔</string>
 
     <string name="tool_qibla_title">Qibla</string>
     <string name="tool_qibla_sub">Direction of the Ka\'bah from where you stand</string>

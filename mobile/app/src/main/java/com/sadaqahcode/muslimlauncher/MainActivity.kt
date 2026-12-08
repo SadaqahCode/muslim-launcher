@@ -28,7 +28,6 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.core.graphics.drawable.toDrawable
-import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
 import com.flagodna.debugprint.debugPrint
 import com.sadaqahcode.muslimlauncher.data.local.store.SettingsDataStore
@@ -42,6 +41,7 @@ import com.sadaqahcode.muslimlauncher.ui.theme.NightColorScheme
 import com.sadaqahcode.muslimlauncher.ui.theme.ParchmentColorScheme
 import com.sadaqahcode.muslimlauncher.ui.theme.rememberColorSchemeFromSeed
 import com.sadaqahcode.muslimlauncher.ui.widgets.LauncherAppWidgetHost
+import com.sadaqahcode.muslimlauncher.util.applySystemBarIconContrast
 import com.sadaqahcode.muslimlauncher.util.applyTransparentSystemBars
 import com.sadaqahcode.muslimlauncher.util.i18n.rememberLocalizedContext
 import dagger.hilt.android.AndroidEntryPoint
@@ -82,6 +82,7 @@ class MainActivity : ComponentActivity() {
     val wallpaperVersion: StateFlow<Long> = _wallpaperVersion.asStateFlow()
 
     private var wallpaperDebounceJob: Job? = null
+    private var systemBarsDarkTheme: Boolean? = null
 
     private fun logLifecycle(event: String, details: String = "") {
         debugPrint.d(
@@ -188,10 +189,8 @@ class MainActivity : ComponentActivity() {
             // Update system bar icons when the user's dark mode changes.
             SideEffect {
                 if (!view.isInEditMode) {
-                    WindowCompat.getInsetsController(window, view).apply {
-                        isAppearanceLightStatusBars = !darkTheme
-                        isAppearanceLightNavigationBars = !darkTheme
-                    }
+                    systemBarsDarkTheme = darkTheme
+                    applySystemBarIconContrast(darkTheme)
                 }
             }
 
@@ -207,6 +206,11 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) applySystemBarIconContrast(systemBarsDarkTheme ?: isSystemDark())
     }
 
     override fun onNewIntent(intent: Intent) {

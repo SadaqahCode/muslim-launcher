@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_opening_category_deen">Agama</string>
+    <string name="app_opening_category_necessary">Dunia · Keperluan</string>
+    <string name="app_opening_category_optional">Dunia · Pilihan</string>
+    <string name="app_opening_category_fitnah">Risiko Fitnah</string>
+    <string name="app_opening_cancel">Kembali</string>
+    <string name="app_opening_open">Buka aplikasi</string>
+    <string name="app_opening_wait">Luangkan sejenak untuk bermuhasabah</string>
+    <string name="app_opening_ready">Sedia untuk diteruskan</string>
+    <string name="app_opening_launch_failed">Aplikasi tidak dapat dibuka.</string>
+    <string name="app_opening_prayer_before">Waktu solat %1$s akan tiba dalam %2$s</string>
+    <string name="app_opening_prayer_after">Waktu solat %1$s telah masuk %2$s yang lalu</string>
+    <string name="app_opening_prayer_now">Waktu solat %1$s baru sahaja masuk</string>
+
+    <string name="app_opening_early_hours">awal pagi ini</string>
+    <string name="app_opening_morning">pagi ini</string>
+    <string name="app_opening_midday">tengah hari ini</string>
+    <string name="app_opening_late_afternoon">petang ini</string>
+    <string name="app_opening_night">malam ini</string>
+
+    <string-array name="app_opening_messages_deen">
+        <item>Semoga setiap langkah anda %1$s mendekatkan anda kepada Allah.</item>
+        <item>Mulakan setiap urusan %1$s dengan niat yang ikhlas kerana Allah.</item>
+        <item>Jadikan %1$s sebagai peluang untuk meraih kebaikan.</item>
+        <item>Semoga Allah memberkati masa dan usaha anda %1$s.</item>
+        <item>Carilah sesuatu yang dapat menambah kecintaan anda kepada Allah %1$s.</item>
+        <item>Semoga Allah membimbing anda ke arah ilmu yang bermanfaat %1$s.</item>
+        <item>Perbaharui niat anda %1$s dan kejarlah keredaan Allah.</item>
+        <item>Syukurilah peluang yang Allah kurniakan untuk berbuat kebaikan %1$s.</item>
+        <item>Apakah kebaikan yang ingin anda pupuk dalam diri %1$s?</item>
+        <item>Semoga ilmu yang anda peroleh %1$s dapat diamalkan dalam kehidupan.</item>
+        <item>Luangkan sedikit masa %1$s untuk memahami agama dengan lebih mendalam.</item>
+        <item>Peliharalah keikhlasan dalam setiap kebaikan yang anda usahakan %1$s.</item>
+        <item>Semoga Allah mengurniakan keteguhan hati untuk terus berada di jalan kebaikan %1$s.</item>
+        <item>Ingatlah Allah dalam setiap langkah yang anda ambil %1$s.</item>
+        <item>Gunakan masa %1$s untuk memperbaiki diri, bukan membandingkan diri dengan orang lain.</item>
+        <item>Semoga pilihan anda %1$s menambah ilmu, memperbaik akhlak dan menguatkan iman.</item>
+        <item>Pupuklah kecintaan terhadap kebaikan walaupun melalui langkah yang kecil %1$s.</item>
+        <item>Mohonlah petunjuk Allah dalam setiap usaha anda %1$s.</item>
+        <item>Utamakan sumber ilmu yang dipercayai dalam pencarian anda %1$s.</item>
+        <item>Semoga setiap usaha anda %1$s menjadi sebahagian daripada perjalanan mencari keredaan Allah.</item>
+    </string-array>
+
+    <string-array name="app_opening_messages_necessary">
+        <item>Tunaikan amanah anda %1$s dengan niat yang baik.</item>
+        <item>Semoga Allah mempermudah segala urusan anda %1$s.</item>
+        <item>Laksanakan tanggungjawab anda %1$s dengan ikhlas dan bersungguh-sungguh.</item>
+        <item>Utamakan keperluan dan tanggungjawab anda %1$s.</item>
+        <item>Jadikan setiap usaha anda %1$s sebagai peluang untuk berbuat kebaikan.</item>
+        <item>Semoga usaha anda %1$s membawa manfaat kepada diri sendiri dan orang lain.</item>
+        <item>Peliharalah kejujuran dalam setiap urusan anda %1$s.</item>
+        <item>Ingatlah Allah di tengah-tengah kesibukan anda %1$s.</item>
+        <item>Apakah urusan yang paling memerlukan perhatian anda %1$s?</item>
+        <item>Berusahalah sebaik mungkin %1$s, kemudian bertawakallah kepada Allah.</item>
+        <item>Semoga Allah mengurniakan kemudahan dan keberkatan dalam urusan anda %1$s.</item>
+        <item>Jangan lupakan hak orang lain dalam melaksanakan tanggungjawab anda %1$s.</item>
+        <item>Hadapi setiap urusan %1$s dengan sabar dan tenang.</item>
+        <item>Manfaatkan sebaiknya kebolehan yang Allah kurniakan kepada anda %1$s.</item>
+        <item>Peliharalah keseimbangan antara urusan dunia dan kewajipan agama %1$s.</item>
+        <item>Semoga Allah mencukupkan keperluan anda dan memberkati usaha anda %1$s.</item>
+        <item>Jadikan akhlak yang baik sebagai panduan dalam setiap urusan anda %1$s.</item>
+        <item>Lakukan yang terbaik mengikut kemampuan anda %1$s tanpa melupakan Allah.</item>
+        <item>Semoga Allah mengurniakan hikmah dalam setiap keputusan anda %1$s.</item>
+        <item>Ingatlah bahawa urusan dunia %1$s juga boleh menjadi ibadah dengan niat yang ikhlas dan cara yang baik.</item>
+    </string-array>
+
+    <string-array name="app_opening_messages_optional">
+        <item>Manfaatkan nikmat masa yang Allah kurniakan kepada anda %1$s.</item>
+        <item>Pilihlah sesuatu yang benar-benar membawa manfaat kepada anda %1$s.</item>
+        <item>Adakah pilihan ini akan membawa kebaikan kepada anda %1$s?</item>
+        <item>Gunakan masa anda %1$s untuk perkara yang benar-benar bermakna.</item>
+        <item>Semoga pilihan anda %1$s membawa manfaat dan keberkatan.</item>
+        <item>Pertimbangkan apa yang ingin anda peroleh daripada masa yang ada %1$s.</item>
+        <item>Peliharalah keseimbangan antara keseronokan dan tanggungjawab anda %1$s.</item>
+        <item>Adakah perkara lain yang lebih memerlukan perhatian anda %1$s?</item>
+        <item>Berehatlah secukupnya tanpa melupakan kewajipan anda %1$s.</item>
+        <item>Masa yang telah berlalu tidak akan kembali. Manfaatkan %1$s dengan bijak.</item>
+        <item>Semoga Allah membimbing anda untuk memilih perkara yang bermanfaat %1$s.</item>
+        <item>Adakah pilihan anda %1$s selaras dengan perkara yang ingin anda utamakan?</item>
+        <item>Syukurilah nikmat masa lapang %1$s dengan menggunakannya secara bijaksana.</item>
+        <item>Jangan biarkan keseronokan sementara mengalihkan perhatian anda daripada perkara yang penting %1$s.</item>
+        <item>Pertimbangkan untuk meluangkan sedikit masa bersama insan tersayang %1$s.</item>
+        <item>Nikmatilah masa anda %1$s tanpa berlebih-lebihan.</item>
+        <item>Apakah nikmat yang Allah kurniakan yang ingin anda syukuri %1$s?</item>
+        <item>Semoga kegiatan anda %1$s membawa ketenangan, bukan kelalaian.</item>
+        <item>Pertimbangkan sama ada pilihan anda %1$s membantu mencapai matlamat anda.</item>
+        <item>Hargailah setiap peluang untuk melakukan kebaikan %1$s.</item>
+        <item>Jangan lupa menjaga keperluan tubuh, fikiran dan hati anda %1$s.</item>
+        <item>Adakah kebaikan yang ingin anda dahulukan %1$s?</item>
+        <item>Nikmatilah masa lapang anda %1$s sambil terus mengingati Allah.</item>
+        <item>Semoga anda dapat menikmati nikmat dunia tanpa melupakan akhirat %1$s.</item>
+        <item>Pilihlah hiburan yang tidak menyebabkan anda mengabaikan tanggungjawab %1$s.</item>
+        <item>Tidak semua perkara yang menarik perhatian anda layak mendapat masa anda %1$s.</item>
+        <item>Jadikan %1$s sebagai peluang untuk mengamalkan kesederhanaan.</item>
+        <item>Adakah pilihan anda %1$s selaras dengan niat yang ingin anda pelihara?</item>
+        <item>Semoga Allah menjauhkan anda daripada kesibukan yang tidak membawa manfaat %1$s.</item>
+        <item>Luangkan sejenak %1$s untuk membuat pilihan dengan sedar, bukan sekadar mengikut kebiasaan.</item>
+    </string-array>
+
+    <string-array name="app_opening_messages_fitnah">
+        <item>Pertimbangkan pilihan anda %1$s dan peliharalah keikhlasan niat kerana Allah.</item>
+        <item>Jangan biarkan kesibukan anda %1$s melalaikan anda daripada mengingati Allah.</item>
+        <item>Peliharalah hati anda %1$s daripada perkara yang boleh menjauhkan anda daripada Allah.</item>
+        <item>Semoga Allah memelihara hati dan membimbing langkah anda %1$s.</item>
+        <item>Ingatlah bahawa Allah mengetahui setiap pilihan yang anda buat %1$s.</item>
+        <item>Peliharalah pandangan, pendengaran dan hati anda %1$s.</item>
+        <item>Mohonlah perlindungan Allah daripada segala bentuk keburukan %1$s.</item>
+        <item>Adakah pilihan anda %1$s membantu anda berpegang pada nilai yang anda yakini?</item>
+        <item>Jangan biarkan keinginan sementara menguasai pertimbangan anda %1$s.</item>
+        <item>Semoga Allah mengurniakan kekuatan untuk meninggalkan perkara yang memudaratkan %1$s.</item>
+        <item>Ingatlah batas-batas yang ingin anda pelihara kerana Allah %1$s.</item>
+        <item>Pertimbangkan kesan pilihan anda terhadap hati dan fikiran %1$s.</item>
+        <item>Peliharalah diri daripada perkara yang boleh melemahkan iman anda %1$s.</item>
+        <item>Adakah sebab yang baik untuk meneruskan pilihan anda %1$s?</item>
+        <item>Semoga Allah mengurniakan kejernihan hati dalam membuat pilihan %1$s.</item>
+        <item>Jika ragu-ragu, luangkan sejenak %1$s untuk mempertimbangkan semula pilihan anda.</item>
+        <item>Jangan gadaikan prinsip agama demi keseronokan sementara %1$s.</item>
+        <item>Anda masih berpeluang membuat pilihan yang lebih baik %1$s.</item>
+        <item>Peliharalah tutur kata dan tulisan anda dalam setiap interaksi %1$s.</item>
+        <item>Semoga Allah melindungi anda daripada godaan yang membawa kepada kelalaian %1$s.</item>
+        <item>Utamakan perkara yang memelihara kebaikan hati dan akhlak anda %1$s.</item>
+        <item>Ingatlah bahawa bukan setiap keinginan perlu dituruti %1$s.</item>
+        <item>Berwaspadalah terhadap perkara yang boleh membentuk tabiat buruk %1$s.</item>
+        <item>Semoga Allah membantu anda mengawal hawa nafsu ketika menghadapi godaan %1$s.</item>
+        <item>Buatlah pilihan %1$s dengan mengingati tanggungjawab anda di hadapan Allah.</item>
+        <item>Jangan biarkan keseronokan sementara mengatasi keutamaan anda %1$s.</item>
+        <item>Mohonlah kekuatan daripada Allah untuk terus berpegang pada prinsip anda %1$s.</item>
+        <item>Jika sesuatu tidak membawa kebaikan, anda boleh memilih untuk meninggalkannya %1$s.</item>
+        <item>Semoga Allah meneguhkan hati anda dalam menghadapi setiap ujian %1$s.</item>
+        <item>Luangkan sejenak %1$s untuk mengingati Allah sebelum meneruskan pilihan anda.</item>
+    </string-array>
+</resources>

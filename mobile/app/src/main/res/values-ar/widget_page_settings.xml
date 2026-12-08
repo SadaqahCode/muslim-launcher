@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_home_screen">الشاشة الرئيسية</string>
+    <string name="settings_widget_page_title">صفحة التطبيقات المصغّرة</string>
+    <string name="settings_widget_page_hint">اعرض التطبيقات المصغّرة على الشاشة الرئيسية. في الشاشات الأفقية العريضة، تظهر الأدوات في هذه اللوحة عند إخفاء التطبيقات المصغّرة.</string>
+</resources>

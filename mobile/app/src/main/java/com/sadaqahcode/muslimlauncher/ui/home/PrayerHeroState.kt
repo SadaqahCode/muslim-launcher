@@ -2,6 +2,7 @@ package com.sadaqahcode.muslimlauncher.ui.home
 
 import com.sadaqahcode.muslimlauncher.data.local.defaults.HijriMonthDefaults
 import com.sadaqahcode.muslimlauncher.data.repository.ActiveCalendarData
+import com.sadaqahcode.muslimlauncher.domain.model.ClockFormat
 import com.sadaqahcode.muslimlauncher.domain.model.PrayerCountdownInterval
 import com.sadaqahcode.muslimlauncher.domain.model.PrayerHeroDisplay
 import com.sadaqahcode.muslimlauncher.domain.model.calendar.CalendarKind
@@ -46,18 +47,19 @@ data class PrayerHeroState(
 )
 
 private val recentPrayerDuration = Duration.ofMinutes(15)
-private val heroPrayers = setOf("Fajr", "Dhuhr", "Asr", "Maghrib", "Isha")
+internal val heroPrayers = setOf("Fajr", "Dhuhr", "Asr", "Maghrib", "Isha")
 
 internal fun ActiveCalendarData.toHeroState(
     now: Instant,
     language: String,
     display: PrayerHeroDisplay,
     refreshing: Set<CalendarKind> = emptySet(),
+    clockFormat: ClockFormat = ClockFormat.TwentyFourHour,
 ): PrayerHeroState {
     val localDate = now.atZone(calendarZone).toLocalDate()
     val tomorrow = localDate.plusDays(1)
     val locale = Locale.forLanguageTag(language)
-    val times = DateTimeFormatter.ofPattern("HH:mm", locale)
+    val times = clockFormat.formatter(locale)
     val gregorian = DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(locale)
     val todayPrayers = salat[localDate.year]?.timesOn(localDate).orEmpty().filterKeys { it in heroPrayers }
     val tomorrowPrayers = salat[tomorrow.year]?.timesOn(tomorrow).orEmpty().filterKeys { it in heroPrayers }

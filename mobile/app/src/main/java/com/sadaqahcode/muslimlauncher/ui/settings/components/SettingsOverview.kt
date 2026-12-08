@@ -6,6 +6,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Policy
 import androidx.compose.material.icons.outlined.Apps
+import androidx.compose.material.icons.automirrored.outlined.Rule
 import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.Language
@@ -15,8 +16,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.sadaqahcode.muslimlauncher.R
 import com.sadaqahcode.muslimlauncher.domain.model.UserSettings
 import com.sadaqahcode.muslimlauncher.ui.settings.SettingsDestination
 
@@ -103,6 +106,16 @@ internal fun LazyListScope.settingsOverview(
         SettingsGroup(
             title = "General",
         ) {
+
+            SettingsNavigationRow(
+                icon = Icons.AutoMirrored.Outlined.Rule,
+                title = stringResource(R.string.app_opening_settings_title),
+                description = stringResource(R.string.app_opening_overview_hint),
+                summary = null,
+                onClick = { onNavigate(SettingsDestination.AppOpening) },
+            )
+
+            RowDivider()
 
             SettingsNavigationRow(
                 icon = Icons.Outlined.Language,

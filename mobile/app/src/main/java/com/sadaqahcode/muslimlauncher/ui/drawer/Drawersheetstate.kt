@@ -86,13 +86,12 @@ class DrawerSheetState internal constructor(
 
     internal fun animateTo(open: Boolean, velocity: Float = 0f) {
         val target = if (open) 1f else 0f
+        settleJob?.cancel()
+        targetOpen = open
         if (velocity == 0f && abs(progress - target) < SETTLED_EPSILON) {
-            targetOpen = open
             progress = target  // snap in case animate() landed on 0.9999 last time
             return
         }
-        targetOpen = open
-        settleJob?.cancel()
         settleJob = scope.launch {
             animate(
                 initialValue = progress,
@@ -104,6 +103,11 @@ class DrawerSheetState internal constructor(
             // on it — snap so downstream frame math is exact.
             progress = target
         }
+    }
+
+    fun close() {
+        onCloseRequested()
+        animateTo(open = false)
     }
 
     fun snapTo(open: Boolean) {

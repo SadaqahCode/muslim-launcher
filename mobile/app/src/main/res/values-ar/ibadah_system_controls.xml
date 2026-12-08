@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ibadah_dnd_title">عدم الإزعاج</string>
+    <string name="ibadah_dnd_turn_on">تفعيل عدم الإزعاج</string>
+    <string name="ibadah_dnd_turn_off">إيقاف عدم الإزعاج</string>
+    <string name="ibadah_dnd_back">رجوع</string>
+    <string name="ibadah_dnd_intro">يخفّف وضع عدم الإزعاج المقاطعات من المكالمات والإشعارات لتتمكّن من التركيز في العبادة. يطبّق Android الاستثناءات التي ضبطتها.</string>
+    <string name="ibadah_dnd_access_step">١. السماح بالوصول</string>
+    <string name="ibadah_dnd_access_hint">افتح إعدادات Android، واختر Muslim Launcher، واسمح له بالتحكم في وضع عدم الإزعاج.</string>
+    <string name="ibadah_dnd_access_granted">لدى Muslim Launcher إذن بالتحكم في وضع عدم الإزعاج.</string>
+    <string name="ibadah_dnd_open_access">فتح إعدادات الوصول إلى عدم الإزعاج</string>
+    <string name="ibadah_dnd_enable_step">٢. تفعيل عدم الإزعاج</string>
+    <string name="ibadah_dnd_enable_hint">بعد السماح بالوصول، يتم تفعيل عدم الإزعاج عند الدخول إلى وضع العبادة. عند إنهاء الوضع، تتوقف القاعدة التي أنشأها Muslim Launcher.</string>
+    <string name="ibadah_dnd_update_failed">تعذّر تحديث وضع عدم الإزعاج.</string>
+    <string name="ibadah_battery_saver">إعدادات توفير شحن البطارية</string>
+    <string name="ibadah_battery_saver_on">وضع توفير شحن البطارية مفعّل. فتح الإعدادات</string>
+    <string name="ibadah_system_settings_unavailable">هذا الإعداد غير متاح على هذا الجهاز.</string>
+</resources>

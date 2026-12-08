@@ -32,6 +32,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -104,6 +105,34 @@ fun AppDrawer(
     val focusManager = LocalFocusManager.current
     val listState = rememberLazyListState()
     val gridState = rememberLazyGridState()
+    var pagerCategory by remember { mutableStateOf<AppCategory?>(null) }
+    val visibleCategory by remember(settings.drawerLayout, listState, gridState) {
+        derivedStateOf {
+            when (settings.drawerLayout) {
+                DrawerLayout.List -> if (listState.canScrollBackward) {
+                    val items = listState.layoutInfo.visibleItemsInfo
+                    val item = if (listState.canScrollForward) {
+                        items.firstOrNull { it.index == listState.firstVisibleItemIndex }
+                    } else {
+                        items.lastOrNull()
+                    }
+                    item?.contentType as? AppCategory
+                } else null
+
+                DrawerLayout.Grid -> if (gridState.canScrollBackward) {
+                    val items = gridState.layoutInfo.visibleItemsInfo
+                    val item = if (gridState.canScrollForward) {
+                        items.firstOrNull { it.index == gridState.firstVisibleItemIndex }
+                    } else {
+                        items.lastOrNull()
+                    }
+                    item?.contentType as? AppCategory
+                } else null
+
+                DrawerLayout.HorizontalScroll -> pagerCategory
+            }
+        }
+    }
     val headerDrag = rememberDraggableState { delta -> sheet.dragBy(-delta) }
 
     val configuration = LocalConfiguration.current
@@ -116,6 +145,11 @@ fun AppDrawer(
     val isSearching = query.isNotBlank()
 
     val hideChrome = isImeVisible || isSearching
+
+    val workProfilePaused = hasWorkProfile && showWork && isWorkPaused && !isSearching
+    val selectedChip = model.selected ?: visibleCategory?.takeIf { category ->
+        !workProfilePaused && model.chips.any { it.filter == category }
+    }
 
     val softScrollbar = rememberSoftScrollbarSettings()
 
@@ -312,7 +346,7 @@ fun AppDrawer(
                                         Box(modifier = Modifier.weight(1f)) {
                                             DrawerChipsRow(
                                                 chips = model.chips,
-                                                selected = model.selected,
+                                                selected = selectedChip,
                                                 onSelect = { filter = it },
                                                 modifier = Modifier.fillMaxWidth(),
                                             )
@@ -333,7 +367,7 @@ fun AppDrawer(
                                         Spacer(Modifier.height(8.dp))
                                         DrawerChipsRow(
                                             chips = model.chips,
-                                            selected = model.selected,
+                                            selected = selectedChip,
                                             onSelect = { filter = it },
                                             modifier = Modifier.padding(horizontal = 20.dp),
                                         )
@@ -345,7 +379,7 @@ fun AppDrawer(
                         }
 
                         // Content
-                        if (hasWorkProfile && showWork && isWorkPaused && query.isBlank()) {
+                        if (workProfilePaused) {
                             Box(
                                 Modifier.fillMaxSize(),
                                 contentAlignment = Alignment.Center,
@@ -418,6 +452,7 @@ fun AppDrawer(
                                     columns = settings.drawerColumns,
                                     settings = settings.copy(itemLayout = AppItemLayout.TextBelow),
                                     sheet = sheet,
+                                    onVisibleCategoryChange = { pagerCategory = it },
                                     onAppClick = onAppClickSafe,
                                     onAppLongClick = onAppLongClick,
                                 )

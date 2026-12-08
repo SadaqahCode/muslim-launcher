@@ -25,13 +25,6 @@ internal data class DrawerModel(
     val sections: List<DrawerSection>,
 )
 
-internal fun AppCategory.chipLabel(): String = when (this) {
-    AppCategory.DEEN -> "Deen"
-    AppCategory.DUNYA_NECESSARY -> "Necessary"
-    AppCategory.DUNYA_OPTIONAL -> "Optional"
-    AppCategory.FITNAH_RISK -> "Fitnah risk"
-}
-
 internal val AllAppsIcon: ImageVector get() = Icons.Outlined.Apps
 
 internal val AppCategory.icon: ImageVector

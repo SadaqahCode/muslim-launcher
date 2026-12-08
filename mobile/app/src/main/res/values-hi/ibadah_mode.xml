@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ibadah_mode_title">इबादत मोड</string>
+    <string name="ibadah_mode_start">इबादत मोड चालू करें</string>
+    <string name="ibadah_mode_end">मोड बंद करें</string>
+    <string name="ibadah_mode_tools">उपकरण</string>
+    <string name="ibadah_mode_edit_apps">ऐप चुनें</string>
+    <string name="ibadah_mode_next_prayer">अगली नमाज़: %1$s, %2$s बजे</string>
+    <string name="ibadah_mode_update_failed">इबादत मोड अपडेट नहीं हो सका।</string>
+    <string name="ibadah_mode_app_capacity">%2$d में से %1$d ऐप चुने गए</string>
+    <string name="ibadah_mode_app_limit_reached">%1$d ऐप की सीमा पूरी हो गई है।</string>
+</resources>

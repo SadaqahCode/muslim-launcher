@@ -4,11 +4,15 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.sadaqahcode.muslimlauncher.data.local.store.SettingsDataStore
+import com.sadaqahcode.muslimlauncher.domain.model.AppCategory
 import com.sadaqahcode.muslimlauncher.domain.model.AppIconShape
 import com.sadaqahcode.muslimlauncher.domain.model.AppIconSize
 import com.sadaqahcode.muslimlauncher.domain.model.AppItemLayout
 import com.sadaqahcode.muslimlauncher.domain.model.AppLanguage
+import com.sadaqahcode.muslimlauncher.domain.model.AppOpeningPolicies
+import com.sadaqahcode.muslimlauncher.domain.model.AppOpeningPolicy
 import com.sadaqahcode.muslimlauncher.domain.model.AppTextSize
+import com.sadaqahcode.muslimlauncher.domain.model.ClockFormat
 import com.sadaqahcode.muslimlauncher.domain.model.ColorSource
 import com.sadaqahcode.muslimlauncher.domain.model.DarkMode
 import com.sadaqahcode.muslimlauncher.domain.model.DrawerLayout
@@ -18,10 +22,14 @@ import com.sadaqahcode.muslimlauncher.domain.model.UserSettings
 import com.sadaqahcode.muslimlauncher.domain.model.WallpaperMode
 import com.sadaqahcode.muslimlauncher.domain.model.WallpaperTextMode
 import dagger.hilt.android.lifecycle.HiltViewModel
+import java.io.IOException
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -36,6 +44,34 @@ class SettingsViewModel @Inject constructor(
     val settings: StateFlow<UserSettings> = ds.settings
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), UserSettings())
 
+    private val policyFailures = Channel<Unit>(Channel.CONFLATED)
+    internal val appOpeningPolicyFailures = policyFailures.receiveAsFlow()
+    internal val appOpeningPolicies = ds.appOpeningPolicies
+        .catch { error ->
+            if (error !is IOException) throw error
+            policyFailures.trySend(Unit)
+            emit(AppOpeningPolicies())
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AppOpeningPolicies())
+
+    internal fun setAppOpeningPolicy(category: AppCategory, policy: AppOpeningPolicy) {
+        updateAppOpeningPolicies { ds.setAppOpeningPolicy(category, policy) }
+    }
+
+    internal fun resetAppOpeningPolicies() {
+        updateAppOpeningPolicies { ds.resetAppOpeningPolicies() }
+    }
+
+    private fun updateAppOpeningPolicies(write: suspend () -> Unit) {
+        viewModelScope.launch {
+            try {
+                write()
+            } catch (_: IOException) {
+                policyFailures.trySend(Unit)
+            }
+        }
+    }
+
     private val _wallpaperApplyCount = MutableStateFlow(0)
 
     val wallpaperApplying: StateFlow<Boolean> = _wallpaperApplyCount
@@ -44,6 +80,12 @@ class SettingsViewModel @Inject constructor(
 
     fun setPrayerCountdownInterval(value: PrayerCountdownInterval) = viewModelScope.launch {
         ds.setPrayerCountdownInterval(value)
+    }
+
+    fun setClockFormat(value: ClockFormat) = viewModelScope.launch { ds.setClockFormat(value) }
+
+    fun setWidgetPageEnabled(enabled: Boolean) {
+        viewModelScope.launch { ds.setWidgetPageEnabled(enabled) }
     }
 
     fun setPrayerHeroDisplay(value: PrayerHeroDisplay) = viewModelScope.launch {

@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
@@ -51,9 +52,10 @@ fun ToolsPage(
     paddingTop: Dp,
     useCollapsingBar: Boolean,
     paddingTopEnabled: Boolean,
+    languageCode: String,
     onOpenTool: (ToolId) -> Unit,
     onDoubleTapHome: () -> Unit,
-    onBack: () -> Unit,
+    onBack: (() -> Unit)?,
     pageActive: Boolean = true,
     viewModel: ToolsViewModel = hiltViewModel(),
 ) {
@@ -237,16 +239,15 @@ fun ToolsPage(
                 ),
             )
         },
-        navigationIcon = {
-            IconButton(
-                onClick = onBack,
-            ) {
-                Icon(
-                    imageVector =
-                        Icons.AutoMirrored.Outlined.ArrowBackIos,
-                    contentDescription = "Back to home",
-                    tint = lc.scheme.onBackground,
-                )
+        navigationIcon = onBack?.let { back ->
+            {
+                IconButton(onClick = back) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Outlined.ArrowBackIos,
+                        contentDescription = "Back to home",
+                        tint = lc.scheme.onBackground,
+                    )
+                }
             }
         },
         actions = {
@@ -276,6 +277,8 @@ fun ToolsPage(
         ) {
             val columns =
                 if (maxWidth >= ThreeColumnMinWidth) 3 else 2
+
+            val emptyStateMinHeight = maxHeight * 0.72f
 
             // ── SCROLLABLE CONTENT ─────────────────────────────────
 
@@ -324,6 +327,34 @@ fun ToolsPage(
                         }
                     }
 
+                    if (banner == null && tools.isEmpty()) {
+                        item(key = "tools_empty", span = { GridItemSpan(maxLineSpan) }) {
+                            Box(
+                                modifier = Modifier.fillMaxWidth().heightIn(min = emptyStateMinHeight),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Column(
+                                    modifier = Modifier.widthIn(max = 360.dp).padding(vertical = 16.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.tools_empty_title),
+                                        style = textScale.scaled(MaterialTheme.typography.titleMedium),
+                                        color = lc.scheme.onBackground,
+                                        textAlign = TextAlign.Center,
+                                    )
+                                    Text(
+                                        text = stringResource(R.string.tools_empty_hint),
+                                        style = textScale.scaled(MaterialTheme.typography.bodySmall),
+                                        color = lc.scheme.onBackground.copy(alpha = 0.8f),
+                                        textAlign = TextAlign.Center,
+                                    )
+                                }
+                            }
+                        }
+                    }
+
                     // Available tools.
 
                     items(
@@ -357,7 +388,7 @@ fun ToolsPage(
                             textScale = textScale,
                             onContribute = {
                                 openExternalLink(
-                                    AppLinks.TOOLS,
+                                    AppLinks.CONTRIBUTE_TOOLS + "?lang=${languageCode}",
                                 )
                             },
                         )

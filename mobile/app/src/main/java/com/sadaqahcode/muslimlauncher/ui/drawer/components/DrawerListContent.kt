@@ -52,13 +52,14 @@ internal fun DrawerListContent(
             model.sections.forEach { section ->
                 val category = section.category
                 if (category != null) {
-                    item(key = "header_${category.name}") {
+                    item(key = "header_${category.name}", contentType = category) {
                         CategoryHeader(category = category, topPadding = topHeaderPadding)
                     }
                 }
                 items(
                     items = section.apps,
                     key = { "${it.packageName}|${it.userId}|${it.componentName}" },
+                    contentType = { category },
                 ) { app ->
                     PinnedAppItem(
                         app = app,

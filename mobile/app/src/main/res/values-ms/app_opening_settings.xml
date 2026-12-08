@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_opening_settings_title">Pembukaan aplikasi</string>
+    <string name="app_opening_overview_hint">Pengesahan dan kategori aplikasi</string>
+    <string name="app_opening_settings_description">Pilih aplikasi yang dibuka terus dan aplikasi yang memerlukan jeda singkat sebelum dibuka.</string>
+    <string name="app_opening_policy_heading">Dasar pembukaan aplikasi</string>
+    <string name="app_opening_direct">Buka terus</string>
+    <string name="app_opening_confirm">Sahkan dahulu</string>
+    <string name="app_opening_always_confirm">Sentiasa minta pengesahan.</string>
+    <string name="app_opening_reset">Tetapkan semula kepada lalai</string>
+    <string name="app_opening_policy_details">Dunia merangkumi tanggungjawab dan aktiviti harian yang menjadi pilihan. Risiko Fitnah ialah kategori untuk aplikasi yang anda mahu buka dengan lebih berhati-hati. Aplikasi Telefon dan SMS lalai sentiasa dibuka terus.</string>
+    <string name="app_opening_settings_failed">Perubahan tidak dapat disimpan.</string>
+    <string name="app_categories_title">Kategori aplikasi</string>
+    <string name="app_categories_manage">Urus kategori aplikasi</string>
+    <string name="app_categories_description">Pilih satu atau beberapa aplikasi, kemudian pindahkan ke kategori yang dikehendaki.</string>
+    <string name="app_categories_selected">Dipilih (%1$d)</string>
+    <string name="app_categories_move">Pindahkan ke…</string>
+    <string name="app_categories_search">Cari aplikasi</string>
+    <string name="app_categories_empty">Tiada aplikasi yang sepadan.</string>
+    <string name="app_categories_profile">%1$s · Profil kerja</string>
+    <string name="app_categories_saved">Kategori aplikasi dikemas kini.</string>
+</resources>

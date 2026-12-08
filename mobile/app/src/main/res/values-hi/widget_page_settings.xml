@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_home_screen">होम स्क्रीन</string>
+    <string name="settings_widget_page_title">विजेट पेज</string>
+    <string name="settings_widget_page_hint">होम स्क्रीन पर विजेट दिखाएँ। चौड़ी लैंडस्केप स्क्रीन पर, विजेट छिपाने पर इस पैनल में टूल दिखते हैं।</string>
+</resources>

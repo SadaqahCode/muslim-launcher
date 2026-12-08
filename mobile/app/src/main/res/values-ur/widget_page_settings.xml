@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_home_screen">ہوم اسکرین</string>
+    <string name="settings_widget_page_title">ویجیٹس کا صفحہ</string>
+    <string name="settings_widget_page_hint">ہوم اسکرین پر ویجیٹس دکھائیں۔ چوڑی افقی اسکرین پر ویجیٹس چھپانے کی صورت میں اس پینل میں ٹولز دکھائی دیتے ہیں۔</string>
+</resources>

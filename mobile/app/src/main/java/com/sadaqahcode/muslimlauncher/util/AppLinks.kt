@@ -45,6 +45,9 @@ object AppLinks {
 
     // Contribute
 
+    const val CONTRIBUTE_TOOLS =
+        "$CONTRIBUTE/tools"
+
     const val CONTRIBUTE_HIJRI =
         "$CONTRIBUTE/hijri"
 

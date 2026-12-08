@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="clock_format_title">وقت کا فارمیٹ</string>
+    <string name="clock_format_hint">ہوم پر نماز کے اوقات اور عبادت موڈ کی گھڑی کا فارمیٹ۔</string>
+    <string name="clock_format_24_hour">24 گھنٹے</string>
+    <string name="clock_format_12_hour">12 گھنٹے (AM/PM)</string>
+</resources>

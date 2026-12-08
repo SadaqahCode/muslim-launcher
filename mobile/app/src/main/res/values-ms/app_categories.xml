@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_all_apps">Semua</string>
+    <string name="app_category_necessary_short">Keperluan</string>
+    <string name="app_category_optional_short">Pilihan</string>
+    <string name="app_category_deen_description">Al-Quran, solat, pengajian agama dan zakat</string>
+    <string name="app_category_necessary_description">Kerja, perbankan, keluarga dan peta</string>
+    <string name="app_category_optional_description">Beli-belah, berita dan hiburan</string>
+    <string name="app_category_fitnah_description">Suapan media sosial, janji temu, video pendek dan gosip</string>
+</resources>

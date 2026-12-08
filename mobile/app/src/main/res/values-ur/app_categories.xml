@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_all_apps">سب</string>
+    <string name="app_category_necessary_short">ضروری</string>
+    <string name="app_category_optional_short">اختیاری</string>
+    <string name="app_category_deen_description">قرآن، نماز، دینی تعلیم اور زکوٰۃ</string>
+    <string name="app_category_necessary_description">کام، بینکاری، خاندان اور نقشے</string>
+    <string name="app_category_optional_description">خریداری، خبریں اور تفریح</string>
+    <string name="app_category_fitnah_description">سوشل میڈیا فیڈ، ڈیٹنگ، مختصر ویڈیوز اور گپ شپ</string>
+</resources>

@@ -3,6 +3,7 @@ package com.sadaqahcode.muslimlauncher.ui.settings
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -26,6 +27,7 @@ import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -45,6 +47,7 @@ import com.sadaqahcode.muslimlauncher.ui.common.layout.ScreenTopPadding
 import com.sadaqahcode.muslimlauncher.ui.common.layout.rememberScreenLayout
 import com.sadaqahcode.muslimlauncher.ui.common.layout.rememberSoftScrollbarSettings
 import com.sadaqahcode.muslimlauncher.ui.settings.components.SettingsPageIntroduction
+import com.sadaqahcode.muslimlauncher.ui.settings.components.appOpeningSettings
 import com.sadaqahcode.muslimlauncher.ui.settings.components.appearanceSettings
 import com.sadaqahcode.muslimlauncher.ui.settings.components.iconSettings
 import com.sadaqahcode.muslimlauncher.ui.settings.components.languageSettings
@@ -61,8 +64,8 @@ private val ScreenGutter = 16.dp
 // ──────────────────────────────────────────────
 
 internal enum class SettingsDestination(
-    val title: String,
-    val description: String,
+    val title: String = "",
+    val description: String = "",
 ) {
     Overview(
         title = "Settings",
@@ -80,6 +83,7 @@ internal enum class SettingsDestination(
         title = "Home & app drawer",
         description = "Control how apps are arranged and how screen space is used.",
     ),
+    AppOpening,
     Icons(
         title = "Icons & labels",
         description = "Customize the appearance of app icons and their names.",
@@ -99,14 +103,21 @@ internal enum class SettingsDestination(
 fun SettingsScreen(
     onClose: () -> Unit,
     onOpenLicenses: () -> Unit,
+    onOpenAppCategories: () -> Unit,
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val s by viewModel.settings.collectAsStateWithLifecycle()
+    val openingPolicies by viewModel.appOpeningPolicies.collectAsStateWithLifecycle()
 
     val wallpaperApplying by viewModel.wallpaperApplying
         .collectAsStateWithLifecycle()
 
     val context = LocalContext.current
+    LaunchedEffect(context, viewModel) {
+        viewModel.appOpeningPolicyFailures.collect {
+            Toast.makeText(context, R.string.app_opening_settings_failed, Toast.LENGTH_SHORT).show()
+        }
+    }
     val colors = MaterialTheme.colorScheme
     val screen = rememberScreenLayout()
 
@@ -174,7 +185,9 @@ fun SettingsScreen(
                 AppBarPage(
                     title = {
                         Text(
-                            text = destination.title,
+                            text = if (destination == SettingsDestination.AppOpening) {
+                                stringResource(R.string.app_opening_settings_title)
+                            } else destination.title,
                             style = s.textSize.scaled(MaterialTheme.typography.titleLarge),
                             fontWeight = FontWeight.Medium,
                             color = colors.onSurface,
@@ -221,7 +234,9 @@ fun SettingsScreen(
                                 item(key = "introduction") {
 
                                     SettingsPageIntroduction(
-                                        description = destination.description,
+                                        description = if (destination == SettingsDestination.AppOpening) {
+                                            stringResource(R.string.app_opening_settings_description)
+                                        } else destination.description,
                                     )
                                 }
                             }
@@ -259,6 +274,13 @@ fun SettingsScreen(
                                 SettingsDestination.Layout -> layoutSettings(
                                     s = s,
                                     viewModel = viewModel,
+                                )
+
+                                SettingsDestination.AppOpening -> appOpeningSettings(
+                                    policies = openingPolicies,
+                                    onChange = viewModel::setAppOpeningPolicy,
+                                    onReset = viewModel::resetAppOpeningPolicies,
+                                    onOpenCategories = onOpenAppCategories,
                                 )
 
                                 SettingsDestination.Icons -> iconSettings(

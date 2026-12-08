@@ -7,14 +7,20 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import com.sadaqahcode.muslimlauncher.di.UserSettingsDataStore
+import com.sadaqahcode.muslimlauncher.domain.model.AppCategory
 import com.sadaqahcode.muslimlauncher.domain.model.AppIconShape
 import com.sadaqahcode.muslimlauncher.domain.model.AppIconSize
 import com.sadaqahcode.muslimlauncher.domain.model.AppItemLayout
 import com.sadaqahcode.muslimlauncher.domain.model.AppLanguage
+import com.sadaqahcode.muslimlauncher.domain.model.AppOpeningPolicies
+import com.sadaqahcode.muslimlauncher.domain.model.AppOpeningPolicy
 import com.sadaqahcode.muslimlauncher.domain.model.AppTextSize
+import com.sadaqahcode.muslimlauncher.domain.model.ClockFormat
 import com.sadaqahcode.muslimlauncher.domain.model.ColorSource
 import com.sadaqahcode.muslimlauncher.domain.model.DarkMode
+import com.sadaqahcode.muslimlauncher.domain.model.IbadahModeSettings
 import com.sadaqahcode.muslimlauncher.domain.model.DrawerLayout
 import com.sadaqahcode.muslimlauncher.domain.model.PrayerCountdownInterval
 import com.sadaqahcode.muslimlauncher.domain.model.PrayerHeroDisplay
@@ -22,6 +28,7 @@ import com.sadaqahcode.muslimlauncher.domain.model.UserSettings
 import com.sadaqahcode.muslimlauncher.domain.model.WallpaperMode
 import com.sadaqahcode.muslimlauncher.domain.model.WallpaperTextMode
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -32,6 +39,10 @@ class SettingsDataStore @Inject constructor(
 ) {
 
     private object Keys {
+        val ibadahModeActive = booleanPreferencesKey("ibadah_mode_active")
+        val ibadahModeApps = stringSetPreferencesKey("ibadah_mode_apps")
+        val deenOpeningPolicy = stringPreferencesKey("deen_opening_policy")
+        val necessaryOpeningPolicy = stringPreferencesKey("necessary_opening_policy")
         val language = stringPreferencesKey("language")
         val iconSize = stringPreferencesKey("icon_size")
         val textSize = stringPreferencesKey("text_size")
@@ -44,8 +55,10 @@ class SettingsDataStore @Inject constructor(
         val darkMode = stringPreferencesKey("dark_mode")
         val maxPinned = intPreferencesKey("max_pinned")
         val paddingTopEnabled = booleanPreferencesKey("padding_top_enabled")
+        val widgetPageEnabled = booleanPreferencesKey("widget_page_enabled")
         val prayerCountdownInterval = stringPreferencesKey("prayer_countdown_interval")
         val prayerHeroDisplay = stringPreferencesKey("prayer_hero_display")
+        val clockFormat = stringPreferencesKey("clock_format")
 
         // Color source
         val colorSource = stringPreferencesKey("color_source")
@@ -76,6 +89,7 @@ class SettingsDataStore @Inject constructor(
             maxPinned = (p[Keys.maxPinned] ?: 8).coerceIn(4, 24),
             darkMode = p.enumOr(Keys.darkMode, DarkMode.Auto),
             paddingTopEnabled = p[Keys.paddingTopEnabled] ?: true,
+            widgetPageEnabled = p[Keys.widgetPageEnabled] ?: true,
 
             colorSource = p.enumOr(Keys.colorSource, ColorSource.LauncherDefault),
             customSeedColor = p[Keys.customSeedColor] ?: "#FFFF8F00",
@@ -90,11 +104,63 @@ class SettingsDataStore @Inject constructor(
             wallpaperTextMode = p.enumOr(Keys.wallpaperTextMode, WallpaperTextMode.Auto),
             prayerCountdownInterval = p.enumOr(Keys.prayerCountdownInterval, PrayerCountdownInterval.OneMinute),
             prayerHeroDisplay = p.enumOr(Keys.prayerHeroDisplay, PrayerHeroDisplay.Clean),
+            clockFormat = p.enumOr(Keys.clockFormat, ClockFormat.TwentyFourHour),
         )
+    }
+
+    internal val appOpeningPolicies: Flow<AppOpeningPolicies> = dataStore.data.map { preferences ->
+        AppOpeningPolicies(
+            deen = preferences.enumOr(Keys.deenOpeningPolicy, AppOpeningPolicy.Direct),
+            necessary = preferences.enumOr(Keys.necessaryOpeningPolicy, AppOpeningPolicy.Confirm),
+        )
+    }.distinctUntilChanged()
+
+    internal suspend fun setAppOpeningPolicy(category: AppCategory, policy: AppOpeningPolicy) {
+        val key = when (category) {
+            AppCategory.DEEN -> Keys.deenOpeningPolicy
+            AppCategory.DUNYA_NECESSARY -> Keys.necessaryOpeningPolicy
+            AppCategory.DUNYA_OPTIONAL, AppCategory.FITNAH_RISK -> return
+        }
+        write { it[key] = policy.name }
+    }
+
+    internal suspend fun resetAppOpeningPolicies() = write {
+        it.remove(Keys.deenOpeningPolicy)
+        it.remove(Keys.necessaryOpeningPolicy)
+    }
+
+    val ibadahModeSettings: Flow<IbadahModeSettings> = dataStore.data.map { preferences ->
+        IbadahModeSettings(
+            active = preferences[Keys.ibadahModeActive] ?: false,
+            appKeys = preferences[Keys.ibadahModeApps].orEmpty(),
+            appSelectionInitialized = Keys.ibadahModeApps in preferences,
+        )
+    }.distinctUntilChanged()
+
+    suspend fun setIbadahModeActive(active: Boolean) = write { it[Keys.ibadahModeActive] = active }
+
+    suspend fun seedIbadahModeApps(appKeys: Set<String>) = write { preferences ->
+        if (preferences[Keys.ibadahModeActive] == true && Keys.ibadahModeApps !in preferences) {
+            preferences[Keys.ibadahModeApps] = appKeys
+        }
+    }
+
+    suspend fun toggleIbadahModeApp(key: String, availableKeys: Set<String>, limit: Int) = write { preferences ->
+        val keys = preferences[Keys.ibadahModeApps].orEmpty()
+        when {
+            key in keys -> preferences[Keys.ibadahModeApps] = keys - key
+            key in availableKeys && keys.count { it in availableKeys } < limit ->
+                preferences[Keys.ibadahModeApps] = keys + key
+        }
     }
 
     suspend fun setPrayerCountdownInterval(value: PrayerCountdownInterval) =
         write { it[Keys.prayerCountdownInterval] = value.name }
+
+    suspend fun setClockFormat(value: ClockFormat) = write { it[Keys.clockFormat] = value.name }
+
+    suspend fun setWidgetPageEnabled(enabled: Boolean) =
+        write { it[Keys.widgetPageEnabled] = enabled }
 
     suspend fun setPrayerHeroDisplay(value: PrayerHeroDisplay) =
         write { it[Keys.prayerHeroDisplay] = value.name }

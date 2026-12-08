@@ -10,18 +10,20 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.domain.model.AppCategory
+import com.sadaqahcode.muslimlauncher.ui.components.localizedDescription
+import com.sadaqahcode.muslimlauncher.ui.components.localizedLabel
 
 @Composable
 internal fun CategoryHeader(category: AppCategory, topPadding: Dp) {
     Column(modifier = Modifier.padding(top = topPadding, bottom = 8.dp)) {
         Text(
-            text = category.displayName,
+            text = category.localizedLabel(),
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Medium,
             color = MaterialTheme.colorScheme.onBackground,
         )
         Text(
-            text = category.hint,
+            text = category.localizedDescription(),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

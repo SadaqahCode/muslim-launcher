@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="clock_format_title">تنسيق الساعة</string>
+    <string name="clock_format_hint">تنسيق مواقيت الصلاة في الشاشة الرئيسية والساعة في وضع العبادة.</string>
+    <string name="clock_format_24_hour">٢٤ ساعة</string>
+    <string name="clock_format_12_hour">١٢ ساعة (ص/م)</string>
+</resources>

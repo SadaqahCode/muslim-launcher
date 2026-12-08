@@ -39,7 +39,6 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.core.graphics.drawable.toDrawable
 import androidx.core.graphics.toColorInt
-import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
 import com.flagodna.debugprint.debugPrint
 import com.sadaqahcode.muslimlauncher.MainActivity
@@ -55,6 +54,7 @@ import com.sadaqahcode.muslimlauncher.ui.theme.MuslimLauncherTheme
 import com.sadaqahcode.muslimlauncher.ui.theme.NightColorScheme
 import com.sadaqahcode.muslimlauncher.ui.theme.ParchmentColorScheme
 import com.sadaqahcode.muslimlauncher.ui.theme.rememberColorSchemeFromSeed
+import com.sadaqahcode.muslimlauncher.util.applySystemBarIconContrast
 import com.sadaqahcode.muslimlauncher.util.applyTransparentSystemBars
 import com.sadaqahcode.muslimlauncher.util.i18n.rememberLocalizedContext
 import dagger.hilt.android.AndroidEntryPoint
@@ -586,23 +586,7 @@ class ToolDetailActivity : ComponentActivity() {
                 // ──────────────────────────────
 
                 SideEffect {
-
-                    if (!view.isInEditMode) {
-
-                        WindowCompat
-                            .getInsetsController(
-                                window,
-                                view,
-                            )
-                            .apply {
-
-                                isAppearanceLightStatusBars =
-                                    !darkTheme
-
-                                isAppearanceLightNavigationBars =
-                                    !darkTheme
-                            }
-                    }
+                    if (!view.isInEditMode) applySystemBarIconContrast(darkTheme)
                 }
 
                 // ──────────────────────────────

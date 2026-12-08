@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_opening_settings_title">Pembukaan aplikasi</string>
+    <string name="app_opening_overview_hint">Konfirmasi dan kategori aplikasi</string>
+    <string name="app_opening_settings_description">Pilih kapan aplikasi langsung dibuka dan kapan ada jeda sebelum dibuka.</string>
+    <string name="app_opening_policy_heading">Aturan membuka aplikasi</string>
+    <string name="app_opening_direct">Langsung buka</string>
+    <string name="app_opening_confirm">Konfirmasi dulu</string>
+    <string name="app_opening_always_confirm">Selalu minta konfirmasi.</string>
+    <string name="app_opening_reset">Kembalikan ke bawaan</string>
+    <string name="app_opening_policy_details">Dunia mencakup tanggung jawab dan aktivitas sehari-hari yang opsional. Risiko Fitnah adalah kategori untuk aplikasi yang ingin kamu buka dengan lebih hati-hati. Aplikasi Telepon dan SMS default selalu dibuka langsung.</string>
+    <string name="app_opening_settings_failed">Perubahan gagal disimpan.</string>
+    <string name="app_categories_title">Kategori aplikasi</string>
+    <string name="app_categories_manage">Atur kategori aplikasi</string>
+    <string name="app_categories_description">Pilih satu atau beberapa aplikasi, lalu pindahkan ke kategori tujuan.</string>
+    <string name="app_categories_selected">Terpilih (%1$d)</string>
+    <string name="app_categories_move">Pindahkan ke…</string>
+    <string name="app_categories_search">Cari aplikasi</string>
+    <string name="app_categories_empty">Tidak ada aplikasi yang cocok.</string>
+    <string name="app_categories_profile">%1$s · Profil kerja</string>
+    <string name="app_categories_saved">Kategori aplikasi diperbarui.</string>
+</resources>

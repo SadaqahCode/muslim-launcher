@@ -19,10 +19,12 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.sadaqahcode.muslimlauncher.domain.model.AppCategory
 import com.sadaqahcode.muslimlauncher.domain.model.LauncherApp
 import com.sadaqahcode.muslimlauncher.domain.model.UserSettings
 import com.sadaqahcode.muslimlauncher.ui.components.PinnedAppItem
@@ -35,6 +37,7 @@ internal fun DrawerHorizontalContent(
     columns: Int,
     settings: UserSettings,
     sheet: DrawerSheetState,
+    onVisibleCategoryChange: (AppCategory?) -> Unit,
     onAppClick: (LauncherApp) -> Unit,
     onAppLongClick: (LauncherApp) -> Unit,
 ) {
@@ -79,6 +82,9 @@ internal fun DrawerHorizontalContent(
             else flatApps.chunked(itemsPerPage)
         }
         val pagerState = rememberPagerState(pageCount = { pages.size })
+        val page = pagerState.currentPage
+        val category = pages.getOrNull(page)?.firstOrNull()?.category?.takeIf { page > 0 }
+        LaunchedEffect(category) { onVisibleCategoryChange(category) }
 
         Column(Modifier.fillMaxSize()) {
             HorizontalPager(

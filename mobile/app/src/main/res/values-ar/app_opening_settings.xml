@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_opening_settings_title">فتح التطبيقات</string>
+    <string name="app_opening_overview_hint">التأكيد وفئات التطبيقات</string>
+    <string name="app_opening_settings_description">اختر متى يفتح التطبيق مباشرة ومتى تظهر وقفة قصيرة قبل فتحه.</string>
+    <string name="app_opening_policy_heading">سياسة فتح التطبيقات</string>
+    <string name="app_opening_direct">فتح مباشر</string>
+    <string name="app_opening_confirm">تأكيد أولًا</string>
+    <string name="app_opening_always_confirm">يُطلب التأكيد دائمًا.</string>
+    <string name="app_opening_reset">استعادة الإعدادات الافتراضية</string>
+    <string name="app_opening_policy_details">تشمل الدنيا المسؤوليات والأنشطة اليومية الاختيارية. خطر الفتنة فئة للتطبيقات التي تفضّل فتحها بمزيد من الحذر. يُفتح تطبيق الهاتف وتطبيق الرسائل الافتراضيان مباشرة دائمًا.</string>
+    <string name="app_opening_settings_failed">تعذّر حفظ التغييرات.</string>
+    <string name="app_categories_title">فئات التطبيقات</string>
+    <string name="app_categories_manage">تنظيم التطبيقات</string>
+    <string name="app_categories_description">حدّد تطبيقًا أو أكثر، ثم انقلها إلى الفئة المطلوبة.</string>
+    <string name="app_categories_selected">المحدّد (%1$d)</string>
+    <string name="app_categories_move">نقل إلى…</string>
+    <string name="app_categories_search">البحث عن التطبيقات</string>
+    <string name="app_categories_empty">لا توجد تطبيقات مطابقة.</string>
+    <string name="app_categories_profile">%1$s · ملف العمل</string>
+    <string name="app_categories_saved">تم تحديث فئات التطبيقات.</string>
+</resources>

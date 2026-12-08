@@ -7,16 +7,20 @@ import com.sadaqahcode.muslimlauncher.domain.model.LauncherApp
 
 class SetCategoryUseCase(private val repo: AppPreferencesRepository) {
 
-    suspend operator fun invoke(app: LauncherApp, category: AppCategory) {
-        val existing = repo.get(app.packageName)
-        val updated = (existing ?: defaultEntity(app)).copy(category = category.name)
-        repo.upsert(updated)
-    }
+    suspend operator fun invoke(app: LauncherApp, category: AppCategory) =
+        invoke(listOf(app), category)
 
-    private fun defaultEntity(app: LauncherApp) = AppPreferenceEntity(
-        packageName = app.packageName,
-        category = app.category.name,
-        isPinned = app.isPinned,
-        isDocked = app.isDocked,
-    )
+    suspend operator fun invoke(apps: List<LauncherApp>, category: AppCategory) {
+        repo.setCategories(
+            apps.distinctBy { it.packageName to it.userId }.map { app ->
+                AppPreferenceEntity(
+                    packageName = app.packageName,
+                    userId = app.userId,
+                    category = category.name,
+                    isPinned = app.isPinned,
+                    isDocked = app.isDocked,
+                )
+            },
+        )
+    }
 }

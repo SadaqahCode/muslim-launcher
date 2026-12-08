@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_opening_category_deen">Agama</string>
+    <string name="app_opening_category_necessary">Dunia · Perlu</string>
+    <string name="app_opening_category_optional">Dunia · Opsional</string>
+    <string name="app_opening_category_fitnah">Risiko Fitnah</string>
+    <string name="app_opening_cancel">Kembali</string>
+    <string name="app_opening_open">Buka aplikasi</string>
+    <string name="app_opening_wait">Ambil sejenak waktu untuk merenung</string>
+    <string name="app_opening_ready">Siap dilanjutkan</string>
+    <string name="app_opening_launch_failed">Aplikasi tidak dapat dibuka.</string>
+    <string name="app_opening_prayer_before">Waktu salat %1$s tiba dalam %2$s</string>
+    <string name="app_opening_prayer_after">Waktu salat %1$s telah masuk sejak %2$s yang lalu</string>
+    <string name="app_opening_prayer_now">Waktu salat %1$s baru saja tiba</string>
+
+    <string name="app_opening_early_hours">dini hari ini</string>
+    <string name="app_opening_morning">pagi ini</string>
+    <string name="app_opening_midday">siang ini</string>
+    <string name="app_opening_late_afternoon">sore ini</string>
+    <string name="app_opening_night">malam ini</string>
+
+    <string-array name="app_opening_messages_deen">
+        <item>Semoga langkahmu %1$s membawamu semakin dekat kepada Allah.</item>
+        <item>Awali aktivitasmu %1$s dengan niat yang ikhlas karena Allah.</item>
+        <item>Jadikan %1$s sebagai kesempatan untuk meraih kebaikan.</item>
+        <item>Semoga Allah memberkahi waktu dan setiap ikhtiarmu %1$s.</item>
+        <item>Carilah sesuatu yang dapat menambah kecintaanmu kepada Allah %1$s.</item>
+        <item>Semoga Allah membimbingmu menuju ilmu yang bermanfaat %1$s.</item>
+        <item>Perbarui niatmu %1$s dan harapkan rida Allah.</item>
+        <item>Syukuri kesempatan yang Allah berikan untuk berbuat baik %1$s.</item>
+        <item>Kebaikan apa yang ingin kamu tumbuhkan dalam dirimu %1$s?</item>
+        <item>Semoga ilmu yang kamu peroleh %1$s dapat diamalkan dalam kehidupan.</item>
+        <item>Luangkan sebagian waktumu %1$s untuk mengenal agamamu lebih baik.</item>
+        <item>Jagalah keikhlasan dalam setiap kebaikan yang kamu usahakan %1$s.</item>
+        <item>Semoga Allah memberikan keteguhan hati dalam menapaki jalan kebaikan %1$s.</item>
+        <item>Ingatlah Allah dalam setiap langkah yang kamu ambil %1$s.</item>
+        <item>Jadikan kesempatan %1$s untuk memperbaiki diri, bukan membandingkan diri dengan orang lain.</item>
+        <item>Semoga pilihanmu %1$s menambah ilmu, memperbaiki akhlak, dan menguatkan iman.</item>
+        <item>Rawatlah kecintaanmu kepada kebaikan, meski melalui langkah kecil %1$s.</item>
+        <item>Mohonlah petunjuk Allah dalam setiap usaha yang kamu lakukan %1$s.</item>
+        <item>Utamakan sumber ilmu yang dapat dipercaya dalam pencarianmu %1$s.</item>
+        <item>Semoga apa yang kamu usahakan %1$s menjadi bagian dari perjalanan menuju rida Allah.</item>
+    </string-array>
+
+    <string-array name="app_opening_messages_necessary">
+        <item>Tunaikan amanahmu %1$s dengan niat yang baik.</item>
+        <item>Semoga Allah memudahkan setiap urusanmu %1$s.</item>
+        <item>Jalani tanggung jawabmu %1$s dengan ikhlas dan sungguh-sungguh.</item>
+        <item>Utamakan apa yang menjadi kebutuhan dan tanggung jawabmu %1$s.</item>
+        <item>Jadikan setiap ikhtiarmu %1$s sebagai jalan menuju kebaikan.</item>
+        <item>Semoga ikhtiarmu %1$s membawa manfaat bagi dirimu dan orang lain.</item>
+        <item>Jaga kejujuran dalam setiap urusan yang kamu jalani %1$s.</item>
+        <item>Ingatlah Allah di tengah kesibukanmu %1$s.</item>
+        <item>Apa yang paling membutuhkan perhatianmu %1$s?</item>
+        <item>Berusahalah sebaik mungkin %1$s, lalu bertawakallah kepada Allah.</item>
+        <item>Semoga Allah memberikan kelancaran dan keberkahan dalam urusanmu %1$s.</item>
+        <item>Jangan lupakan hak orang lain dalam menjalani tanggung jawabmu %1$s.</item>
+        <item>Hadapi urusanmu %1$s dengan kesabaran dan ketenangan.</item>
+        <item>Gunakan kemampuan yang Allah anugerahkan kepadamu dengan baik %1$s.</item>
+        <item>Jagalah keseimbangan antara urusan dunia dan kewajiban agamamu %1$s.</item>
+        <item>Semoga Allah mencukupkan kebutuhanmu dan memberkahi usahamu %1$s.</item>
+        <item>Jalani setiap urusanmu %1$s dengan akhlak yang baik.</item>
+        <item>Lakukan yang terbaik sesuai kemampuanmu %1$s tanpa melupakan Allah.</item>
+        <item>Semoga Allah memberikan hikmah dalam setiap keputusanmu %1$s.</item>
+        <item>Ingatlah bahwa urusan dunia pun dapat bernilai ibadah dengan niat dan cara yang baik %1$s.</item>
+    </string-array>
+
+    <string-array name="app_opening_messages_optional">
+        <item>Manfaatkan nikmat waktu yang Allah berikan kepadamu %1$s.</item>
+        <item>Pilihlah sesuatu yang membawa manfaat bagi dirimu %1$s.</item>
+        <item>Apakah pilihanmu akan membawa kebaikan %1$s?</item>
+        <item>Luangkan waktumu %1$s untuk sesuatu yang benar-benar berarti.</item>
+        <item>Semoga pilihanmu %1$s membawa manfaat dan keberkahan.</item>
+        <item>Pertimbangkan apa yang ingin kamu peroleh dari waktu yang tersedia %1$s.</item>
+        <item>Jaga keseimbangan antara kesenangan dan tanggung jawabmu %1$s.</item>
+        <item>Adakah sesuatu yang lebih membutuhkan perhatianmu %1$s?</item>
+        <item>Beristirahatlah dengan baik tanpa melupakan kewajibanmu %1$s.</item>
+        <item>Ingatlah bahwa waktu yang berlalu tidak dapat kembali. Manfaatkan %1$s dengan bijak.</item>
+        <item>Semoga Allah membimbingmu dalam memilih hal yang bermanfaat %1$s.</item>
+        <item>Apakah pilihanmu %1$s sejalan dengan hal yang ingin kamu utamakan?</item>
+        <item>Syukuri waktu luangmu %1$s dengan menggunakannya secara bijaksana.</item>
+        <item>Jangan sampai kesenangan sesaat membuatmu melupakan hal yang penting %1$s.</item>
+        <item>Luangkan kesempatan %1$s untuk memperhatikan orang-orang yang kamu sayangi.</item>
+        <item>Gunakan waktumu %1$s tanpa berlebihan.</item>
+        <item>Apa yang ingin kamu syukuri dari kesempatan yang Allah berikan %1$s?</item>
+        <item>Semoga aktivitasmu %1$s membawa ketenangan, bukan kelalaian.</item>
+        <item>Pertimbangkan apakah pilihanmu %1$s mendukung tujuan yang ingin kamu capai.</item>
+        <item>Hargai setiap kesempatan %1$s untuk melakukan sesuatu yang baik.</item>
+        <item>Jangan lupakan kebutuhan tubuh, pikiran, dan hatimu %1$s.</item>
+        <item>Apakah ada kebaikan yang ingin kamu dahulukan %1$s?</item>
+        <item>Nikmati waktu luangmu %1$s dengan tetap mengingat Allah.</item>
+        <item>Semoga kamu dapat menikmati nikmat dunia tanpa melupakan akhirat %1$s.</item>
+        <item>Pilihlah kesenangan yang tidak membuatmu mengabaikan tanggung jawab %1$s.</item>
+        <item>Tidak semua yang menarik membutuhkan perhatianmu %1$s.</item>
+        <item>Jadikan %1$s sebagai kesempatan untuk melatih kesederhanaan.</item>
+        <item>Apakah pilihanmu %1$s sesuai dengan niat yang ingin kamu jaga?</item>
+        <item>Semoga Allah menjauhkanmu dari kesibukan yang tidak membawa manfaat %1$s.</item>
+        <item>Ambil sejenak waktu %1$s untuk memilih dengan sadar, bukan sekadar mengikuti kebiasaan.</item>
+    </string-array>
+
+    <string-array name="app_opening_messages_fitnah">
+        <item>Pertimbangkan pilihanmu %1$s dan jagalah niatmu karena Allah.</item>
+        <item>Jangan biarkan kesibukanmu %1$s membuatmu lalai dari mengingat Allah.</item>
+        <item>Jagalah hatimu %1$s dari segala sesuatu yang dapat menjauhkanmu dari Allah.</item>
+        <item>Semoga Allah menjaga hati dan langkahmu %1$s.</item>
+        <item>Ingatlah bahwa Allah mengetahui setiap pilihan yang kamu ambil %1$s.</item>
+        <item>Jagalah pandangan, pendengaran, dan hatimu %1$s.</item>
+        <item>Mohonlah perlindungan Allah dari segala bentuk keburukan %1$s.</item>
+        <item>Apakah pilihanmu %1$s membantu menjaga nilai yang kamu yakini?</item>
+        <item>Jangan biarkan keinginan sesaat mengalahkan pertimbanganmu %1$s.</item>
+        <item>Semoga Allah menguatkanmu untuk meninggalkan hal yang tidak baik %1$s.</item>
+        <item>Ingatlah batasan yang ingin kamu jaga karena Allah %1$s.</item>
+        <item>Pertimbangkan dampak pilihanmu terhadap hati dan pikiranmu %1$s.</item>
+        <item>Jagalah dirimu dari hal yang dapat melemahkan imanmu %1$s.</item>
+        <item>Apakah ada alasan yang baik untuk melanjutkan pilihanmu %1$s?</item>
+        <item>Semoga Allah memberikan kejernihan hati dalam menentukan pilihan %1$s.</item>
+        <item>Ketika ragu, luangkan waktu %1$s untuk mempertimbangkan kembali pilihanmu.</item>
+        <item>Jangan abaikan batasan agama demi kesenangan sesaat %1$s.</item>
+        <item>Kamu masih memiliki kesempatan untuk memilih sesuatu yang lebih baik %1$s.</item>
+        <item>Jagalah lisan dan tulisanmu dalam setiap interaksi %1$s.</item>
+        <item>Semoga Allah melindungimu dari godaan yang dapat melalaikanmu %1$s.</item>
+        <item>Utamakan apa yang menjaga kebaikan hati dan akhlakmu %1$s.</item>
+        <item>Ingatlah bahwa tidak setiap keinginan perlu diikuti %1$s.</item>
+        <item>Berhati-hatilah terhadap sesuatu yang dapat menumbuhkan kebiasaan buruk %1$s.</item>
+        <item>Semoga Allah membantumu menjaga diri ketika menghadapi godaan %1$s.</item>
+        <item>Pilihlah dengan mempertimbangkan tanggung jawabmu kepada Allah %1$s.</item>
+        <item>Jangan biarkan sesuatu yang sementara menggeser prioritasmu %1$s.</item>
+        <item>Mohonlah kepada Allah kekuatan untuk menjaga prinsip yang kamu yakini %1$s.</item>
+        <item>Jika sesuatu tidak membawa kebaikan, kamu dapat memilih untuk meninggalkannya %1$s.</item>
+        <item>Semoga Allah menjadikan hatimu teguh dalam menghadapi berbagai ujian %1$s.</item>
+        <item>Ambil sejenak waktu %1$s untuk mengingat Allah sebelum melanjutkan pilihanmu.</item>
+    </string-array>
+</resources>

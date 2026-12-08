@@ -88,8 +88,9 @@ internal fun SetupFeedbackFooter(
     textScale: AppTextSize,
     enabled: Boolean,
     onFeedback: () -> Unit,
+    descriptionColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+    actionColor: Color = MaterialTheme.colorScheme.onSurface,
 ) {
-    val colors = MaterialTheme.colorScheme
     val typography = MaterialTheme.typography
 
     Column(
@@ -100,7 +101,7 @@ internal fun SetupFeedbackFooter(
             text = description,
             modifier = Modifier.widthIn(max = 360.dp),
             style = textScale.scaled(typography.bodySmall),
-            color = colors.onSurfaceVariant,
+            color = descriptionColor,
             textAlign = TextAlign.Center,
         )
         BodyLink(
@@ -108,7 +109,7 @@ internal fun SetupFeedbackFooter(
             onClick = onFeedback,
             enabled = enabled,
             style = textScale.scaled(typography.labelLarge),
-            color = colors.onSurface,
+            color = actionColor,
         )
     }
 }

@@ -24,9 +24,10 @@ internal fun DockRowLandscape(
     settings: UserSettings,
     onLaunch: (LauncherApp) -> Unit,
     onAppLongClick: (LauncherApp) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     BoxWithConstraints(
-        modifier = Modifier
+        modifier = modifier
             .width(72.dp)
             .fillMaxHeight()
             .padding(horizontal = 8.dp),

@@ -1,6 +1,8 @@
 package com.sadaqahcode.muslimlauncher.ui.home
 
 import com.sadaqahcode.muslimlauncher.data.repository.ActiveCalendarData
+import com.sadaqahcode.muslimlauncher.domain.model.AppCategory
+import com.sadaqahcode.muslimlauncher.domain.model.ClockFormat
 import com.sadaqahcode.muslimlauncher.domain.model.PrayerCountdownInterval
 import com.sadaqahcode.muslimlauncher.domain.model.PrayerHeroDisplay
 import com.sadaqahcode.muslimlauncher.domain.model.calendar.AnnualCoverage
@@ -77,6 +79,18 @@ class PrayerHeroStateTest {
     }
 
     @Test
+    fun twelveHourFormatAppliesToCurrentUpcomingAndDailyPrayers() {
+        val start = Instant.parse("2026-12-07T08:00:00Z")
+        val state = salatData("Asr" to 480, "Maghrib" to 660)
+            .toHeroState(start, "en", PrayerHeroDisplay.Clean, clockFormat = ClockFormat.TwelveHour)
+
+        assertEquals("3:00 PM", state.recentlyStartedPrayer?.time)
+        assertEquals("6:00 PM", state.nextPrayerTime)
+        assertEquals(listOf("Asr" to "3:00 PM", "Maghrib" to "6:00 PM"), state.prayerTimes)
+        assertEquals(start.plusSeconds(10_800), state.nextPrayerAt)
+    }
+
+    @Test
     fun anotherPrayerStartingWithinFifteenMinutesTakesOver() {
         val data = salatData("Asr" to 480, "Maghrib" to 485)
         val state = data.toHeroState(Instant.parse("2026-12-07T08:05:00Z"), "id", PrayerHeroDisplay.Clean)
@@ -108,6 +122,71 @@ class PrayerHeroStateTest {
                 recentPrayerUntil = now.plusSeconds(60),
             ),
         )
+    }
+
+    @Test
+    fun appOpeningPrayerContextUsesItsOwnFifteenMinuteWindow() {
+        val start = Instant.parse("2026-12-07T08:00:00Z")
+        val data = salatData("Asr" to 480).copy(
+            salatChoice = CalendarChoice("ID", "test", "Test", JsonObject(emptyMap())),
+        )
+
+        assertNull(data.appOpeningPrayerContext(start.minusSeconds(901)))
+        assertEquals(AppOpeningPrayerContext("Asr", 15), data.appOpeningPrayerContext(start.minusSeconds(900)))
+        assertEquals(AppOpeningPrayerContext("Asr", 1), data.appOpeningPrayerContext(start.minusSeconds(1)))
+        assertEquals(AppOpeningPrayerContext("Asr", 0), data.appOpeningPrayerContext(start))
+        assertEquals(AppOpeningPrayerContext("Asr", -15), data.appOpeningPrayerContext(start.plusSeconds(900)))
+        assertNull(data.appOpeningPrayerContext(start.plusSeconds(901)))
+        assertNull(data.copy(salatChoice = null).appOpeningPrayerContext(start))
+    }
+
+    @Test
+    fun appOpeningPrayerContextUsesPreviousDayAcrossMidnightAndIgnoresSunrise() {
+        val data = salatData("Isha" to 1015, "Sunrise" to 1022).copy(
+            salatChoice = CalendarChoice("ID", "test", "Test", JsonObject(emptyMap())),
+        )
+
+        assertEquals(
+            AppOpeningPrayerContext("Isha", -8),
+            data.appOpeningPrayerContext(Instant.parse("2026-12-07T17:03:00Z")),
+        )
+    }
+
+    @Test
+    fun appOpeningMessagesUseEveryVariantWithoutRepeating() {
+        val categories = mapOf(
+            AppCategory.DEEN to 4,
+            AppCategory.DUNYA_NECESSARY to 5,
+            AppCategory.DUNYA_OPTIONAL to 5,
+            AppCategory.FITNAH_RISK to 4,
+        )
+        categories.forEach { (category, expectedCount) ->
+            val random = kotlin.random.Random(19)
+            var previous: Int? = null
+            val variants = buildSet {
+                repeat(50) {
+                    val next = nextAppOpeningMessageVariant(category, previous, random)
+                    assertTrue(next != previous)
+                    add(next)
+                    previous = next
+                }
+            }
+            assertEquals((0 until expectedCount).toSet(), variants)
+        }
+    }
+
+    @Test
+    fun appOpeningDayPartsCoverEveryHourInTheDay() {
+        val expected = listOf(
+            (0..4) to AppOpeningDayPart.EarlyHours,
+            (5..10) to AppOpeningDayPart.Morning,
+            (11..14) to AppOpeningDayPart.Midday,
+            (15..17) to AppOpeningDayPart.LateAfternoon,
+            (18..23) to AppOpeningDayPart.Night,
+        )
+        expected.forEach { (hours, dayPart) ->
+            hours.forEach { hour -> assertEquals(dayPart, AppOpeningDayPart.forHour(hour)) }
+        }
     }
 
     private fun salatData(vararg prayers: Pair<String, Int>): ActiveCalendarData {

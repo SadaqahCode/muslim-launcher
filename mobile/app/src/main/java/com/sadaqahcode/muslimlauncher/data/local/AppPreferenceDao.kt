@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Transaction
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -31,6 +32,18 @@ interface AppPreferenceDao {
 
     @Query("SELECT COUNT(*) FROM app_preferences WHERE isDocked = 1 AND userId = :userId")
     suspend fun getDockedCount(userId: Int): Int
+
+    @Query("UPDATE app_preferences SET category = :category WHERE packageName = :packageName AND userId = :userId")
+    suspend fun updateCategory(packageName: String, userId: Int, category: String): Int
+
+    @Transaction
+    suspend fun setCategories(entities: List<AppPreferenceEntity>) {
+        entities.forEach { entity ->
+            if (updateCategory(entity.packageName, entity.userId, entity.category) == 0) {
+                upsert(entity)
+            }
+        }
+    }
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(entity: AppPreferenceEntity)

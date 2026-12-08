@@ -29,9 +29,12 @@
 
     <string name="home_set_default_launcher">Set Muslim Launcher as your default home?</string>
     <string name="home_set_default_launcher_action">Set</string>
+    <string name="home_settings">الإعدادات</string>
 
-    <string name="tools_footer_description">Some tools are still under development. You can help shape the future of Muslim Launcher.</string>
-    <string name="tools_footer_contribute">Explore development &amp; contribute</string>
+    <string name="tools_footer_description">هل هناك أداة إسلامية غير متوفرة أو أداة تحتاج إلى تحسين؟ شاركنا اقتراحك.</string>
+    <string name="tools_footer_contribute">أرسل اقتراحًا للأدوات</string>
+    <string name="tools_empty_title">لا توجد أدوات لعرضها</string>
+    <string name="tools_empty_hint">استخدم زر إدارة الأدوات أعلاه لتفعيل الأدوات التي تريدها.</string>
 
     <string name="tool_qibla_title">Qibla</string>
     <string name="tool_qibla_sub">Direction of the Ka\'bah from where you stand</string>

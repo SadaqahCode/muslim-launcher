@@ -32,5 +32,7 @@ class AppPreferencesRepository @Inject constructor(
 
     suspend fun getDockedCount(userId: Int): Int = dao.getDockedCount(userId)
 
+    suspend fun setCategories(entities: List<AppPreferenceEntity>) = dao.setCategories(entities)
+
     suspend fun upsert(entity: AppPreferenceEntity) = dao.upsert(entity)
 }

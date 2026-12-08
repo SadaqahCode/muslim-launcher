@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="clock_format_title">Format jam</string>
+    <string name="clock_format_hint">Format waktu solat pada Home dan jam dalam Mod Ibadah.</string>
+    <string name="clock_format_24_hour">24 jam</string>
+    <string name="clock_format_12_hour">12 jam (AM/PM)</string>
+</resources>

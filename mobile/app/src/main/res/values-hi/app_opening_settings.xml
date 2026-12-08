@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_opening_settings_title">ऐप खोलना</string>
+    <string name="app_opening_overview_hint">पुष्टि और ऐप की श्रेणियाँ</string>
+    <string name="app_opening_settings_description">चुनें कि ऐप सीधे खुलेगा या खोलने से पहले थोड़ा विराम होगा।</string>
+    <string name="app_opening_policy_heading">ऐप खोलने का नियम</string>
+    <string name="app_opening_direct">सीधे खोलें</string>
+    <string name="app_opening_confirm">पहले पुष्टि करें</string>
+    <string name="app_opening_always_confirm">हमेशा पुष्टि माँगें।</string>
+    <string name="app_opening_reset">डिफ़ॉल्ट पर वापस जाएँ</string>
+    <string name="app_opening_policy_details">दुनिया में रोज़मर्रा की ज़िम्मेदारियाँ और वैकल्पिक गतिविधियाँ आती हैं। फ़ितने का जोखिम उन ऐप के लिए है जिन्हें आप अधिक सावधानी से खोलना चाहते हैं। आपके डिफ़ॉल्ट फ़ोन और एसएमएस ऐप हमेशा सीधे खुलते हैं।</string>
+    <string name="app_opening_settings_failed">बदलाव सेव नहीं हो सके।</string>
+    <string name="app_categories_title">ऐप की श्रेणियाँ</string>
+    <string name="app_categories_manage">ऐप व्यवस्थित करें</string>
+    <string name="app_categories_description">एक या ज़्यादा ऐप चुनें और उन्हें किसी श्रेणी में ले जाएँ।</string>
+    <string name="app_categories_selected">चुने गए (%1$d)</string>
+    <string name="app_categories_move">इसमें ले जाएँ…</string>
+    <string name="app_categories_search">ऐप खोजें</string>
+    <string name="app_categories_empty">कोई मिलान वाला ऐप नहीं मिला।</string>
+    <string name="app_categories_profile">%1$s · कार्य प्रोफ़ाइल</string>
+    <string name="app_categories_saved">ऐप की श्रेणियाँ अपडेट हो गईं।</string>
+</resources>

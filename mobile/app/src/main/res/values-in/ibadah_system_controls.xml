@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ibadah_dnd_title">Jangan Ganggu</string>
+    <string name="ibadah_dnd_turn_on">Aktifkan DND</string>
+    <string name="ibadah_dnd_turn_off">Matikan DND</string>
+    <string name="ibadah_dnd_back">Kembali</string>
+    <string name="ibadah_dnd_intro">Jangan Ganggu meredam panggilan dan notifikasi agar kamu bisa fokus beribadah. Android tetap mengikuti pengecualian yang kamu atur.</string>
+    <string name="ibadah_dnd_access_step">1. Berikan akses</string>
+    <string name="ibadah_dnd_access_hint">Buka Pengaturan Android, pilih Muslim Launcher, lalu izinkan akses Jangan Ganggu.</string>
+    <string name="ibadah_dnd_access_granted">Muslim Launcher sudah memiliki akses Jangan Ganggu.</string>
+    <string name="ibadah_dnd_open_access">Buka pengaturan akses Jangan Ganggu</string>
+    <string name="ibadah_dnd_enable_step">2. Aktifkan Jangan Ganggu</string>
+    <string name="ibadah_dnd_enable_hint">Setelah akses diberikan, DND aktif saat kamu masuk Mode Ibadah. Mengakhiri mode akan mematikan aturan yang dibuat Muslim Launcher.</string>
+    <string name="ibadah_dnd_update_failed">Jangan Ganggu gagal diperbarui.</string>
+    <string name="ibadah_battery_saver">Pengaturan Penghemat baterai</string>
+    <string name="ibadah_battery_saver_on">Penghemat baterai aktif. Buka pengaturan</string>
+    <string name="ibadah_system_settings_unavailable">Pengaturan ini tidak tersedia di perangkat ini.</string>
+</resources>

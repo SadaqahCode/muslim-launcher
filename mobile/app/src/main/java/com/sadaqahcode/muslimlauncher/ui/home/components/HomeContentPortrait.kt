@@ -43,12 +43,15 @@ import com.sadaqahcode.muslimlauncher.ui.theme.glass
 internal fun HomeContentPortrait(
     modifier: Modifier,
     maxWidth: Dp,
+    heroTopPadding: Dp,
+    compact: Boolean,
     heroState: PrayerHeroState,
     homeApps: List<LauncherApp>,
     dockApps: List<LauncherApp>,
     loading: Boolean,
     settings: UserSettings,
     onOpenSettings: () -> Unit,
+    onStartIbadah: () -> Unit,
     onOpenSalatSetup: () -> Unit,
     onOpenHijriSetup: () -> Unit,
     onRetryCalendar: (CalendarKind) -> Unit,
@@ -79,22 +82,24 @@ internal fun HomeContentPortrait(
                     columns = GridCells.Fixed(settings.homeColumns),
                     state = gridState,
                     modifier = Modifier.weight(1f),
-                    contentPadding = PaddingValues(horizontal = ContentGutter),
+                    contentPadding = PaddingValues(horizontal = if (compact) 16.dp else ContentGutter),
                     horizontalArrangement = Arrangement.spacedBy(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     item(span = { GridItemSpan(maxLineSpan) }) {
                         Column {
-                            Spacer(Modifier.height(48.dp))
+                            Spacer(Modifier.height(heroTopPadding))
                             HeroSection(
                                 state = heroState,
                                 onOpenSettings = onOpenSettings,
+                                onStartIbadah = onStartIbadah,
                                 onOpenSalatSetup = onOpenSalatSetup,
                                 onOpenHijriSetup = onOpenHijriSetup,
                                 onRetryCalendar = onRetryCalendar,
-                                textScale = settings.textSize
+                                textScale = settings.textSize,
+                                compact = compact,
                             )
-                            Spacer(Modifier.height(32.dp))
+                            Spacer(Modifier.height(if (compact) 12.dp else 32.dp))
                         }
                     }
 

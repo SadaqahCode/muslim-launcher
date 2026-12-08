@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_home_screen">Skrin utama</string>
+    <string name="settings_widget_page_title">Halaman widget</string>
+    <string name="settings_widget_page_hint">Paparkan widget pada skrin utama. Pada skrin landskap yang lebar, panel ini memaparkan Alat apabila widget disembunyikan.</string>
+</resources>

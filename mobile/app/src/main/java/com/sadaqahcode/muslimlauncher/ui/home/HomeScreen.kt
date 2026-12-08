@@ -9,6 +9,7 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerDefaults
+import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Scaffold
@@ -27,15 +29,18 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -44,6 +49,10 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.hideFromAccessibility
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
@@ -53,6 +62,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sadaqahcode.muslimlauncher.MainActivity
+import com.sadaqahcode.muslimlauncher.R
 import com.sadaqahcode.muslimlauncher.domain.model.DefaultLauncherStatus
 import com.sadaqahcode.muslimlauncher.domain.model.ToolId
 import com.sadaqahcode.muslimlauncher.domain.model.WallpaperMode
@@ -78,15 +88,11 @@ import com.sadaqahcode.muslimlauncher.ui.theme.ProvideLegibleColors
 import com.sadaqahcode.muslimlauncher.ui.theme.Wallpaper
 import com.sadaqahcode.muslimlauncher.ui.tools.ToolsPage
 import com.sadaqahcode.muslimlauncher.ui.widgets.WidgetPage
-import com.sadaqahcode.muslimlauncher.ui.widgets.WidgetPageViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
 
-private const val WIDGET_PAGE = 0
-private const val HOME_PAGE = 1
-private const val TOOLS_PAGE = 2
-private const val PAGE_COUNT = 3
+private enum class HomePage { Widgets, Home, Tools }
 
 private val SHADE_SWIPE_THRESHOLD = 80.dp
 private const val SHEET_PROGRESS_EPSILON = 0.01f
@@ -97,6 +103,7 @@ private const val DEFAULT_LAUNCHER_PROMPT_DELAY_MS = 400L
 fun HomeScreen(
     viewModel: HomeViewModel = hiltViewModel(),
     onOpenSettings: () -> Unit,
+    onStartIbadah: () -> Unit,
     onOpenSalatSetup: () -> Unit,
     onOpenHijriSetup: () -> Unit,
     onOpenTool: (
@@ -111,6 +118,8 @@ fun HomeScreen(
     val scope = rememberCoroutineScope()
 
     val screen = rememberScreenLayout()
+    val compactHome = !screen.isLargeLandscape && screen.shortSide < 600f
+    val heroTopPadding = (screen.heightDp * 0.035f).dp.coerceIn(16.dp, 36.dp)
 
     val heroState by viewModel.heroState.collectAsStateWithLifecycle()
     val homeApps by viewModel.homeApps.collectAsStateWithLifecycle()
@@ -155,6 +164,7 @@ fun HomeScreen(
         onCloseRequested = viewModel::closeDrawer,
     )
     val drawerShown by remember { derivedStateOf { sheet.progress > 0f } }
+    val drawerModal = drawerShown || drawerVisible
 
     val screenTopPadding = ScreenTopPadding.resolve(screen)
 
@@ -162,49 +172,29 @@ fun HomeScreen(
         viewModel.onScreenSizeChanged(screen.widthDp, screen.heightDp)
     }
 
-    val effectivePageCount = if (screen.isLargeLandscape) 2 else PAGE_COUNT
-    val homePageIndex = if (screen.isLargeLandscape) 0 else HOME_PAGE
-    val toolsPageIndex = if (screen.isLargeLandscape) 1 else TOOLS_PAGE
-
-    val pagerState = rememberPagerState(
-        initialPage = homePageIndex,
-        pageCount = { effectivePageCount },
-    )
-    val widgetPageVm: WidgetPageViewModel = hiltViewModel()
-
-    var prevIsLargeLandscape by rememberSaveable {
-        androidx.compose.runtime.mutableStateOf(screen.isLargeLandscape)
+    val languageCode = userSettings.language.code
+    val widgetsInPager = userSettings.widgetPageEnabled && !screen.isLargeLandscape
+    val toolsInHome = !userSettings.widgetPageEnabled && screen.isLargeLandscape
+    val pages = remember(widgetsInPager, toolsInHome) {
+        buildList {
+            if (widgetsInPager) add(HomePage.Widgets)
+            add(HomePage.Home)
+            if (!toolsInHome) add(HomePage.Tools)
+        }
     }
-
-    LaunchedEffect(screen.isLargeLandscape, effectivePageCount) {
-        if (prevIsLargeLandscape == screen.isLargeLandscape) {
-            // No mode change — just make sure the page is in bounds.
-            if (pagerState.currentPage >= effectivePageCount) {
-                pagerState.scrollToPage(homePageIndex)
-            }
-            return@LaunchedEffect
-        }
-
-        val current = pagerState.currentPage
-        val target = if (screen.isLargeLandscape) {
-            when (current) {
-                HOME_PAGE -> 0
-                TOOLS_PAGE -> 1
-                WIDGET_PAGE -> 0
-                else -> 0
-            }
-        } else {
-            when (current) {
-                0 -> HOME_PAGE
-                1 -> TOOLS_PAGE
-                else -> HOME_PAGE
-            }
-        }
-
-        if (pagerState.currentPage != target) {
-            pagerState.scrollToPage(target)
-        }
-        prevIsLargeLandscape = screen.isLargeLandscape
+    val homePageIndex = pages.indexOf(HomePage.Home)
+    var selectedPage by rememberSaveable {
+        androidx.compose.runtime.mutableStateOf(HomePage.Home)
+    }
+    val pagerState = key(pages.size) {
+        rememberPagerState(
+            initialPage = pages.indexOf(selectedPage).takeIf { it >= 0 } ?: homePageIndex,
+            pageCount = { pages.size },
+        )
+    }
+    LaunchedEffect(pagerState) {
+        snapshotFlow { pages.getOrNull(pagerState.settledPage) }
+            .collect { if (it != null) selectedPage = it }
     }
 
     // i18n
@@ -235,7 +225,7 @@ fun HomeScreen(
     LaunchedEffect(homePressCount) {
         if (homePressCount > lastHandledHomePress) {
             lastHandledHomePress = homePressCount
-            if (viewModel.drawerVisible.value) viewModel.closeDrawer()
+            if (viewModel.drawerVisible.value || sheet.progress > 0f) sheet.close()
             if (viewModel.selectedApp.value != null) viewModel.dismissMenu()
             if (pagerState.currentPage != homePageIndex) pagerState.scrollToPage(homePageIndex)
         }
@@ -306,7 +296,7 @@ fun HomeScreen(
     BackHandler(enabled = true) {
         when {
             selectedApp != null -> viewModel.dismissMenu()
-            drawerVisible -> viewModel.closeDrawer()
+            drawerModal -> sheet.close()
             pagerState.currentPage != homePageIndex ->
                 scope.launch { pagerState.animateScrollToPage(homePageIndex) }
             else -> {
@@ -320,16 +310,14 @@ fun HomeScreen(
         }
     }
 
-    val homeNestedScroll = remember(sheet, pagerState, screen.isLargeLandscape, homePageIndex) {
+    val homeNestedScroll = remember(sheet, pagerState, pages) {
         object : NestedScrollConnection {
             override fun onPostScroll(
                 consumed: Offset,
                 available: Offset,
                 source: NestedScrollSource,
             ): Offset {
-                if (pagerState.currentPage != homePageIndex &&
-                    !(!screen.isLargeLandscape && pagerState.currentPage == WIDGET_PAGE)
-                ) return Offset.Zero
+                if (pages.getOrNull(pagerState.currentPage) == HomePage.Tools) return Offset.Zero
                 if (source == NestedScrollSource.UserInput &&
                     available.y < 0f &&
                     sheet.progress < 1f
@@ -344,9 +332,7 @@ fun HomeScreen(
                 consumed: Velocity,
                 available: Velocity,
             ): Velocity {
-                if (pagerState.currentPage != homePageIndex &&
-                    !(!screen.isLargeLandscape && pagerState.currentPage == WIDGET_PAGE)
-                ) return Velocity.Zero
+                if (pages.getOrNull(pagerState.currentPage) == HomePage.Tools) return Velocity.Zero
                 if (sheet.progress > 0f) {
                     sheet.settle(available.y)
                     return available
@@ -356,45 +342,54 @@ fun HomeScreen(
         }
     }
 
+    val homeGestures = Modifier
+        .nestedScroll(homeNestedScroll)
+        .shadeSwipeGesture(
+            threshold = SHADE_SWIPE_THRESHOLD,
+            isGatingOk = {
+                pages.getOrNull(pagerState.currentPage) != HomePage.Tools &&
+                        !drawerVisible &&
+                        selectedApp == null &&
+                        sheet.progress <= SHEET_PROGRESS_EPSILON
+            },
+            onSwipeTriggered = {
+                when (openNotificationShade(context)) {
+                    ShadeOpenResult.OpenedSilently,
+                    ShadeOpenResult.OpenedViaAccessibility -> Unit
+
+                    ShadeOpenResult.NeedsAccessibilityPermission,
+                    ShadeOpenResult.Failed -> {
+                        viewModel.requestShadeAccessibility()
+                    }
+
+                    ShadeOpenResult.EnabledButNotBound -> {
+                        scope.launch {
+                            snackbarHostState.showLauncherSnackbar(
+                                "Almost ready - try the swipe again in a moment",
+                                LauncherSnackbarType.Warning,
+                            )
+                        }
+                    }
+                }
+            }
+        )
+    val homePaneGestures = if (toolsInHome) homeGestures else Modifier
+
     Box(
         Modifier
             .fillMaxSize()
             .onSizeChanged { sheet.heightPx = it.height.toFloat() }
-            .nestedScroll(homeNestedScroll)
-            .shadeSwipeGesture(
-                threshold = SHADE_SWIPE_THRESHOLD,
-                isGatingOk = {
-                    (pagerState.currentPage == homePageIndex ||
-                            (!screen.isLargeLandscape && pagerState.currentPage == WIDGET_PAGE)) &&
-                            !drawerVisible &&
-                            selectedApp == null &&
-                            sheet.progress <= SHEET_PROGRESS_EPSILON
-                },
-                onSwipeTriggered = {
-                    when (openNotificationShade(context)) {
-                        ShadeOpenResult.OpenedSilently,
-                        ShadeOpenResult.OpenedViaAccessibility -> Unit
-
-                        ShadeOpenResult.NeedsAccessibilityPermission,
-                        ShadeOpenResult.Failed -> {
-                            viewModel.requestShadeAccessibility()
-                        }
-
-                        ShadeOpenResult.EnabledButNotBound -> {
-                            scope.launch {
-                                snackbarHostState.showLauncherSnackbar(
-                                    "Almost ready - try the swipe again in a moment",
-                                    LauncherSnackbarType.Warning,
-                                )
-                            }
-                        }
-                    }
-                }
-            )
+            .then(if (toolsInHome) Modifier else homeGestures)
     ) {
         Box(
             Modifier
                 .fillMaxSize()
+                .then(
+                    if (drawerModal) {
+                        Modifier.focusProperties { canFocus = false }
+                            .semantics { hideFromAccessibility() }
+                    } else Modifier,
+                )
                 .graphicsLayer {
                     val p = sheet.progress
                     val s = 1f - p * 0.04f
@@ -414,7 +409,7 @@ fun HomeScreen(
 
                 BoxWithConstraints(contentModifier) {
                     val boxWidth = maxWidth
-                    val showBottomBar = pagerState.currentPage != toolsPageIndex
+                    val showBottomBar = pages.getOrNull(pagerState.currentPage) != HomePage.Tools
 
                     val barHorizontalShift = when {
                         screen.isLandscape && !screen.isLargeLandscape &&
@@ -428,32 +423,46 @@ fun HomeScreen(
                         if (screen.isLandscape && pagerState.currentPage == homePageIndex) 0.25f else 0.85f
 
                     Box(Modifier.fillMaxSize()) {
-                        HorizontalPager(
-                            state = pagerState,
-                            modifier = Modifier.fillMaxSize(),
-                            beyondViewportPageCount = effectivePageCount,
-                            flingBehavior = PagerDefaults.flingBehavior(
-                                state = pagerState,
-                                snapAnimationSpec = spring(
-                                    dampingRatio = Spring.DampingRatioNoBouncy,
-                                    stiffness = 700f,
-                                    visibilityThreshold = 0.001f,
-                                ),
-                            ),
-                        ) { page ->
+                        HomePager(pagerState, pages) { page, destination ->
                             ProvideLegibleColors(
                                 wallpaperIsDark = wallpaperIsDark,
                                 mode = userSettings.wallpaperTextMode,
                                 needsHalo = userSettings.wallpaperMode == WallpaperMode.Image,
                                 adaptToWallpaper = userSettings.wallpaperMode != WallpaperMode.System,
                             ) {
-                                when (page) {
-                                    homePageIndex -> {
+                                val toolsContent: @Composable (Boolean) -> Unit = { embedded ->
+                                    ToolsPage(
+                                        textScale = userSettings.textSize,
+                                        paddingTop = screenTopPadding,
+                                        paddingTopEnabled = userSettings.paddingTopEnabled,
+                                        languageCode = languageCode,
+                                        useCollapsingBar = !screen.isLandscape || screen.isLargeLandscape,
+                                        onBack = if (embedded) null else {
+                                            { scope.launch { pagerState.animateScrollToPage(homePageIndex) } }
+                                        },
+                                        onDoubleTapHome = viewModel::onDoubleTapHome,
+                                        onOpenTool = { toolId ->
+                                            onOpenTool(
+                                                toolId,
+                                                wallpaperIsDark,
+                                                userSettings.wallpaperTextMode,
+                                                userSettings.wallpaperMode == WallpaperMode.Image,
+                                                userSettings.wallpaperMode != WallpaperMode.System,
+                                            )
+                                        },
+                                        pageActive = pagerState.currentPage == page,
+                                    )
+                                }
+
+                                when (destination) {
+                                    HomePage.Home -> {
                                         val content = if (screen.isLandscape) {
                                             @Composable {
                                                 HomeContentLandscape(
                                                     modifier = Modifier.fillMaxSize(),
+                                                    compact = compactHome,
                                                     maxWidth = screen.contentMaxWidth,
+                                                    heroTopPadding = heroTopPadding,
                                                     heroState = heroState,
                                                     homeApps = homeApps,
                                                     dockApps = dockApps,
@@ -461,6 +470,7 @@ fun HomeScreen(
                                                     settings = userSettings,
                                                     onDoubleTapHome = viewModel::onDoubleTapHome,
                                                     onOpenSettings = onOpenSettings,
+                                                    onStartIbadah = onStartIbadah,
                                                     onOpenSalatSetup = onOpenSalatSetup,
                                                     onOpenHijriSetup = onOpenHijriSetup,
                                                     onRetryCalendar = viewModel::retryCalendar,
@@ -472,8 +482,10 @@ fun HomeScreen(
                                                                 !drawerVisible &&
                                                                 pagerState.currentPage == homePageIndex
                                                     },
-                                                    widgetContent = if (screen.isLargeLandscape) {
-                                                        @Composable {
+                                                    homePaneModifier = homePaneGestures,
+                                                    startPaneContent = when {
+                                                        toolsInHome -> (@Composable { toolsContent(true) })
+                                                        screen.isLargeLandscape -> (@Composable {
                                                             WidgetPage(
                                                                 onBack = {},
                                                                 paddingTop = screenTopPadding,
@@ -481,19 +493,21 @@ fun HomeScreen(
                                                                 useCollapsingBar = !(screen.isLandscape && !screen.isLargeLandscape),
                                                                 showIconBack = false,
                                                                 onDoubleTapHome = viewModel::onDoubleTapHome,
-                                                                viewModel = widgetPageVm,
                                                                 topTransparent = screen.topTransparent,
                                                                 pageActive = pagerState.currentPage == homePageIndex,
                                                             )
-                                                        }
-                                                    } else null,
+                                                        })
+                                                        else -> null
+                                                    },
                                                 )
                                             }
                                         } else {
                                             @Composable {
                                                 HomeContentPortrait(
                                                     modifier = Modifier.fillMaxSize(),
+                                                    compact = compactHome,
                                                     maxWidth = screen.contentMaxWidth,
+                                                    heroTopPadding = heroTopPadding,
                                                     heroState = heroState,
                                                     homeApps = homeApps,
                                                     dockApps = dockApps,
@@ -501,6 +515,7 @@ fun HomeScreen(
                                                     settings = userSettings,
                                                     onDoubleTapHome = viewModel::onDoubleTapHome,
                                                     onOpenSettings = onOpenSettings,
+                                                    onStartIbadah = onStartIbadah,
                                                     onOpenSalatSetup = onOpenSalatSetup,
                                                     onOpenHijriSetup = onOpenHijriSetup,
                                                     onRetryCalendar = viewModel::retryCalendar,
@@ -530,30 +545,9 @@ fun HomeScreen(
                                         }
                                     }
 
-                                    toolsPageIndex -> {
-                                        ToolsPage(
-                                            textScale = userSettings.textSize,
-                                            paddingTop = screenTopPadding,
-                                            paddingTopEnabled = userSettings.paddingTopEnabled,
-                                            useCollapsingBar = !(screen.isLandscape && !screen.isLargeLandscape),
-                                            onBack = {
-                                                scope.launch { pagerState.animateScrollToPage(homePageIndex) }
-                                            },
-                                            onDoubleTapHome = viewModel::onDoubleTapHome,
-                                            onOpenTool = { toolId ->
-                                                onOpenTool(
-                                                    toolId,
-                                                    wallpaperIsDark,
-                                                    userSettings.wallpaperTextMode,
-                                                    userSettings.wallpaperMode == WallpaperMode.Image,
-                                                    userSettings.wallpaperMode != WallpaperMode.System,
-                                                )
-                                            },
-                                            pageActive = pagerState.currentPage == toolsPageIndex,
-                                        )
-                                    }
+                                    HomePage.Tools -> toolsContent(false)
 
-                                    else -> {
+                                    HomePage.Widgets -> {
                                         val widgetAlpha by animateFloatAsState(
                                             targetValue = if (drawerVisible) 0f else 1f,
                                             animationSpec = tween(250),
@@ -574,8 +568,7 @@ fun HomeScreen(
                                                 paddingTopEnabled = userSettings.paddingTopEnabled,
                                                 useCollapsingBar = !(screen.isLandscape && !screen.isLargeLandscape),
                                                 onDoubleTapHome = viewModel::onDoubleTapHome,
-                                                viewModel = widgetPageVm,
-                                                pageActive = pagerState.currentPage == WIDGET_PAGE,
+                                                pageActive = pagerState.currentPage == page,
                                             )
                                         }
                                     }
@@ -597,14 +590,29 @@ fun HomeScreen(
                                         .align(Alignment.BottomCenter)
                                         .offset(x = barHorizontalShift)
                                         .fillMaxWidth(barWidthFraction)
-                                        .padding(bottom = 16.dp)
-                                        .height(22.dp),
+                                        .padding(bottom = if (compactHome) 8.dp else 16.dp)
+                                        .height(22.dp)
+                                        .then(homePaneGestures),
                                 )
                             }
                         }
                     }
                 }
             }
+        }
+
+        if (drawerModal) {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .clickable(
+                        interactionSource = null,
+                        indication = null,
+                        role = Role.Button,
+                        onClickLabel = stringResource(R.string.commons_close),
+                        onClick = sheet::close,
+                    ),
+            )
         }
 
         if (drawerShown) {
@@ -628,7 +636,7 @@ fun HomeScreen(
                         onQueryChange = viewModel::onSearchQueryChange,
                         onAppClick = viewModel::launch,
                         onAppLongClick = viewModel::selectAppForMenu,
-                        onClose = viewModel::closeDrawer,
+                        onClose = sheet::close,
                         sheet = sheet,
                         settings = userSettings,
                         hasWorkProfile = hasWorkProfile,
@@ -675,5 +683,33 @@ fun HomeScreen(
             isAccessibilityEnabled = if (dialogKind == AccessibilityDialogKind.Shade) shadeEnabled else accessibilityEnabled,
             isDeviceAdminEnabled = deviceAdminEnabled,
         )
+    }
+}
+
+@Composable
+private fun HomePager(
+    state: PagerState,
+    pages: List<HomePage>,
+    content: @Composable (Int, HomePage) -> Unit,
+) {
+    // Recreate the pager layout with its state so its key map uses the same page list.
+    key(pages.size) {
+        HorizontalPager(
+            state = state,
+            modifier = Modifier.fillMaxSize(),
+            beyondViewportPageCount = pages.lastIndex,
+            key = { pages[it].name },
+            userScrollEnabled = pages.size > 1,
+            flingBehavior = PagerDefaults.flingBehavior(
+                state = state,
+                snapAnimationSpec = spring(
+                    dampingRatio = Spring.DampingRatioNoBouncy,
+                    stiffness = 700f,
+                    visibilityThreshold = 0.001f,
+                ),
+            ),
+        ) { page ->
+            content(page, pages[page])
+        }
     }
 }

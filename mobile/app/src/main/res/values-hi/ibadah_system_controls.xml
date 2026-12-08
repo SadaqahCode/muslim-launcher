@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ibadah_dnd_title">परेशान न करें</string>
+    <string name="ibadah_dnd_turn_on">परेशान न करें चालू करें</string>
+    <string name="ibadah_dnd_turn_off">परेशान न करें बंद करें</string>
+    <string name="ibadah_dnd_back">वापस</string>
+    <string name="ibadah_dnd_intro">परेशान न करें मोड कॉल और सूचनाओं से होने वाले व्यवधान कम करता है, ताकि आप इबादत पर ध्यान दे सकें। Android आपके तय किए गए अपवाद लागू करता है।</string>
+    <string name="ibadah_dnd_access_step">1. ऐक्सेस की अनुमति दें</string>
+    <string name="ibadah_dnd_access_hint">Android की सेटिंग खोलें, Muslim Launcher चुनें, फिर परेशान न करें का ऐक्सेस दें।</string>
+    <string name="ibadah_dnd_access_granted">Muslim Launcher के पास परेशान न करें का ऐक्सेस है।</string>
+    <string name="ibadah_dnd_open_access">परेशान न करें की ऐक्सेस सेटिंग खोलें</string>
+    <string name="ibadah_dnd_enable_step">2. परेशान न करें चालू करें</string>
+    <string name="ibadah_dnd_enable_hint">ऐक्सेस मिलने के बाद, इबादत मोड शुरू करते ही परेशान न करें चालू हो जाता है। मोड खत्म करने पर Muslim Launcher का बनाया नियम बंद हो जाता है।</string>
+    <string name="ibadah_dnd_update_failed">परेशान न करें की स्थिति बदली नहीं जा सकी।</string>
+    <string name="ibadah_battery_saver">बैटरी सेवर की सेटिंग</string>
+    <string name="ibadah_battery_saver_on">बैटरी सेवर चालू है। सेटिंग खोलें</string>
+    <string name="ibadah_system_settings_unavailable">यह सेटिंग इस डिवाइस पर उपलब्ध नहीं है।</string>
+</resources>

@@ -54,6 +54,7 @@ internal fun DrawerGridContent(
                     item(
                         key = "header_${category.name}",
                         span = { GridItemSpan(maxLineSpan) },
+                        contentType = category,
                     ) {
                         CategoryHeader(category = category, topPadding = topHeaderPadding)
                     }
@@ -61,6 +62,7 @@ internal fun DrawerGridContent(
                 items(
                     items = section.apps,
                     key = { "${it.packageName}|${it.userId}|${it.componentName}" },
+                    contentType = { category },
                 ) { app ->
                     PinnedAppItem(
                         app = app,

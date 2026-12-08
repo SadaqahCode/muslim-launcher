@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ibadah_dnd_title">خلل نہ ڈالیں</string>
+    <string name="ibadah_dnd_turn_on">خلل نہ ڈالیں فعال کریں</string>
+    <string name="ibadah_dnd_turn_off">خلل نہ ڈالیں بند کریں</string>
+    <string name="ibadah_dnd_back">واپس</string>
+    <string name="ibadah_dnd_intro">خلل نہ ڈالیں موڈ کالز اور اطلاعات کی مداخلت کم کرتا ہے تاکہ آپ عبادت پر توجہ دے سکیں۔ Android آپ کے مقرر کردہ استثنا لاگو کرتا ہے۔</string>
+    <string name="ibadah_dnd_access_step">۱۔ رسائی کی اجازت دیں</string>
+    <string name="ibadah_dnd_access_hint">Android کی ترتیبات کھولیں، Muslim Launcher منتخب کریں اور خلل نہ ڈالیں کی رسائی دیں۔</string>
+    <string name="ibadah_dnd_access_granted">Muslim Launcher کو خلل نہ ڈالیں کی رسائی حاصل ہے۔</string>
+    <string name="ibadah_dnd_open_access">خلل نہ ڈالیں کی رسائی کی ترتیبات کھولیں</string>
+    <string name="ibadah_dnd_enable_step">۲۔ خلل نہ ڈالیں فعال کریں</string>
+    <string name="ibadah_dnd_enable_hint">رسائی ملنے کے بعد عبادت موڈ شروع کرتے ہی خلل نہ ڈالیں فعال ہو جاتا ہے۔ موڈ ختم کرنے پر Muslim Launcher کا بنایا ہوا اصول بند ہو جاتا ہے۔</string>
+    <string name="ibadah_dnd_update_failed">خلل نہ ڈالیں کی حالت بدلی نہیں جا سکی۔</string>
+    <string name="ibadah_battery_saver">بیٹری سیور کی ترتیبات</string>
+    <string name="ibadah_battery_saver_on">بیٹری سیور فعال ہے۔ ترتیبات کھولیں</string>
+    <string name="ibadah_system_settings_unavailable">یہ ترتیب اس آلے پر دستیاب نہیں ہے۔</string>
+</resources>

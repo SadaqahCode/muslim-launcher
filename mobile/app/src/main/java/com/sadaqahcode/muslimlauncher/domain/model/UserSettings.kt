@@ -109,4 +109,6 @@ data class UserSettings(
     val wallpaperTextMode: WallpaperTextMode = WallpaperTextMode.Auto,
     val prayerCountdownInterval: PrayerCountdownInterval = PrayerCountdownInterval.OneMinute,
     val prayerHeroDisplay: PrayerHeroDisplay = PrayerHeroDisplay.Clean,
+    val clockFormat: ClockFormat = ClockFormat.TwentyFourHour,
+    val widgetPageEnabled: Boolean = true,
 )

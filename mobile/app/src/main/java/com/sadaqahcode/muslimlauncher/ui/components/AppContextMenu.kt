@@ -380,13 +380,13 @@ Row(
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         Text(
-            text = category.displayName,
+            text = category.localizedLabel(compact = true),
             style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.SemiBold,
             color = c.onBackground,
         )
         Text(
-            text = category.hint,
+            text = category.localizedDescription(),
             style = MaterialTheme.typography.bodySmall,
             color = c.onSurfaceVariant,
         )
@@ -426,13 +426,13 @@ Row(
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         Text(
-            text = category.displayName,
+            text = category.localizedLabel(compact = true),
             style = MaterialTheme.typography.titleSmall,
             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
             color = c.onBackground,
         )
         Text(
-            text = category.hint,
+            text = category.localizedDescription(),
             style = MaterialTheme.typography.bodySmall,
             color = if (selected) c.onBackground.copy(alpha = 0.8f) else c.onSurfaceVariant,
         )

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_opening_settings_title">ایپس کھولنا</string>
+    <string name="app_opening_overview_hint">تصدیق اور ایپس کے زمرے</string>
+    <string name="app_opening_settings_description">منتخب کریں کہ ایپ کب براہِ راست کھلے اور کب کھولنے سے پہلے مختصر وقفہ ہو۔</string>
+    <string name="app_opening_policy_heading">ایپس کھولنے کا اصول</string>
+    <string name="app_opening_direct">براہِ راست کھولیں</string>
+    <string name="app_opening_confirm">پہلے تصدیق کریں</string>
+    <string name="app_opening_always_confirm">ہمیشہ تصدیق طلب کریں۔</string>
+    <string name="app_opening_reset">طے شدہ ترتیبات بحال کریں</string>
+    <string name="app_opening_policy_details">دنیا میں روزمرہ کی ذمہ داریاں اور اختیاری سرگرمیاں شامل ہیں۔ فتنے کا خطرہ ان ایپس کا زمرہ ہے جنہیں آپ زیادہ احتیاط سے کھولنا چاہتے ہیں۔ آپ کی طے شدہ فون اور ایس ایم ایس ایپس ہمیشہ براہِ راست کھلتی ہیں۔</string>
+    <string name="app_opening_settings_failed">تبدیلیاں محفوظ نہیں ہو سکیں۔</string>
+    <string name="app_categories_title">ایپس کے زمرے</string>
+    <string name="app_categories_manage">ایپس منظم کریں</string>
+    <string name="app_categories_description">ایک یا زیادہ ایپس منتخب کریں اور انہیں مطلوبہ زمرے میں منتقل کریں۔</string>
+    <string name="app_categories_selected">منتخب (%1$d)</string>
+    <string name="app_categories_move">منتقل کریں…</string>
+    <string name="app_categories_search">ایپس تلاش کریں</string>
+    <string name="app_categories_empty">کوئی مماثل ایپ نہیں ملی۔</string>
+    <string name="app_categories_profile">%1$s · کام کی پروفائل</string>
+    <string name="app_categories_saved">ایپس کے زمرے اپ ڈیٹ ہو گئے۔</string>
+</resources>

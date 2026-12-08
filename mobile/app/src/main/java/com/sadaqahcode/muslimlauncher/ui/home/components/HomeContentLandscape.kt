@@ -37,12 +37,15 @@ import com.sadaqahcode.muslimlauncher.ui.theme.LocalLegibleColors
 internal fun HomeContentLandscape(
     modifier: Modifier,
     maxWidth: Dp,
+    heroTopPadding: Dp,
+    compact: Boolean,
     heroState: PrayerHeroState,
     homeApps: List<LauncherApp>,
     dockApps: List<LauncherApp>,
     loading: Boolean,
     settings: UserSettings,
     onOpenSettings: () -> Unit,
+    onStartIbadah: () -> Unit,
     onOpenSalatSetup: () -> Unit,
     onOpenHijriSetup: () -> Unit,
     onRetryCalendar: (CalendarKind) -> Unit,
@@ -50,7 +53,8 @@ internal fun HomeContentLandscape(
     onAppLongClick: (LauncherApp) -> Unit,
     onDoubleTapHome: () -> Unit,
     isGatingOk: () -> Boolean = { true },
-    widgetContent: (@Composable () -> Unit)? = null,
+    startPaneContent: (@Composable () -> Unit)? = null,
+    homePaneModifier: Modifier = Modifier,
     onOpenDrawer: () -> Unit,
 ) {
     val gridState = rememberLazyGridState()
@@ -58,14 +62,16 @@ internal fun HomeContentLandscape(
     val colors = MaterialTheme.colorScheme
 
     val heroContent: @Composable () -> Unit = {
-        Box(Modifier.fillMaxWidth()) {
+        Box(Modifier.fillMaxWidth().padding(top = heroTopPadding)) {
             HeroSection(
                 state = heroState,
                 onOpenSettings = onOpenSettings,
+                onStartIbadah = onStartIbadah,
                 onOpenSalatSetup = onOpenSalatSetup,
                 onOpenHijriSetup = onOpenHijriSetup,
                 onRetryCalendar = onRetryCalendar,
-                textScale = settings.textSize
+                textScale = settings.textSize,
+                compact = compact,
             )
         }
     }
@@ -75,7 +81,7 @@ internal fun HomeContentLandscape(
             columns = GridCells.Fixed(settings.homeColumns),
             state = gridState,
             modifier = gridModifier,
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 24.dp),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = if (compact) 12.dp else 24.dp),
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -128,19 +134,21 @@ internal fun HomeContentLandscape(
                     .fillMaxSize()
                     .doubleTapGesture(onDoubleTap = onDoubleTapHome, isGatingOk = isGatingOk)
             ) {
-                if (widgetContent != null) {
+                if (startPaneContent != null) {
                     Box(
                         Modifier
                             .weight(1f)
                             .fillMaxHeight()
                     ) {
-                        widgetContent()
+                        startPaneContent()
                     }
                     Column(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
-                            .padding(horizontal = ContentGutter, vertical = 12.dp),
+                            .then(homePaneModifier)
+                            .padding(horizontal = ContentGutter)
+                            .padding(bottom = 12.dp),
                     ) {
                         heroContent()
                         pinnedContent(
@@ -155,7 +163,8 @@ internal fun HomeContentLandscape(
                             .weight(1f)
                             .fillMaxHeight()
                             .verticalScroll(rememberScrollState())
-                            .padding(horizontal = ContentGutter, vertical = 12.dp),
+                            .padding(horizontal = if (compact) 16.dp else ContentGutter)
+                            .padding(bottom = 12.dp),
                     ) {
                         heroContent()
                     }
@@ -169,6 +178,7 @@ internal fun HomeContentLandscape(
 
                 if (dockApps.isNotEmpty()) {
                     DockRowLandscape(
+                        modifier = homePaneModifier,
                         apps = dockApps,
                         slots = settings.dockSlots,
                         settings = settings,

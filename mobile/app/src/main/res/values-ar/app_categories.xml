@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_all_apps">الكل</string>
+    <string name="app_category_necessary_short">الضروريات</string>
+    <string name="app_category_optional_short">الاختيارات</string>
+    <string name="app_category_deen_description">القرآن والصلاة وتعلّم الدين والزكاة</string>
+    <string name="app_category_necessary_description">العمل والخدمات المصرفية والأسرة والخرائط</string>
+    <string name="app_category_optional_description">التسوّق والأخبار والترفيه</string>
+    <string name="app_category_fitnah_description">منشورات التواصل الاجتماعي والمواعدة والمقاطع القصيرة والقيل والقال</string>
+</resources>

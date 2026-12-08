@@ -24,11 +24,16 @@ import com.sadaqahcode.muslimlauncher.data.repository.AppPreferencesRepository
 import com.sadaqahcode.muslimlauncher.data.repository.CalendarRepository
 import com.sadaqahcode.muslimlauncher.data.repository.InstalledAppsRepository
 import com.sadaqahcode.muslimlauncher.domain.model.AppCategory
+import com.sadaqahcode.muslimlauncher.domain.model.AppOpeningPolicy
+import com.sadaqahcode.muslimlauncher.domain.model.ClockFormat
+import com.sadaqahcode.muslimlauncher.domain.model.PrayerCountdownInterval
+import com.sadaqahcode.muslimlauncher.domain.model.PrayerHeroDisplay
 import com.sadaqahcode.muslimlauncher.domain.model.DefaultLauncherStatus
 import com.sadaqahcode.muslimlauncher.domain.model.LauncherApp
 import com.sadaqahcode.muslimlauncher.domain.model.UserSettings
 import com.sadaqahcode.muslimlauncher.domain.model.WallpaperMode
 import com.sadaqahcode.muslimlauncher.domain.model.calendar.CalendarKind
+import com.sadaqahcode.muslimlauncher.domain.usecase.ResolveAppOpeningPolicyUseCase
 import com.sadaqahcode.muslimlauncher.domain.usecase.SetCategoryUseCase
 import com.sadaqahcode.muslimlauncher.domain.usecase.ToggleDockUseCase
 import com.sadaqahcode.muslimlauncher.domain.usecase.TogglePinUseCase
@@ -50,6 +55,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -58,16 +64,19 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.time.Instant
+import java.time.ZoneId
 import javax.inject.Inject
 
 // ──────────────────────────────────────────────────
@@ -82,13 +91,21 @@ private const val APPS_RELOAD_DEBOUNCE_MS = 450L
 
 private const val DEFAULT_LAUNCHER_CONFIRMATION_MS = 600L
 
+private data class HeroPreferences(
+    val language: String,
+    val interval: PrayerCountdownInterval,
+    val display: PrayerHeroDisplay,
+    val clockFormat: ClockFormat,
+)
+
 @HiltViewModel
-class HomeViewModel @Inject constructor(
+class HomeViewModel @Inject internal constructor(
     app: Application,
     private val appRepository: InstalledAppsRepository,
-    private val prefsRepository: AppPreferencesRepository,
+    prefsRepository: AppPreferencesRepository,
     private val settingsDs: SettingsDataStore,
     private val calendarRepository: CalendarRepository,
+    private val resolveAppOpeningPolicy: ResolveAppOpeningPolicyUseCase,
 ) : AndroidViewModel(app) {
 
     // ──────────────────────────────────────────────
@@ -109,22 +126,27 @@ class HomeViewModel @Inject constructor(
     // ──────────────────────────────────────────────
 
     private val refreshingCalendars = MutableStateFlow(emptySet<CalendarKind>())
+    private val activeCalendars = calendarRepository.activeData.stateIn(
+        viewModelScope,
+        SharingStarted.WhileSubscribed(replayExpirationMillis = 0),
+        initialValue = null,
+    )
 
     @OptIn(ExperimentalCoroutinesApi::class)
     val heroState = combine(
-        calendarRepository.activeData,
+        activeCalendars.filterNotNull(),
         settingsDs.settings.map {
-            Triple(it.language.code, it.prayerCountdownInterval, it.prayerHeroDisplay)
+            HeroPreferences(it.language.code, it.prayerCountdownInterval, it.prayerHeroDisplay, it.clockFormat)
         }.distinctUntilChanged(),
         refreshingCalendars,
     ) { data, preferences, refreshing -> Triple(data, preferences, refreshing) }
         .flatMapLatest { (data, preferences, refreshing) ->
-            val (language, interval, display) = preferences
+            val (language, interval, display, clockFormat) = preferences
             flow {
                 val zone = data.calendarZone
                 while (true) {
                     val now = Instant.now()
-                    val state = data.toHeroState(now, language, display, refreshing)
+                    val state = data.toHeroState(now, language, display, refreshing, clockFormat)
                     emit(state)
                     delay(
                         nextHeroRefreshMillis(
@@ -165,6 +187,15 @@ class HomeViewModel @Inject constructor(
     private val _installedApps =
         MutableStateFlow<List<LauncherApp>>(
             initialAppsSnapshot.orEmpty(),
+        )
+
+    private val personalUserId = Process.myUserHandle().hashCode()
+    internal val ibadahApps = _installedApps
+        .map { apps -> apps.filter { it.userId == personalUserId } }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(),
+            initialValue = _installedApps.value.filter { it.userId == personalUserId },
         )
 
     /**
@@ -390,7 +421,7 @@ class HomeViewModel @Inject constructor(
      * Home, dock, drawer and profile lists all observe
      * the same shared catalogue.
      */
-    private val appsWithPrefs: StateFlow<List<LauncherApp>> =
+    internal val appsWithPrefs: StateFlow<List<LauncherApp>> =
         combine(
             _installedApps,
             prefsRepository.observeAll(),
@@ -715,10 +746,7 @@ class HomeViewModel @Inject constructor(
                             )
                         }
 
-                        appRepository.loadLaunchableApps(
-                            shape,
-                            density,
-                        )
+                        appRepository.loadLaunchableApps(shape, density)
                     }
 
                     if (generation != appsReloadGeneration) {
@@ -1571,6 +1599,10 @@ class HomeViewModel @Inject constructor(
         }
     }
 
+    internal suspend fun setAppCategories(apps: List<LauncherApp>, category: AppCategory) {
+        setCategoryUseCase(apps, category)
+    }
+
     fun setCategory(
         app: LauncherApp,
         category: AppCategory,
@@ -1598,52 +1630,81 @@ class HomeViewModel @Inject constructor(
     // Launch app
     // ──────────────────────────────────────────────
 
+    private val _appOpeningConfirmation = MutableStateFlow<AppOpeningConfirmation?>(null)
+    internal val appOpeningConfirmation = _appOpeningConfirmation.asStateFlow()
+
+    private val launchFailures = Channel<Unit>(Channel.CONFLATED)
+    internal val appLaunchFailures = launchFailures.receiveAsFlow()
+
+    private val lastOpeningMessage = mutableMapOf<AppCategory, Int>()
+    private var launchRequest: Job? = null
+
     fun launch(app: LauncherApp) {
+        if (_appOpeningConfirmation.value != null || launchRequest?.isActive == true) return
 
-        val context = getApplication<Application>()
-
-        if (
-            app.isWork &&
-            app.userHandle != null &&
-            app.componentName.isNotBlank()
-        ) {
-
-            val launcherApps = context.getSystemService(
-                Context.LAUNCHER_APPS_SERVICE,
-            ) as LauncherApps
-
-            val component =
-                ComponentName.unflattenFromString(
-                    app.componentName,
-                ) ?: return
-
-            runCatching {
-                launcherApps.startMainActivity(
-                    component,
-                    app.userHandle,
-                    null,
-                    null,
-                )
-            }.onFailure {
-                debugPrint.d(
-                    TAG,
-                    "launch work failed: ${it.message}",
-                )
+        launchRequest = viewModelScope.launch {
+            val currentApp = appsWithPrefs.value.firstOrNull { it.key == app.key } ?: app
+            if (resolveAppOpeningPolicy(currentApp) == AppOpeningPolicy.Direct) {
+                launchApp(currentApp)
+                return@launch
             }
 
-            return
+            val category = currentApp.category
+            val variant = nextAppOpeningMessageVariant(category, lastOpeningMessage[category])
+            val now = Instant.now()
+            lastOpeningMessage[category] = variant
+            _appOpeningConfirmation.value = AppOpeningConfirmation(
+                app = currentApp,
+                messageVariant = variant,
+                dayPart = AppOpeningDayPart.forHour(now.atZone(ZoneId.systemDefault()).hour),
+                prayer = activeCalendars.value?.appOpeningPrayerContext(now),
+            )
         }
+    }
 
-        val intent = context.packageManager
-            .getLaunchIntentForPackage(
-                app.packageName,
-            ) ?: return
+    internal fun confirmAppOpening(request: AppOpeningConfirmation) {
+        if (_appOpeningConfirmation.value !== request) return
+        _appOpeningConfirmation.value = null
+        launchApp(request.app)
+    }
 
-        intent.addFlags(
-            Intent.FLAG_ACTIVITY_NEW_TASK,
-        )
+    internal fun dismissAppOpening(request: AppOpeningConfirmation) {
+        if (_appOpeningConfirmation.value === request) {
+            _appOpeningConfirmation.value = null
+        }
+    }
 
-        context.startActivity(intent)
+    internal fun cancelAppOpening() {
+        launchRequest?.cancel()
+        _appOpeningConfirmation.value = null
+    }
+
+    private fun launchApp(app: LauncherApp) {
+        val context = getApplication<Application>()
+        val launched = try {
+            if (app.isWork && app.userHandle != null && app.componentName.isNotBlank()) {
+                val launcherApps = context.getSystemService(LauncherApps::class.java)
+                val component = ComponentName.unflattenFromString(app.componentName)
+                if (launcherApps != null && component != null) {
+                    launcherApps.startMainActivity(component, app.userHandle, null, null)
+                    true
+                } else {
+                    false
+                }
+            } else {
+                val intent = context.packageManager.getLaunchIntentForPackage(app.packageName)
+                if (intent != null) {
+                    context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    true
+                } else {
+                    false
+                }
+            }
+        } catch (error: Exception) {
+            debugPrint.d(TAG, "app launch failed: ${error.javaClass.simpleName}")
+            false
+        }
+        if (!launched) launchFailures.trySend(Unit)
     }
 
     // ──────────────────────────────────────────────
