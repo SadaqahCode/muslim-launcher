@@ -38,6 +38,7 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.intOrNull
+import retrofit2.HttpException
 import java.time.LocalDate
 import java.time.ZoneId
 import java.util.Locale
@@ -261,7 +262,12 @@ class CalendarRepository @Inject internal constructor(
         val request = salatRequest(choice, location, year)
         val key = json.encodeToString(request)
         val previous = cache.salat[year]?.takeIf { it.requestKey == key }?.data
-        val response = api.getSalatSchedule(request)
+        val response = try {
+            api.getSalatSchedule(request)
+        } catch (error: HttpException) {
+            throw json.salatApiFailure(error) ?: error
+        }
+        response.requireSalatSuccess()
         val data = payload(response, previous) { it.revision }
         require(data.year == year && data.provider == choice.provider && data.countryCode == choice.countryCode)
         val coverage = data.toDomain().coverage

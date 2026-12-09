@@ -18,6 +18,11 @@ internal fun AppCategory.localizedLabel(compact: Boolean = false): String = stri
 )
 
 @Composable
+internal fun AppCategory.localizedDrawerLabel(compact: Boolean = false): String =
+    if (this == AppCategory.DEEN) stringResource(R.string.app_category_deen_drawer)
+    else localizedLabel(compact)
+
+@Composable
 internal fun AppCategory.localizedDescription(): String = stringResource(
     when (this) {
         AppCategory.DEEN -> R.string.app_category_deen_description

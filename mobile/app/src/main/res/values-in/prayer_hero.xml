@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="prayer_hero_settings">Kartu salat</string>
+    <string name="prayer_highlight_title">Sorotan salat</string>
+    <string name="prayer_highlight_description">Atur berapa lama tiap salat disorot setelah waktu masuk di Home dan Mode Ibadah.</string>
+    <string name="prayer_highlight_minutes">%1$d menit</string>
     <string name="prayer_countdown_interval">Interval hitung mundur</string>
     <string name="prayer_countdown_interval_hint">Mengatur seberapa sering sisa waktu diperbarui.</string>
     <string name="prayer_hero_display">Tampilan Home</string>

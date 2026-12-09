@@ -1,6 +1,8 @@
 package com.sadaqahcode.muslimlauncher.ui.settings.components
 
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import com.sadaqahcode.muslimlauncher.R
@@ -14,6 +16,7 @@ import com.sadaqahcode.muslimlauncher.ui.settings.SettingsViewModel
 internal fun LazyListScope.layoutSettings(
     s: UserSettings,
     viewModel: SettingsViewModel,
+    onOpenPrayerHighlight: () -> Unit,
 ) {
     item(key = "widget-page") {
         SettingsGroup(title = stringResource(R.string.settings_home_screen)) {
@@ -81,6 +84,15 @@ internal fun LazyListScope.layoutSettings(
                 },
                 onSelect = { viewModel.setPrayerHeroDisplay(it) },
                 compact = true,
+            )
+
+            RowDivider()
+
+            SettingsNavigationRow(
+                icon = Icons.Outlined.Schedule,
+                title = stringResource(R.string.prayer_highlight_title),
+                description = stringResource(R.string.prayer_highlight_description),
+                onClick = onOpenPrayerHighlight,
             )
         }
     }

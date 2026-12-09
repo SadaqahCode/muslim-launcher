@@ -8,6 +8,7 @@ import com.sadaqahcode.muslimlauncher.BuildConfig
 import com.sadaqahcode.muslimlauncher.data.local.store.LocationPrefsDataStore
 import com.sadaqahcode.muslimlauncher.data.local.store.SettingsDataStore
 import com.sadaqahcode.muslimlauncher.data.repository.CalendarRepository
+import com.sadaqahcode.muslimlauncher.data.repository.SalatApiException
 import com.sadaqahcode.muslimlauncher.domain.model.calendar.AnnualCoverage
 import com.sadaqahcode.muslimlauncher.domain.model.calendar.CalendarChoice
 import com.sadaqahcode.muslimlauncher.domain.model.calendar.CalendarKind
@@ -57,7 +58,9 @@ data class CalendarSetupState(
         }
 }
 
-internal enum class CalendarSetupNotice { ProviderLoadFailed, CachedProviders, ApplyFailed, Saved, PartialSaved }
+internal enum class CalendarSetupNotice {
+    ProviderLoadFailed, CachedProviders, ApplyFailed, SalatLocationNotResolved, Saved, PartialSaved,
+}
 
 @HiltViewModel
 class CalendarSetupViewModel @Inject constructor(
@@ -214,7 +217,12 @@ class CalendarSetupViewModel @Inject constructor(
                         it.copy(isApplying = false)
                     } else it
                 }
-                pendingNotices.trySend(CalendarSetupNotice.ApplyFailed)
+                val notice = if ((error as? SalatApiException)?.code == SalatApiException.LOCATION_NOT_RESOLVED) {
+                    CalendarSetupNotice.SalatLocationNotResolved
+                } else {
+                    CalendarSetupNotice.ApplyFailed
+                }
+                pendingNotices.trySend(notice)
                 return@launch
             }
             calendarSync.enqueueNow()

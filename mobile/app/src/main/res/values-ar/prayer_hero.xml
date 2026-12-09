@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="prayer_hero_settings">بطاقة الصلاة</string>
+    <string name="prayer_highlight_title">إبراز الصلاة الأخيرة</string>
+    <string name="prayer_highlight_description">حدّد مدة إبراز كل صلاة بعد دخول وقتها على الشاشة الرئيسية وفي وضع العبادة.</string>
+    <string name="prayer_highlight_minutes">%1$d دقيقة</string>
     <string name="prayer_countdown_interval">فاصل تحديث العد التنازلي</string>
     <string name="prayer_countdown_interval_hint">يحدد عدد مرات تحديث الوقت المتبقي.</string>
     <string name="prayer_hero_display">عرض الشاشة الرئيسية</string>

@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="prayer_hero_settings">Kad solat</string>
+    <string name="prayer_highlight_title">Sorotan solat</string>
+    <string name="prayer_highlight_description">Tetapkan tempoh setiap solat diserlahkan selepas masuk waktunya pada skrin utama dan dalam Mod Ibadah.</string>
+    <string name="prayer_highlight_minutes">%1$d minit</string>
     <string name="prayer_countdown_interval">Selang kemas kini kira detik</string>
     <string name="prayer_countdown_interval_hint">Menentukan kekerapan baki masa dikemas kini.</string>
     <string name="prayer_hero_display">Paparan Utama</string>

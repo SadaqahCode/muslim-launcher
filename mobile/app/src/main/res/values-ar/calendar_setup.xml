@@ -27,4 +27,5 @@
     <string name="calendar_salat_saved_notice">تم حفظ مواقيت الصلاة.</string>
     <string name="calendar_salat_partial_notice">تم حفظ جزء من مواقيت الصلاة.</string>
     <string name="calendar_salat_apply_error">تعذّر تحميل مواقيت الصلاة.</string>
+    <string name="calendar_salat_location_not_resolved">تعذّر على مزوّد مواقيت الصلاة التعرّف على هذا الموقع.</string>
 </resources>

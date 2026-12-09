@@ -27,4 +27,5 @@
     <string name="calendar_salat_saved_notice">Jadwal salat tersimpan.</string>
     <string name="calendar_salat_partial_notice">Sebagian jadwal salat tersimpan.</string>
     <string name="calendar_salat_apply_error">Jadwal salat gagal dimuat.</string>
+    <string name="calendar_salat_location_not_resolved">Penyedia jadwal salat tidak dapat mengenali lokasi ini.</string>
 </resources>

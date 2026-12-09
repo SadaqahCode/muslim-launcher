@@ -83,6 +83,8 @@ enum class PrayerCountdownInterval(val minutes: Int) {
 
 enum class PrayerHeroDisplay { Clean, Detailed }
 
+enum class AppOpeningMessageStyle { Brief, Islamic, Casual }
+
 data class UserSettings(
     val language: AppLanguage = AppLanguage.English,
     val iconSize: AppIconSize = AppIconSize.Medium,
@@ -111,4 +113,14 @@ data class UserSettings(
     val prayerHeroDisplay: PrayerHeroDisplay = PrayerHeroDisplay.Clean,
     val clockFormat: ClockFormat = ClockFormat.TwentyFourHour,
     val widgetPageEnabled: Boolean = true,
-)
+    val prayerHighlightDurations: Map<HeroPrayer, PrayerHighlightDuration> = emptyMap(),
+    val appOpeningDaySchedule: AppOpeningDaySchedule? = null,
+    val appOpeningMessageStyle: AppOpeningMessageStyle = AppOpeningMessageStyle.Islamic,
+    val wallpaperDarkenEnabled: Boolean = false,
+    val wallpaperDarkenPercent: Int = DEFAULT_WALLPAPER_DARKEN_PERCENT,
+) {
+    internal val wallpaperDarkenAlpha: Float
+        get() = if (wallpaperDarkenEnabled) wallpaperDarkenPercent.coerceIn(0, 100) / 100f else 0f
+}
+
+internal const val DEFAULT_WALLPAPER_DARKEN_PERCENT = 35

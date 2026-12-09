@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallpaper_darken_title">तस्वीर गहरी करें</string>
+    <string name="wallpaper_darken_hint">चमकीले वॉलपेपर की चमक घटाएँ ताकि हल्का टेक्स्ट पढ़ना आसान हो।</string>
+    <string name="wallpaper_darken_intensity">गहरा करने की तीव्रता</string>
+</resources>

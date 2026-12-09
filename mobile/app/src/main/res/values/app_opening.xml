@@ -9,125 +9,366 @@
     <string name="app_opening_wait">Take a moment to reflect</string>
     <string name="app_opening_ready">Ready to continue</string>
     <string name="app_opening_launch_failed">Unable to open the app.</string>
-    <string name="app_opening_prayer_before">%1$s prayer begins in %2$s</string>
-    <string name="app_opening_prayer_after">%1$s prayer began %2$s ago</string>
-    <string name="app_opening_prayer_now">%1$s prayer has just begun</string>
+    <string name="app_opening_prayer_before">%1$s prayer time begins in %2$s</string>
+    <string name="app_opening_prayer_after">%1$s prayer time began %2$s ago</string>
+    <string name="app_opening_prayer_now">%1$s prayer time has just begun</string>
 
-    <string name="app_opening_early_hours">in these early hours</string>
+    <string name="app_opening_early_hours">in the early hours</string>
     <string name="app_opening_morning">this morning</string>
-    <string name="app_opening_midday">this afternoon</string>
-    <string name="app_opening_late_afternoon">this late afternoon</string>
+    <string name="app_opening_midday">at midday</string>
+    <string name="app_opening_late_afternoon">this afternoon</string>
     <string name="app_opening_night">tonight</string>
+
+    <string name="app_opening_day_period_heading">Time context</string>
+    <string name="app_opening_day_period_early_hours">Early hours</string>
+    <string name="app_opening_day_period_morning">Morning</string>
+    <string name="app_opening_day_period_midday">Midday</string>
+    <string name="app_opening_day_period_late_afternoon">Afternoon</string>
+    <string name="app_opening_day_period_night">Night</string>
+    <string name="app_opening_day_period_invalid">Choose a start time between the previous and next periods.</string>
+    <string name="app_opening_day_period_save">Save</string>
 
     <string-array name="app_opening_messages_deen">
         <item>May your steps %1$s bring you closer to Allah.</item>
         <item>Begin your activities %1$s with a sincere intention for Allah.</item>
         <item>Make the most of your time %1$s by seeking goodness.</item>
-        <item>May Allah bless your time and efforts %1$s.</item>
-        <item>Seek what deepens your love for Allah %1$s.</item>
+        <item>May Allah bless your time and every effort you make %1$s.</item>
+        <item>Seek something that deepens your love for Allah %1$s.</item>
         <item>May Allah guide you towards beneficial knowledge %1$s.</item>
         <item>Renew your intention %1$s and seek the pleasure of Allah.</item>
         <item>Be grateful for the opportunity Allah has given you to do good %1$s.</item>
-        <item>What goodness would you like to nurture within yourself %1$s?</item>
-        <item>May the knowledge you gain %1$s benefit you in your daily life.</item>
-        <item>Set aside some time %1$s to better understand your faith.</item>
+        <item>What goodness would you like to cultivate within yourself %1$s?</item>
+        <item>May the knowledge you gain %1$s guide your actions in everyday life.</item>
+        <item>Set aside some time %1$s to learn more about your faith.</item>
         <item>Remain sincere in every good deed you pursue %1$s.</item>
         <item>May Allah grant you steadfastness on the path of goodness %1$s.</item>
         <item>Remember Allah in every step you take %1$s.</item>
-        <item>Use your time %1$s to better yourself rather than compare yourself with others.</item>
-        <item>May your choices %1$s increase your knowledge, refine your character, and strengthen your faith.</item>
-        <item>Nurture your love for goodness, even through small steps %1$s.</item>
-        <item>Seek guidance from Allah in everything you pursue %1$s.</item>
-        <item>Seek knowledge from trustworthy sources %1$s.</item>
-        <item>May your efforts %1$s be part of your journey towards earning the pleasure of Allah.</item>
+        <item>Take the opportunity %1$s to improve yourself rather than compare yourself with others.</item>
+        <item>May your choices %1$s deepen your knowledge, improve your character, and strengthen your faith.</item>
+        <item>Nurture your love of goodness, even through small steps %1$s.</item>
+        <item>Seek Allah\'s guidance in everything you pursue %1$s.</item>
+        <item>Prioritize trustworthy sources of knowledge in your search %1$s.</item>
+        <item>May your efforts %1$s be part of your journey towards pleasing Allah.</item>
     </string-array>
 
     <string-array name="app_opening_messages_necessary">
-        <item>Fulfill your responsibilities %1$s with a good intention.</item>
-        <item>May Allah ease your affairs %1$s.</item>
-        <item>Approach your responsibilities %1$s with sincerity and dedication.</item>
-        <item>Give priority to your needs and responsibilities %1$s.</item>
-        <item>Make every effort %1$s an opportunity to do good.</item>
-        <item>May your efforts %1$s benefit both you and those around you.</item>
-        <item>Uphold honesty in all your affairs %1$s.</item>
-        <item>Remember Allah amidst your responsibilities %1$s.</item>
-        <item>What deserves your attention most %1$s?</item>
-        <item>Do your best %1$s, then place your trust in Allah.</item>
-        <item>May Allah grant you ease and blessings in your affairs %1$s.</item>
+        <item>Fulfill your responsibilities %1$s with good intentions.</item>
+        <item>May Allah make every task easier for you %1$s.</item>
+        <item>Carry out your responsibilities %1$s with sincerity and dedication.</item>
+        <item>Prioritize your needs and responsibilities %1$s.</item>
+        <item>Let every effort you make %1$s be a step towards goodness.</item>
+        <item>May your efforts %1$s benefit both you and others.</item>
+        <item>Be honest in everything you undertake %1$s.</item>
+        <item>Remember Allah amid your busy schedule %1$s.</item>
+        <item>What needs your attention most %1$s?</item>
+        <item>Do your best %1$s and put your trust in Allah.</item>
+        <item>May Allah grant ease and blessings in your affairs %1$s.</item>
         <item>Remember the rights of others as you fulfill your responsibilities %1$s.</item>
-        <item>Approach your affairs %1$s with patience and composure.</item>
+        <item>Approach your tasks %1$s with patience and calm.</item>
         <item>Make good use of the abilities Allah has given you %1$s.</item>
-        <item>Maintain a balance between worldly affairs and religious obligations %1$s.</item>
+        <item>Maintain a balance between worldly responsibilities and religious obligations %1$s.</item>
         <item>May Allah provide for your needs and bless your efforts %1$s.</item>
-        <item>Let good character guide your dealings %1$s.</item>
-        <item>Do what you can %1$s without losing sight of Allah.</item>
+        <item>Conduct yourself with good character in everything you do %1$s.</item>
+        <item>Do the best you can %1$s without forgetting Allah.</item>
         <item>May Allah grant you wisdom in every decision you make %1$s.</item>
-        <item>Remember that your worldly responsibilities %1$s can become acts of worship through sincere intentions and righteous conduct.</item>
+        <item>Remember that even everyday tasks %1$s can become acts of worship when done with good intentions and in the right way.</item>
     </string-array>
 
     <string-array name="app_opening_messages_optional">
-        <item>Make good use of the time Allah has blessed you with %1$s.</item>
-        <item>Choose what brings you genuine benefit %1$s.</item>
-        <item>Will this choice bring goodness into your life %1$s?</item>
-        <item>Spend your time %1$s on what truly matters.</item>
+        <item>Make good use of the gift of time Allah has given you %1$s.</item>
+        <item>Choose something that benefits you %1$s.</item>
+        <item>Will your choice bring something good into your life %1$s?</item>
+        <item>Spend your time %1$s on something that truly matters.</item>
         <item>May your choices %1$s bring benefit and blessings.</item>
         <item>Consider what you hope to gain from your time %1$s.</item>
-        <item>Keep a healthy balance between enjoyment and responsibility %1$s.</item>
-        <item>Is there something that needs your attention more %1$s?</item>
-        <item>Take time to rest without neglecting your obligations %1$s.</item>
-        <item>Time once passed cannot be reclaimed. Use your time wisely %1$s.</item>
+        <item>Balance enjoyment with your responsibilities %1$s.</item>
+        <item>Is there something else that needs your attention more %1$s?</item>
+        <item>Get some proper rest without forgetting your obligations %1$s.</item>
+        <item>Time once spent cannot be recovered. Use your time wisely %1$s.</item>
         <item>May Allah guide you towards beneficial choices %1$s.</item>
-        <item>Does your choice %1$s reflect what you wish to prioritize?</item>
+        <item>Does your choice %1$s reflect what you want to prioritize?</item>
         <item>Show gratitude for your free time %1$s by using it wisely.</item>
-        <item>Do not let passing pleasures distract you from what matters %1$s.</item>
-        <item>Consider making time for the people you care about %1$s.</item>
-        <item>Enjoy your time %1$s without going to excess.</item>
-        <item>What are you grateful for among the blessings Allah has given you %1$s?</item>
+        <item>Do not let fleeting pleasures distract you from what matters %1$s.</item>
+        <item>Take some time %1$s to care for the people you love.</item>
+        <item>Use your time in moderation %1$s.</item>
+        <item>What are you grateful for in the opportunity Allah has given you %1$s?</item>
         <item>May your activities %1$s bring peace rather than heedlessness.</item>
-        <item>Consider whether your choice %1$s supports the goals you wish to pursue.</item>
-        <item>Value every opportunity to do good %1$s.</item>
-        <item>Remember to care for your body, mind, and heart %1$s.</item>
-        <item>Is there a good deed you would like to give priority to %1$s?</item>
-        <item>Enjoy your free time %1$s while remaining mindful of Allah.</item>
+        <item>Consider whether your choice %1$s supports your goals.</item>
+        <item>Value every opportunity to do something good %1$s.</item>
+        <item>Remember the needs of your body, mind, and heart %1$s.</item>
+        <item>Is there a good deed you would like to put first %1$s?</item>
+        <item>Enjoy your free time %1$s while remembering Allah.</item>
         <item>May you enjoy the blessings of this world without forgetting the Hereafter %1$s.</item>
-        <item>Choose enjoyment that does not come at the expense of your responsibilities %1$s.</item>
-        <item>Not everything that catches your attention deserves your time %1$s.</item>
-        <item>Take the opportunity %1$s to practice moderation.</item>
-        <item>Does your choice %1$s align with the intention you wish to uphold?</item>
-        <item>May Allah protect you from distractions that bring no benefit %1$s.</item>
-        <item>Take a moment %1$s to make a conscious choice rather than simply follow a habit.</item>
+        <item>Choose pastimes that do not lead you to neglect your responsibilities %1$s.</item>
+        <item>Not everything interesting deserves your attention %1$s.</item>
+        <item>Take some time %1$s to practice simplicity.</item>
+        <item>Does your choice %1$s reflect the intention you want to uphold?</item>
+        <item>May Allah keep you away from pursuits that bring no benefit %1$s.</item>
+        <item>Take a moment %1$s to make a conscious choice rather than act out of habit.</item>
     </string-array>
 
     <string-array name="app_opening_messages_fitnah">
-        <item>Consider your choices %1$s and keep your intention sincere for Allah.</item>
-        <item>Do not let your activities %1$s distract you from the remembrance of Allah.</item>
-        <item>Guard your heart %1$s against anything that may draw you away from Allah.</item>
+        <item>Consider your choice %1$s and keep your intention sincere for Allah.</item>
+        <item>Do not let your busy schedule %1$s distract you from remembering Allah.</item>
+        <item>Guard your heart %1$s against anything that could distance you from Allah.</item>
         <item>May Allah protect your heart and guide your steps %1$s.</item>
         <item>Remember that Allah knows every choice you make %1$s.</item>
         <item>Guard your eyes, ears, and heart %1$s.</item>
-        <item>Seek refuge in Allah from all forms of harm %1$s.</item>
-        <item>Does your choice %1$s help you uphold the values you believe in?</item>
-        <item>Do not let passing desires cloud your judgment %1$s.</item>
+        <item>Seek Allah\'s protection from every form of harm %1$s.</item>
+        <item>Does your choice %1$s help you uphold your values?</item>
+        <item>Do not let a passing desire override your judgment %1$s.</item>
         <item>May Allah give you the strength to leave behind what is harmful %1$s.</item>
-        <item>Remember the boundaries you wish to uphold for the sake of Allah %1$s.</item>
-        <item>Consider how your choices may affect your heart and mind %1$s.</item>
-        <item>Protect yourself from what may weaken your faith %1$s.</item>
-        <item>Is there a good reason to continue with this choice %1$s?</item>
-        <item>May Allah grant you clarity of heart in making your choices %1$s.</item>
-        <item>If you are unsure, take a moment %1$s to reconsider your choice.</item>
-        <item>Do not compromise your religious principles for passing pleasures %1$s.</item>
+        <item>Remember the boundaries you wish to uphold for Allah\'s sake %1$s.</item>
+        <item>Consider how your choice may affect your heart and mind %1$s.</item>
+        <item>Protect yourself from anything that could weaken your faith %1$s.</item>
+        <item>Is there a good reason to go ahead with your choice %1$s?</item>
+        <item>May Allah grant you clarity of heart as you make your decisions %1$s.</item>
+        <item>When in doubt, take some time %1$s to reconsider your choice.</item>
+        <item>Do not set aside religious boundaries for fleeting pleasure %1$s.</item>
         <item>You still have the opportunity to make a better choice %1$s.</item>
-        <item>Be mindful of your words, both spoken and written, in every interaction %1$s.</item>
-        <item>May Allah protect you from temptations that lead to heedlessness %1$s.</item>
-        <item>Give priority to what preserves the goodness of your heart and character %1$s.</item>
-        <item>Remember that not every desire needs to be followed %1$s.</item>
-        <item>Be cautious of anything that may encourage harmful habits %1$s.</item>
-        <item>May Allah help you exercise self-restraint when facing temptation %1$s.</item>
-        <item>Make your choices %1$s with mindfulness of your accountability to Allah.</item>
-        <item>Do not let temporary pleasures displace your priorities %1$s.</item>
+        <item>Be mindful of what you say and write in every interaction %1$s.</item>
+        <item>May Allah protect you from temptations that could lead to heedlessness %1$s.</item>
+        <item>Prioritize what protects your heart and character %1$s.</item>
+        <item>Remember that not every desire needs to be acted on %1$s.</item>
+        <item>Be mindful of anything that could foster harmful habits %1$s.</item>
+        <item>May Allah help you remain steadfast when facing temptation %1$s.</item>
+        <item>Make your choice with your responsibility before Allah in mind %1$s.</item>
+        <item>Do not let something temporary displace your priorities %1$s.</item>
         <item>Ask Allah for the strength to uphold your principles %1$s.</item>
-        <item>If something brings no goodness, you can choose to leave it behind %1$s.</item>
+        <item>If something brings no good, you can choose to leave it behind %1$s.</item>
         <item>May Allah keep your heart steadfast through every trial %1$s.</item>
-        <item>Take a moment %1$s to remember Allah before continuing.</item>
+        <item>Take a moment %1$s to remember Allah before proceeding with your choice.</item>
+    </string-array>
+
+    <!-- Message style -->
+    <string name="app_opening_message_style">Message style</string>
+    <string name="app_opening_message_style_preferred">Preferred style</string>
+    <string name="app_opening_message_style_mix_hint">A casual message appears occasionally with the other styles.</string>
+    <string name="app_opening_message_style_brief">Brief</string>
+    <string name="app_opening_message_style_islamic">Islamic Reflection</string>
+    <string name="app_opening_message_style_casual">Casual</string>
+
+    <string-array name="app_opening_messages_brief_deen">
+        <item>Renew your intention.</item>
+        <item>Seek beneficial knowledge.</item>
+        <item>Begin with Bismillah.</item>
+        <item>Remember Allah.</item>
+        <item>Put sincerity first.</item>
+        <item>Make time for goodness.</item>
+        <item>Learn so you can put it into practice.</item>
+        <item>Seek Allah\'s guidance.</item>
+        <item>Keep your intention sincere in worship.</item>
+        <item>Be grateful for this opportunity.</item>
+        <item>Draw closer to Allah.</item>
+        <item>Choose trustworthy sources of knowledge.</item>
+        <item>Start with small acts of goodness.</item>
+        <item>Nurture your faith.</item>
+        <item>Seek Allah\'s pleasure.</item>
+        <item>Cultivate good character.</item>
+        <item>Learn with humility.</item>
+        <item>Reflect on what you learn.</item>
+        <item>Keep your heart sincere.</item>
+        <item>Put your knowledge into practice.</item>
+    </string-array>
+
+    <string-array name="app_opening_messages_brief_necessary">
+        <item>Focus on what you need.</item>
+        <item>Fulfill your responsibilities.</item>
+        <item>Set your purpose.</item>
+        <item>Get your task done.</item>
+        <item>Put responsibilities first.</item>
+        <item>Be honest.</item>
+        <item>Start with good intentions.</item>
+        <item>Use only the time you need.</item>
+        <item>Give your task your best effort.</item>
+        <item>Keep your time limit in mind.</item>
+        <item>Respect the rights of others.</item>
+        <item>Choose what is most needed.</item>
+        <item>Do one thing at a time.</item>
+        <item>Make an effort and trust Allah.</item>
+        <item>Keep things in balance.</item>
+        <item>Approach your tasks calmly.</item>
+        <item>Stick to your original purpose.</item>
+        <item>Finish what matters most.</item>
+        <item>Remember your obligations.</item>
+        <item>Go back when you are done.</item>
+    </string-array>
+
+    <string-array name="app_opening_messages_brief_optional">
+        <item>Do you need to open this now?</item>
+        <item>What is your purpose?</item>
+        <item>Use your time wisely.</item>
+        <item>Choose consciously.</item>
+        <item>Remember your priorities.</item>
+        <item>Enjoy in moderation.</item>
+        <item>Is this beneficial?</item>
+        <item>Give yourself time to rest.</item>
+        <item>Keep your life in balance.</item>
+        <item>What are you looking for?</item>
+        <item>Set a time limit.</item>
+        <item>Avoid overuse.</item>
+        <item>You can reconsider your choice.</item>
+        <item>Value your free time.</item>
+        <item>Is this still necessary?</item>
+        <item>Consider doing something else.</item>
+        <item>Put what matters first.</item>
+        <item>Remember your plans %1$s.</item>
+        <item>Rest does not always require a screen.</item>
+        <item>What do you hope to gain?</item>
+        <item>Choose wholesome ways to unwind.</item>
+        <item>Make time for family.</item>
+        <item>No need to rush into it.</item>
+        <item>Remember your body\'s needs.</item>
+        <item>Is now the right time?</item>
+        <item>Pause for a moment.</item>
+        <item>Not everything needs your attention.</item>
+        <item>Protect your focus.</item>
+        <item>Make good use of this opportunity.</item>
+        <item>Go back if you do not need it.</item>
+    </string-array>
+
+    <string-array name="app_opening_messages_brief_fitnah">
+        <item>Reconsider your choice.</item>
+        <item>Guard your gaze.</item>
+        <item>Remember your boundaries.</item>
+        <item>Why are you opening this?</item>
+        <item>Protect your heart and mind.</item>
+        <item>Seek Allah\'s protection.</item>
+        <item>Choose carefully.</item>
+        <item>Not every desire needs to be followed.</item>
+        <item>Consider the risks.</item>
+        <item>Stay true to your principles.</item>
+        <item>Avoid what could harm you.</item>
+        <item>Remember your responsibilities.</item>
+        <item>Prioritize what is good.</item>
+        <item>Mind what you say and write.</item>
+        <item>Does this align with your values?</item>
+        <item>Pause before proceeding.</item>
+        <item>You can still go back.</item>
+        <item>Consider the consequences.</item>
+        <item>Exercise restraint when needed.</item>
+        <item>Respect the boundaries of your faith.</item>
+        <item>Choose what protects your character.</item>
+        <item>Remember Allah before continuing.</item>
+        <item>Is there a better choice?</item>
+        <item>Do not rush to act on an impulse.</item>
+        <item>Check your intention again.</item>
+        <item>Protect yourself from harm.</item>
+        <item>Is the benefit worth it?</item>
+        <item>Stand firm in a good decision.</item>
+        <item>Be mindful in your interactions.</item>
+        <item>Make a deliberate choice.</item>
+    </string-array>
+
+    <string-array name="app_opening_messages_casual_deen">
+        <item>Bismillah. Hope you learn something useful.</item>
+        <item>Let\'s make time for one small act of goodness %1$s.</item>
+        <item>Got a moment? Let\'s learn something.</item>
+        <item>Hopefully what you read reaches your heart, not just your screen.</item>
+        <item>No need to learn everything at once. Understand it and put it into practice.</item>
+        <item>What would you like to learn %1$s? May Allah make it easy.</item>
+        <item>Even one page is a good start.</item>
+        <item>Take your time. Learning isn\'t a race.</item>
+        <item>Let\'s look for answers from trustworthy sources.</item>
+        <item>Hope what you learn %1$s comes in handy in everyday life.</item>
+        <item>Start with something simple. Just remember your intention.</item>
+        <item>Ready to learn something new?</item>
+        <item>Bismillah first, then take it easy.</item>
+        <item>May the time you spend %1$s bring something good.</item>
+        <item>New knowledge is even better when it makes it off the screen and into real life.</item>
+        <item>Something you\'d like to understand better? Let\'s find out.</item>
+        <item>A little learning at a time is perfectly fine.</item>
+        <item>May Allah keep your good intentions sincere.</item>
+        <item>Your journey doesn\'t need to look like anyone else\'s.</item>
+        <item>Let\'s find something that brings peace to your heart and expands your knowledge.</item>
+    </string-array>
+
+    <string-array name="app_opening_messages_casual_necessary">
+        <item>Something to do? Let\'s get to it.</item>
+        <item>Open with a purpose, leave when you\'re done.</item>
+        <item>Hope your task goes smoothly and doesn\'t turn into another project.</item>
+        <item>One thing at a time. You don\'t have to do it all at once.</item>
+        <item>When you\'re done, your screen can take a break too.</item>
+        <item>Open what you need, without letting one task multiply into ten.</item>
+        <item>Anything to send, find, or finish %1$s?</item>
+        <item>May Allah make your efforts easier %1$s.</item>
+        <item>Focus first. The other tabs can wait.</item>
+        <item>Got a to-do list? Start with what matters most.</item>
+        <item>Don\'t let a one-minute task turn into a guided tour of the app.</item>
+        <item>Bismillah. Hopefully the to-do list gets shorter, not longer.</item>
+        <item>Got something important to do? Put that first.</item>
+        <item>Remember why you\'re here before getting lost in the menus.</item>
+        <item>Lots to do? Take a breath. One thing at a time.</item>
+        <item>Hope you have enough time for both work and rest.</item>
+        <item>Something to sort out? Hope it\'s a quick one.</item>
+        <item>You don\'t have to open every notification at once.</item>
+        <item>Finished one thing? That\'s progress.</item>
+        <item>Take care of your responsibilities, and remember to take care of yourself too.</item>
+    </string-array>
+
+    <string-array name="app_opening_messages_casual_optional">
+        <item>Looking for something, or is your thumb just out for a stroll?</item>
+        <item>It\'s fine to relax. Just don\'t lose track of time.</item>
+        <item>Just for a minute? How long is that minute going to be?</item>
+        <item>Batteries can be recharged. Time can\'t.</item>
+        <item>The internet won\'t run out if you take a little break.</item>
+        <item>Looking for some entertainment? Sure, just leave time for other things too.</item>
+        <item>Do you have a plan, or has your thumb taken the wheel?</item>
+        <item>The online world will still be there later. No rush.</item>
+        <item>Plot twist: you might not need to open this app after all.</item>
+        <item>If you\'re just checking the time, you\'ve come a long way.</item>
+        <item>Scroll away if you like, just remember when to stop.</item>
+        <item>What would you like to do with your free time %1$s?</item>
+        <item>Don\'t let one video turn into an unexpected twenty-part series.</item>
+        <item>Sometimes what you really need isn\'t more content. It\'s a break.</item>
+        <item>Your phone has a back button. So does this decision.</item>
+        <item>Opening an app or opening the door to losing track of time?</item>
+        <item>Waiting for something? A screen isn\'t your only option.</item>
+        <item>You can enjoy some entertainment without finishing the entire internet.</item>
+        <item>Any other plans you\'d rather make time for %1$s?</item>
+        <item>Your thumb\'s ready to go. Where are we headed?</item>
+        <item>Before you continue, remember why you picked up your phone.</item>
+        <item>Fresh content keeps coming. Free time doesn\'t always.</item>
+        <item>Looking for inspiration? Hopefully it won\'t end with a full shopping cart.</item>
+        <item>Sometimes five minutes away from a screen feels pretty good.</item>
+        <item>Need a change of scenery? Your window might have something to offer too.</item>
+        <item>You don\'t have to keep up with everything that\'s trending.</item>
+        <item>Bismillah. Hope it\'s worthwhile and doesn\'t take longer than planned.</item>
+        <item>Taking it easy %1$s? Enjoy it in moderation.</item>
+        <item>There\'s a whole world beyond the screen worth enjoying too.</item>
+        <item>Anything else you might enjoy more %1$s?</item>
+    </string-array>
+
+    <string-array name="app_opening_messages_casual_fitnah">
+        <item>Your thumb\'s ready. Is your judgment ready too?</item>
+        <item>Just because a door can be opened doesn\'t mean you have to open it.</item>
+        <item>Curiosity is human. So is the ability to hold back.</item>
+        <item>Not everything you can open needs to be opened.</item>
+        <item>It\'s okay to give yourself a moment to think again.</item>
+        <item>If you have a clear purpose, stick to it.</item>
+        <item>Guard your gaze, especially when the screen starts offering all sorts of things.</item>
+        <item>You don\'t have to follow everything that comes your way.</item>
+        <item>Before tapping continue, check the boundaries you want to uphold.</item>
+        <item>If you\'re unsure, the back button is still there.</item>
+        <item>May Allah guide and protect your steps %1$s.</item>
+        <item>Algorithms have recommendations. You have your own judgment.</item>
+        <item>You don\'t have to respond to everything that catches your attention.</item>
+        <item>Is there a good reason to open this?</item>
+        <item>Curiosity can arise without always needing to be satisfied.</item>
+        <item>Guard your heart, even when you\'re only taking a quick look.</item>
+        <item>You don\'t have to follow every link to wherever it leads.</item>
+        <item>Hold on a second. What are you hoping to find in there?</item>
+        <item>If you know the risks, take care with your choice.</item>
+        <item>Maybe there\'s another way to get what you need.</item>
+        <item>Bismillah. May Allah protect your intentions and choices.</item>
+        <item>Don\'t give everything on your screen your undivided attention.</item>
+        <item>You can change your mind before you continue.</item>
+        <item>Not every argument needs your reply.</item>
+        <item>Thinking of commenting? Remember there\'s a person behind the screen.</item>
+        <item>Before opening, remember the principles you want to uphold.</item>
+        <item>You can choose not to act on a passing impulse.</item>
+        <item>Is there a choice that would bring your heart more peace %1$s?</item>
+        <item>Hope your choice stays in line with the values you believe in.</item>
+        <item>Take a breather. There\'s no rush to decide.</item>
     </string-array>
 </resources>

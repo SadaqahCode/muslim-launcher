@@ -3,6 +3,7 @@
     <style name="Theme.MuslimLauncher" parent="android:Theme.Material.Light.NoActionBar" />
 
     <style name="Theme.MuslimLauncher.ToolDetail" parent="Theme.MuslimLauncher">
+        <item name="android:windowBackground">@color/tool_detail_launch_surface</item>
         <item name="android:windowDisablePreview">true</item>
     </style>
     <style name="Theme.MuslimLauncher.DimDialog" parent="Theme.MuslimLauncher">

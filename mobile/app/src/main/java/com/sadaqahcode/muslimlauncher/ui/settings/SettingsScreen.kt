@@ -30,7 +30,9 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -52,6 +54,7 @@ import com.sadaqahcode.muslimlauncher.ui.settings.components.appearanceSettings
 import com.sadaqahcode.muslimlauncher.ui.settings.components.iconSettings
 import com.sadaqahcode.muslimlauncher.ui.settings.components.languageSettings
 import com.sadaqahcode.muslimlauncher.ui.settings.components.layoutSettings
+import com.sadaqahcode.muslimlauncher.ui.settings.components.prayerHighlightSettings
 import com.sadaqahcode.muslimlauncher.ui.settings.components.settingsOverview
 import com.sadaqahcode.muslimlauncher.ui.settings.components.wallpaperSettings
 import com.sadaqahcode.muslimlauncher.ui.theme.ProvideLegibleColors
@@ -83,6 +86,7 @@ internal enum class SettingsDestination(
         title = "Home & app drawer",
         description = "Control how apps are arranged and how screen space is used.",
     ),
+    PrayerHighlight,
     AppOpening,
     Icons(
         title = "Icons & labels",
@@ -111,6 +115,9 @@ fun SettingsScreen(
 
     val wallpaperApplying by viewModel.wallpaperApplying
         .collectAsStateWithLifecycle()
+    var wallpaperDarkenPercent by remember(s.wallpaperDarkenPercent) {
+        mutableIntStateOf(s.wallpaperDarkenPercent)
+    }
 
     val context = LocalContext.current
     LaunchedEffect(context, viewModel) {
@@ -129,15 +136,16 @@ fun SettingsScreen(
         destination == SettingsDestination.Overview
 
     val overviewListState = rememberLazyListState()
+    val layoutListState = rememberLazyListState()
 
     val detailListState = key(destination) {
         rememberLazyListState()
     }
 
-    val listState = if (isOverview) {
-        overviewListState
-    } else {
-        detailListState
+    val listState = when (destination) {
+        SettingsDestination.Overview -> overviewListState
+        SettingsDestination.Layout -> layoutListState
+        else -> detailListState
     }
 
     val scrollbar = rememberSoftScrollbarSettings()
@@ -169,11 +177,10 @@ fun SettingsScreen(
     }
 
     val onBack: () -> Unit = {
-
-        if (isOverview) {
-            onClose()
-        } else {
-            destination = SettingsDestination.Overview
+        when (destination) {
+            SettingsDestination.Overview -> onClose()
+            SettingsDestination.PrayerHighlight -> { destination = SettingsDestination.Layout }
+            else -> { destination = SettingsDestination.Overview }
         }
     }
 
@@ -185,9 +192,11 @@ fun SettingsScreen(
                 AppBarPage(
                     title = {
                         Text(
-                            text = if (destination == SettingsDestination.AppOpening) {
-                                stringResource(R.string.app_opening_settings_title)
-                            } else destination.title,
+                            text = when (destination) {
+                                SettingsDestination.AppOpening -> stringResource(R.string.app_opening_settings_title)
+                                SettingsDestination.PrayerHighlight -> stringResource(R.string.prayer_highlight_title)
+                                else -> destination.title
+                            },
                             style = s.textSize.scaled(MaterialTheme.typography.titleLarge),
                             fontWeight = FontWeight.Medium,
                             color = colors.onSurface,
@@ -206,6 +215,7 @@ fun SettingsScreen(
                     paddingTopEnabled = s.paddingTopEnabled,
                     wrapperModifier = Modifier.background(colors.background),
                     contentWindowInsets = ScaffoldDefaults.contentWindowInsets,
+                    showLoadingIndicator = destination == SettingsDestination.Wallpaper && wallpaperApplying,
                 ) { innerPadding ->
                     LazyColumnScrollbar(
                         state = listState,
@@ -234,9 +244,13 @@ fun SettingsScreen(
                                 item(key = "introduction") {
 
                                     SettingsPageIntroduction(
-                                        description = if (destination == SettingsDestination.AppOpening) {
-                                            stringResource(R.string.app_opening_settings_description)
-                                        } else destination.description,
+                                        description = when (destination) {
+                                            SettingsDestination.AppOpening ->
+                                                stringResource(R.string.app_opening_settings_description)
+                                            SettingsDestination.PrayerHighlight ->
+                                                stringResource(R.string.prayer_highlight_description)
+                                            else -> destination.description
+                                        },
                                     )
                                 }
                             }
@@ -259,7 +273,11 @@ fun SettingsScreen(
                                     s = s,
                                     viewModel = viewModel,
                                     atLeastAndroid12 = atLeastAndroid12,
-                                    wallpaperApplying = wallpaperApplying,
+                                    darkenPercent = wallpaperDarkenPercent,
+                                    onDarkenPercentChange = { wallpaperDarkenPercent = it },
+                                    onDarkenPercentChangeFinished = {
+                                        viewModel.setWallpaperDarkenPercent(wallpaperDarkenPercent)
+                                    },
                                     schemeBackground = schemeBackground,
                                     colors = colors,
                                     onPickImage = {
@@ -274,11 +292,21 @@ fun SettingsScreen(
                                 SettingsDestination.Layout -> layoutSettings(
                                     s = s,
                                     viewModel = viewModel,
+                                    onOpenPrayerHighlight = { destination = SettingsDestination.PrayerHighlight },
+                                )
+
+                                SettingsDestination.PrayerHighlight -> prayerHighlightSettings(
+                                    durations = s.prayerHighlightDurations,
+                                    onChange = viewModel::setPrayerHighlightDuration,
                                 )
 
                                 SettingsDestination.AppOpening -> appOpeningSettings(
                                     policies = openingPolicies,
+                                    settings = s,
                                     onChange = viewModel::setAppOpeningPolicy,
+                                    onChangeDayPart = viewModel::setAppOpeningDayPartStart,
+                                    onChangeMessageStyle = viewModel::setAppOpeningMessageStyle,
+                                    onResetDayParts = viewModel::resetAppOpeningDaySchedule,
                                     onReset = viewModel::resetAppOpeningPolicies,
                                     onOpenCategories = onOpenAppCategories,
                                 )

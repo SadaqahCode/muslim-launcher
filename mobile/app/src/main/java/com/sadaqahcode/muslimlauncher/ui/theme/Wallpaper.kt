@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.graphics.Brush
@@ -57,16 +58,23 @@ fun Wallpaper(
                 ) {
                     if (uri != null) {
                         AsyncImage(
-                            model = ImageRequest.Builder(context)
-                                .data(uri)
-                                .size(decodeSize)
-                                .build(),
+                            model = remember(context, uri, decodeSize) {
+                                ImageRequest.Builder(context)
+                                    .data(uri)
+                                    .size(decodeSize)
+                                    .build()
+                            },
                             contentDescription = "Custom wallpaper",
                             modifier = Modifier
                                 .fillMaxSize()
                                 .then(if (blurEnabled) Modifier.blur(settings.wallpaperBlurRadius.dp) else Modifier),
                             contentScale = ContentScale.Crop,
                         )
+
+                        val darkenAlpha = settings.wallpaperDarkenAlpha
+                        if (darkenAlpha > 0f) {
+                            Box(Modifier.matchParentSize().background(Color.Black.copy(alpha = darkenAlpha)))
+                        }
                     }
                 }
             }

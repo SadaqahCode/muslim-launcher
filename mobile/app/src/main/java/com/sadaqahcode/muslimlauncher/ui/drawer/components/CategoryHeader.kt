@@ -11,13 +11,13 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.domain.model.AppCategory
 import com.sadaqahcode.muslimlauncher.ui.components.localizedDescription
-import com.sadaqahcode.muslimlauncher.ui.components.localizedLabel
+import com.sadaqahcode.muslimlauncher.ui.components.localizedDrawerLabel
 
 @Composable
 internal fun CategoryHeader(category: AppCategory, topPadding: Dp) {
     Column(modifier = Modifier.padding(top = topPadding, bottom = 8.dp)) {
         Text(
-            text = category.localizedLabel(),
+            text = category.localizedDrawerLabel(),
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Medium,
             color = MaterialTheme.colorScheme.onBackground,

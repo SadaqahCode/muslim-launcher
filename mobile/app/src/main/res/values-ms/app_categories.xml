@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="drawer_all_apps">Semua</string>
+    <string name="app_category_deen_drawer">Deen (Agama)</string>
     <string name="app_category_necessary_short">Keperluan</string>
     <string name="app_category_optional_short">Pilihan</string>
     <string name="app_category_deen_description">Al-Quran, solat, pengajian agama dan zakat</string>

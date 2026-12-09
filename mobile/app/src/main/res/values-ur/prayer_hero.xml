@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="prayer_hero_settings">نماز کارڈ</string>
+    <string name="prayer_highlight_title">حالیہ نماز نمایاں کریں</string>
+    <string name="prayer_highlight_description">طے کریں کہ ہر نماز اپنے مقررہ وقت کے بعد ہوم اور عبادت موڈ میں کتنی دیر نمایاں رہے۔</string>
+    <string name="prayer_highlight_minutes">%1$d منٹ</string>
     <string name="prayer_countdown_interval">کاؤنٹ ڈاؤن اپ ڈیٹ کا وقفہ</string>
     <string name="prayer_countdown_interval_hint">یہ طے کرتا ہے کہ باقی وقت کتنی بار اپ ڈیٹ ہو۔</string>
     <string name="prayer_hero_display">ہوم کی نمائش</string>

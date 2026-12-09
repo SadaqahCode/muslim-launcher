@@ -6,6 +6,7 @@ import android.app.admin.DevicePolicyManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.content.pm.LauncherApps
 import android.net.Uri
 import android.os.Build
@@ -24,8 +25,11 @@ import com.sadaqahcode.muslimlauncher.data.repository.AppPreferencesRepository
 import com.sadaqahcode.muslimlauncher.data.repository.CalendarRepository
 import com.sadaqahcode.muslimlauncher.data.repository.InstalledAppsRepository
 import com.sadaqahcode.muslimlauncher.domain.model.AppCategory
+import com.sadaqahcode.muslimlauncher.domain.model.AppOpeningDaySchedule
 import com.sadaqahcode.muslimlauncher.domain.model.AppOpeningPolicy
 import com.sadaqahcode.muslimlauncher.domain.model.ClockFormat
+import com.sadaqahcode.muslimlauncher.domain.model.HeroPrayer
+import com.sadaqahcode.muslimlauncher.domain.model.PrayerHighlightDuration
 import com.sadaqahcode.muslimlauncher.domain.model.PrayerCountdownInterval
 import com.sadaqahcode.muslimlauncher.domain.model.PrayerHeroDisplay
 import com.sadaqahcode.muslimlauncher.domain.model.DefaultLauncherStatus
@@ -77,6 +81,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.time.Instant
 import java.time.ZoneId
+import java.util.Locale
 import javax.inject.Inject
 
 // ──────────────────────────────────────────────────
@@ -96,6 +101,7 @@ private data class HeroPreferences(
     val interval: PrayerCountdownInterval,
     val display: PrayerHeroDisplay,
     val clockFormat: ClockFormat,
+    val highlightDurations: Map<HeroPrayer, PrayerHighlightDuration>,
 )
 
 @HiltViewModel
@@ -136,17 +142,20 @@ class HomeViewModel @Inject internal constructor(
     val heroState = combine(
         activeCalendars.filterNotNull(),
         settingsDs.settings.map {
-            HeroPreferences(it.language.code, it.prayerCountdownInterval, it.prayerHeroDisplay, it.clockFormat)
+            HeroPreferences(
+                it.language.code, it.prayerCountdownInterval, it.prayerHeroDisplay, it.clockFormat,
+                it.prayerHighlightDurations,
+            )
         }.distinctUntilChanged(),
         refreshingCalendars,
     ) { data, preferences, refreshing -> Triple(data, preferences, refreshing) }
         .flatMapLatest { (data, preferences, refreshing) ->
-            val (language, interval, display, clockFormat) = preferences
+            val (language, interval, display, clockFormat, highlightDurations) = preferences
             flow {
                 val zone = data.calendarZone
                 while (true) {
                     val now = Instant.now()
-                    val state = data.toHeroState(now, language, display, refreshing, clockFormat)
+                    val state = data.toHeroState(now, language, display, refreshing, clockFormat, highlightDurations)
                     emit(state)
                     delay(
                         nextHeroRefreshMillis(
@@ -642,9 +651,9 @@ class HomeViewModel @Inject internal constructor(
     private fun observeWallpaperImage() {
         viewModelScope.launch {
             settingsDs.settings
-                .map { it.wallpaperImageUri }
+                .map { it.wallpaperImageUri to it.wallpaperDarkenAlpha }
                 .distinctUntilChanged()
-                .collectLatest { uri ->
+                .collectLatest { (uri, darkenAlpha) ->
 
                     _imageIsDark.value = if (uri != null) {
                         if (
@@ -654,6 +663,7 @@ class HomeViewModel @Inject internal constructor(
                             isDarkImage(
                                 getApplication(),
                                 uri,
+                                darkenAlpha,
                             )
                         } else {
                             true
@@ -1636,7 +1646,8 @@ class HomeViewModel @Inject internal constructor(
     private val launchFailures = Channel<Unit>(Channel.CONFLATED)
     internal val appLaunchFailures = launchFailures.receiveAsFlow()
 
-    private val lastOpeningMessage = mutableMapOf<AppCategory, Int>()
+    private val openingMessageStyles = AppOpeningMessageStyleMix()
+    private val openingMessageRotations = mutableMapOf<Int, AppOpeningMessageRotation>()
     private var launchRequest: Job? = null
 
     fun launch(app: LauncherApp) {
@@ -1650,13 +1661,25 @@ class HomeViewModel @Inject internal constructor(
             }
 
             val category = currentApp.category
-            val variant = nextAppOpeningMessageVariant(category, lastOpeningMessage[category])
+            val preferences = settings.value
+            val appContext = getApplication<Application>()
+            val configuration = Configuration(appContext.resources.configuration).apply {
+                setLocale(Locale.forLanguageTag(preferences.language.code))
+            }
+            val resources = appContext.createConfigurationContext(configuration).resources
+            val style = openingMessageStyles.next(preferences.appOpeningMessageStyle)
+            val messagesRes = category.openingMessagesRes(style)
+            val messageCount = resources.getStringArray(messagesRes).size
+            val rotation = openingMessageRotations.getOrPut(messagesRes) { AppOpeningMessageRotation() }
+            val variant = rotation.next(messageCount)
             val now = Instant.now()
-            lastOpeningMessage[category] = variant
+            val schedule = preferences.appOpeningDaySchedule
+                ?: AppOpeningDaySchedule.defaultFor(preferences.language)
             _appOpeningConfirmation.value = AppOpeningConfirmation(
                 app = currentApp,
+                messagesRes = messagesRes,
                 messageVariant = variant,
-                dayPart = AppOpeningDayPart.forHour(now.atZone(ZoneId.systemDefault()).hour),
+                dayPart = schedule.partAt(now.atZone(ZoneId.systemDefault()).toLocalTime()),
                 prayer = activeCalendars.value?.appOpeningPrayerContext(now),
             )
         }

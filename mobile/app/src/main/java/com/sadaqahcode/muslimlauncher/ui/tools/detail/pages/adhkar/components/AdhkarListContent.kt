@@ -53,6 +53,7 @@ fun AdhkarListContent(
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
     colors: ColorScheme,
+    glassColors: ColorScheme,
 ) {
     val scrollbar = rememberSoftScrollbarSettings()
     val listState = rememberLazyListState()
@@ -123,7 +124,7 @@ fun AdhkarListContent(
                             eveningCount = state.eveningCount,
                             language = language,
                             onSelect = onSelectTimeSlot,
-                            colors = colors,
+                            colors = glassColors,
                         )
                     }
 
@@ -214,7 +215,7 @@ fun AdhkarListContent(
                             onToggleFavorite = {
                                 onToggleFavorite(item.id)
                             },
-                            scheme = colors,
+                            scheme = glassColors,
                         )
                     }
                 }

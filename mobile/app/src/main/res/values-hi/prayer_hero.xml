@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="prayer_hero_settings">नमाज़ कार्ड</string>
+    <string name="prayer_highlight_title">पिछली नमाज़ को हाइलाइट करें</string>
+    <string name="prayer_highlight_description">तय करें कि हर नमाज़ अपने निर्धारित समय के बाद होम और इबादत मोड में कितनी देर हाइलाइट रहे।</string>
+    <string name="prayer_highlight_minutes">%1$d मिनट</string>
     <string name="prayer_countdown_interval">काउंटडाउन अपडेट का अंतराल</string>
     <string name="prayer_countdown_interval_hint">तय करता है कि बचा हुआ समय कितनी बार अपडेट होगा।</string>
     <string name="prayer_hero_display">होम का प्रदर्शन</string>

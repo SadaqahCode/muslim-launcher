@@ -1,8 +1,10 @@
 package com.sadaqahcode.muslimlauncher.ui.home
 
 import com.sadaqahcode.muslimlauncher.data.repository.ActiveCalendarData
-import com.sadaqahcode.muslimlauncher.domain.model.AppCategory
+import com.sadaqahcode.muslimlauncher.domain.model.AppOpeningMessageStyle
 import com.sadaqahcode.muslimlauncher.domain.model.ClockFormat
+import com.sadaqahcode.muslimlauncher.domain.model.HeroPrayer
+import com.sadaqahcode.muslimlauncher.domain.model.PrayerHighlightDuration
 import com.sadaqahcode.muslimlauncher.domain.model.PrayerCountdownInterval
 import com.sadaqahcode.muslimlauncher.domain.model.PrayerHeroDisplay
 import com.sadaqahcode.muslimlauncher.domain.model.calendar.AnnualCoverage
@@ -60,20 +62,52 @@ class PrayerHeroStateTest {
     }
 
     @Test
-    fun showsThePrayerForFifteenMinutesFromItsScheduledStart() {
-        val start = Instant.parse("2026-12-07T08:00:00Z")
-        val data = salatData("Asr" to 480, "Maghrib" to 660)
+    fun subuhStaysHighlightedAtFiveWithoutSunriseData() {
+        val start = Instant.parse("2026-12-06T21:00:00Z")
+        val data = salatData("Fajr" to -180, "Dhuhr" to 300)
 
         assertNull(data.toHeroState(start.minusSeconds(1), "id", PrayerHeroDisplay.Clean).recentlyStartedPrayer)
         assertEquals(
-            RecentlyStartedPrayer("Asr", "15:00", 0, start.plusSeconds(900)),
-            data.toHeroState(start, "id", PrayerHeroDisplay.Clean).recentlyStartedPrayer,
+            RecentlyStartedPrayer("Fajr", "04:00", 60, start.plusSeconds(61 * 60)),
+            data.toHeroState(start.plusSeconds(3600), "id", PrayerHeroDisplay.Clean).recentlyStartedPrayer,
         )
-        val inRange = data.toHeroState(start.plusSeconds(899), "id", PrayerHeroDisplay.Clean)
-        assertEquals(14L, inRange.recentlyStartedPrayer?.minutesElapsed)
-        assertEquals("Maghrib", inRange.nextPrayerName)
+        val expired = data.toHeroState(start.plusSeconds(61 * 60), "id", PrayerHeroDisplay.Clean)
+        assertNull(expired.recentlyStartedPrayer)
+        assertEquals("Dhuhr", expired.nextPrayerName)
+    }
 
-        val expired = data.toHeroState(start.plusSeconds(900), "id", PrayerHeroDisplay.Clean)
+    @Test
+    fun sunriseEndsSubuhHighlightEvenWithALongerPreference() {
+        val sunrise = Instant.parse("2026-12-06T22:30:00Z")
+        val data = salatData("Fajr" to -180, "Sunrise" to -90, "Dhuhr" to 300)
+        val durations = mapOf(HeroPrayer.Fajr to PrayerHighlightDuration.OneHundredTwentyMinutes)
+
+        val active = data.toHeroState(
+            sunrise.minusSeconds(1), "id", PrayerHeroDisplay.Clean, highlightDurations = durations,
+        )
+        assertEquals(sunrise, active.recentlyStartedPrayer?.showUntil)
+        val expired = data.toHeroState(
+            sunrise, "id", PrayerHeroDisplay.Clean, highlightDurations = durations,
+        )
+        assertNull(expired.recentlyStartedPrayer)
+        assertEquals("Dhuhr", expired.nextPrayerName)
+    }
+
+    @Test
+    fun highlightUsesThePreferenceForThePrayerThatStarted() {
+        val start = Instant.parse("2026-12-07T08:00:00Z")
+        val data = salatData("Asr" to 480, "Maghrib" to 660)
+        val durations = mapOf(
+            HeroPrayer.Asr to PrayerHighlightDuration.FifteenMinutes,
+            HeroPrayer.Maghrib to PrayerHighlightDuration.NinetyMinutes,
+        )
+        val active = data.toHeroState(
+            start.plusSeconds(15 * 60), "id", PrayerHeroDisplay.Clean, highlightDurations = durations,
+        )
+        assertEquals(15L, active.recentlyStartedPrayer?.minutesElapsed)
+        val expired = data.toHeroState(
+            start.plusSeconds(16 * 60), "id", PrayerHeroDisplay.Clean, highlightDurations = durations,
+        )
         assertNull(expired.recentlyStartedPrayer)
         assertEquals("Maghrib", expired.nextPrayerName)
     }
@@ -91,7 +125,7 @@ class PrayerHeroStateTest {
     }
 
     @Test
-    fun anotherPrayerStartingWithinFifteenMinutesTakesOver() {
+    fun anotherPrayerStartingWithinTheHighlightDurationTakesOver() {
         val data = salatData("Asr" to 480, "Maghrib" to 485)
         val state = data.toHeroState(Instant.parse("2026-12-07T08:05:00Z"), "id", PrayerHeroDisplay.Clean)
 
@@ -110,7 +144,7 @@ class PrayerHeroStateTest {
     }
 
     @Test
-    fun refreshesAtTheFifteenMinuteBoundaryWithoutAnUpcomingPrayer() {
+    fun refreshesAtTheHighlightBoundaryWithoutAnUpcomingPrayer() {
         val now = Instant.parse("2026-12-07T08:14:00Z")
         assertEquals(
             60_000L,
@@ -153,40 +187,47 @@ class PrayerHeroStateTest {
     }
 
     @Test
-    fun appOpeningMessagesUseEveryVariantWithoutRepeating() {
-        val categories = mapOf(
-            AppCategory.DEEN to 4,
-            AppCategory.DUNYA_NECESSARY to 5,
-            AppCategory.DUNYA_OPTIONAL to 5,
-            AppCategory.FITNAH_RISK to 4,
-        )
-        categories.forEach { (category, expectedCount) ->
-            val random = kotlin.random.Random(19)
-            var previous: Int? = null
-            val variants = buildSet {
-                repeat(50) {
-                    val next = nextAppOpeningMessageVariant(category, previous, random)
-                    assertTrue(next != previous)
-                    add(next)
-                    previous = next
+    fun casualMessagesOccasionallyInterruptOtherStyles() {
+        val preferences = listOf(AppOpeningMessageStyle.Brief, AppOpeningMessageStyle.Islamic)
+        for (preferred in preferences) {
+            val mix = AppOpeningMessageStyleMix(kotlin.random.Random(19))
+            val casualPositions = List(100) { mix.next(preferred) }
+                .mapIndexedNotNull { index, style ->
+                    assertTrue(style == preferred || style == AppOpeningMessageStyle.Casual)
+                    index.takeIf { style == AppOpeningMessageStyle.Casual }
                 }
-            }
-            assertEquals((0 until expectedCount).toSet(), variants)
+            assertTrue(casualPositions.first() in 4..7)
+            assertTrue(casualPositions.zipWithNext().all { (first, next) -> next - first in 5..8 })
         }
     }
 
     @Test
-    fun appOpeningDayPartsCoverEveryHourInTheDay() {
-        val expected = listOf(
-            (0..4) to AppOpeningDayPart.EarlyHours,
-            (5..10) to AppOpeningDayPart.Morning,
-            (11..14) to AppOpeningDayPart.Midday,
-            (15..17) to AppOpeningDayPart.LateAfternoon,
-            (18..23) to AppOpeningDayPart.Night,
-        )
-        expected.forEach { (hours, dayPart) ->
-            hours.forEach { hour -> assertEquals(dayPart, AppOpeningDayPart.forHour(hour)) }
+    fun casualPreferenceAlwaysUsesCasualMessages() {
+        val mix = AppOpeningMessageStyleMix(kotlin.random.Random(19))
+        repeat(30) {
+            assertEquals(AppOpeningMessageStyle.Casual, mix.next(AppOpeningMessageStyle.Casual))
         }
+    }
+
+    @Test
+    fun appOpeningMessagesUseEveryVariantOncePerCycle() {
+        for (count in listOf(20, 30)) {
+            val rotation = AppOpeningMessageRotation(kotlin.random.Random(19))
+            val variants = List(count * 5) { rotation.next(count) }
+
+            variants.chunked(count).forEach { cycle ->
+                assertEquals((0 until count).toSet(), cycle.toSet())
+            }
+            assertTrue(variants.zipWithNext().all { (first, next) -> first != next })
+        }
+    }
+
+    @Test
+    fun appOpeningMessageRotationUsesNewRangeWhenMessageCountChanges() {
+        val rotation = AppOpeningMessageRotation(kotlin.random.Random(19))
+        rotation.next(30)
+
+        assertEquals((0 until 20).toSet(), List(20) { rotation.next(20) }.toSet())
     }
 
     private fun salatData(vararg prayers: Pair<String, Int>): ActiveCalendarData {

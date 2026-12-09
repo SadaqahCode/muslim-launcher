@@ -1,7 +1,10 @@
 package com.sadaqahcode.muslimlauncher.ui.home
 
+import com.sadaqahcode.muslimlauncher.R
 import com.sadaqahcode.muslimlauncher.data.repository.ActiveCalendarData
 import com.sadaqahcode.muslimlauncher.domain.model.AppCategory
+import com.sadaqahcode.muslimlauncher.domain.model.AppOpeningDayPart
+import com.sadaqahcode.muslimlauncher.domain.model.AppOpeningMessageStyle
 import com.sadaqahcode.muslimlauncher.domain.model.LauncherApp
 import com.sadaqahcode.muslimlauncher.ui.calendar.calendarZone
 import java.time.Duration
@@ -13,6 +16,7 @@ private const val MILLIS_PER_MINUTE = 60_000L
 
 internal data class AppOpeningConfirmation(
     val app: LauncherApp,
+    val messagesRes: Int,
     val messageVariant: Int,
     val dayPart: AppOpeningDayPart,
     val prayer: AppOpeningPrayerContext?,
@@ -27,35 +31,69 @@ internal data class AppOpeningConfirmation(
 
 internal data class AppOpeningPrayerContext(val prayer: String, val minutesUntilStart: Long)
 
-internal enum class AppOpeningDayPart {
-    EarlyHours,
-    Morning,
-    Midday,
-    LateAfternoon,
-    Night,
-    ;
+internal fun AppCategory.openingMessagesRes(style: AppOpeningMessageStyle): Int = when (style) {
+    AppOpeningMessageStyle.Brief -> when (this) {
+        AppCategory.DEEN -> R.array.app_opening_messages_brief_deen
+        AppCategory.DUNYA_NECESSARY -> R.array.app_opening_messages_brief_necessary
+        AppCategory.DUNYA_OPTIONAL -> R.array.app_opening_messages_brief_optional
+        AppCategory.FITNAH_RISK -> R.array.app_opening_messages_brief_fitnah
+    }
 
-    companion object {
-        fun forHour(hour: Int): AppOpeningDayPart = when {
-            hour < 5 -> EarlyHours
-            hour < 11 -> Morning
-            hour < 15 -> Midday
-            hour < 18 -> LateAfternoon
-            else -> Night
-        }
+    AppOpeningMessageStyle.Islamic -> when (this) {
+        AppCategory.DEEN -> R.array.app_opening_messages_deen
+        AppCategory.DUNYA_NECESSARY -> R.array.app_opening_messages_necessary
+        AppCategory.DUNYA_OPTIONAL -> R.array.app_opening_messages_optional
+        AppCategory.FITNAH_RISK -> R.array.app_opening_messages_fitnah
+    }
+
+    AppOpeningMessageStyle.Casual -> when (this) {
+        AppCategory.DEEN -> R.array.app_opening_messages_casual_deen
+        AppCategory.DUNYA_NECESSARY -> R.array.app_opening_messages_casual_necessary
+        AppCategory.DUNYA_OPTIONAL -> R.array.app_opening_messages_casual_optional
+        AppCategory.FITNAH_RISK -> R.array.app_opening_messages_casual_fitnah
     }
 }
 
-internal fun nextAppOpeningMessageVariant(
-    category: AppCategory,
-    previous: Int?,
-    random: Random = Random.Default,
-): Int {
-    val count = when (category) {
-        AppCategory.DEEN, AppCategory.FITNAH_RISK -> 4
-        AppCategory.DUNYA_NECESSARY, AppCategory.DUNYA_OPTIONAL -> 5
+internal class AppOpeningMessageStyleMix(private val random: Random = Random.Default) {
+    private var preferredMessagesRemaining = random.nextInt(8, 10)
+
+    fun next(preferred: AppOpeningMessageStyle): AppOpeningMessageStyle {
+        if (preferred == AppOpeningMessageStyle.Casual) return preferred
+        if (preferredMessagesRemaining > 0) {
+            preferredMessagesRemaining--
+            return preferred
+        }
+
+        preferredMessagesRemaining = random.nextInt(8, 10)
+        return AppOpeningMessageStyle.Casual
     }
-    return (0 until count).filter { it != previous }.random(random)
+}
+
+internal class AppOpeningMessageRotation(private val random: Random = Random.Default) {
+    private val remaining = ArrayDeque<Int>()
+    private var previous: Int? = null
+    private var messageCount = 0
+
+    fun next(count: Int): Int {
+        require(count > 0)
+        if (remaining.isEmpty() || count != messageCount) {
+            val shuffled = (0 until count).toMutableList()
+            shuffled.shuffle(random)
+            if (count > 1 && shuffled.first() == previous) {
+                val swapIndex = random.nextInt(1, count)
+                val first = shuffled[0]
+                shuffled[0] = shuffled[swapIndex]
+                shuffled[swapIndex] = first
+            }
+            remaining.clear()
+            remaining.addAll(shuffled)
+            messageCount = count
+        }
+
+        val next = remaining.removeFirst()
+        previous = next
+        return next
+    }
 }
 
 internal fun ActiveCalendarData.appOpeningPrayerContext(now: Instant): AppOpeningPrayerContext? {

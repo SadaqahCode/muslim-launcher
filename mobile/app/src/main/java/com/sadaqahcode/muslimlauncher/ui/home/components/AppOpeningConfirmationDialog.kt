@@ -35,12 +35,11 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.R
-import com.sadaqahcode.muslimlauncher.domain.model.AppCategory
+import com.sadaqahcode.muslimlauncher.domain.model.AppOpeningDayPart
 import com.sadaqahcode.muslimlauncher.domain.model.AppTextSize
 import com.sadaqahcode.muslimlauncher.ui.components.ScrimDialog
 import com.sadaqahcode.muslimlauncher.ui.components.localizedLabel
 import com.sadaqahcode.muslimlauncher.ui.home.AppOpeningConfirmation
-import com.sadaqahcode.muslimlauncher.ui.home.AppOpeningDayPart
 import com.sadaqahcode.muslimlauncher.ui.home.AppOpeningPrayerContext
 import kotlinx.coroutines.delay
 
@@ -140,14 +139,7 @@ internal fun AppOpeningConfirmationDialog(
 
 @Composable
 private fun appOpeningMessage(request: AppOpeningConfirmation): String {
-    val messages = stringArrayResource(
-        when (request.app.category) {
-            AppCategory.DEEN -> R.array.app_opening_messages_deen
-            AppCategory.DUNYA_NECESSARY -> R.array.app_opening_messages_necessary
-            AppCategory.DUNYA_OPTIONAL -> R.array.app_opening_messages_optional
-            AppCategory.FITNAH_RISK -> R.array.app_opening_messages_fitnah
-        },
-    )
+    val messages = stringArrayResource(request.messagesRes)
     val dayPart = stringResource(
         when (request.dayPart) {
             AppOpeningDayPart.EarlyHours -> R.string.app_opening_early_hours
@@ -158,7 +150,8 @@ private fun appOpeningMessage(request: AppOpeningConfirmation): String {
         },
     )
     val locale = LocalResources.current.configuration.locales[0]
-    return String.format(locale, messages[request.messageVariant], dayPart)
+    val template = messages.getOrNull(request.messageVariant) ?: messages.first()
+    return String.format(locale, template, dayPart)
 }
 
 @Composable

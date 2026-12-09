@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.MuslimLauncher.ToolDetail" parent="Theme.MuslimLauncher">
+        <item name="android:windowBackground">@color/tool_detail_launch_surface</item>
         <item name="android:windowDisablePreview">true</item>
+        <item name="android:windowSplashScreenBackground">@color/tool_detail_launch_surface</item>
         <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
     </style>
 </resources>

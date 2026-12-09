@@ -124,6 +124,7 @@ fun AdhkarBody(
                         onClose = onClose,
                         modifier = Modifier.fillMaxSize(),
                         colors = if (expanded) defaultColors else lcColors,
+                        glassColors = defaultColors,
                     )
                 },
 

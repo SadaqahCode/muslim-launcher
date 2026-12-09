@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallpaper_darken_title">تعتيم الصورة</string>
+    <string name="wallpaper_darken_hint">خفّف سطوع الخلفية لتسهيل قراءة النص الفاتح.</string>
+    <string name="wallpaper_darken_intensity">درجة التعتيم</string>
+</resources>

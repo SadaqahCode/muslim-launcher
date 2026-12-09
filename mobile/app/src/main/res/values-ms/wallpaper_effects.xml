@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallpaper_darken_title">Gelapkan imej</string>
+    <string name="wallpaper_darken_hint">Malapkan kertas dinding yang cerah supaya teks terang lebih mudah dibaca.</string>
+    <string name="wallpaper_darken_intensity">Keamatan penggelapan</string>
+</resources>

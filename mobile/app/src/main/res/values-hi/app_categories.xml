@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="drawer_all_apps">सभी</string>
+    <string name="app_category_deen_drawer">दीन (धर्म)</string>
     <string name="app_category_necessary_short">ज़रूरी</string>
     <string name="app_category_optional_short">वैकल्पिक</string>
     <string name="app_category_deen_description">क़ुरआन, नमाज़, दीनी तालीम और ज़कात</string>

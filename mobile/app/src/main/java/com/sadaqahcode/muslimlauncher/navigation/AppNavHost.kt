@@ -28,6 +28,7 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
@@ -59,6 +60,7 @@ fun AppNavHost(
     homePressCount: StateFlow<Long>,
 ) {
     val context = LocalContext.current
+    val toolLaunchSurfaceColor = MaterialTheme.colorScheme.surface.toArgb()
 
     val navController = rememberNavController()
     val ibadahViewModel: IbadahModeViewModel = hiltViewModel()
@@ -277,6 +279,7 @@ fun AppNavHost(
 
                                 adaptToWallpaper =
                                     adaptToWallpaper,
+                                launchSurfaceColor = toolLaunchSurfaceColor,
                             )
                         },
                     )
@@ -326,6 +329,7 @@ fun AppNavHost(
                                 wallpaperTextMode = settings.wallpaperTextMode,
                                 needsHalo = settings.wallpaperMode == WallpaperMode.Image,
                                 adaptToWallpaper = settings.wallpaperMode != WallpaperMode.System,
+                                launchSurfaceColor = toolLaunchSurfaceColor,
                             )
                         },
                     )

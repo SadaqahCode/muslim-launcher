@@ -107,7 +107,7 @@ internal fun CalendarSetupScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val linkError = stringResource(R.string.error_open_link)
-    CalendarSetupNotices(viewModel, snackbarHost)
+    CalendarSetupNotices(viewModel, snackbarHost, onOpenLocation)
 
     fun openProviderFeedback() {
         val baseUrl = if (viewModel.kind == CalendarKind.Salat) {
@@ -385,14 +385,19 @@ private fun CalendarProviderFooter(
 }
 
 @Composable
-private fun CalendarSetupNotices(viewModel: CalendarSetupViewModel, snackbarHost: SnackbarHostState) {
+private fun CalendarSetupNotices(
+    viewModel: CalendarSetupViewModel,
+    snackbarHost: SnackbarHostState,
+    onOpenLocation: () -> Unit,
+) {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val resources by rememberUpdatedState(LocalResources.current)
+    val openLocation by rememberUpdatedState(onOpenLocation)
     val isSalat = viewModel.kind == CalendarKind.Salat
     LaunchedEffect(lifecycle, viewModel, snackbarHost) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             viewModel.notices.collect { notice ->
-                val (message, type, retry) = when (notice) {
+                val (message, type, action) = when (notice) {
                     CalendarSetupNotice.ProviderLoadFailed -> Triple(
                         R.string.calendar_provider_error, LauncherSnackbarType.Error, viewModel::retryProviders,
                     )
@@ -403,6 +408,11 @@ private fun CalendarSetupNotices(viewModel: CalendarSetupViewModel, snackbarHost
                         if (isSalat) R.string.calendar_salat_apply_error else R.string.calendar_apply_error,
                         LauncherSnackbarType.Error,
                         viewModel::apply,
+                    )
+                    CalendarSetupNotice.SalatLocationNotResolved -> Triple(
+                        R.string.calendar_salat_location_not_resolved,
+                        LauncherSnackbarType.Error,
+                        openLocation,
                     )
                     CalendarSetupNotice.Saved -> Triple(
                         if (isSalat) R.string.calendar_salat_saved_notice else R.string.calendar_saved_notice,
@@ -418,8 +428,13 @@ private fun CalendarSetupNotices(viewModel: CalendarSetupViewModel, snackbarHost
                 snackbarHost.showLauncherSnackbar(
                     message = resources.getString(message),
                     type = type,
-                    actionLabel = retry?.let { resources.getString(R.string.location_setup_retry) },
-                    onAction = retry,
+                    actionLabel = when {
+                        action == null -> null
+                        notice == CalendarSetupNotice.SalatLocationNotResolved ->
+                            resources.getString(R.string.location_setup_title)
+                        else -> resources.getString(R.string.location_setup_retry)
+                    },
+                    onAction = action,
                 )
             }
         }

@@ -33,6 +33,7 @@ fun AppBarPage(
     contentWindowInsets: WindowInsets = WindowInsets(0, 0, 0, 0),
     snackbarHost: @Composable () -> Unit = {},
     bottomBar: @Composable () -> Unit = {},
+    showLoadingIndicator: Boolean = false,
     content: @Composable (PaddingValues) -> Unit,
 ) {
     val lc = LocalLegibleColors.current
@@ -86,22 +87,32 @@ fun AppBarPage(
                     actionIconContentColor = lc.scheme.onBackground,
                 )
 
-                if (canCollapse) {
-                    LargeTopAppBar(
-                        title = computedTitle,
-                        navigationIcon = navigationIcon ?: {},
-                        actions = actions,
-                        expandedHeight = expandedHeight,
-                        scrollBehavior = scrollBehavior,
-                        colors = appBarColors,
-                    )
-                } else {
-                    TopAppBar(
-                        title = computedTitle,
-                        navigationIcon = navigationIcon ?: {},
-                        actions = actions,
-                        colors = appBarColors,
-                    )
+                Column {
+                    if (canCollapse) {
+                        LargeTopAppBar(
+                            title = computedTitle,
+                            navigationIcon = navigationIcon ?: {},
+                            actions = actions,
+                            expandedHeight = expandedHeight,
+                            scrollBehavior = scrollBehavior,
+                            colors = appBarColors,
+                        )
+                    } else {
+                        TopAppBar(
+                            title = computedTitle,
+                            navigationIcon = navigationIcon ?: {},
+                            actions = actions,
+                            colors = appBarColors,
+                        )
+                    }
+                    if (showLoadingIndicator) {
+                        val progressColor = MaterialTheme.colorScheme.primary
+                        LinearProgressIndicator(
+                            modifier = Modifier.fillMaxWidth().height(2.dp),
+                            color = progressColor,
+                            trackColor = progressColor.copy(alpha = 0.15f),
+                        )
+                    }
                 }
             },
             content = content,

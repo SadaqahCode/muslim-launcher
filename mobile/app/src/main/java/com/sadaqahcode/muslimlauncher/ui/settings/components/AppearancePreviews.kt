@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -192,7 +191,6 @@ private fun PalettePreviewSwatch(
 
 @Composable
 internal fun SettingsWallpaperPreview(
-    applying: Boolean,
     content: @Composable () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
@@ -206,27 +204,6 @@ internal fun SettingsWallpaperPreview(
             .background(colors.surfaceContainer),
         contentAlignment = Alignment.Center,
     ) {
-
         content()
-
-        if (applying) {
-
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(
-                        colors.scrim.copy(alpha = 0.45f),
-                    ),
-                contentAlignment = Alignment.Center,
-            ) {
-
-                Text(
-                    text = "Applying…",
-                    style =
-                        MaterialTheme.typography.labelLarge,
-                    color = Color.White,
-                )
-            }
-        }
     }
 }

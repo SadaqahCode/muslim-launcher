@@ -37,7 +37,7 @@ import com.sadaqahcode.muslimlauncher.domain.model.AllAppsIcon
 import com.sadaqahcode.muslimlauncher.domain.model.AppCategory
 import com.sadaqahcode.muslimlauncher.domain.model.DrawerChip
 import com.sadaqahcode.muslimlauncher.domain.model.icon
-import com.sadaqahcode.muslimlauncher.ui.components.localizedLabel
+import com.sadaqahcode.muslimlauncher.ui.components.localizedDrawerLabel
 import com.sadaqahcode.muslimlauncher.ui.theme.GlassEmphasis
 import com.sadaqahcode.muslimlauncher.ui.theme.glass
 
@@ -71,7 +71,7 @@ internal fun DrawerChipsRow(
         items(chips, key = { it.filter?.name ?: "all" }) { chip ->
             CategoryChip(
                 icon = chip.filter?.icon ?: AllAppsIcon,
-                label = chip.filter?.localizedLabel(compact = true) ?: stringResource(R.string.drawer_all_apps),
+                label = chip.filter?.localizedDrawerLabel(compact = true) ?: stringResource(R.string.drawer_all_apps),
                 count = chip.count,
                 selected = chip.filter == selected,
                 onClick = { onSelect(chip.filter) },

@@ -380,7 +380,7 @@ Row(
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         Text(
-            text = category.localizedLabel(compact = true),
+            text = category.localizedDrawerLabel(),
             style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.SemiBold,
             color = c.onBackground,
@@ -426,7 +426,7 @@ Row(
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         Text(
-            text = category.localizedLabel(compact = true),
+            text = category.localizedDrawerLabel(),
             style = MaterialTheme.typography.titleSmall,
             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
             color = c.onBackground,

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallpaper_darken_title">تصویر گہری کریں</string>
+    <string name="wallpaper_darken_hint">روشن وال پیپر کی چمک کم کریں تاکہ ہلکا متن پڑھنا آسان ہو۔</string>
+    <string name="wallpaper_darken_intensity">تاریکی کی شدت</string>
+</resources>

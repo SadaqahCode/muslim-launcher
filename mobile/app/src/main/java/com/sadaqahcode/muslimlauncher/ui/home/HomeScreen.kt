@@ -219,6 +219,8 @@ fun HomeScreen(
     }
 
     val activity = LocalActivity.current as? MainActivity
+    val defaultLauncherPromptAllowed =
+        activity?.defaultLauncherPromptAllowed?.collectAsStateWithLifecycle()?.value == true
     val homePressCount = activity?.homePressCount?.collectAsStateWithLifecycle()?.value ?: 0L
     var lastHandledHomePress by remember { mutableLongStateOf(homePressCount) }
 
@@ -231,9 +233,10 @@ fun HomeScreen(
         }
     }
 
-    // A role prompt is only valid while the home destination is active.
+    // Offer setup when the user opens the app from the launcher icon.
     LaunchedEffect(
         isResumed,
+        defaultLauncherPromptAllowed,
         defaultLauncherStatus,
         pagerState.currentPage,
         homePageIndex,
@@ -247,7 +250,8 @@ fun HomeScreen(
             return@LaunchedEffect
         }
 
-        if (!isResumed ||
+        if (activity == null || !isResumed ||
+            !defaultLauncherPromptAllowed ||
             defaultLauncherStatus != DefaultLauncherStatus.NotDefault ||
             pagerState.currentPage != homePageIndex ||
             drawerVisible ||
@@ -260,7 +264,9 @@ fun HomeScreen(
         delay(DEFAULT_LAUNCHER_PROMPT_DELAY_MS.milliseconds)
 
         // Check live values again after the delay.
-        if (!lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+        if (!activity.defaultLauncherPromptAllowed.value ||
+            !lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+        ) {
             return@LaunchedEffect
         }
 
@@ -284,7 +290,8 @@ fun HomeScreen(
             message = currentSnackbarStrings.defaultLauncherMsg,
             actionLabel = currentSnackbarStrings.defaultLauncherAction,
             onAction = {
-                if (lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+                if (activity.defaultLauncherPromptAllowed.value &&
+                    lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
                     viewModel.detectDefaultLauncher() == DefaultLauncherStatus.NotDefault
                 ) {
                     context.startActivity(Intent(Settings.ACTION_HOME_SETTINGS))

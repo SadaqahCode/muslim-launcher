@@ -6,6 +6,8 @@ import kotlinx.serialization.Serializable
 data class AnnualDataResponseDto<T>(
     val data: T? = null,
     val meta: AnnualDataMetaDto = AnnualDataMetaDto(),
+    val success: Boolean? = null,
+    val code: String? = null,
 )
 
 @Serializable

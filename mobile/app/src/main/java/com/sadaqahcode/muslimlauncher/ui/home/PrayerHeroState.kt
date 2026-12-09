@@ -3,6 +3,8 @@ package com.sadaqahcode.muslimlauncher.ui.home
 import com.sadaqahcode.muslimlauncher.data.local.defaults.HijriMonthDefaults
 import com.sadaqahcode.muslimlauncher.data.repository.ActiveCalendarData
 import com.sadaqahcode.muslimlauncher.domain.model.ClockFormat
+import com.sadaqahcode.muslimlauncher.domain.model.HeroPrayer
+import com.sadaqahcode.muslimlauncher.domain.model.PrayerHighlightDuration
 import com.sadaqahcode.muslimlauncher.domain.model.PrayerCountdownInterval
 import com.sadaqahcode.muslimlauncher.domain.model.PrayerHeroDisplay
 import com.sadaqahcode.muslimlauncher.domain.model.calendar.CalendarKind
@@ -46,8 +48,8 @@ data class PrayerHeroState(
     val recentlyStartedPrayer: RecentlyStartedPrayer? = null,
 )
 
-private val recentPrayerDuration = Duration.ofMinutes(15)
-internal val heroPrayers = setOf("Fajr", "Dhuhr", "Asr", "Maghrib", "Isha")
+private val heroPrayersByKey = HeroPrayer.entries.associateBy { it.key }
+internal val heroPrayers = heroPrayersByKey.keys
 
 internal fun ActiveCalendarData.toHeroState(
     now: Instant,
@@ -55,6 +57,7 @@ internal fun ActiveCalendarData.toHeroState(
     display: PrayerHeroDisplay,
     refreshing: Set<CalendarKind> = emptySet(),
     clockFormat: ClockFormat = ClockFormat.TwentyFourHour,
+    highlightDurations: Map<HeroPrayer, PrayerHighlightDuration> = emptyMap(),
 ): PrayerHeroState {
     val localDate = now.atZone(calendarZone).toLocalDate()
     val tomorrow = localDate.plusDays(1)
@@ -75,7 +78,17 @@ internal fun ActiveCalendarData.toHeroState(
         .maxByOrNull { it.value.toInstant() }
     val recentlyStartedPrayer = latest?.let { prayer ->
         val startedAt = prayer.value.toInstant()
-        val showUntil = startedAt.plus(recentPrayerDuration)
+        val kind = heroPrayersByKey.getValue(prayer.key)
+        val duration = highlightDurations[kind] ?: kind.defaultHighlightDuration
+        // Keep the selected elapsed minute visible until the next minute begins.
+        val durationEnd = startedAt.plusSeconds((duration.minutes + 1L) * 60)
+        val sunrise = if (kind == HeroPrayer.Fajr) {
+            salat[latestDate.year]?.timesOn(latestDate)?.get("Sunrise")?.toInstant()
+                ?.takeIf { it.isAfter(startedAt) }
+        } else {
+            null
+        }
+        val showUntil = minOf(durationEnd, sunrise ?: durationEnd, next?.value?.toInstant() ?: durationEnd)
         if (now.isBefore(showUntil)) {
             RecentlyStartedPrayer(
                 name = prayer.key,

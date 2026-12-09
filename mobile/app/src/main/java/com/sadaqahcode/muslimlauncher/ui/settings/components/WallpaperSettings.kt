@@ -26,7 +26,13 @@ import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
+import com.sadaqahcode.muslimlauncher.R
 import com.sadaqahcode.muslimlauncher.domain.model.UserSettings
 import com.sadaqahcode.muslimlauncher.domain.model.WallpaperMode
 import com.sadaqahcode.muslimlauncher.domain.model.WallpaperTextMode
@@ -34,12 +40,16 @@ import com.sadaqahcode.muslimlauncher.ui.settings.ColorPresets
 import com.sadaqahcode.muslimlauncher.ui.settings.GradientPresets
 import com.sadaqahcode.muslimlauncher.ui.settings.SettingsViewModel
 import com.sadaqahcode.muslimlauncher.ui.theme.Wallpaper
+import java.text.NumberFormat
+import kotlin.math.roundToInt
 
 internal fun LazyListScope.wallpaperSettings(
     s: UserSettings,
     viewModel: SettingsViewModel,
     atLeastAndroid12: Boolean,
-    wallpaperApplying: Boolean,
+    darkenPercent: Int,
+    onDarkenPercentChange: (Int) -> Unit,
+    onDarkenPercentChangeFinished: () -> Unit,
     schemeBackground: String,
     colors: ColorScheme,
     onPickImage: () -> Unit,
@@ -50,11 +60,9 @@ internal fun LazyListScope.wallpaperSettings(
             title = "Current wallpaper",
         ) {
 
-            SettingsWallpaperPreview(
-                applying = wallpaperApplying,
-            ) {
+            SettingsWallpaperPreview {
                 Wallpaper(
-                    settings = s,
+                    settings = s.copy(wallpaperDarkenPercent = darkenPercent),
                     modifier =
                         Modifier.fillMaxSize(),
                 )
@@ -361,6 +369,50 @@ internal fun LazyListScope.wallpaperSettings(
                                 },
                                 valueRange = 1f..50f,
                                 steps = 48,
+                            )
+                        }
+                    }
+
+                    RowDivider()
+
+                    SwitchRow(
+                        title = stringResource(R.string.wallpaper_darken_title),
+                        subtitle = stringResource(R.string.wallpaper_darken_hint),
+                        checked = s.wallpaperDarkenEnabled,
+                        onCheckedChange = viewModel::setWallpaperDarkenEnabled,
+                    )
+
+                    if (s.wallpaperDarkenEnabled) {
+                        RowDivider()
+
+                        val label = stringResource(R.string.wallpaper_darken_intensity)
+                        val locale = LocalResources.current.configuration.locales[0]
+                        val percentage = NumberFormat.getPercentInstance(locale).format(darkenPercent / 100.0)
+                        Column(
+                            modifier = Modifier.fillMaxWidth().padding(RowGutter),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(
+                                    text = label,
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    modifier = Modifier.weight(1f),
+                                )
+                                Text(
+                                    text = percentage,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = colors.onSurfaceVariant,
+                                )
+                            }
+                            Slider(
+                                value = darkenPercent.toFloat(),
+                                onValueChange = { onDarkenPercentChange(it.roundToInt()) },
+                                onValueChangeFinished = onDarkenPercentChangeFinished,
+                                valueRange = 0f..100f,
+                                modifier = Modifier.semantics {
+                                    contentDescription = label
+                                    stateDescription = percentage
+                                },
                             )
                         }
                     }

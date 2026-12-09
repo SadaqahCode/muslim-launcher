@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="prayer_hero_settings">Prayer card</string>
+    <string name="prayer_highlight_title">Recent prayer highlight</string>
+    <string name="prayer_highlight_description">Choose how long each prayer stays highlighted after its scheduled start on Home and in Ibadah Mode.</string>
+    <string name="prayer_highlight_minutes">%1$d min</string>
     <string name="prayer_countdown_interval">Countdown update interval</string>
     <string name="prayer_countdown_interval_hint">Changes how often the remaining time updates.</string>
     <string name="prayer_hero_display">Home display</string>

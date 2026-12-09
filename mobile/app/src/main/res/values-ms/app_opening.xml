@@ -19,6 +19,15 @@
     <string name="app_opening_late_afternoon">petang ini</string>
     <string name="app_opening_night">malam ini</string>
 
+    <string name="app_opening_day_period_heading">Konteks masa</string>
+    <string name="app_opening_day_period_early_hours">Awal pagi</string>
+    <string name="app_opening_day_period_morning">Pagi</string>
+    <string name="app_opening_day_period_midday">Tengah hari</string>
+    <string name="app_opening_day_period_late_afternoon">Petang</string>
+    <string name="app_opening_day_period_night">Malam</string>
+    <string name="app_opening_day_period_invalid">Pilih waktu mula di antara tempoh sebelumnya dan selepasnya.</string>
+    <string name="app_opening_day_period_save">Simpan</string>
+
     <string-array name="app_opening_messages_deen">
         <item>Semoga setiap langkah anda %1$s mendekatkan anda kepada Allah.</item>
         <item>Mulakan setiap urusan %1$s dengan niat yang ikhlas kerana Allah.</item>
@@ -129,5 +138,237 @@
         <item>Jika sesuatu tidak membawa kebaikan, anda boleh memilih untuk meninggalkannya %1$s.</item>
         <item>Semoga Allah meneguhkan hati anda dalam menghadapi setiap ujian %1$s.</item>
         <item>Luangkan sejenak %1$s untuk mengingati Allah sebelum meneruskan pilihan anda.</item>
+    </string-array>
+
+    <!-- Message style -->
+    <string name="app_opening_message_style">Gaya mesej</string>
+    <string name="app_opening_message_style_preferred">Gaya utama</string>
+    <string name="app_opening_message_style_mix_hint">Mesej santai muncul sekali-sekala apabila gaya lain dipilih.</string>
+    <string name="app_opening_message_style_brief">Ringkas</string>
+    <string name="app_opening_message_style_islamic">Refleksi Islami</string>
+    <string name="app_opening_message_style_casual">Santai</string>
+
+    <string-array name="app_opening_messages_brief_deen">
+        <item>Perbaharui niat anda.</item>
+        <item>Carilah ilmu yang bermanfaat.</item>
+        <item>Mulakan dengan bismillah.</item>
+        <item>Ingatlah Allah.</item>
+        <item>Utamakan keikhlasan.</item>
+        <item>Luangkan masa untuk kebaikan.</item>
+        <item>Belajar untuk diamalkan.</item>
+        <item>Mohonlah petunjuk Allah.</item>
+        <item>Ikhlaskan niat dalam beribadah.</item>
+        <item>Syukuri peluang ini.</item>
+        <item>Dekatkan diri kepada Allah.</item>
+        <item>Pilih sumber ilmu yang dipercayai.</item>
+        <item>Mulakan dengan kebaikan kecil.</item>
+        <item>Peliharalah iman anda.</item>
+        <item>Carilah keredaan Allah.</item>
+        <item>Pupuk akhlak yang baik.</item>
+        <item>Belajar dengan rendah hati.</item>
+        <item>Renungkan apa yang anda pelajari.</item>
+        <item>Pelihara keikhlasan hati.</item>
+        <item>Amalkan ilmu yang diperoleh.</item>
+    </string-array>
+
+    <string-array name="app_opening_messages_brief_necessary">
+        <item>Fokus pada keperluan anda.</item>
+        <item>Tunaikan amanah anda.</item>
+        <item>Tetapkan tujuan anda.</item>
+        <item>Selesaikan urusan anda.</item>
+        <item>Utamakan tanggungjawab.</item>
+        <item>Jaga kejujuran.</item>
+        <item>Mulakan dengan niat yang baik.</item>
+        <item>Gunakan masa sekadar perlu.</item>
+        <item>Lakukan dengan bersungguh-sungguh.</item>
+        <item>Ingat had masa anda.</item>
+        <item>Pelihara hak orang lain.</item>
+        <item>Pilih yang paling diperlukan.</item>
+        <item>Lakukan satu perkara dahulu.</item>
+        <item>Berusaha dan bertawakal.</item>
+        <item>Kekalkan keseimbangan.</item>
+        <item>Hadapi urusan dengan tenang.</item>
+        <item>Kekal pada tujuan asal.</item>
+        <item>Selesaikan perkara yang terpenting.</item>
+        <item>Jangan lupa kewajipan anda.</item>
+        <item>Kembali setelah urusan selesai.</item>
+    </string-array>
+
+    <string-array name="app_opening_messages_brief_optional">
+        <item>Perlukah dibuka sekarang?</item>
+        <item>Apakah tujuan anda?</item>
+        <item>Gunakan masa dengan bijak.</item>
+        <item>Buat pilihan secara sedar.</item>
+        <item>Ingat keutamaan anda.</item>
+        <item>Nikmati secara sederhana.</item>
+        <item>Adakah ini bermanfaat?</item>
+        <item>Berikan diri anda masa untuk berehat.</item>
+        <item>Kekalkan keseimbangan hidup.</item>
+        <item>Apakah yang ingin anda cari?</item>
+        <item>Tetapkan had masa penggunaan.</item>
+        <item>Elakkan penggunaan berlebihan.</item>
+        <item>Anda boleh mempertimbangkan semula pilihan anda.</item>
+        <item>Hargai masa lapang anda.</item>
+        <item>Adakah ini masih diperlukan?</item>
+        <item>Pertimbangkan aktiviti lain.</item>
+        <item>Dahulukan perkara yang penting.</item>
+        <item>Ingat rancangan anda %1$s.</item>
+        <item>Berehat tidak semestinya memerlukan skrin.</item>
+        <item>Apakah yang ingin anda peroleh?</item>
+        <item>Pilih hiburan yang baik.</item>
+        <item>Luangkan masa bersama keluarga.</item>
+        <item>Jangan terburu-buru membukanya.</item>
+        <item>Ingat keperluan tubuh anda.</item>
+        <item>Adakah sekarang waktu yang sesuai?</item>
+        <item>Berhenti sejenak.</item>
+        <item>Tidak semua perkara perlu diikuti.</item>
+        <item>Jaga tumpuan anda.</item>
+        <item>Manfaatkan peluang ini sebaiknya.</item>
+        <item>Kembali jika tidak diperlukan.</item>
+    </string-array>
+
+    <string-array name="app_opening_messages_brief_fitnah">
+        <item>Pertimbangkan semula pilihan anda.</item>
+        <item>Jaga pandangan anda.</item>
+        <item>Ingat batasan anda.</item>
+        <item>Mengapa anda ingin membuka aplikasi ini?</item>
+        <item>Pelihara hati dan fikiran.</item>
+        <item>Mohonlah perlindungan Allah.</item>
+        <item>Pilih dengan berhati-hati.</item>
+        <item>Tidak semua keinginan perlu dituruti.</item>
+        <item>Pertimbangkan risikonya.</item>
+        <item>Berpegang pada prinsip anda.</item>
+        <item>Elakkan perkara yang memudaratkan.</item>
+        <item>Ingat tanggungjawab anda.</item>
+        <item>Utamakan kebaikan.</item>
+        <item>Jaga tutur kata dan tulisan.</item>
+        <item>Adakah ini selaras dengan nilai anda?</item>
+        <item>Berhenti sejenak sebelum meneruskan.</item>
+        <item>Anda masih boleh kembali.</item>
+        <item>Fikirkan kesannya.</item>
+        <item>Kawal diri jika perlu.</item>
+        <item>Jangan abaikan batas agama.</item>
+        <item>Pilih yang memelihara akhlak anda.</item>
+        <item>Ingat Allah sebelum meneruskan.</item>
+        <item>Adakah pilihan yang lebih baik?</item>
+        <item>Jangan terburu-buru mengikut dorongan.</item>
+        <item>Semak semula niat anda.</item>
+        <item>Lindungi diri daripada keburukan.</item>
+        <item>Adakah manfaatnya berbaloi?</item>
+        <item>Tetap teguh pada pilihan yang baik.</item>
+        <item>Berhati-hati ketika berinteraksi.</item>
+        <item>Buat keputusan dengan penuh kesedaran.</item>
+    </string-array>
+
+    <string-array name="app_opening_messages_casual_deen">
+        <item>Bismillah, semoga dapat ilmu baharu yang bermanfaat.</item>
+        <item>Jom luangkan sedikit masa %1$s untuk satu kebaikan kecil.</item>
+        <item>Ada masa sekejap? Jom belajar sesuatu.</item>
+        <item>Semoga apa yang dibaca bukan sekadar lalu di skrin, tetapi sampai ke hati.</item>
+        <item>Tak perlu banyak sekaligus, yang penting faham dan amalkan.</item>
+        <item>Nak belajar apa %1$s? Semoga Allah permudahkan.</item>
+        <item>Satu halaman pun boleh jadi permulaan yang baik.</item>
+        <item>Belajar perlahan-lahan pun tak apa, bukan perlumbaan siapa paling laju.</item>
+        <item>Jom cari jawapan daripada sumber yang dipercayai.</item>
+        <item>Semoga apa yang dipelajari %1$s berguna dalam kehidupan seharian.</item>
+        <item>Mulakan dengan perkara yang mudah. Jangan lupa niatnya.</item>
+        <item>Dah bersedia untuk tambah ilmu?</item>
+        <item>Bismillah dahulu, kemudian teruskan dengan hati yang tenang.</item>
+        <item>Semoga masa yang diluangkan %1$s membawa kebaikan.</item>
+        <item>Ilmu baharu lebih bermanfaat apabila dibawa keluar dari skrin ke kehidupan sebenar.</item>
+        <item>Ada perkara yang nak difahami dengan lebih mendalam? Jom cari tahu.</item>
+        <item>Belajar sedikit demi sedikit pun tak apa.</item>
+        <item>Semoga Allah memelihara niat baik anda.</item>
+        <item>Tak perlu bandingkan perjalanan sendiri dengan orang lain.</item>
+        <item>Jom cari sesuatu yang menenangkan hati dan menambah ilmu.</item>
+    </string-array>
+
+    <string-array name="app_opening_messages_casual_necessary">
+        <item>Ada urusan? Jom selesaikan.</item>
+        <item>Masuk dengan tujuan, keluar apabila selesai.</item>
+        <item>Semoga urusan berjalan lancar, bukan makin panjang.</item>
+        <item>Satu demi satu. Tak perlu selesaikan semuanya serentak.</item>
+        <item>Kalau dah selesai, skrin pun boleh berehat.</item>
+        <item>Buka apa yang perlu, jangan sampai satu urusan bercambah jadi sepuluh.</item>
+        <item>Ada apa-apa yang perlu dihantar, dicari atau diselesaikan %1$s?</item>
+        <item>Semoga Allah memudahkan usaha anda %1$s.</item>
+        <item>Fokus dulu, tab lain boleh tunggu.</item>
+        <item>Ada senarai tugasan? Mulakan dengan yang paling penting.</item>
+        <item>Jangan sampai urusan seminit bertukar jadi lawatan seluruh aplikasi.</item>
+        <item>Bismillah, semoga senarai tugasan makin pendek, bukan makin panjang.</item>
+        <item>Ada perkara penting? Dahulukan yang itu.</item>
+        <item>Ingat tujuan asal sebelum tersesat dalam menu lain.</item>
+        <item>Banyak kerja? Tarik nafas, buat satu demi satu.</item>
+        <item>Semoga cukup masa untuk urusan dan berehat.</item>
+        <item>Nak selesaikan sesuatu? Semoga cepat selesai.</item>
+        <item>Tak perlu buka semua notifikasi sekaligus.</item>
+        <item>Dah selesai satu urusan? Itu pun satu kemajuan.</item>
+        <item>Jaga amanah, dan jangan lupa jaga diri juga.</item>
+    </string-array>
+
+    <string-array name="app_opening_messages_casual_optional">
+        <item>Nak cari sesuatu atau ibu jari tengah bersiar-siar?</item>
+        <item>Berehat boleh, lupa masa jangan.</item>
+        <item>Sekejap sahaja? Sekejap itu berapa lama agaknya?</item>
+        <item>Bateri boleh dicas semula. Masa tidak.</item>
+        <item>Internet tak akan habis kalau berehat sekejap.</item>
+        <item>Nak berhibur? Boleh, cuma tinggalkan masa untuk perkara lain juga.</item>
+        <item>Ada rancangan atau ibu jari dah ambil alih stereng?</item>
+        <item>Dunia dalam talian masih ada nanti. Tak perlu tergesa-gesa.</item>
+        <item>Plot twist: mungkin sebenarnya tak perlu buka aplikasi ini.</item>
+        <item>Kalau sekadar nak tengok jam, jauh juga perjalanan ini.</item>
+        <item>Nak skrol, boleh. Cuma ingat bila nak berhenti.</item>
+        <item>Nak buat apa dengan masa lapang %1$s?</item>
+        <item>Jangan sampai satu video tiba-tiba jadi siri dua puluh episod.</item>
+        <item>Kadangkala yang diperlukan bukan lebih banyak kandungan, tetapi rehat.</item>
+        <item>Telefon ada butang kembali. Keputusan pun boleh diubah.</item>
+        <item>Nak buka aplikasi atau buka peluang untuk terlupa masa?</item>
+        <item>Sedang menunggu sesuatu? Skrin bukan satu-satunya teman.</item>
+        <item>Boleh berhibur tanpa perlu habiskan seluruh internet.</item>
+        <item>Ada rancangan lain %1$s yang patut didahulukan?</item>
+        <item>Ibu jari dah bersedia untuk bergerak. Nak ke mana?</item>
+        <item>Sebelum teruskan, ingat semula kenapa telefon tadi diambil.</item>
+        <item>Kandungan baharu akan terus muncul. Masa lapang tak semestinya begitu.</item>
+        <item>Nak cari inspirasi? Semoga tak berakhir dengan troli beli-belah penuh.</item>
+        <item>Kadangkala lima minit tanpa skrin pun terasa menyenangkan.</item>
+        <item>Nak segarkan fikiran? Pemandangan di luar tingkap pun mungkin menarik.</item>
+        <item>Tak perlu ikut semua perkara yang sedang tular.</item>
+        <item>Bismillah, semoga bermanfaat dan tak terlajak masa.</item>
+        <item>Nak berehat %1$s? Nikmati secara sederhana.</item>
+        <item>Jangan lupa, di luar skrin pun ada kehidupan yang menarik.</item>
+        <item>Ada perkara lain yang lebih menyeronokkan untuk dilakukan %1$s?</item>
+    </string-array>
+
+    <string-array name="app_opening_messages_casual_fitnah">
+        <item>Ibu jari dah bersedia. Pertimbangan pun dah bersedia?</item>
+        <item>Pintu ini boleh dibuka, tapi tak semestinya perlu dibuka.</item>
+        <item>Rasa ingin tahu itu lumrah. Menahan diri juga satu pilihan.</item>
+        <item>Tak semua yang boleh dibuka perlu dibuka.</item>
+        <item>Tak salah ambil sedikit masa untuk fikir semula.</item>
+        <item>Kalau tujuan dah jelas, kekal pada tujuan itu.</item>
+        <item>Jaga pandangan, terutama apabila skrin mula menawarkan macam-macam.</item>
+        <item>Tak semua perkara yang muncul perlu diikuti.</item>
+        <item>Sebelum tekan untuk teruskan, ingat semula batas yang ingin dijaga.</item>
+        <item>Kalau ragu-ragu, butang kembali masih ada.</item>
+        <item>Semoga Allah memelihara langkah anda %1$s.</item>
+        <item>Algoritma ada cadangannya. Anda ada pertimbangan sendiri.</item>
+        <item>Tak perlu beri respons kepada semua yang menarik perhatian.</item>
+        <item>Ada sebab yang baik untuk membuka aplikasi ini?</item>
+        <item>Rasa ingin tahu boleh timbul, tapi tak semestinya perlu dituruti.</item>
+        <item>Jaga hati, walaupun sekadar melihat sepintas lalu.</item>
+        <item>Tak perlu ikut setiap pautan ke mana sahaja ia membawa anda.</item>
+        <item>Tunggu sekejap. Apa yang anda harap dapat temui di dalamnya?</item>
+        <item>Kalau dah tahu risikonya, buat pilihan dengan berhati-hati.</item>
+        <item>Mungkin ada cara lain untuk mendapatkan apa yang diperlukan.</item>
+        <item>Bismillah, semoga Allah memelihara niat dan pilihan anda.</item>
+        <item>Jangan beri sepenuh perhatian kepada semua yang muncul di skrin.</item>
+        <item>Anda boleh berubah fikiran sebelum meneruskan.</item>
+        <item>Tak semua perdebatan memerlukan balasan anda.</item>
+        <item>Nak beri komen? Ingat, ada manusia di sebalik skrin.</item>
+        <item>Sebelum membuka, ingat semula prinsip yang ingin dipertahankan.</item>
+        <item>Anda boleh memilih untuk tidak mengikut dorongan seketika.</item>
+        <item>Ada pilihan yang lebih menenangkan hati %1$s?</item>
+        <item>Semoga pilihan anda kekal selaras dengan nilai yang diyakini.</item>
+        <item>Ambil nafas sekejap. Tak perlu terburu-buru membuat keputusan.</item>
     </string-array>
 </resources>

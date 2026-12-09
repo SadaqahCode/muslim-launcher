@@ -4,8 +4,6 @@ import android.app.ActivityManager
 import android.app.WallpaperManager
 import android.content.Context
 import android.content.Intent
-import android.content.res.Configuration
-import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -37,18 +35,19 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.drawable.toDrawable
 import androidx.core.graphics.toColorInt
 import androidx.lifecycle.lifecycleScope
 import com.flagodna.debugprint.debugPrint
 import com.sadaqahcode.muslimlauncher.MainActivity
+import com.sadaqahcode.muslimlauncher.R
 import com.sadaqahcode.muslimlauncher.data.local.store.SettingsDataStore
 import com.sadaqahcode.muslimlauncher.data.wallpaper.SystemWallpaperState
 import com.sadaqahcode.muslimlauncher.domain.model.ColorSource
 import com.sadaqahcode.muslimlauncher.domain.model.DarkMode
 import com.sadaqahcode.muslimlauncher.domain.model.ToolId
 import com.sadaqahcode.muslimlauncher.domain.model.ToolRegistry
-import com.sadaqahcode.muslimlauncher.domain.model.UserSettings
 import com.sadaqahcode.muslimlauncher.domain.model.WallpaperTextMode
 import com.sadaqahcode.muslimlauncher.ui.theme.MuslimLauncherTheme
 import com.sadaqahcode.muslimlauncher.ui.theme.NightColorScheme
@@ -104,6 +103,7 @@ class ToolDetailActivity : ComponentActivity() {
         private const val EXTRA_ADAPT_TO_WALLPAPER =
             "adapt_to_wallpaper"
 
+        private const val EXTRA_LAUNCH_SURFACE_COLOR = "launch_surface_color"
         private const val WALLPAPER_DEBOUNCE_MS = 400L
 
         /**
@@ -119,6 +119,7 @@ class ToolDetailActivity : ComponentActivity() {
             wallpaperTextMode: WallpaperTextMode,
             needsHalo: Boolean,
             adaptToWallpaper: Boolean,
+            launchSurfaceColor: Int,
         ) {
             val toolUri = Uri.Builder()
                 .scheme(URI_SCHEME)
@@ -159,6 +160,8 @@ class ToolDetailActivity : ComponentActivity() {
                     EXTRA_ADAPT_TO_WALLPAPER,
                     adaptToWallpaper,
                 )
+
+                putExtra(EXTRA_LAUNCH_SURFACE_COLOR, launchSurfaceColor)
             }
 
             ToolDetailLog.d(
@@ -412,12 +415,13 @@ class ToolDetailActivity : ComponentActivity() {
             "onCreate: resolved tool=${request.toolId.key}",
         )
 
-        applyTransparentSystemBars(
-            darkTheme = isSystemDark(),
+        val launchSurfaceColor = intent.getIntExtra(
+            EXTRA_LAUNCH_SURFACE_COLOR,
+            getColor(R.color.tool_detail_launch_surface),
         )
-
-        window.setBackgroundDrawable(
-            Color.TRANSPARENT.toDrawable(),
+        window.setBackgroundDrawable(launchSurfaceColor.toDrawable())
+        applyTransparentSystemBars(
+            darkTheme = ColorUtils.calculateLuminance(launchSurfaceColor) < 0.5,
         )
 
         configureRecentsPrivacy(
@@ -457,11 +461,8 @@ class ToolDetailActivity : ComponentActivity() {
                 val context = LocalContext.current
                 val view = LocalView.current
 
-                val settings by settingsDataStore
-                    .settings
-                    .collectAsState(
-                        initial = UserSettings(),
-                    )
+                val loadedSettings by settingsDataStore.settings.collectAsState(initial = null)
+                val settings = loadedSettings ?: return@setContent
 
                 val localizedContext =
                     rememberLocalizedContext(
@@ -1150,13 +1151,6 @@ class ToolDetailActivity : ComponentActivity() {
         )
     }
 
-    private fun isSystemDark(): Boolean {
-
-        return (
-                resources.configuration.uiMode and
-                        Configuration.UI_MODE_NIGHT_MASK
-                ) == Configuration.UI_MODE_NIGHT_YES
-    }
 }
 
 private data class ToolLaunchRequest(

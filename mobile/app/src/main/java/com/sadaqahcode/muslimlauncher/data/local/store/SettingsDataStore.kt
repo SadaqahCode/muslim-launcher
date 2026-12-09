@@ -14,14 +14,20 @@ import com.sadaqahcode.muslimlauncher.domain.model.AppIconShape
 import com.sadaqahcode.muslimlauncher.domain.model.AppIconSize
 import com.sadaqahcode.muslimlauncher.domain.model.AppItemLayout
 import com.sadaqahcode.muslimlauncher.domain.model.AppLanguage
+import com.sadaqahcode.muslimlauncher.domain.model.AppOpeningDayPart
+import com.sadaqahcode.muslimlauncher.domain.model.AppOpeningDaySchedule
+import com.sadaqahcode.muslimlauncher.domain.model.AppOpeningMessageStyle
 import com.sadaqahcode.muslimlauncher.domain.model.AppOpeningPolicies
 import com.sadaqahcode.muslimlauncher.domain.model.AppOpeningPolicy
 import com.sadaqahcode.muslimlauncher.domain.model.AppTextSize
 import com.sadaqahcode.muslimlauncher.domain.model.ClockFormat
+import com.sadaqahcode.muslimlauncher.domain.model.DEFAULT_WALLPAPER_DARKEN_PERCENT
 import com.sadaqahcode.muslimlauncher.domain.model.ColorSource
 import com.sadaqahcode.muslimlauncher.domain.model.DarkMode
 import com.sadaqahcode.muslimlauncher.domain.model.IbadahModeSettings
 import com.sadaqahcode.muslimlauncher.domain.model.DrawerLayout
+import com.sadaqahcode.muslimlauncher.domain.model.HeroPrayer
+import com.sadaqahcode.muslimlauncher.domain.model.PrayerHighlightDuration
 import com.sadaqahcode.muslimlauncher.domain.model.PrayerCountdownInterval
 import com.sadaqahcode.muslimlauncher.domain.model.PrayerHeroDisplay
 import com.sadaqahcode.muslimlauncher.domain.model.UserSettings
@@ -41,6 +47,8 @@ class SettingsDataStore @Inject constructor(
     private object Keys {
         val ibadahModeActive = booleanPreferencesKey("ibadah_mode_active")
         val ibadahModeApps = stringSetPreferencesKey("ibadah_mode_apps")
+        val appOpeningDaySchedule = stringPreferencesKey("app_opening_day_schedule")
+        val appOpeningMessageStyle = stringPreferencesKey("app_opening_message_style")
         val deenOpeningPolicy = stringPreferencesKey("deen_opening_policy")
         val necessaryOpeningPolicy = stringPreferencesKey("necessary_opening_policy")
         val language = stringPreferencesKey("language")
@@ -58,6 +66,9 @@ class SettingsDataStore @Inject constructor(
         val widgetPageEnabled = booleanPreferencesKey("widget_page_enabled")
         val prayerCountdownInterval = stringPreferencesKey("prayer_countdown_interval")
         val prayerHeroDisplay = stringPreferencesKey("prayer_hero_display")
+        val prayerHighlightDurations = HeroPrayer.entries.associateWith {
+            stringPreferencesKey("prayer_highlight_${it.key.lowercase()}")
+        }
         val clockFormat = stringPreferencesKey("clock_format")
 
         // Color source
@@ -72,12 +83,16 @@ class SettingsDataStore @Inject constructor(
         val wallpaperImageUri = stringPreferencesKey("wallpaper_image_uri")
         val wallpaperBlurEnabled = booleanPreferencesKey("wallpaper_blur_enabled")
         val wallpaperBlurRadius = intPreferencesKey("wallpaper_blur_radius")
+        val wallpaperDarkenEnabled = booleanPreferencesKey("wallpaper_darken_enabled")
+        val wallpaperDarkenPercent = intPreferencesKey("wallpaper_darken_percent")
         val wallpaperTextMode = stringPreferencesKey("wallpaper_text_mode")
     }
 
     val settings: Flow<UserSettings> = dataStore.data.map { p ->
         UserSettings(
             language = p.enumOr(Keys.language, AppLanguage.English),
+            appOpeningDaySchedule = p[Keys.appOpeningDaySchedule]?.let(AppOpeningDaySchedule::decode),
+            appOpeningMessageStyle = p.enumOr(Keys.appOpeningMessageStyle, AppOpeningMessageStyle.Islamic),
             iconSize = p.enumOr(Keys.iconSize, AppIconSize.Medium),
             textSize = p.enumOr(Keys.textSize, AppTextSize.Medium),
             itemLayout = p.enumOr(Keys.itemLayout, AppItemLayout.TextBelow),
@@ -101,9 +116,15 @@ class SettingsDataStore @Inject constructor(
             wallpaperImageUri = p[Keys.wallpaperImageUri]?.takeIf { it.isNotBlank() },
             wallpaperBlurEnabled = p[Keys.wallpaperBlurEnabled] ?: false,
             wallpaperBlurRadius = (p[Keys.wallpaperBlurRadius] ?: 20).coerceIn(1, 50),
+            wallpaperDarkenEnabled = p[Keys.wallpaperDarkenEnabled] ?: false,
+            wallpaperDarkenPercent =
+                (p[Keys.wallpaperDarkenPercent] ?: DEFAULT_WALLPAPER_DARKEN_PERCENT).coerceIn(0, 100),
             wallpaperTextMode = p.enumOr(Keys.wallpaperTextMode, WallpaperTextMode.Auto),
             prayerCountdownInterval = p.enumOr(Keys.prayerCountdownInterval, PrayerCountdownInterval.OneMinute),
             prayerHeroDisplay = p.enumOr(Keys.prayerHeroDisplay, PrayerHeroDisplay.Clean),
+            prayerHighlightDurations = Keys.prayerHighlightDurations.mapValues { (prayer, key) ->
+                p.enumOr(key, prayer.defaultHighlightDuration)
+            },
             clockFormat = p.enumOr(Keys.clockFormat, ClockFormat.TwentyFourHour),
         )
     }
@@ -157,10 +178,25 @@ class SettingsDataStore @Inject constructor(
     suspend fun setPrayerCountdownInterval(value: PrayerCountdownInterval) =
         write { it[Keys.prayerCountdownInterval] = value.name }
 
+    suspend fun setAppOpeningDayPartStart(part: AppOpeningDayPart, time: java.time.LocalTime) =
+        write { preferences ->
+            val current = preferences[Keys.appOpeningDaySchedule]?.let(AppOpeningDaySchedule::decode)
+                ?: AppOpeningDaySchedule.defaultFor(preferences.enumOr(Keys.language, AppLanguage.English))
+            current.withStart(part, time)?.let { preferences[Keys.appOpeningDaySchedule] = it.encode() }
+        }
+
+    suspend fun resetAppOpeningDaySchedule() = write { it.remove(Keys.appOpeningDaySchedule) }
+
+    suspend fun setAppOpeningMessageStyle(style: AppOpeningMessageStyle) =
+        write { it[Keys.appOpeningMessageStyle] = style.name }
+
     suspend fun setClockFormat(value: ClockFormat) = write { it[Keys.clockFormat] = value.name }
 
     suspend fun setWidgetPageEnabled(enabled: Boolean) =
         write { it[Keys.widgetPageEnabled] = enabled }
+
+    suspend fun setPrayerHighlightDuration(prayer: HeroPrayer, duration: PrayerHighlightDuration) =
+        write { it[Keys.prayerHighlightDurations.getValue(prayer)] = duration.name }
 
     suspend fun setPrayerHeroDisplay(value: PrayerHeroDisplay) =
         write { it[Keys.prayerHeroDisplay] = value.name }
@@ -198,6 +234,12 @@ class SettingsDataStore @Inject constructor(
         write { it[Keys.wallpaperBlurEnabled] = v }
     suspend fun setWallpaperBlurRadius(v: Int) =
         write { it[Keys.wallpaperBlurRadius] = v.coerceIn(1, 50) }
+    suspend fun setWallpaperDarkenEnabled(enabled: Boolean) =
+        write { it[Keys.wallpaperDarkenEnabled] = enabled }
+
+    suspend fun setWallpaperDarkenPercent(percent: Int) =
+        write { it[Keys.wallpaperDarkenPercent] = percent.coerceIn(0, 100) }
+
     suspend fun setWallpaperTextMode(v: WallpaperTextMode) =
         write { it[Keys.wallpaperTextMode] = v.name }
 

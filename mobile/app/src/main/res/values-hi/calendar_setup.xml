@@ -27,4 +27,5 @@
     <string name="calendar_salat_saved_notice">नमाज़ का समय सहेजा गया।</string>
     <string name="calendar_salat_partial_notice">नमाज़ के समय का कुछ डेटा सहेजा गया।</string>
     <string name="calendar_salat_apply_error">नमाज़ का समय लोड नहीं हो सका।</string>
+    <string name="calendar_salat_location_not_resolved">नमाज़ के समय का प्रदाता इस स्थान की पहचान नहीं कर सका।</string>
 </resources>

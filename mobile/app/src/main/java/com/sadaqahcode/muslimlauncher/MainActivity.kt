@@ -78,6 +78,9 @@ class MainActivity : ComponentActivity() {
     private val _homePressCount = MutableStateFlow(0L)
     val homePressCount: StateFlow<Long> = _homePressCount.asStateFlow()
 
+    private val _defaultLauncherPromptAllowed = MutableStateFlow(false)
+    internal val defaultLauncherPromptAllowed = _defaultLauncherPromptAllowed.asStateFlow()
+
     private val _wallpaperVersion = MutableStateFlow(0L)
     val wallpaperVersion: StateFlow<Long> = _wallpaperVersion.asStateFlow()
 
@@ -116,6 +119,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        updateDefaultLauncherPromptEntry(intent)
 
         logLifecycle(
             "onCreate",
@@ -216,6 +220,7 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        updateDefaultLauncherPromptEntry(intent)
 
         val isHomeIntent = intent.action == Intent.ACTION_MAIN &&
                 intent.hasCategory(Intent.CATEGORY_HOME)
@@ -226,6 +231,12 @@ class MainActivity : ComponentActivity() {
             _homePressCount.update { it + 1 }
             debugPrint.d(TAG, "HOME intent received, count=${_homePressCount.value}")
         }
+    }
+
+    private fun updateDefaultLauncherPromptEntry(intent: Intent?) {
+        _defaultLauncherPromptAllowed.value = intent?.action == Intent.ACTION_MAIN &&
+            intent.hasCategory(Intent.CATEGORY_LAUNCHER) &&
+            !intent.hasCategory(Intent.CATEGORY_HOME)
     }
 
     override fun onStart() {

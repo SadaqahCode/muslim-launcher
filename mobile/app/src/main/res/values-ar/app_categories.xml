@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="drawer_all_apps">الكل</string>
+    <string name="app_category_deen_drawer">الدين</string>
     <string name="app_category_necessary_short">الضروريات</string>
     <string name="app_category_optional_short">الاختيارات</string>
     <string name="app_category_deen_description">القرآن والصلاة وتعلّم الدين والزكاة</string>

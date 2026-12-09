@@ -9,6 +9,8 @@ import com.sadaqahcode.muslimlauncher.domain.model.AppIconShape
 import com.sadaqahcode.muslimlauncher.domain.model.AppIconSize
 import com.sadaqahcode.muslimlauncher.domain.model.AppItemLayout
 import com.sadaqahcode.muslimlauncher.domain.model.AppLanguage
+import com.sadaqahcode.muslimlauncher.domain.model.AppOpeningDayPart
+import com.sadaqahcode.muslimlauncher.domain.model.AppOpeningMessageStyle
 import com.sadaqahcode.muslimlauncher.domain.model.AppOpeningPolicies
 import com.sadaqahcode.muslimlauncher.domain.model.AppOpeningPolicy
 import com.sadaqahcode.muslimlauncher.domain.model.AppTextSize
@@ -16,6 +18,8 @@ import com.sadaqahcode.muslimlauncher.domain.model.ClockFormat
 import com.sadaqahcode.muslimlauncher.domain.model.ColorSource
 import com.sadaqahcode.muslimlauncher.domain.model.DarkMode
 import com.sadaqahcode.muslimlauncher.domain.model.DrawerLayout
+import com.sadaqahcode.muslimlauncher.domain.model.HeroPrayer
+import com.sadaqahcode.muslimlauncher.domain.model.PrayerHighlightDuration
 import com.sadaqahcode.muslimlauncher.domain.model.PrayerCountdownInterval
 import com.sadaqahcode.muslimlauncher.domain.model.PrayerHeroDisplay
 import com.sadaqahcode.muslimlauncher.domain.model.UserSettings
@@ -55,14 +59,26 @@ class SettingsViewModel @Inject constructor(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AppOpeningPolicies())
 
     internal fun setAppOpeningPolicy(category: AppCategory, policy: AppOpeningPolicy) {
-        updateAppOpeningPolicies { ds.setAppOpeningPolicy(category, policy) }
+        updateAppOpeningPreferences { ds.setAppOpeningPolicy(category, policy) }
     }
 
     internal fun resetAppOpeningPolicies() {
-        updateAppOpeningPolicies { ds.resetAppOpeningPolicies() }
+        updateAppOpeningPreferences { ds.resetAppOpeningPolicies() }
     }
 
-    private fun updateAppOpeningPolicies(write: suspend () -> Unit) {
+    internal fun setAppOpeningDayPartStart(part: AppOpeningDayPart, time: java.time.LocalTime) {
+        updateAppOpeningPreferences { ds.setAppOpeningDayPartStart(part, time) }
+    }
+
+    internal fun setAppOpeningMessageStyle(style: AppOpeningMessageStyle) {
+        updateAppOpeningPreferences { ds.setAppOpeningMessageStyle(style) }
+    }
+
+    internal fun resetAppOpeningDaySchedule() {
+        updateAppOpeningPreferences { ds.resetAppOpeningDaySchedule() }
+    }
+
+    private fun updateAppOpeningPreferences(write: suspend () -> Unit) {
         viewModelScope.launch {
             try {
                 write()
@@ -86,6 +102,10 @@ class SettingsViewModel @Inject constructor(
 
     fun setWidgetPageEnabled(enabled: Boolean) {
         viewModelScope.launch { ds.setWidgetPageEnabled(enabled) }
+    }
+
+    fun setPrayerHighlightDuration(prayer: HeroPrayer, duration: PrayerHighlightDuration) = viewModelScope.launch {
+        ds.setPrayerHighlightDuration(prayer, duration)
     }
 
     fun setPrayerHeroDisplay(value: PrayerHeroDisplay) = viewModelScope.launch {
@@ -158,9 +178,9 @@ class SettingsViewModel @Inject constructor(
     }
 
     fun setWallpaperImageUri(uri: String?) = viewModelScope.launch {
-        ds.setWallpaperImageUri(uri)
-        if (uri != null) {
-            runWallpaperApply {
+        runWallpaperApply {
+            ds.setWallpaperImageUri(uri)
+            if (uri != null) {
                 applyToSystemWallpaper(
                     getApplication(),
                     settings.value.copy(
@@ -180,6 +200,14 @@ class SettingsViewModel @Inject constructor(
 
     fun setWallpaperBlurRadius(v: Int) = viewModelScope.launch {
         ds.setWallpaperBlurRadius(v)
+    }
+
+    fun setWallpaperDarkenEnabled(enabled: Boolean) = viewModelScope.launch {
+        ds.setWallpaperDarkenEnabled(enabled)
+    }
+
+    fun setWallpaperDarkenPercent(percent: Int) = viewModelScope.launch {
+        ds.setWallpaperDarkenPercent(percent)
     }
 
     private suspend fun runWallpaperApply(block: suspend () -> Unit) {

@@ -13,13 +13,22 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.R
 import com.sadaqahcode.muslimlauncher.domain.model.AppCategory
+import com.sadaqahcode.muslimlauncher.domain.model.AppOpeningDayPart
+import com.sadaqahcode.muslimlauncher.domain.model.AppOpeningMessageStyle
 import com.sadaqahcode.muslimlauncher.domain.model.AppOpeningPolicies
 import com.sadaqahcode.muslimlauncher.domain.model.AppOpeningPolicy
+import com.sadaqahcode.muslimlauncher.domain.model.UserSettings
 import com.sadaqahcode.muslimlauncher.ui.components.localizedLabel
+import com.sadaqahcode.muslimlauncher.ui.home.openingMessagesRes
+import java.time.LocalTime
 
 internal fun LazyListScope.appOpeningSettings(
     policies: AppOpeningPolicies,
+    settings: UserSettings,
     onChange: (AppCategory, AppOpeningPolicy) -> Unit,
+    onChangeDayPart: (AppOpeningDayPart, LocalTime) -> Unit,
+    onChangeMessageStyle: (AppOpeningMessageStyle) -> Unit,
+    onResetDayParts: () -> Unit,
     onReset: () -> Unit,
     onOpenCategories: () -> Unit,
 ) {
@@ -72,6 +81,38 @@ internal fun LazyListScope.appOpeningSettings(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 16.dp),
         )
+    }
+
+    item(key = "opening-message-style") {
+        val resources = LocalResources.current
+        val locale = resources.configuration.locales[0]
+        val night = stringResource(R.string.app_opening_night)
+        SettingsGroup(title = stringResource(R.string.app_opening_message_style)) {
+            ChoiceRow(
+                title = stringResource(R.string.app_opening_message_style_preferred),
+                hint = stringResource(R.string.app_opening_message_style_mix_hint),
+                options = AppOpeningMessageStyle.entries,
+                selected = settings.appOpeningMessageStyle,
+                label = { style ->
+                    resources.getString(
+                        when (style) {
+                            AppOpeningMessageStyle.Brief -> R.string.app_opening_message_style_brief
+                            AppOpeningMessageStyle.Islamic -> R.string.app_opening_message_style_islamic
+                            AppOpeningMessageStyle.Casual -> R.string.app_opening_message_style_casual
+                        },
+                    )
+                },
+                optionDescription = { style ->
+                    val template = resources.getStringArray(AppCategory.DUNYA_OPTIONAL.openingMessagesRes(style)).first()
+                    String.format(locale, template, night)
+                },
+                onSelect = onChangeMessageStyle,
+            )
+        }
+    }
+
+    item(key = "opening-day-periods") {
+        AppOpeningDayPeriodSettings(settings, onChangeDayPart, onResetDayParts)
     }
 
     item(key = "opening-categories") {

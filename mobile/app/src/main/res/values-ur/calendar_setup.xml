@@ -27,4 +27,5 @@
     <string name="calendar_salat_saved_notice">نماز کے اوقات محفوظ ہو گئے۔</string>
     <string name="calendar_salat_partial_notice">نماز کے کچھ اوقات محفوظ ہو گئے۔</string>
     <string name="calendar_salat_apply_error">نماز کے اوقات لوڈ نہیں ہو سکے۔</string>
+    <string name="calendar_salat_location_not_resolved">نماز کے اوقات فراہم کرنے والی سروس اس مقام کی شناخت نہیں کر سکی۔</string>
 </resources>

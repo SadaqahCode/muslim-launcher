@@ -2,12 +2,14 @@ package com.sadaqahcode.muslimlauncher.util
 
 import android.content.Context
 import android.graphics.BitmapFactory
+import android.graphics.Color
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.toColorInt
 import androidx.core.net.toUri
 import com.flagodna.debugprint.debugPrint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlin.math.roundToInt
 
 
 private const val TAG = "IsDarkModeHelper"
@@ -30,7 +32,7 @@ internal fun isDarkGradient(start: String, end: String): Boolean {
     return (startL + endL) / 2f < DARK_LUMINANCE_THRESHOLD
 }
 
-internal suspend fun isDarkImage(context: Context, uriString: String): Boolean =
+internal suspend fun isDarkImage(context: Context, uriString: String, darkenAlpha: Float): Boolean =
     withContext(Dispatchers.IO) {
         runCatching {
             val uri = uriString.toUri()
@@ -50,7 +52,11 @@ internal suspend fun isDarkImage(context: Context, uriString: String): Boolean =
 
             if (pixels.isEmpty()) return@runCatching true
 
-            val avg = pixels.sumOf { ColorUtils.calculateLuminance(it) } / pixels.size
+            val overlay = ColorUtils.setAlphaComponent(Color.BLACK, (darkenAlpha * 255).roundToInt())
+            val avg = pixels.sumOf { pixel ->
+                val darkened = ColorUtils.compositeColors(overlay, pixel)
+                ColorUtils.calculateLuminance(darkened)
+            } / pixels.size
             val isDark = avg < DARK_LUMINANCE_THRESHOLD
             debugPrint.d(
                 "$TAG: avg=${"%.4f".format(avg)} " +
