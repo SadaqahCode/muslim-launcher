@@ -115,6 +115,65 @@ See [LICENSE](./LICENSE) for details.
 
 ---
 
+## Data Sources & Acknowledgements
+
+Muslim Launcher draws upon prayer time services, Hijri calendar data,
+and calculation methods developed by Islamic institutions and
+independent developers around the world.
+
+We sincerely thank these institutions and developers for their
+contributions to making Islamic information accessible to Muslims.
+
+### Data Providers
+
+|                                          Logo                                           | Provider                                                              | Origin        | Prayer Times | Hijri Calendar | Permission              |
+| :-------------------------------------------------------------------------------------: | :-------------------------------------------------------------------- | :------------ | :----------: | :------------: | :---------------------- |
+|        <img src="./data/images/providers/diyanet.png" width="48" alt="Diyanet">         | [Diyanet İşleri Başkanlığı](https://awqatsalah.diyanet.gov.tr/)       | Türkiye       |      ✅      |       —        | 🟢 Granted              |
+|         <img src="./data/images/providers/sihat.png" width="48" alt="Kemenag">          | [SIHAT — Ministry of Religious Affairs](https://sihat.kemenag.go.id/) | Indonesia     |   Planned    |    Planned     | 🟡 Pending verification |
+| <img src="./data/images/providers/khgt-muhammadiyah.png" width="48" alt="Muhammadiyah"> | [KHGT Muhammadiyah](https://khgt.muhammadiyah.or.id/)                 | Indonesia     |      ✅      |       ✅       | ⚪ Not requested        |
+|     <img src="./data/images/providers/ummulqura.png" width="48" alt="Umm Al-Qura">      | [Umm Al-Qura](https://www.ummulqura.org.sa/)                          | Saudi Arabia  |      ✅      |       ✅       | ⚪ Not requested        |
+|        <img src="./data/images/providers/aladhan.png" width="48" alt="AlAdhan">         | [AlAdhan](https://aladhan.com/)                                       | International |      ✅      |       ✅       | ⚪ Not requested        |
+|        <img src="./data/images/providers/myquran.png" width="48" alt="MyQuran">         | [MyQuran](https://api.myquran.com/)                                   | Indonesia     |      ✅      |       —        | ⚪ Not requested        |
+|          <img src="./data/images/providers/jakim.png" width="48" alt="JAKIM">           | [JAKIM](https://www.e-solat.gov.my/)                                  | Malaysia      |      ✅      |       —        | ⚪ Not requested        |
+|           <img src="./data/images/providers/muis.png" width="48" alt="MUIS">            | [MUIS](https://www.muis.gov.sg/)                                      | Singapore     |      ✅      |       —        | ⚪ Not requested        |
+
+### Permission Status
+
+- 🟢 **Granted** — Explicit API access permission has been granted.
+- 🟡 **Pending verification** — An access request has been submitted and is awaiting verification.
+- ⚪ **Not requested** — No formal permission request has been submitted.
+
+### Acknowledgements
+
+We sincerely thank all Islamic institutions, organizations, researchers,
+and independent developers whose dedication has made prayer times,
+Hijri calendars, and Islamic calculation methods accessible to Muslims
+around the world.
+
+Their contributions to Islamic knowledge, astronomical research,
+data accessibility, and technological development play an important
+role in making projects like Muslim Launcher possible.
+
+We deeply appreciate their efforts in preserving, advancing, and
+sharing Islamic knowledge for the benefit of the global Muslim community.
+
+May Allah reward their efforts, bless their work, and make their
+contributions a source of lasting benefit for the Ummah.
+
+---
+
+### Independence
+
+Muslim Launcher is an independent open-source project.
+
+The inclusion of a data provider does not imply an official partnership,
+affiliation, sponsorship, or endorsement.
+
+All institutional names, logos, and trademarks belong to their
+respective owners.
+
+---
+
 ## About Sadaqah Code
 
 **Sadaqah Code** is an Islamic open-source initiative building free, ad-free digital tools for Muslims.
