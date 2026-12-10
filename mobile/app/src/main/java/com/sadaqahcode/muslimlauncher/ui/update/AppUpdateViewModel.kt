@@ -7,6 +7,7 @@ import com.sadaqahcode.muslimlauncher.data.repository.AppUpdateCheck
 import com.sadaqahcode.muslimlauncher.data.repository.AppUpdateRefreshStatus
 import com.sadaqahcode.muslimlauncher.data.repository.AppUpdateRepository
 import com.sadaqahcode.muslimlauncher.domain.model.AppLanguage
+import com.sadaqahcode.muslimlauncher.domain.model.update.AppUpdateRelease
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.currentCoroutineContext
@@ -40,6 +41,8 @@ internal class AppUpdateViewModel(
     private val manualRefreshPending = MutableStateFlow(false)
     private val _state = MutableStateFlow<AppUpdateCheck?>(null)
     val state = _state.asStateFlow()
+    private val _deferredRequiredRelease = MutableStateFlow<AppUpdateRelease?>(null)
+    val deferredRequiredRelease = _deferredRequiredRelease.asStateFlow()
 
     init {
         viewModelScope.launch {
@@ -71,6 +74,10 @@ internal class AppUpdateViewModel(
                     }
                 }
         }
+    }
+
+    fun deferRequiredUpdate(release: AppUpdateRelease) {
+        _deferredRequiredRelease.value = release
     }
 
     fun setForeground(active: Boolean) {

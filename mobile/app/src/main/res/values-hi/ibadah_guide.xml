@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ibadah_guide_next">आगे</string>
+    <string name="ibadah_guide_battery_title">बैटरी सेवर</string>
+    <string name="ibadah_guide_dnd">इबादत पर ध्यान देने के लिए कॉल और सूचनाएँ शांत करें। अगर आप चाहते हैं कि Muslim Launcher इस मोड में आते ही इसे चालू करे, तो अनुमति दें।</string>
+    <string name="ibadah_guide_battery">बैकग्राउंड में बैटरी का इस्तेमाल कम करने के लिए Android की बैटरी सेवर सेटिंग खोलें।</string>
+    <string name="ibadah_guide_exit">सामान्य होम स्क्रीन पर लौटें। इससे इबादत मोड का चालू किया गया परेशान न करें नियम भी बंद हो जाता है।</string>
+    <string name="ibadah_guide_tools">यहाँ से क़िबला, तस्बीह और अज़कार जैसे इस्लामी टूल खोलें।</string>
+    <string name="ibadah_guide_apps">वे ऐप चुनें जिन्हें आप इबादत मोड में आसानी से खोलना चाहते हैं।</string>
+</resources>

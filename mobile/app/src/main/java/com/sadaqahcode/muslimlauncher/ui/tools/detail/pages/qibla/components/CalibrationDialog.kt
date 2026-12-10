@@ -66,6 +66,7 @@ internal fun CalibrationDialog(
                         color = defaultScheme.onSurfaceVariant,
                     )
                 } else {
+                    FigureEightDemo(scheme = defaultScheme)
                     Text(
                         text = stringResource(R.string.qibla_1_keep_your_phone_away_from),
                         style = MaterialTheme.typography.bodyMedium,

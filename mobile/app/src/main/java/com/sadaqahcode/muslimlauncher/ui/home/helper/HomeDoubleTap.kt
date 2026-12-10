@@ -17,9 +17,11 @@ import com.flagodna.debugprint.debugPrint
 
 @Composable
 internal fun Modifier.doubleTapGesture(
-    onDoubleTap: () -> Unit,
+    onDoubleTap: (() -> Unit)?,
     isGatingOk: () -> Boolean = { true },
 ): Modifier {
+    if (onDoubleTap == null) return this
+
     val currentOnDoubleTap by rememberUpdatedState(onDoubleTap)
     val currentGating by rememberUpdatedState(isGatingOk)
     val density = LocalDensity.current

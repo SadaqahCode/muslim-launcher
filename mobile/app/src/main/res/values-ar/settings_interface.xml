@@ -86,6 +86,7 @@
     <string name="settings_top_spacing_hint">يضيف مساحة فوق المحتوى في الشاشات التي تدعمها.</string>
     <string name="settings_wallpaper_current">الخلفية الحالية</string>
     <string name="settings_wallpaper_preview_hint">تُطبّق التغييرات أثناء تخصيص الخلفية.</string>
+    <string name="settings_wallpaper_sample_text">نص تجريبي</string>
     <string name="settings_wallpaper_background">الخلفية</string>
     <string name="settings_wallpaper_source">مصدر الخلفية</string>
     <string name="settings_wallpaper_source_hint">اختر ما يظهر خلف محتوى المشغّل.</string>

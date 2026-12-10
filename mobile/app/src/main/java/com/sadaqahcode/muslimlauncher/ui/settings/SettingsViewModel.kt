@@ -22,6 +22,7 @@ import com.sadaqahcode.muslimlauncher.domain.model.HeroPrayer
 import com.sadaqahcode.muslimlauncher.domain.model.PrayerHighlightDuration
 import com.sadaqahcode.muslimlauncher.domain.model.PrayerCountdownInterval
 import com.sadaqahcode.muslimlauncher.domain.model.PrayerHeroDisplay
+import com.sadaqahcode.muslimlauncher.domain.model.ScreenLockMethod
 import com.sadaqahcode.muslimlauncher.domain.model.UserSettings
 import com.sadaqahcode.muslimlauncher.domain.model.WallpaperMode
 import com.sadaqahcode.muslimlauncher.domain.model.WallpaperTextMode
@@ -99,6 +100,14 @@ class SettingsViewModel @Inject constructor(
     }
 
     fun setClockFormat(value: ClockFormat) = viewModelScope.launch { ds.setClockFormat(value) }
+
+    fun setDoubleTapLockEnabled(enabled: Boolean) {
+        viewModelScope.launch { ds.setDoubleTapLockEnabled(enabled) }
+    }
+
+    fun setScreenLockMethod(method: ScreenLockMethod) {
+        viewModelScope.launch { ds.setScreenLockMethod(method) }
+    }
 
     fun setWidgetPageEnabled(enabled: Boolean) {
         viewModelScope.launch { ds.setWidgetPageEnabled(enabled) }

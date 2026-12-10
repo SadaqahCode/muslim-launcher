@@ -34,5 +34,7 @@ class AppPreferencesRepository @Inject constructor(
 
     suspend fun setCategories(entities: List<AppPreferenceEntity>) = dao.setCategories(entities)
 
+    internal suspend fun insertMissing(entities: List<AppPreferenceEntity>) = dao.insertMissing(entities)
+
     suspend fun upsert(entity: AppPreferenceEntity) = dao.upsert(entity)
 }

@@ -39,11 +39,9 @@ internal class IbadahModeController @Inject constructor(
         if (active) {
             store.setIbadahModeActive(true)
             Change(active = true, dndUpdated = updateDnd(systemControls::startDndIfAllowed), modeChanged = true)
-        } else if (updateDnd(systemControls::stopDnd)) {
-            store.setIbadahModeActive(false)
-            Change(active = false, dndUpdated = true, modeChanged = true)
         } else {
-            Change(active = true, dndUpdated = false, modeChanged = false)
+            store.setIbadahModeActive(false)
+            Change(active = false, dndUpdated = updateDnd(systemControls::stopDnd), modeChanged = true)
         }
     }
 

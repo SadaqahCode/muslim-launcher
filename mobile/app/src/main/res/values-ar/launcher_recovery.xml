@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_continue_for_now">المتابعة مؤقتًا</string>
+    <string name="ibadah_dnd_cleanup_failed">انتهى وضع العبادة. تحقّق من وضع عدم الإزعاج في إعدادات Android.</string>
+    <string name="calendar_change_source">تغيير المزوّد</string>
+    <string name="calendar_refresh_unsupported_year">هذه الطريقة لا تدعم السنة المطلوبة. اختر طريقة أو مزوّدًا آخر.</string>
+    <string name="calendar_refresh_no_coverage">لا تتوفر بيانات لدى المزوّد للتاريخ المطلوب.</string>
+</resources>

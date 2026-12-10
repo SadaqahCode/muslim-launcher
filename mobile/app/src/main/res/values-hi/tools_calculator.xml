@@ -30,6 +30,7 @@
     <string name="calculator_the_obligation_cannot_be_determined">दायित्व निर्धारित नहीं किया जा सकता।</string>
     <string name="calculator_this_condition_is_not_supported_by">यह स्थिति कैलकुलेटर में समर्थित नहीं है।</string>
     <plurals name="calculator_fidya_feeding_count">
+        <item quantity="one">%1$s बार</item>
         <item quantity="other">%1$s बार</item>
     </plurals>
     <string name="calculator_fasting_information">रोज़े की जानकारी</string>
@@ -132,9 +133,11 @@
     <string name="calculator_dismiss">बंद करें</string>
     <string name="calculator_reset">रीसेट करें</string>
     <plurals name="calculator_kaffarah_fast_days">
+        <item quantity="one">%1$s दिन</item>
         <item quantity="other">%1$s दिन</item>
     </plurals>
     <plurals name="calculator_kaffarah_lunar_months">
+        <item quantity="one">%1$s हिजरी महीना</item>
         <item quantity="other">%1$s हिजरी महीने</item>
     </plurals>
     <string name="calculator_kaffarah_information">कफ़्फ़ारे की जानकारी</string>

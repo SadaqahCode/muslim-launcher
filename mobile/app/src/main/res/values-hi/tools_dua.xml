@@ -8,9 +8,11 @@
     <string name="dua_showing_built_in_content">अंतर्निहित दुआ दिखाई जा रही है</string>
     <string name="dua_unable_to_update_content">सामग्री अपडेट नहीं हो सकी</string>
     <plurals name="dua_reading_count">
+        <item quantity="one">%1$d दुआ</item>
         <item quantity="other">%1$d दुआएँ</item>
     </plurals>
     <plurals name="dua_group_count">
+        <item quantity="one">%1$d समूह</item>
         <item quantity="other">%1$d समूह</item>
     </plurals>
     <string name="dua_refresh">रीफ़्रेश करें</string>

@@ -86,6 +86,7 @@
     <string name="settings_top_spacing_hint">Menambah ruang di atas kandungan pada skrin yang menyokongnya.</string>
     <string name="settings_wallpaper_current">Kertas dinding semasa</string>
     <string name="settings_wallpaper_preview_hint">Perubahan digunakan semasa anda menyesuaikan kertas dinding.</string>
+    <string name="settings_wallpaper_sample_text">Contoh teks</string>
     <string name="settings_wallpaper_background">Latar belakang</string>
     <string name="settings_wallpaper_source">Sumber kertas dinding</string>
     <string name="settings_wallpaper_source_hint">Pilih latar untuk kandungan pelancar.</string>

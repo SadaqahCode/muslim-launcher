@@ -35,46 +35,52 @@ internal data class GradientPreset(
 internal val ColorPresets: List<ColorPreset> = listOf(
 
     // ── 01. Neutral ────────────────────────────────────────────────
+    // Clean, understated, and achromatic backgrounds.
 
-    ColorPreset("White",       "#FFFFFFFF"),
-    ColorPreset("Parchment",   "#FFF5F3EC"),
-    ColorPreset("Graphite",    "#FF42464B"),
-    ColorPreset("AMOLED",      "#FF000000"),
+    ColorPreset("White",         "#FFFFFFFF"),
+    ColorPreset("Ivory",         "#FFF8F3E4"),
+    ColorPreset("Slate",         "#FF414B59"),
+    ColorPreset("AMOLED",        "#FF000000"),
 
     // ── 02. Earth ──────────────────────────────────────────────────
+    // Warm colors inspired by soil, minerals, and natural materials.
 
-    ColorPreset("Linen",       "#FFE3D9C8"),
-    ColorPreset("Ochre",       "#FFB69A55"),
-    ColorPreset("Terracotta",  "#FFB47D65"),
-    ColorPreset("Umber",       "#FF654536"),
+    ColorPreset("Sand",          "#FFD9BC8C"),
+    ColorPreset("Copper",        "#FF98502B"),
+    ColorPreset("Clay",          "#FF762E37"),
+    ColorPreset("Espresso",      "#FF382719"),
 
     // ── 03. Green ──────────────────────────────────────────────────
+    // Botanical, refreshing, and organic shades.
 
-    ColorPreset("Sage",        "#FFA4B4A0"),
-    ColorPreset("Olive",       "#FF737C4C"),
-    ColorPreset("Evergreen",   "#FF28634F"),
-    ColorPreset("Deep Forest", "#FF101613"),
+    ColorPreset("Pistachio",     "#FFD6EAA6"),
+    ColorPreset("Seafoam",       "#FF7EDDC4"),
+    ColorPreset("Jade",          "#FF17644D"),
+    ColorPreset("Forest",        "#FF101613"),
 
     // ── 04. Blue ───────────────────────────────────────────────────
+    // Cool, atmospheric, and aquatic tones.
 
-    ColorPreset("Mist",        "#FFAEC4CE"),
-    ColorPreset("Lagoon",      "#FF397A80"),
-    ColorPreset("Cobalt",      "#FF2962FF"),
-    ColorPreset("Midnight",    "#FF14213D"),
+    ColorPreset("Ice Blue",      "#FFB9E4FA"),
+    ColorPreset("Azure",         "#FF55BCFF"),
+    ColorPreset("Cobalt",        "#FF244AC1"),
+    ColorPreset("Midnight",      "#FF111D38"),
 
     // ── 05. Floral ─────────────────────────────────────────────────
+    // Soft blossoms, rich berries, and expressive violet shades.
 
-    ColorPreset("Dusty Rose",  "#FFBD929C"),
-    ColorPreset("Lavender",    "#FFB8A9D9"),
-    ColorPreset("Mulberry",    "#FF79536B"),
-    ColorPreset("Violet",      "#FF7C4DFF"),
+    ColorPreset("Blush",         "#FFFFC4D5"),
+    ColorPreset("Lilac",         "#FFDCC6FA"),
+    ColorPreset("Plum",          "#FF79305E"),
+    ColorPreset("Indigo",        "#FF43258F"),
 
     // ── 06. Vibrant ────────────────────────────────────────────────
+    // Bold, energetic, and highly saturated colors.
 
-    ColorPreset("Crimson",     "#FFE53935"),
-    ColorPreset("Tangerine",   "#FFFF7900"),
-    ColorPreset("Sunshine",    "#FFFFD600"),
-    ColorPreset("Electric Lime","#FF76FF03"),
+    ColorPreset("Cherry",        "#FFB82045"),
+    ColorPreset("Tangerine",     "#FFFF9B32"),
+    ColorPreset("Sunshine",      "#FFFFE32D"),
+    ColorPreset("Electric Lime", "#FFAFFF00"),
 )
 
 
@@ -85,68 +91,68 @@ internal val ColorPresets: List<ColorPreset> = listOf(
 internal val GradientPresets: List<GradientPreset> = listOf(
 
     // ── 01. Natural ────────────────────────────────────────────────
-    // Earth, vegetation, and organic color combinations.
+    // Earth, minerals, vegetation, and organic materials.
 
-    GradientPreset("Desert Dune",    "#FFD8B78A", "#FFA36B38"),
-    GradientPreset("Terracotta",     "#FFD58A68", "#FF864331"),
-    GradientPreset("Olive Grove",    "#FF394329", "#FF929D61"),
-    GradientPreset("Eucalyptus",     "#FFB7D3CB", "#FF527F73"),
-    GradientPreset("Autumn",         "#FFA63D24", "#FFE5AE48"),
-    GradientPreset("Earth & Water",  "#FF956444", "#FF397F83"),
+    GradientPreset("Golden Sand",    "#FFEEDDB5", "#FFC6A06F"),
+    GradientPreset("Canyon Clay",    "#FF9E492B", "#FF5E263F"),
+    GradientPreset("Moss & Bark",    "#FF34482F", "#FF6B5028"),
+    GradientPreset("Silver Sage",    "#FFD5E3C7", "#FF92B5AD"),
+    GradientPreset("Redwood",        "#FF63291E", "#FF8A543B"),
+    GradientPreset("Riverstone",     "#FFD1D4DB", "#FF8CAFB7"),
 
     // ── 02. Pastel ─────────────────────────────────────────────────
-    // Light, playful, and soft colors.
+    // Soft, airy, delicate, and comforting color combinations.
 
-    GradientPreset("Peach Bloom",    "#FFFFD4B8", "#FFF1A5B5"),
-    GradientPreset("Lavender Sky",   "#FFD9C2F0", "#FFA3BCEB"),
-    GradientPreset("Mint Cloud",     "#FFBDEBD0", "#FF9BDDE8"),
-    GradientPreset("Rosewater",      "#FFF5C4D5", "#FFD99EAE"),
-    GradientPreset("Lemon Cream",    "#FFFFE69A", "#FFF5C49B"),
-    GradientPreset("Cotton Candy",   "#FFF4AFE4", "#FFB2B8FA"),
+    GradientPreset("Apricot Milk",   "#FFFFE5BA", "#FFF6AD9C"),
+    GradientPreset("Lilac Mist",     "#FFF2E2FF", "#FFADB7EF"),
+    GradientPreset("Sorbet",         "#FFFFD4E9", "#FFFBCB83"),
+    GradientPreset("Pistachio Cream","#FFEDF7C4", "#FFA8DDA6"),
+    GradientPreset("Ice Petal",      "#FFD7F5FF", "#FFE4D2FF"),
+    GradientPreset("Ballet Rose",    "#FFFFE6F1", "#FFDCA7CE"),
 
     // ── 03. Deep ───────────────────────────────────────────────────
-    // Dark backgrounds with rich chromatic character.
+    // Dark, refined backgrounds with rich chromatic depth.
 
     GradientPreset("Forest Night",   "#FF101613", "#FF285B40"),
-    GradientPreset("Deep Ocean",     "#FF08172E", "#FF234D80"),
-    GradientPreset("Blue Hour",      "#FF242B50", "#FF657BAB"),
-    GradientPreset("Mulberry",       "#FF32152F", "#FF84466E"),
-    GradientPreset("Crimson Night",  "#FF300B1B", "#FFA32945"),
-    GradientPreset("Amber Noir",     "#FF291B12", "#FFA47730"),
+    GradientPreset("Abyss",          "#FF071526", "#FF143F78"),
+    GradientPreset("Black Cherry",   "#FF260921", "#FF8C274D"),
+    GradientPreset("Midnight Iris",  "#FF20193D", "#FF514785"),
+    GradientPreset("Smoked Copper",  "#FF201D26", "#FF80522D"),
+    GradientPreset("Obsidian",       "#FF101014", "#FF4E5059"),
 
     // ── 04. Vibrant ────────────────────────────────────────────────
-    // Saturated, energetic, and expressive colors.
+    // Expressive, fresh, and saturated color combinations.
 
-    GradientPreset("Tropical Sunset","#FFFF512F", "#FFDD2476"),
-    GradientPreset("Pacific",        "#FF0072FF", "#FF00C6FF"),
-    GradientPreset("Spring Meadow",  "#FF11998E", "#FFA8E063"),
-    GradientPreset("Mango",          "#FFFF8008", "#FFFFD200"),
-    GradientPreset("Orchid",         "#FFDA22FF", "#FF9733EE"),
-    GradientPreset("Coral Reef",     "#FFFF6B6B", "#FFFFB347"),
+    GradientPreset("Marigold",       "#FFFFE83D", "#FFFF9C28"),
+    GradientPreset("Lagoon",         "#FF55D9F4", "#FF80F0BC"),
+    GradientPreset("Berry Punch",    "#FFFF95C1", "#FFE5A4FF"),
+    GradientPreset("Papaya",         "#FFFFB76B", "#FFFF8D98"),
+    GradientPreset("Kiwi Splash",    "#FFB9F547", "#FF69D6A2"),
+    GradientPreset("Royal Violet",   "#FF5120BC", "#FF9B2764"),
 
     // ── 05. Electric ───────────────────────────────────────────────
-    // Neon, futuristic, and high-saturation combinations.
+    // High-energy, futuristic, and digitally inspired colors.
 
-    GradientPreset("Cyberpunk",      "#FFFF007F", "#FF00FFFF"),
-    GradientPreset("Synthwave",      "#FF7928CA", "#FFFF0080"),
-    GradientPreset("Electric Dream", "#FF00F260", "#FF0575E6"),
-    GradientPreset("Acid Lime",      "#FF39FF14", "#FFE6FF00"),
-    GradientPreset("Laser Blue",     "#FF2400FF", "#FF00E5FF"),
-    GradientPreset("Neon Flame",     "#FFFF0055", "#FFFF6B00"),
+    GradientPreset("Cyberpunk",      "#FFB80065", "#FF006C80"),
+    GradientPreset("Voltage",        "#FFB4FF00", "#FFFFFF24"),
+    GradientPreset("Hyperdrive",     "#FF2200B8", "#FF0055A5"),
+    GradientPreset("Laser Mint",     "#FF00F2B1", "#FF71BAFF"),
+    GradientPreset("Infrared",       "#FFA51D28", "#FF9A4A00"),
+    GradientPreset("Ultraviolet",    "#FF30066D", "#FF9D2B92"),
 
     // ── 06. Atmospheric ────────────────────────────────────────────
-    // Cross-hue transitions inspired by natural phenomena.
+    // Landscapes, celestial phenomena, weather, and ambient light.
 
-    GradientPreset("Aurora",        "#FF09203F", "#FF57E6A1"),
-    GradientPreset("Dawn",          "#FF6750A4", "#FFFFBC80"),
-    GradientPreset("Solar Flare",   "#FF781C48", "#FFFFD166"),
-    GradientPreset("Nebula",        "#FF142B66", "#FFC94BA8"),
-    GradientPreset("Glacier",       "#FF245B8E", "#FFB4E4E6"),
-    GradientPreset("Supernova",     "#FFFF3366", "#FF5328D7"),
-    GradientPreset("Tropical Rain", "#FF006D77", "#FFD4E157"),
-    GradientPreset("Afterglow",     "#FFE76F51", "#FF5546A3"),
-    GradientPreset("Monsoon",       "#FF36455F", "#FF36B8A5"),
-    GradientPreset("Sun Pillar",    "#FFF9D423", "#FFE65C00"),
+    GradientPreset("Northern Lights","#FF09203F", "#FF246D54"),
+    GradientPreset("Morning Halo",   "#FFA7C8FF", "#FFFFE4AD"),
+    GradientPreset("Moonstone",      "#FFB7C9E2", "#FFF0F4EC"),
+    GradientPreset("Dust Storm",     "#FF61574D", "#FF5F4160"),
+    GradientPreset("Event Horizon", "#FF1A0C30", "#FF4F247B"),
+    GradientPreset("Rainforest",     "#FF004C52", "#FF506322"),
+    GradientPreset("Ember Sky",      "#FF8D2C24", "#FF784478"),
+    GradientPreset("Polar Twilight", "#FF1D4059", "#FF4F4C80"),
+    GradientPreset("Cloudbreak",     "#FFB5D8F5", "#FFFFE0E6"),
+    GradientPreset("Champagne",      "#FFFFF5D6", "#FFE7D18A"),
 )
 
 

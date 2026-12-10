@@ -9,4 +9,5 @@
     <string name="ibadah_mode_update_failed">इबादत मोड अपडेट नहीं हो सका।</string>
     <string name="ibadah_mode_app_capacity">%2$d में से %1$d ऐप चुने गए</string>
     <string name="ibadah_mode_app_limit_reached">%1$d ऐप की सीमा पूरी हो गई है।</string>
+    <string name="ibadah_mode_no_apps_found">कोई ऐप नहीं मिला</string>
 </resources>

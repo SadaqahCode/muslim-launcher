@@ -29,6 +29,8 @@ internal fun IbadahSystemActions(
     textScale: AppTextSize,
     onDndClick: () -> Unit,
     onBatterySaverClick: () -> Unit,
+    dndModifier: Modifier = Modifier,
+    batterySaverModifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
 
@@ -37,7 +39,7 @@ internal fun IbadahSystemActions(
         horizontalArrangement = Arrangement.End,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        TextButton(onClick = onDndClick) {
+        TextButton(onClick = onDndClick, modifier = dndModifier) {
             Icon(Icons.Outlined.DoNotDisturbOn, contentDescription = null)
             Spacer(Modifier.width(8.dp))
             Text(
@@ -49,7 +51,7 @@ internal fun IbadahSystemActions(
             )
         }
 
-        IconButton(onClick = onBatterySaverClick) {
+        IconButton(onClick = onBatterySaverClick, modifier = batterySaverModifier) {
             Icon(
                 Icons.Outlined.BatterySaver,
                 contentDescription = stringResource(

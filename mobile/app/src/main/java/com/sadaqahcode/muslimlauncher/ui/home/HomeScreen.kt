@@ -3,6 +3,7 @@ package com.sadaqahcode.muslimlauncher.ui.home
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.provider.Settings
+import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.core.Spring
@@ -75,7 +76,7 @@ import com.sadaqahcode.muslimlauncher.ui.components.LauncherSnackbarType
 import com.sadaqahcode.muslimlauncher.ui.components.showLauncherSnackbar
 import com.sadaqahcode.muslimlauncher.ui.drawer.AppDrawer
 import com.sadaqahcode.muslimlauncher.ui.drawer.rememberDrawerSheetState
-import com.sadaqahcode.muslimlauncher.ui.home.components.AccessibilityDialogKind
+import com.sadaqahcode.muslimlauncher.ui.home.helper.ScreenLockAccess
 import com.sadaqahcode.muslimlauncher.ui.home.components.AccessibilityFallbackDialog
 import com.sadaqahcode.muslimlauncher.ui.home.components.BottomBar
 import com.sadaqahcode.muslimlauncher.ui.home.components.HomeContentLandscape
@@ -114,10 +115,12 @@ fun HomeScreen(
         adaptToWallpaper: Boolean,
     ) -> Unit,
     optionalUpdateContent: @Composable () -> Unit = {},
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
     val context = LocalContext.current
     val shadeStartingMessage = stringResource(R.string.home_shade_starting)
     val deviceAdminExplanation = stringResource(R.string.home_device_admin_explanation)
+    val lockSetupError = stringResource(R.string.double_tap_lock_setup_error)
     val scope = rememberCoroutineScope()
 
     val screen = rememberScreenLayout()
@@ -134,7 +137,6 @@ fun HomeScreen(
 
     val showDialog by viewModel.showAccessibilityDialog.collectAsState()
     val dialogKind by viewModel.dialogKind.collectAsState()
-    val shadeEnabled by viewModel.shadeAccessibilityEnabled.collectAsState()
     val accessibilityEnabled by viewModel.accessibilityEnabled.collectAsState()
     val deviceAdminEnabled by viewModel.deviceAdminEnabled.collectAsState()
 
@@ -147,8 +149,6 @@ fun HomeScreen(
     val isWorkPaused by viewModel.isWorkPaused.collectAsStateWithLifecycle()
     val workApps by viewModel.workApps.collectAsStateWithLifecycle()
     val personalApps by viewModel.personalApps.collectAsStateWithLifecycle()
-
-    val snackbarHostState = remember { SnackbarHostState() }
 
     val lifecycleOwner = LocalLifecycleOwner.current
     val lifecycleState by lifecycleOwner.lifecycle.currentStateFlow.collectAsState()
@@ -176,6 +176,7 @@ fun HomeScreen(
     }
 
     val languageCode = userSettings.language.code
+    val onDoubleTapHome = (viewModel::onDoubleTapHome).takeIf { userSettings.doubleTapLockEnabled }
     val widgetsInPager = userSettings.widgetPageEnabled && !screen.isLargeLandscape
     val toolsInHome = !userSettings.widgetPageEnabled && screen.isLargeLandscape
     val pages = remember(widgetsInPager, toolsInHome) {
@@ -454,7 +455,7 @@ fun HomeScreen(
                                         onBack = if (embedded) null else {
                                             { scope.launch { pagerState.animateScrollToPage(homePageIndex) } }
                                         },
-                                        onDoubleTapHome = viewModel::onDoubleTapHome,
+                                        onDoubleTapHome = onDoubleTapHome,
                                         onOpenTool = { toolId ->
                                             onOpenTool(
                                                 toolId,
@@ -482,7 +483,7 @@ fun HomeScreen(
                                                     dockApps = dockApps,
                                                     loading = loading,
                                                     settings = userSettings,
-                                                    onDoubleTapHome = viewModel::onDoubleTapHome,
+                                                    onDoubleTapHome = onDoubleTapHome,
                                                     onOpenSettings = onOpenSettings,
                                                     onStartIbadah = onStartIbadah,
                                                     onOpenSalatSetup = onOpenSalatSetup,
@@ -506,7 +507,7 @@ fun HomeScreen(
                                                                 paddingTopEnabled = userSettings.paddingTopEnabled,
                                                                 useCollapsingBar = !(screen.isLandscape && !screen.isLargeLandscape),
                                                                 showIconBack = false,
-                                                                onDoubleTapHome = viewModel::onDoubleTapHome,
+                                                                onDoubleTapHome = onDoubleTapHome,
                                                                 topTransparent = screen.topTransparent,
                                                                 pageActive = pagerState.currentPage == homePageIndex,
                                                             )
@@ -527,7 +528,7 @@ fun HomeScreen(
                                                     dockApps = dockApps,
                                                     loading = loading,
                                                     settings = userSettings,
-                                                    onDoubleTapHome = viewModel::onDoubleTapHome,
+                                                    onDoubleTapHome = onDoubleTapHome,
                                                     onOpenSettings = onOpenSettings,
                                                     onStartIbadah = onStartIbadah,
                                                     onOpenSalatSetup = onOpenSalatSetup,
@@ -581,7 +582,7 @@ fun HomeScreen(
                                                 topTransparent = screen.topTransparent,
                                                 paddingTopEnabled = userSettings.paddingTopEnabled,
                                                 useCollapsingBar = !(screen.isLandscape && !screen.isLargeLandscape),
-                                                onDoubleTapHome = viewModel::onDoubleTapHome,
+                                                onDoubleTapHome = onDoubleTapHome,
                                                 pageActive = pagerState.currentPage == page,
                                             )
                                         }
@@ -692,9 +693,19 @@ fun HomeScreen(
         AccessibilityFallbackDialog(
             onDismiss = { viewModel.dismissAccessibilityDialog() },
             onOpenSettings = { viewModel.onAccessibilityDialogConfirm() },
-            onRequestDeviceAdmin = { activity?.let { viewModel.requestDeviceAdmin(it, deviceAdminExplanation) } },
+            onConfigureLock = { method ->
+                viewModel.setScreenLockMethod(method)
+                if (!ScreenLockAccess.openSetup(context, method, deviceAdminExplanation)) {
+                    Toast.makeText(context, lockSetupError, Toast.LENGTH_SHORT).show()
+                }
+            },
             kind = dialogKind,
-            isAccessibilityEnabled = if (dialogKind == AccessibilityDialogKind.Shade) shadeEnabled else accessibilityEnabled,
+            lockMethod = ScreenLockAccess.preferredMethod(
+                userSettings.screenLockMethod,
+                accessibilityEnabled,
+                deviceAdminEnabled,
+            ),
+            isAccessibilityEnabled = accessibilityEnabled,
             isDeviceAdminEnabled = deviceAdminEnabled,
         )
     }

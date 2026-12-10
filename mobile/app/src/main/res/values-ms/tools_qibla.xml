@@ -22,7 +22,7 @@
     <string name="qibla_compass_not_available">Kompas tidak tersedia</string>
     <string name="qibla_calibrate_your_compass">Kalibrasi kompas anda</string>
     <string name="qibla_no_compass_reading_from_this_phone">Telefon ini tidak memberikan bacaan kompas. Sesetengah telefon tiada sensor kompas. Sudut kiblat dari utara masih dipaparkan dan boleh digunakan bersama kompas lain.</string>
-    <string name="qibla_1_keep_your_phone_away_from">1. Jauhkan telefon daripada magnet, logam dan sarung bermagnet.\n2. Gerakkan telefon dalam corak angka 8 beberapa kali.\n3. Pegang telefon secara mendatar.</string>
+    <string name="qibla_1_keep_your_phone_away_from">1. Jauhkan telefon daripada logam dan tanggalkan sarung bermagnet.\n2. Ikut laluan angka lapan beberapa kali dengan perlahan sambil memusingkan pergelangan tangan.\n3. Pegang telefon secara mendatar dan semak bacaan semula.</string>
     <string name="qibla_accuracy_is_still_low">Ketepatan masih rendah</string>
     <string name="qibla_the_sensor_is_not_reporting_low">Sensor tidak melaporkan ketepatan rendah</string>
     <string name="qibla_not_every_phone_has_a_compass">Sesetengah telefon tiada kompas dan bacaan mungkin tersasar. Jika ragu-ragu, bandingkan dengan arah kiblat di masjid berdekatan.</string>
@@ -49,21 +49,21 @@
     <string name="qibla_location_permission_is_off_your_saved">Kebenaran lokasi dimatikan. Lokasi yang disimpan masih digunakan.</string>
     <string name="qibla_qibla_guide">Panduan kiblat</string>
     <string name="qibla_how_to_use">Cara penggunaan</string>
-    <string name="qibla_1_lay_the_device_flat_away">1. Letakkan peranti secara mendatar dan jauh daripada logam serta magnet.\n2. Pegang rata dan pusing perlahan-lahan.\n3. Ikut anak panah sehingga ia penuh dan teks “Menghadap kiblat” muncul.</string>
+    <string name="qibla_1_lay_the_device_flat_away">1. Hidupkan lokasi peranti dan benarkan akses lokasi.\n2. Pegang telefon secara mendatar, jauh daripada logam dan magnet, lalu pusing perlahan-lahan.\n3. Ikut anak panah sehingga kompas menunjukkan anda menghadap kiblat.</string>
     <string name="qibla_calibrate_move_in_a_figure_8">Kalibrasi dengan gerakan angka 8</string>
-    <string name="qibla_the_compass_is_a_magnetic_sensor">Kompas ialah sensor magnet. Logam, sarung bermagnet, meja keluli dan sarung telefon berdekatan boleh menyebabkan sisihan beberapa darjah atau lebih.\n\nGerakkan telefon perlahan-lahan dalam corak angka 8 di udara sebanyak 3–5 kali sambil memegangnya rata. Ini sama seperti gerakan kalibrasi dalam Google Maps. Ulangi jika arah terasa tersasar atau selepas telefon berada dekat logam atau magnet.</string>
+    <string name="qibla_the_compass_is_a_magnetic_sensor">Jika arah kompas berubah-ubah, jauhkan telefon daripada logam dan tanggalkan sarung bermagnet. Ikut laluan angka lapan beberapa kali dengan perlahan sambil memusingkan pergelangan tangan. Kemudian pegang telefon secara mendatar dan semak kompas semula.</string>
     <string name="qibla_why_location_is_needed">Mengapa lokasi diperlukan</string>
-    <string name="qibla_the_qibla_direction_depends_on_where">Arah kiblat bergantung pada lokasi. Dari Jakarta, arahnya kira-kira 295° dari utara, dan dari London kira-kira 119°. Aplikasi memerlukan kedudukan anda untuk mengira arah.\n\nLokasi anggaran dengan ketepatan ±2 km digunakan sekali untuk pengiraan. Ralat 2 km mengubah arah sekitar 0.01°. Lokasi hanya disimpan pada telefon tanpa penjejakan, sejarah atau penghantaran ke pelayan.</string>
+    <string name="qibla_the_qibla_direction_depends_on_where">Kiblat menggunakan lokasi peranti untuk mengira arah pada telefon anda. Lokasi anggaran sudah memadai untuk bermula.\n\nContohnya, dari %1$s arah kiblat sekitar %2$d° mengikut arah jam dari utara sebenar.</string>
     <string name="qibla_battery_and_data">Bateri dan data</string>
-    <string name="qibla_location_is_requested_only_when_you">Lokasi diminta apabila anda mengetik Muat semula atau membuka halaman kiblat selepas lebih 30 hari. Tiada permintaan lokasi di latar belakang, jadi penggunaan bateri rendah.\n\nSensor putaran hanya aktif pada halaman ini dan berhenti apabila anda keluar. Internet tidak digunakan untuk mengira arah.</string>
+    <string name="qibla_location_is_requested_only_when_you">Kiblat mencari lokasi apabila kedudukan baharu diperlukan atau apabila anda mengetik Muat semula. Jika berpindah bandar, muat semula lokasi. Kompas berfungsi semasa halaman ini dibuka.</string>
     <string name="qibla_if_your_phone_has_no_google">Jika telefon tiada Google Play Services</string>
     <string name="qibla_this_app_tries_two_paths_to">Aplikasi menggunakan Google Play Services untuk mendapatkan lokasi dengan lebih pantas dan menggunakan pengurus lokasi Android jika perkhidmatan itu tiada, misalnya pada sesetengah peranti Huawei atau Honor dan ROM tersuai. Kaedah kedua mungkin lebih perlahan atau sedikit kurang tepat.\n\nJika lokasi masih tidak muncul, benarkan akses lokasi, hidupkan GPS dan cuba lagi di kawasan terbuka.</string>
-    <string name="qibla_direction_tolerance">Toleransi arah</string>
-    <string name="qibla_for_prayer_you_do_not_need">Untuk solat, anda tidak perlu menghala tepat ke Kaabah. Kebanyakan ulama menerima menghadap arah umum kiblat, sekitar ±5°. Gunakan kompas sebagai panduan.</string>
+    <string name="qibla_direction_tolerance">Ketepatan kompas</string>
+    <string name="qibla_for_prayer_you_do_not_need">Bacaan kompas boleh tersasar berhampiran logam, magnet atau pembesar suara. Jika anak panah masih berubah-ubah selepas ditentukur atau anda ragu-ragu, bandingkan dengan arah kiblat di masjid berdekatan.</string>
     <string name="qibla_if_there_is_no_compass">Jika tiada kompas</string>
     <string name="qibla_some_devices_have_no_compass_sensor">Sesetengah peranti tiada sensor kompas. Aplikasi masih menunjukkan sudut kiblat dari utara. Cari arah utara dengan aplikasi peta dan pusingkan peranti mengikut sudut itu.</string>
     <string name="qibla_if_the_direction_feels_wrong">Jika arah terasa tidak tepat</string>
-    <string name="qibla_1_check_that_the_location_on">1. Semak bandar pada kad di bawah kompas. Ketik Muat semula di lokasi yang betul jika tersilap.\n2. Kalibrasi sekali lagi dengan gerakan angka 8.\n3. Jauhkan telefon daripada sarung bermagnet, pembesar suara dan meja logam.\n4. Jika masih ragu, bandingkan dengan kiblat masjid berdekatan.</string>
+    <string name="qibla_1_check_that_the_location_on">1. Semak lokasi tersimpan pada kad lokasi. Ketik Muat semula jika lokasinya salah.\n2. Ulangi penentukuran angka lapan jauh daripada logam atau magnet.\n3. Jika masih ragu-ragu, bandingkan dengan arah kiblat di masjid berdekatan.</string>
     <string name="qibla_manual_location">Lokasi manual</string>
     <string name="qibla_latitude_e_g_6_2088">Latitud (cth. -6.2088)</string>
     <string name="qibla_longitude_e_g_106_8456">Longitud (cth. 106.8456)</string>
@@ -92,4 +92,7 @@
     <string name="qibla_onboarding_compass">Pegang peranti secara mendatar dan pusing perlahan-lahan sehingga kompas menunjukkan anda menghadap kiblat.</string>
     <string name="qibla_onboarding_help_panel">Panel panduan menerangkan cara menentukur kompas dan mencari arah kiblat tanpa sensor kompas.</string>
     <string name="qibla_onboarding_help_button">Ketik Bantuan untuk melihat cara menentukur kompas dan mencari arah kiblat tanpa sensor kompas.</string>
+    <string name="qibla_example_city">Kuala Lumpur</string>
+    <string name="qibla_calibration_demo_play">Mainkan animasi</string>
+    <string name="qibla_calibration_demo_stop">Hentikan animasi</string>
 </resources>

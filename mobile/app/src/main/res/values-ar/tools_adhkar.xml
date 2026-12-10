@@ -10,6 +10,7 @@
     <string name="adhkar_remove_from_favorites">إزالة من المفضلة</string>
     <string name="adhkar_add_to_favorites">إضافة إلى المفضلة</string>
     <plurals name="adhkar_item_count">
+        <item quantity="zero">لا أذكار</item>
         <item quantity="one">ذكر واحد</item>
         <item quantity="two">ذكران</item>
         <item quantity="few">%1$d أذكار</item>

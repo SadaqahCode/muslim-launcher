@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="countdown_eid_al_fitr">ईद-उल-फ़ित्र</string>
     <string name="countdown_eid_al_adha">ईद-उल-अज़हा</string>
     <string name="countdown_hijri_new_year">हिजरी नया साल</string>
@@ -31,12 +31,16 @@
     <string name="countdown_show_past_events">गुज़रे हुए ख़ास दिन दिखाएँ</string>
     <string name="countdown_dates_follow_the_selected_calendar_unconfirmed">तारीख़ें चुने गए कैलेंडर के अनुसार हैं। जिन तारीख़ों की पुष्टि नहीं हुई है, वे बदल सकती हैं।</string>
     <string name="countdown_today">आज</string>
-    <plurals name="countdown_days">
+    <!-- The countdown renders the count separately above this label. -->
+    <plurals name="countdown_days" tools:ignore="ImpliedQuantity">
+        <item quantity="one">दिन</item>
         <item quantity="other">दिन</item>
     </plurals>
     <string name="countdown_refresh">रीफ़्रेश करें</string>
     <string name="countdown_next_event">अगला ख़ास दिन</string>
-    <plurals name="countdown_days_remaining">
+    <!-- The countdown renders the count separately above this label. -->
+    <plurals name="countdown_days_remaining" tools:ignore="ImpliedQuantity">
+        <item quantity="one">दिन बाक़ी</item>
         <item quantity="other">दिन बाक़ी</item>
     </plurals>
     <string name="countdown_event_information">ख़ास दिन की जानकारी</string>

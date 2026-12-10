@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="welcome_title">Mulai dengan niat</string>
+    <string name="welcome_description">Lihat waktu salat di layar utama dan ambil jeda sejenak sebelum membuka aplikasi.</string>
+    <string name="welcome_privacy">Tanpa iklan, tanpa analitik, tanpa pelacakan.</string>
+    <string name="welcome_try">Coba dulu</string>
+    <string name="welcome_set_default">Jadikan launcher utama</string>
+    <string name="welcome_home_settings_error">Tidak dapat membuka pengaturan layar utama Android.</string>
+</resources>

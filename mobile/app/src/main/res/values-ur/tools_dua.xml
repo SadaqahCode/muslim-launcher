@@ -8,9 +8,11 @@
     <string name="dua_showing_built_in_content">بلٹ اِن دعائیں دکھائی جا رہی ہیں</string>
     <string name="dua_unable_to_update_content">مواد اپ ڈیٹ نہیں ہو سکا</string>
     <plurals name="dua_reading_count">
+        <item quantity="one">%1$d دعا</item>
         <item quantity="other">%1$d دعائیں</item>
     </plurals>
     <plurals name="dua_group_count">
+        <item quantity="one">%1$d گروپ</item>
         <item quantity="other">%1$d گروپ</item>
     </plurals>
     <string name="dua_refresh">تازہ کریں</string>

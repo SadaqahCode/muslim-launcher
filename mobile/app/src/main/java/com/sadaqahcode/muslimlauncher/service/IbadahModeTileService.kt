@@ -68,7 +68,9 @@ class IbadahModeTileService : TileService() {
                 val change = controller.toggle()
                 updateTile(if (change.active) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE)
                 if (!change.dndUpdated) {
-                    Toast.makeText(this@IbadahModeTileService, R.string.ibadah_dnd_update_failed, Toast.LENGTH_SHORT).show()
+                    val message = if (change.active) R.string.ibadah_dnd_update_failed
+                    else R.string.ibadah_dnd_cleanup_failed
+                    Toast.makeText(this@IbadahModeTileService, message, Toast.LENGTH_LONG).show()
                 }
                 if (change.active && change.modeChanged) openHome()
             } catch (_: IOException) {

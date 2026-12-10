@@ -30,6 +30,7 @@
     <string name="calculator_the_obligation_cannot_be_determined">لا يمكن تحديد الواجب.</string>
     <string name="calculator_this_condition_is_not_supported_by">هذه الحالة غير مدعومة في الحاسبة.</string>
     <plurals name="calculator_fidya_feeding_count">
+        <item quantity="zero">لا إطعام</item>
         <item quantity="one">إطعام مرة واحدة</item>
         <item quantity="two">إطعام مرتين</item>
         <item quantity="few">إطعام %1$s مرات</item>
@@ -136,6 +137,7 @@
     <string name="calculator_dismiss">إغلاق</string>
     <string name="calculator_reset">إعادة تعيين</string>
     <plurals name="calculator_kaffarah_fast_days">
+        <item quantity="zero">لا أيام</item>
         <item quantity="one">يوم واحد</item>
         <item quantity="two">يومان</item>
         <item quantity="few">%1$s أيام</item>
@@ -143,6 +145,7 @@
         <item quantity="other">%1$s يوم</item>
     </plurals>
     <plurals name="calculator_kaffarah_lunar_months">
+        <item quantity="zero">لا أشهر قمرية</item>
         <item quantity="one">شهر قمري واحد</item>
         <item quantity="two">شهران قمريان</item>
         <item quantity="few">%1$s أشهر قمرية</item>

@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,6 +27,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.domain.model.AppTextSize
 import com.sadaqahcode.muslimlauncher.ui.common.layout.PageMaxWidthScreen
+import com.sadaqahcode.muslimlauncher.ui.components.LauncherSnackbarHost
 import com.sadaqahcode.muslimlauncher.ui.theme.glass
 
 internal val IbadahDetailBottomPadding = 32.dp
@@ -34,7 +36,10 @@ internal fun ibadahDetailTopPadding(heightDp: Int): Dp =
     (heightDp * 0.1f).coerceIn(24f, 120f).dp
 
 @Composable
-internal fun IbadahSurface(content: @Composable ColumnScope.() -> Unit) {
+internal fun IbadahSurface(
+    snackbarHostState: SnackbarHostState? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) {
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
         Box(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
             Column(
@@ -42,6 +47,9 @@ internal fun IbadahSurface(content: @Composable ColumnScope.() -> Unit) {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 content = content,
             )
+            if (snackbarHostState != null) {
+                LauncherSnackbarHost(snackbarHostState, Modifier.align(Alignment.BottomCenter))
+            }
         }
     }
 }

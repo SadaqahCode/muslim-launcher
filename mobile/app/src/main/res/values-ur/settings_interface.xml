@@ -86,6 +86,7 @@
     <string name="settings_top_spacing_hint">معاون اسکرینوں پر مواد کے اوپر اضافی جگہ بناتی ہے۔</string>
     <string name="settings_wallpaper_current">موجودہ وال پیپر</string>
     <string name="settings_wallpaper_preview_hint">وال پیپر حسبِ پسند بناتے ہی تبدیلیاں لاگو ہوتی ہیں۔</string>
+    <string name="settings_wallpaper_sample_text">نمونہ متن</string>
     <string name="settings_wallpaper_background">پس منظر</string>
     <string name="settings_wallpaper_source">وال پیپر کا ذریعہ</string>
     <string name="settings_wallpaper_source_hint">لانچر کے مواد کے پیچھے دکھائی دینے والا پس منظر منتخب کریں۔</string>

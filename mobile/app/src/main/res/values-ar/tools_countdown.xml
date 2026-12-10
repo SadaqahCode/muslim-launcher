@@ -32,6 +32,7 @@
     <string name="countdown_dates_follow_the_selected_calendar_unconfirmed">تتبع التواريخ التقويم المحدد، وقد تتغير التواريخ غير المؤكدة.</string>
     <string name="countdown_today">اليوم</string>
     <plurals name="countdown_days">
+        <item quantity="zero">يوم</item>
         <item quantity="one">يوم</item>
         <item quantity="two">يومان</item>
         <item quantity="few">أيام</item>
@@ -41,6 +42,7 @@
     <string name="countdown_refresh">تحديث</string>
     <string name="countdown_next_event">المناسبة القادمة</string>
     <plurals name="countdown_days_remaining">
+        <item quantity="zero">أيام متبقية</item>
         <item quantity="one">يوم متبقٍ</item>
         <item quantity="two">يومان متبقيان</item>
         <item quantity="few">أيام متبقية</item>

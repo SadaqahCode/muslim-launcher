@@ -86,6 +86,7 @@
     <string name="settings_top_spacing_hint">समर्थित स्क्रीन पर सामग्री के ऊपर अधिक जगह जोड़ती है।</string>
     <string name="settings_wallpaper_current">मौजूदा वॉलपेपर</string>
     <string name="settings_wallpaper_preview_hint">वॉलपेपर बदलते समय बदलाव लागू होते हैं।</string>
+    <string name="settings_wallpaper_sample_text">नमूना टेक्स्ट</string>
     <string name="settings_wallpaper_background">पृष्ठभूमि</string>
     <string name="settings_wallpaper_source">वॉलपेपर का स्रोत</string>
     <string name="settings_wallpaper_source_hint">लॉन्चर की सामग्री के पीछे दिखने वाली चीज़ चुनें।</string>

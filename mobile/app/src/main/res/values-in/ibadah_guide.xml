@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ibadah_guide_next">Berikutnya</string>
+    <string name="ibadah_guide_battery_title">Hemat baterai</string>
+    <string name="ibadah_guide_dnd">Redam panggilan dan notifikasi agar lebih fokus beribadah. Beri izin jika ingin Muslim Launcher mengaktifkannya saat masuk mode ini.</string>
+    <string name="ibadah_guide_battery">Buka pengaturan Hemat baterai Android untuk mengurangi penggunaan baterai di latar belakang.</string>
+    <string name="ibadah_guide_exit">Kembali ke layar utama biasa. Aturan Jangan Ganggu yang diaktifkan oleh Mode Ibadah juga akan dimatikan.</string>
+    <string name="ibadah_guide_tools">Buka alat Islami seperti Kiblat, Tasbih, dan Zikir dari sini.</string>
+    <string name="ibadah_guide_apps">Pilih aplikasi yang ingin tetap mudah diakses selama Mode Ibadah.</string>
+</resources>

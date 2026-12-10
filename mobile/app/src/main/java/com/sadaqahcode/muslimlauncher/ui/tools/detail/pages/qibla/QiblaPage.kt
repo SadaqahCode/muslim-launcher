@@ -234,7 +234,7 @@ internal fun QiblaPage(
                     contentWindowInsets = WindowInsets(0),
                     sidebarContent = {
                         QiblaGuideContent(
-                            language = language,
+                            language = userSettings.language,
                             onClose = if (!permanentSidebar) ({ showGuide = false }) else null,
                             defaultScheme = defaultColors,
                             modifier = Modifier.fillMaxSize(),

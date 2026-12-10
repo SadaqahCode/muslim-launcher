@@ -54,7 +54,7 @@ fun ToolsPage(
     paddingTopEnabled: Boolean,
     languageCode: String,
     onOpenTool: (ToolId) -> Unit,
-    onDoubleTapHome: () -> Unit,
+    onDoubleTapHome: (() -> Unit)?,
     onBack: (() -> Unit)?,
     pageActive: Boolean = true,
     viewModel: ToolsViewModel = hiltViewModel(),

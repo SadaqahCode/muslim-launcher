@@ -196,8 +196,8 @@ class PrayerHeroStateTest {
                     assertTrue(style == preferred || style == AppOpeningMessageStyle.Casual)
                     index.takeIf { style == AppOpeningMessageStyle.Casual }
                 }
-            assertTrue(casualPositions.first() in 4..7)
-            assertTrue(casualPositions.zipWithNext().all { (first, next) -> next - first in 5..8 })
+            assertTrue(casualPositions.first() in 8..9)
+            assertTrue(casualPositions.zipWithNext().all { (first, next) -> next - first in 9..10 })
         }
     }
 

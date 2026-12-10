@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="welcome_title">नीयत के साथ शुरुआत करें</string>
+    <string name="welcome_description">होम स्क्रीन पर नमाज़ का समय देखें और ऐप खोलने से पहले एक पल ठहरकर सोचें।</string>
+    <string name="welcome_privacy">न विज्ञापन, न एनालिटिक्स, न ट्रैकिंग।</string>
+    <string name="welcome_try">पहले आज़माएँ</string>
+    <string name="welcome_set_default">डिफ़ॉल्ट लॉन्चर बनाएँ</string>
+    <string name="welcome_home_settings_error">Android होम स्क्रीन की सेटिंग नहीं खुल सकी।</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_continue_for_now">فی الحال جاری رکھیں</string>
+    <string name="ibadah_dnd_cleanup_failed">عبادت موڈ بند ہو گیا۔ Android کی ترتیبات میں ڈو ناٹ ڈسٹرب دیکھیں۔</string>
+    <string name="calendar_change_source">فراہم کنندہ بدلیں</string>
+    <string name="calendar_refresh_unsupported_year">یہ طریقہ مطلوبہ سال کو سپورٹ نہیں کرتا۔ دوسرا طریقہ یا فراہم کنندہ منتخب کریں۔</string>
+    <string name="calendar_refresh_no_coverage">فراہم کنندہ کے پاس مطلوبہ تاریخ کا ڈیٹا نہیں ہے۔</string>
+</resources>

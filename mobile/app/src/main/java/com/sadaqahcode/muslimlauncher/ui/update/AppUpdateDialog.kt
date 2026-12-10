@@ -60,8 +60,13 @@ internal fun AppUpdateDialog(
     val channels = update.decision.downloadUrls
     val directUrl = channels[installationChannel] ?: channels.values.singleOrNull()
     var choosingChannel by remember { mutableStateOf(false) }
-    var linkFailed by remember { mutableStateOf(false) }
-    var awaitingReturn by rememberSaveable { mutableStateOf(false) }
+    val release = update.decision.release
+    var linkFailed by rememberSaveable(release) { mutableStateOf(false) }
+    var awaitingReturn by rememberSaveable(release) { mutableStateOf(false) }
+    var triedDownload by rememberSaveable(release) { mutableStateOf(false) }
+    val canDeferRequired = required && (
+        linkFailed || check.refreshStatus == AppUpdateRefreshStatus.Failed || triedDownload
+    )
 
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         if (awaitingReturn) {
@@ -73,6 +78,7 @@ internal fun AppUpdateDialog(
     fun openDownload(url: String) {
         choosingChannel = false
         linkFailed = !AppUtils.openLink(context, url)
+        triedDownload = true
         awaitingReturn = !linkFailed
     }
 
@@ -156,13 +162,15 @@ internal fun AppUpdateDialog(
                 }
             }
         },
-        dismissButton = if (required) null else {
+        dismissButton = if (!required || canDeferRequired) {
             {
                 TextButton(onClick = onDismiss) {
-                    Text(stringResource(R.string.app_update_later))
+                    Text(stringResource(
+                        if (required) R.string.app_update_continue_for_now else R.string.app_update_later,
+                    ))
                 }
             }
-        },
+        } else null,
     )
 }
 

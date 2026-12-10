@@ -10,6 +10,7 @@
     <string name="adhkar_remove_from_favorites">پسندیدہ سے ہٹائیں</string>
     <string name="adhkar_add_to_favorites">پسندیدہ میں شامل کریں</string>
     <plurals name="adhkar_item_count">
+        <item quantity="one">%1$d اذکار</item>
         <item quantity="other">%1$d اذکار</item>
     </plurals>
     <string name="adhkar_all">تمام</string>

@@ -22,7 +22,7 @@
     <string name="qibla_compass_not_available">کمپاس دستیاب نہیں</string>
     <string name="qibla_calibrate_your_compass">کمپاس کی پیمائش درست کریں</string>
     <string name="qibla_no_compass_reading_from_this_phone">اس فون سے کمپاس کی ریڈنگ نہیں مل رہی۔ کچھ فونز میں کمپاس سینسر نہیں ہوتا۔ شمال سے قبلے کا زاویہ دکھایا جا رہا ہے، اسے دوسرے کمپاس کے ساتھ استعمال کر سکتے ہیں۔</string>
-    <string name="qibla_1_keep_your_phone_away_from">1. فون کو مقناطیس، دھات اور مقناطیسی کور سے دور رکھیں۔\n2. فون کو کئی بار 8 کی شکل میں گھمائیں۔\n3. فون کو سیدھا اور ہموار رکھیں۔</string>
+    <string name="qibla_1_keep_your_phone_away_from">1. دھات سے دور ہو جائیں اور مقناطیسی کور اتار دیں۔\n2. کلائی موڑتے ہوئے فون کو آہستگی سے چند بار 8 کی شکل میں گھمائیں۔\n3. فون ہموار رکھ کر ریڈنگ دوبارہ دیکھیں۔</string>
     <string name="qibla_accuracy_is_still_low">درستگی اب بھی کم ہے</string>
     <string name="qibla_the_sensor_is_not_reporting_low">سینسر کم درستگی نہیں دکھا رہا</string>
     <string name="qibla_not_every_phone_has_a_compass">کچھ فونز میں کمپاس نہیں ہوتا اور ریڈنگ میں فرق ہو سکتا ہے۔ شک ہو تو قریبی مسجد کے قبلے سے سمت ملا لیں۔</string>
@@ -49,21 +49,21 @@
     <string name="qibla_location_permission_is_off_your_saved">مقام کی اجازت بند ہے۔ محفوظ شدہ مقام اب بھی استعمال ہو رہا ہے۔</string>
     <string name="qibla_qibla_guide">قبلہ رہنما</string>
     <string name="qibla_how_to_use">استعمال کا طریقہ</string>
-    <string name="qibla_1_lay_the_device_flat_away">1. ڈیوائس کو دھات اور مقناطیس سے دور ہموار رکھیں۔\n2. اسے ہموار رکھتے ہوئے آہستہ گھمائیں۔\n3. تیر کے مطابق رخ کریں، یہاں تک کہ وہ بھر جائے اور قبلے کی طرف رخ کا پیغام ظاہر ہو۔</string>
+    <string name="qibla_1_lay_the_device_flat_away">1. ڈیوائس پر مقام آن کریں اور ایپ کو اجازت دیں۔\n2. فون کو دھات اور مقناطیس سے دور ہموار رکھیں اور آہستہ گھمائیں۔\n3. تیر کے مطابق رخ کریں یہاں تک کہ کمپاس بتائے کہ آپ قبلے کی طرف ہیں۔</string>
     <string name="qibla_calibrate_move_in_a_figure_8">8 کی شکل میں گھما کر پیمائش درست کریں</string>
-    <string name="qibla_the_compass_is_a_magnetic_sensor">کمپاس ایک مقناطیسی سینسر ہے۔ دھات، مقناطیسی کور، فولادی میز اور قریبی فون کور سے ریڈنگ کئی ڈگری تک بدل سکتی ہے۔\n\nفون کو ہموار رکھتے ہوئے ہوا میں آہستہ سے 8 کی شکل میں 3–5 بار گھمائیں، جیسے Google Maps میں کمپاس کی پیمائش درست کرتے ہیں۔ سمت غلط محسوس ہو یا فون دھات یا مقناطیس کے قریب رہا ہو تو اسے دہرائیں۔</string>
+    <string name="qibla_the_compass_is_a_magnetic_sensor">اگر سمت بدلتی رہے تو دھات سے دور ہو جائیں اور مقناطیسی کور اتار دیں۔ کلائی موڑتے ہوئے فون کو آہستگی سے چند بار 8 کی شکل میں گھمائیں۔ پھر فون ہموار رکھ کر کمپاس دوبارہ دیکھیں۔</string>
     <string name="qibla_why_location_is_needed">مقام کیوں درکار ہے</string>
-    <string name="qibla_the_qibla_direction_depends_on_where">قبلے کی سمت آپ کے مقام پر منحصر ہے۔ جکارتہ سے یہ شمال سے تقریباً 295° اور لندن سے تقریباً 119° ہے۔ سمت معلوم کرنے کے لیے ایپ کو آپ کا مقام چاہیے۔\n\nتقریباً ±2 کلومیٹر کی درستگی والا مقام ایک بار استعمال ہوتا ہے۔ 2 کلومیٹر کے فرق سے زاویہ تقریباً 0.01° بدلتا ہے۔ مقام صرف فون پر محفوظ رہتا ہے، اس کی نگرانی یا تاریخ محفوظ نہیں کی جاتی اور اسے سرور پر نہیں بھیجا جاتا۔</string>
+    <string name="qibla_the_qibla_direction_depends_on_where">ایپ آپ کی ڈیوائس پر ہی مقام سے قبلے کی سمت معلوم کرتی ہے۔ شروع کرنے کے لیے اندازاً مقام کافی ہے۔\n\nمثال کے طور پر، %1$s سے قبلہ حقیقی شمال سے گھڑی کی سمت تقریباً %2$d° پر ہے۔</string>
     <string name="qibla_battery_and_data">بیٹری اور ڈیٹا</string>
-    <string name="qibla_location_is_requested_only_when_you">مقام صرف اس وقت طلب کیا جاتا ہے جب آپ تازہ کریں یا 30 دن سے زیادہ بعد قبلہ صفحہ کھولیں۔ پس منظر میں مقام طلب نہیں ہوتا، اس لیے بیٹری کا استعمال کم رہتا ہے۔\n\nگھومنے کا سینسر صرف اس صفحے پر فعال رہتا ہے اور باہر نکلتے ہی رک جاتا ہے۔ سمت معلوم کرنے میں انٹرنیٹ استعمال نہیں ہوتا۔</string>
+    <string name="qibla_location_is_requested_only_when_you">ایپ ضرورت پڑنے پر یا تازہ کریں پر ٹیپ کرنے سے مقام تلاش کرتی ہے۔ شہر بدلنے پر مقام تازہ کریں۔ اس صفحے کے کھلے رہنے تک کمپاس چلتا ہے۔</string>
     <string name="qibla_if_your_phone_has_no_google">اگر فون میں Google Play Services نہیں ہے</string>
     <string name="qibla_this_app_tries_two_paths_to">ایپ مقام جلد معلوم کرنے کے لیے Google Play Services استعمال کرتی ہے۔ یہ موجود نہ ہو، جیسے کچھ Huawei یا Honor ڈیوائسز اور کسٹم ROM پر، تو Android کا Location Manager استعمال ہوتا ہے۔ دوسرا طریقہ قدرے سست یا کم درست ہو سکتا ہے۔\n\nمقام پھر بھی نہ ملے تو اجازت دیں، GPS آن کریں اور کھلی جگہ پر دوبارہ کوشش کریں۔</string>
-    <string name="qibla_direction_tolerance">سمت میں قابل قبول فرق</string>
-    <string name="qibla_for_prayer_you_do_not_need">نماز کے لیے خانہ کعبہ کی طرف عین زاویہ ضروری نہیں۔ اکثر علما قبلے کی عمومی سمت، تقریباً ±5°، کو قبول کرتے ہیں۔ کمپاس کو رہنمائی کے لیے استعمال کریں۔</string>
+    <string name="qibla_direction_tolerance">کمپاس کی درستگی</string>
+    <string name="qibla_for_prayer_you_do_not_need">دھات، مقناطیس یا اسپیکر کے قریب ریڈنگ بدل سکتی ہے۔ اگر پیمائش درست کرنے کے بعد بھی تیر ہلتا رہے یا سمت پر شک ہو تو قریبی مسجد کے قبلے سے سمت ملا لیں۔</string>
     <string name="qibla_if_there_is_no_compass">اگر کمپاس موجود نہیں</string>
     <string name="qibla_some_devices_have_no_compass_sensor">کچھ ڈیوائسز میں کمپاس سینسر نہیں ہوتا۔ ایپ پھر بھی شمال سے قبلے کا زاویہ دکھاتی ہے۔ نقشے کی ایپ سے شمال معلوم کریں اور ڈیوائس خود گھمائیں۔</string>
     <string name="qibla_if_the_direction_feels_wrong">اگر سمت غلط محسوس ہو</string>
-    <string name="qibla_1_check_that_the_location_on">1. کمپاس کے نیچے کارڈ میں شہر دیکھیں۔ غلط ہو تو درست جگہ سے تازہ کریں۔\n2. فون کو 8 کی شکل میں گھما کر پیمائش دوبارہ درست کریں۔\n3. فون کو مقناطیسی کور، اسپیکر اور دھاتی میز سے دور رکھیں۔\n4. شک باقی ہو تو قریبی مسجد کے قبلے سے سمت ملا لیں۔</string>
+    <string name="qibla_1_check_that_the_location_on">1. مقام کارڈ میں محفوظ شدہ مقام دیکھیں۔ غلط ہو تو تازہ کریں۔\n2. دھات اور مقناطیس سے دور 8 کی شکل میں فون گھما کر پیمائش دوبارہ درست کریں۔\n3. شک باقی ہو تو قریبی مسجد کے قبلے سے سمت ملا لیں۔</string>
     <string name="qibla_manual_location">دستی مقام</string>
     <string name="qibla_latitude_e_g_6_2088">عرض بلد (مثلاً ‎-6.2088)</string>
     <string name="qibla_longitude_e_g_106_8456">طول بلد (مثلاً 106.8456)</string>
@@ -92,4 +92,7 @@
     <string name="qibla_onboarding_compass">ڈیوائس کو ہموار رکھیں اور آہستہ گھمائیں، یہاں تک کہ کمپاس بتائے کہ آپ کا رخ قبلے کی طرف ہے۔</string>
     <string name="qibla_onboarding_help_panel">رہنما پینل میں کمپاس کی پیمائش درست کرنے اور کمپاس سینسر کے بغیر قبلہ معلوم کرنے کا طریقہ ہے۔</string>
     <string name="qibla_onboarding_help_button">کمپاس کی پیمائش درست کرنے اور کمپاس سینسر کے بغیر قبلہ معلوم کرنے کے طریقوں کے لیے مدد پر ٹیپ کریں۔</string>
+    <string name="qibla_example_city">اسلام آباد</string>
+    <string name="qibla_calibration_demo_play">اینیمیشن چلائیں</string>
+    <string name="qibla_calibration_demo_stop">اینیمیشن روکیں</string>
 </resources>

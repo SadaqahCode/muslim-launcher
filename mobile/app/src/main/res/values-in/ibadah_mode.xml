@@ -9,4 +9,5 @@
     <string name="ibadah_mode_update_failed">Mode Ibadah gagal diperbarui.</string>
     <string name="ibadah_mode_app_capacity">%1$d dari %2$d aplikasi dipilih</string>
     <string name="ibadah_mode_app_limit_reached">Batas %1$d aplikasi sudah tercapai.</string>
+    <string name="ibadah_mode_no_apps_found">Tidak ada aplikasi yang ditemukan</string>
 </resources>

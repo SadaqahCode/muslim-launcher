@@ -22,7 +22,7 @@
     <string name="qibla_compass_not_available">Compass not available</string>
     <string name="qibla_calibrate_your_compass">Calibrate your compass</string>
     <string name="qibla_no_compass_reading_from_this_phone">No compass reading from this phone. Not every phone has a compass sensor. The Qibla angle from north is still shown, so you can use it with another compass.</string>
-    <string name="qibla_1_keep_your_phone_away_from">1. Keep your phone away from magnets, metal, and magnetic cases.\n2. Move and rotate it in a figure 8 a few times.\n3. Hold it flat.</string>
+    <string name="qibla_1_keep_your_phone_away_from">1. Move away from metal and remove any magnetic case.\n2. Follow the figure-eight path slowly a few times, turning your wrist.\n3. Hold the phone flat and check the reading again.</string>
     <string name="qibla_accuracy_is_still_low">Accuracy is still low</string>
     <string name="qibla_the_sensor_is_not_reporting_low">The sensor is not reporting low accuracy</string>
     <string name="qibla_not_every_phone_has_a_compass">Not every phone has a compass, and readings can be off. If in doubt, compare with the Qibla at a nearby mosque.</string>
@@ -49,21 +49,21 @@
     <string name="qibla_location_permission_is_off_your_saved">Location permission is off. Your saved location is still used.</string>
     <string name="qibla_qibla_guide">Qibla guide</string>
     <string name="qibla_how_to_use">How to use</string>
-    <string name="qibla_1_lay_the_device_flat_away">1. Lay the device flat, away from metal and magnets.\n2. Hold it level and turn slowly.\n3. Follow the arrow until it fills and the text reads “Facing the Qibla”.</string>
+    <string name="qibla_1_lay_the_device_flat_away">1. Turn on device location and allow location access.\n2. Hold your phone flat, away from metal and magnets, and turn slowly.\n3. Follow the arrow until the compass says you are facing the Qibla.</string>
     <string name="qibla_calibrate_move_in_a_figure_8">Calibrate: move in a figure 8</string>
-    <string name="qibla_the_compass_is_a_magnetic_sensor">The compass is a magnetic sensor. Metal, magnetic cases, steel desks, and nearby phone cases can throw the reading off by several degrees — sometimes tens of degrees.\n\nThe fastest fix: hold the phone and move it in a figure-8 pattern in the air, slowly and level, 3–5 times. This is the same motion Google Maps asks for when calibrating its compass.\n\nDo this whenever the direction feels off, or after the phone was near metal or magnets.</string>
+    <string name="qibla_the_compass_is_a_magnetic_sensor">If the direction drifts, move away from metal and remove any magnetic case. Follow the figure-eight path slowly a few times, turning your wrist as you move. Then hold your phone flat and check the compass again.</string>
     <string name="qibla_why_location_is_needed">Why location is needed</string>
-    <string name="qibla_the_qibla_direction_depends_on_where">The Qibla direction depends on where you are. From Jakarta it is about 295° from north; from London, about 119°. Without your position, the app cannot compute the direction.\n\nWe only use an approximate location (±2 km accuracy), once, to work out the direction. A 2 km error changes the bearing by about 0.01° — far below compass tolerance. The location is stored on this phone only; no tracking, no history, not sent to any server.</string>
+    <string name="qibla_the_qibla_direction_depends_on_where">Qibla looks up your location to calculate the direction on your device. Approximate location is enough to get started.\n\nFor example, from %1$s, the Qibla is about %2$d° clockwise from true north.</string>
     <string name="qibla_battery_and_data">Battery and data</string>
-    <string name="qibla_location_is_requested_only_when_you">Location is requested only when you tap Refresh, or when the Qibla page is opened after more than 30 days. There is no background location request, so battery drain is negligible.\n\nThe compass uses your phone\'s rotation sensor. It is active only while this page is open, and stops automatically when you navigate away. No internet data is used to compute the direction.</string>
+    <string name="qibla_location_is_requested_only_when_you">Qibla looks up your location when it needs a new fix or when you tap Refresh. If you move to another city, refresh your location. The compass runs while this page is open.</string>
     <string name="qibla_if_your_phone_has_no_google">If your phone has no Google Play Services</string>
     <string name="qibla_this_app_tries_two_paths_to">This app tries two paths to fetch your location: Google Play Services (faster, more stable) and Android\'s built-in Location Manager (fallback).\n\nOn phones without Google Play Services — such as recent Huawei/Honor devices or custom ROMs — the first path is unavailable, and the app uses the second automatically. On some devices the fallback may be slower or slightly less accurate, but the Qibla direction can still be computed.\n\nIf location still does not appear, make sure location permission is granted and GPS is on, then try again in an open area.</string>
-    <string name="qibla_direction_tolerance">Direction tolerance</string>
-    <string name="qibla_for_prayer_you_do_not_need">For prayer you do not need to aim exactly at the Kaaba. Facing the general direction of the Qibla (about ±5°) is accepted by most scholars. Treat the compass as a guide, not a precision instrument.</string>
+    <string name="qibla_direction_tolerance">Compass accuracy</string>
+    <string name="qibla_for_prayer_you_do_not_need">Readings can drift near metal, magnets, or speakers. If the arrow still jumps after calibration or you are unsure of the direction, compare with the Qibla at a nearby mosque.</string>
     <string name="qibla_if_there_is_no_compass">If there is no compass</string>
     <string name="qibla_some_devices_have_no_compass_sensor">Some devices have no compass sensor. In that case the Qibla direction is still shown as degrees from north. Use a map app to find north, then rotate the device manually.</string>
     <string name="qibla_if_the_direction_feels_wrong">If the direction feels wrong</string>
-    <string name="qibla_1_check_that_the_location_on">1. Check that the location on the card below the compass is the right city. If not, tap Refresh while you are at the correct location.\n2. Recalibrate the compass with the figure-8 motion.\n3. Keep the phone away from magnetic cases, speakers, or metal desks.\n4. If still in doubt, compare with the Qibla at a nearby mosque.</string>
+    <string name="qibla_1_check_that_the_location_on">1. Check the saved location on the location card and tap Refresh if it is wrong.\n2. Repeat the figure-eight calibration away from metal or magnets.\n3. If you are still unsure, compare with the Qibla at a nearby mosque.</string>
     <string name="qibla_manual_location">Manual location</string>
     <string name="qibla_latitude_e_g_6_2088">Latitude (e.g. -6.2088)</string>
     <string name="qibla_longitude_e_g_106_8456">Longitude (e.g. 106.8456)</string>
@@ -92,4 +92,7 @@
     <string name="qibla_onboarding_compass">Hold your device flat and turn slowly until the compass shows that you are facing the Qibla.</string>
     <string name="qibla_onboarding_help_panel">The guide panel explains how to calibrate the compass and find the Qibla without a compass sensor.</string>
     <string name="qibla_onboarding_help_button">Tap Help for calibration tips and ways to find the Qibla without a compass sensor.</string>
+    <string name="qibla_example_city">London</string>
+    <string name="qibla_calibration_demo_play">Play animation</string>
+    <string name="qibla_calibration_demo_stop">Stop animation</string>
 </resources>

@@ -24,6 +24,8 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+internal enum class DndFailure { Update, Cleanup }
+
 @HiltViewModel
 internal class IbadahModeViewModel @Inject constructor(
     private val store: SettingsDataStore,
@@ -41,7 +43,7 @@ internal class IbadahModeViewModel @Inject constructor(
         }
         .stateIn(viewModelScope, SharingStarted.Eagerly, initialValue = null)
 
-    private val dndErrors = Channel<Unit>(Channel.CONFLATED)
+    private val dndErrors = Channel<DndFailure>(Channel.CONFLATED)
     val dndFailures = dndErrors.receiveAsFlow()
     private val systemRefreshes = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
     val systemStatus = merge(systemControls.changes, systemRefreshes)
@@ -54,16 +56,18 @@ internal class IbadahModeViewModel @Inject constructor(
 
     fun setActive(active: Boolean) = update {
         val change = modeController.setActive(active)
-        reportDndChange(change.dndUpdated)
+        reportDndChange(change.dndUpdated, if (change.active) DndFailure.Update else DndFailure.Cleanup)
     }
+
+    fun completeOnboarding() = update { store.completeIbadahModeOnboarding() }
 
     fun toggleDnd() = update {
         reportDndChange(modeController.toggleDnd())
     }
 
-    private fun reportDndChange(updated: Boolean) {
+    private fun reportDndChange(updated: Boolean, failure: DndFailure = DndFailure.Update) {
         refreshSystemStatus()
-        if (!updated) dndErrors.trySend(Unit)
+        if (!updated) dndErrors.trySend(failure)
     }
 
     suspend fun seedDefaultApps(apps: List<LauncherApp>, limit: Int) {

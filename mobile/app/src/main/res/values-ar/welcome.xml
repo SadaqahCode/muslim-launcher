@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="welcome_title">ابدأ بالنية</string>
+    <string name="welcome_description">اطّلع على أوقات الصلاة في الشاشة الرئيسية، وتمهّل لحظة قبل فتح تطبيق.</string>
+    <string name="welcome_privacy">بلا إعلانات أو تحليلات أو تتبّع.</string>
+    <string name="welcome_try">جرّبه أولًا</string>
+    <string name="welcome_set_default">تعيين كمشغّل افتراضي</string>
+    <string name="welcome_home_settings_error">تعذّر فتح إعدادات الشاشة الرئيسية في أندرويد.</string>
+</resources>

@@ -57,7 +57,7 @@ internal fun HomeContentPortrait(
     onRetryCalendar: (CalendarKind) -> Unit,
     onLaunch: (LauncherApp) -> Unit,
     onAppLongClick: (LauncherApp) -> Unit,
-    onDoubleTapHome: () -> Unit,
+    onDoubleTapHome: (() -> Unit)?,
     isGatingOk: () -> Boolean = { true },
     onOpenDrawer: () -> Unit,
 ) {

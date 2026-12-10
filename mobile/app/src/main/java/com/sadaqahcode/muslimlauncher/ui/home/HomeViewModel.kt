@@ -1,8 +1,6 @@
 package com.sadaqahcode.muslimlauncher.ui.home
 
-import android.app.Activity
 import android.app.Application
-import android.app.admin.DevicePolicyManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -22,6 +20,7 @@ import androidx.lifecycle.viewModelScope
 import com.flagodna.debugprint.debugPrint
 import com.sadaqahcode.muslimlauncher.data.local.store.SettingsDataStore
 import com.sadaqahcode.muslimlauncher.data.repository.AppPreferencesRepository
+import com.sadaqahcode.muslimlauncher.data.repository.CalendarRefreshResult
 import com.sadaqahcode.muslimlauncher.data.repository.CalendarRepository
 import com.sadaqahcode.muslimlauncher.data.repository.InstalledAppsRepository
 import com.sadaqahcode.muslimlauncher.domain.model.AppCategory
@@ -34,20 +33,21 @@ import com.sadaqahcode.muslimlauncher.domain.model.PrayerCountdownInterval
 import com.sadaqahcode.muslimlauncher.domain.model.PrayerHeroDisplay
 import com.sadaqahcode.muslimlauncher.domain.model.DefaultLauncherStatus
 import com.sadaqahcode.muslimlauncher.domain.model.LauncherApp
+import com.sadaqahcode.muslimlauncher.domain.model.ScreenLockMethod
 import com.sadaqahcode.muslimlauncher.domain.model.UserSettings
 import com.sadaqahcode.muslimlauncher.domain.model.WallpaperMode
 import com.sadaqahcode.muslimlauncher.domain.model.calendar.CalendarKind
 import com.sadaqahcode.muslimlauncher.domain.usecase.ResolveAppOpeningPolicyUseCase
+import com.sadaqahcode.muslimlauncher.domain.usecase.SeedDefaultAppCategoriesUseCase
 import com.sadaqahcode.muslimlauncher.domain.usecase.SetCategoryUseCase
 import com.sadaqahcode.muslimlauncher.domain.usecase.ToggleDockUseCase
 import com.sadaqahcode.muslimlauncher.domain.usecase.TogglePinUseCase
 import com.sadaqahcode.muslimlauncher.domain.usecase.ToggleResult
-import com.sadaqahcode.muslimlauncher.service.LauncherAccessibilityService
-import com.sadaqahcode.muslimlauncher.service.LauncherDeviceAdminReceiver
 import com.sadaqahcode.muslimlauncher.service.NotificationShadeService
 import com.sadaqahcode.muslimlauncher.ui.calendar.calendarZone
 import com.sadaqahcode.muslimlauncher.ui.home.components.AccessibilityDialogKind
 import com.sadaqahcode.muslimlauncher.ui.home.helper.AutoHomeLayout
+import com.sadaqahcode.muslimlauncher.ui.home.helper.ScreenLockAccess
 import com.sadaqahcode.muslimlauncher.ui.home.helper.ShadeOpenResult
 import com.sadaqahcode.muslimlauncher.ui.home.helper.isAccessibilityServiceEnabled
 import com.sadaqahcode.muslimlauncher.util.DefaultLauncherDetector
@@ -105,6 +105,8 @@ private data class HeroPreferences(
     val highlightDurations: Map<HeroPrayer, PrayerHighlightDuration>,
 )
 
+internal data class CalendarRefreshFeedback(val kind: CalendarKind, val result: CalendarRefreshResult)
+
 @HiltViewModel
 class HomeViewModel @Inject internal constructor(
     app: Application,
@@ -113,6 +115,7 @@ class HomeViewModel @Inject internal constructor(
     private val settingsDs: SettingsDataStore,
     private val calendarRepository: CalendarRepository,
     private val resolveAppOpeningPolicy: ResolveAppOpeningPolicyUseCase,
+    private val seedDefaultAppCategories: SeedDefaultAppCategoriesUseCase,
 ) : AndroidViewModel(app) {
 
     // ──────────────────────────────────────────────
@@ -171,16 +174,18 @@ class HomeViewModel @Inject internal constructor(
             }
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), PrayerHeroState())
 
+    private val calendarRefreshFailures = Channel<CalendarRefreshFeedback>(Channel.BUFFERED)
+    internal val calendarRefreshFeedback = calendarRefreshFailures.receiveAsFlow()
+
     fun retryCalendar(kind: CalendarKind) {
         if (kind in refreshingCalendars.value) return
         refreshingCalendars.value += kind
         viewModelScope.launch {
             try {
-                calendarRepository.refreshCurrent(kind)
-            } catch (error: CancellationException) {
-                throw error
-            } catch (error: Exception) {
-                android.util.Log.w(TAG, "Could not refresh ${kind.name} calendar: ${error.javaClass.simpleName}")
+                val result = calendarRepository.refreshCurrent(kind)
+                if (result != CalendarRefreshResult.Updated) {
+                    calendarRefreshFailures.send(CalendarRefreshFeedback(kind, result))
+                }
             } finally {
                 refreshingCalendars.value -= kind
             }
@@ -252,6 +257,7 @@ class HomeViewModel @Inject internal constructor(
     private var appsReloadJob: Job? = null
 
     private var appsReloadGeneration = 0L
+    private var defaultAppCategoriesInitialized = false
 
     private val appsReloadMutex = Mutex()
 
@@ -316,9 +322,6 @@ class HomeViewModel @Inject internal constructor(
     private val _notificationShadeReady =
         MutableStateFlow(false)
 
-    private val _shadeAccessibilityEnabled =
-        MutableStateFlow(false)
-
     val showAccessibilityDialog: StateFlow<Boolean> =
         _showAccessibilityDialog.asStateFlow()
 
@@ -330,9 +333,6 @@ class HomeViewModel @Inject internal constructor(
 
     val deviceAdminEnabled: StateFlow<Boolean> =
         _deviceAdminEnabled.asStateFlow()
-
-    val shadeAccessibilityEnabled: StateFlow<Boolean> =
-        _shadeAccessibilityEnabled.asStateFlow()
 
     // ──────────────────────────────────────────────
     // Work profile
@@ -762,6 +762,18 @@ class HomeViewModel @Inject internal constructor(
 
                     if (generation != appsReloadGeneration) {
                         return@withLock
+                    }
+
+                    if (!defaultAppCategoriesInitialized) {
+                        try {
+                            defaultAppCategoriesInitialized = withContext(Dispatchers.IO) {
+                                seedDefaultAppCategories(loaded)
+                            }
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (e: Exception) {
+                            debugPrint.e(TAG, "Unable to seed default app categories: ${e.message}")
+                        }
                     }
 
                     // Only consume invalidations after a successful,
@@ -1289,38 +1301,14 @@ class HomeViewModel @Inject internal constructor(
     // Accessibility state
     // ──────────────────────────────────────────────
 
-    fun isDeviceAdminActive(): Boolean {
-
-        val context = getApplication<Application>()
-
-        val component = ComponentName(
-            context,
-            LauncherDeviceAdminReceiver::class.java,
-        )
-
-        val dpm = context.getSystemService(
-            Context.DEVICE_POLICY_SERVICE,
-        ) as DevicePolicyManager
-
-        return dpm.isAdminActive(component)
-    }
-
     fun refreshAccessibilityState() {
 
         val context = getApplication<Application>()
-
-        val lockEnabled = isAccessibilityServiceEnabled(
-            context,
-            LauncherAccessibilityService::class.java,
-        )
 
         val shadeEnabled = isAccessibilityServiceEnabled(
             context,
             NotificationShadeService::class.java,
         )
-
-        val instanceRunning =
-            LauncherAccessibilityService.instance != null
 
         val shadeRunning =
             NotificationShadeService.instance != null
@@ -1328,19 +1316,13 @@ class HomeViewModel @Inject internal constructor(
         debugPrint.d(
             TAG,
             "refresh: " +
-                    "lock=$lockEnabled " +
                     "shade=$shadeEnabled " +
                     "shadeRunning=$shadeRunning",
         )
 
-        _accessibilityEnabled.value =
-            lockEnabled || instanceRunning
+        _accessibilityEnabled.value = ScreenLockAccess.isGranted(context, ScreenLockMethod.Accessibility)
 
-        _shadeAccessibilityEnabled.value =
-            shadeEnabled || shadeRunning
-
-        _deviceAdminEnabled.value =
-            isDeviceAdminActive()
+        _deviceAdminEnabled.value = ScreenLockAccess.isGranted(context, ScreenLockMethod.DeviceAdmin)
 
         _notificationShadeReady.value =
             shadeRunning
@@ -1367,64 +1349,6 @@ class HomeViewModel @Inject internal constructor(
         _showAccessibilityDialog.value = false
 
         openAccessibilitySettings()
-    }
-
-    // ──────────────────────────────────────────────
-    // Device administration
-    // ──────────────────────────────────────────────
-
-    fun requestDeviceAdmin(activity: Activity, explanation: String) {
-
-        val component = ComponentName(
-            activity,
-            LauncherDeviceAdminReceiver::class.java,
-        )
-
-        val dpm = activity.getSystemService(
-            Context.DEVICE_POLICY_SERVICE,
-        ) as DevicePolicyManager
-
-        if (!dpm.isAdminActive(component)) {
-
-            val intent = Intent(
-                DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN,
-            ).apply {
-
-                putExtra(
-                    DevicePolicyManager.EXTRA_DEVICE_ADMIN,
-                    component,
-                )
-
-                putExtra(
-                    DevicePolicyManager.EXTRA_ADD_EXPLANATION,
-                    explanation,
-                )
-            }
-
-            activity.startActivity(intent)
-        }
-    }
-
-    fun lockWithDeviceAdmin(
-        context: Context,
-    ): Boolean {
-
-        val component = ComponentName(
-            context,
-            LauncherDeviceAdminReceiver::class.java,
-        )
-
-        val dpm = context.getSystemService(
-            Context.DEVICE_POLICY_SERVICE,
-        ) as DevicePolicyManager
-
-        if (!dpm.isAdminActive(component)) {
-            return false
-        }
-
-        dpm.lockNow()
-
-        return true
     }
 
     // ──────────────────────────────────────────────
@@ -1484,83 +1408,29 @@ class HomeViewModel @Inject internal constructor(
     // ──────────────────────────────────────────────
 
     fun onDoubleTapHome() {
+        val preferences = settings.value
+        if (!preferences.doubleTapLockEnabled) return
+
+        val context = getApplication<Application>()
+        val method = if (preferences.screenLockMethod == null) {
+            refreshAccessibilityState()
+            ScreenLockAccess.preferredMethod(null, _accessibilityEnabled.value, _deviceAdminEnabled.value)
+        } else {
+            ScreenLockAccess.preferredMethod(preferences.screenLockMethod, false, false)
+        }
+
+        if (ScreenLockAccess.lock(context, method)) return
+        if (preferences.screenLockMethod == null && method == ScreenLockMethod.Accessibility &&
+            ScreenLockAccess.lock(context, ScreenLockMethod.DeviceAdmin)
+        ) return
 
         refreshAccessibilityState()
-
-        debugPrint.d(
-            TAG,
-            "onDoubleTapHome called, " +
-                    "sdk=${Build.VERSION.SDK_INT}, " +
-                    "accessibility=${_accessibilityEnabled.value}, " +
-                    "deviceAdmin=${_deviceAdminEnabled.value}",
-        )
-
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
-            debugPrint.d(
-                TAG,
-                "ignored, API < 28",
-            )
-
-            return
-        }
-
-        if (_accessibilityEnabled.value) {
-
-            debugPrint.d(
-                TAG,
-                "calling lockScreen() via Accessibility",
-            )
-
-            val locked =
-                LauncherAccessibilityService.lockScreen()
-
-            debugPrint.d(
-                TAG,
-                "lockScreen result=$locked",
-            )
-
-            if (locked) {
-                return
-            }
-        }
-
-        if (_deviceAdminEnabled.value) {
-
-            debugPrint.d(
-                TAG,
-                "calling lockNow() via Device Admin",
-            )
-
-            val locked = lockWithDeviceAdmin(
-                getApplication(),
-            )
-
-            debugPrint.d(
-                TAG,
-                "deviceAdmin lock result=$locked",
-            )
-
-            if (locked) {
-                return
-            }
-        }
-
-        debugPrint.d(
-            TAG,
-            "both unavailable, show dialog",
-        )
-
-        _dialogKind.value =
-            AccessibilityDialogKind.Lock
-
+        _dialogKind.value = AccessibilityDialogKind.Lock
         _showAccessibilityDialog.value = true
     }
 
-    fun requestAccessibility() {
-        _dialogKind.value =
-            AccessibilityDialogKind.Lock
-
-        _showAccessibilityDialog.value = true
+    internal fun setScreenLockMethod(method: ScreenLockMethod) {
+        viewModelScope.launch { settingsDs.setScreenLockMethod(method) }
     }
 
     fun requestShadeAccessibility() {

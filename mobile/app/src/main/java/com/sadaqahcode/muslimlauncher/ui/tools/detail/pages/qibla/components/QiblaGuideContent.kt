@@ -19,6 +19,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -26,11 +27,15 @@ import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.ui.common.layout.rememberSoftScrollbarSettings
 import androidx.compose.ui.res.stringResource
 import com.sadaqahcode.muslimlauncher.R
+import com.sadaqahcode.muslimlauncher.domain.model.AppLanguage
+import com.sadaqahcode.muslimlauncher.domain.model.location.GeoPoint
+import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.QiblaCalculator
+import kotlin.math.roundToInt
 import my.nanihadesuka.compose.LazyColumnScrollbar
 
 @Composable
 fun QiblaGuideContent(
-    language: String,
+    language: AppLanguage,
     onClose: (() -> Unit)?,
     defaultScheme: ColorScheme,
     modifier: Modifier = Modifier,
@@ -38,6 +43,17 @@ fun QiblaGuideContent(
 ) {
     val softScrollbar = rememberSoftScrollbarSettings()
     val listState = rememberLazyListState()
+    val exampleBearing = remember(language) {
+        val city = when (language) {
+            AppLanguage.English -> GeoPoint(51.51, -0.13) // London
+            AppLanguage.Indonesian -> GeoPoint(-6.21, 106.85) // Jakarta
+            AppLanguage.Arabic -> GeoPoint(24.71, 46.68) // Riyadh
+            AppLanguage.Malay -> GeoPoint(3.14, 101.69) // Kuala Lumpur
+            AppLanguage.Urdu -> GeoPoint(33.69, 73.05) // Islamabad
+            AppLanguage.Hindi -> GeoPoint(28.61, 77.21) // New Delhi
+        }
+        QiblaCalculator.bearing(city.lat, city.lon).roundToInt() % 360
+    }
 
     Surface(
         color = defaultScheme.background,
@@ -94,17 +110,24 @@ fun QiblaGuideContent(
                     }
 
                     item {
-                        GuideSection(
-                            title = stringResource(R.string.qibla_calibrate_move_in_a_figure_8),
-                            body = stringResource(R.string.qibla_the_compass_is_a_magnetic_sensor),
-                            scheme = defaultScheme,
-                        )
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            GuideSection(
+                                title = stringResource(R.string.qibla_calibrate_move_in_a_figure_8),
+                                body = stringResource(R.string.qibla_the_compass_is_a_magnetic_sensor),
+                                scheme = defaultScheme,
+                            )
+                            FigureEightDemo(scheme = defaultScheme)
+                        }
                     }
 
                     item {
                         GuideSection(
                             title = stringResource(R.string.qibla_why_location_is_needed),
-                            body = stringResource(R.string.qibla_the_qibla_direction_depends_on_where),
+                            body = stringResource(
+                                R.string.qibla_the_qibla_direction_depends_on_where,
+                                stringResource(R.string.qibla_example_city),
+                                exampleBearing,
+                            ),
                             scheme = defaultScheme,
                         )
                     }

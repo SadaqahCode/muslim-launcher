@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ibadah_guide_next">اگلا</string>
+    <string name="ibadah_guide_battery_title">بیٹری سیور</string>
+    <string name="ibadah_guide_dnd">عبادت پر توجہ دینے کے لیے کالز اور اطلاعات خاموش کریں۔ اگر آپ چاہتے ہیں کہ اس موڈ میں داخل ہوتے ہی Muslim Launcher اسے چالو کرے تو اجازت دیں۔</string>
+    <string name="ibadah_guide_battery">پس منظر میں بیٹری کا استعمال کم کرنے کے لیے اینڈرائیڈ کی بیٹری سیور ترتیبات کھولیں۔</string>
+    <string name="ibadah_guide_exit">عام ہوم اسکرین پر واپس جائیں۔ اس سے عبادت موڈ کا فعال کیا ہوا خلل نہ ڈالیں کا اصول بھی بند ہو جاتا ہے۔</string>
+    <string name="ibadah_guide_tools">یہاں سے قبلہ، تسبیح اور اذکار جیسے اسلامی ٹولز کھولیں۔</string>
+    <string name="ibadah_guide_apps">وہ ایپس منتخب کریں جن تک آپ عبادت موڈ میں آسانی سے پہنچنا چاہتے ہیں۔</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="double_tap_lock_title">Ketuk dua kali untuk mengunci</string>
+    <string name="double_tap_lock_hint">Ketuk dua kali area kosong di launcher untuk mematikan layar.</string>
+    <string name="double_tap_lock_method">Metode kunci layar</string>
+    <string name="double_tap_lock_grant">Izinkan penguncian layar</string>
+    <string name="double_tap_lock_setup_error">Tidak dapat membuka pengaturan kunci layar.</string>
+</resources>

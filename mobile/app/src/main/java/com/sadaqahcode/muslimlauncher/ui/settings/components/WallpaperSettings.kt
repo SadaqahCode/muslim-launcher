@@ -3,6 +3,7 @@
 package com.sadaqahcode.muslimlauncher.ui.settings.components
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -23,9 +24,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -40,6 +43,12 @@ import com.sadaqahcode.muslimlauncher.ui.settings.ColorPresets
 import com.sadaqahcode.muslimlauncher.ui.settings.GradientPresets
 import com.sadaqahcode.muslimlauncher.ui.settings.SettingsViewModel
 import com.sadaqahcode.muslimlauncher.ui.theme.Wallpaper
+import com.sadaqahcode.muslimlauncher.ui.theme.rememberLegibleColors
+import com.sadaqahcode.muslimlauncher.ui.theme.withHalo
+import com.sadaqahcode.muslimlauncher.util.isDarkColor
+import com.sadaqahcode.muslimlauncher.util.isDarkGradient
+import com.sadaqahcode.muslimlauncher.util.isDarkImage
+import kotlinx.coroutines.delay
 import java.text.NumberFormat
 import kotlin.math.roundToInt
 
@@ -60,13 +69,7 @@ internal fun LazyListScope.wallpaperSettings(
             title = stringResource(R.string.settings_wallpaper_current),
         ) {
 
-            SettingsWallpaperPreview {
-                Wallpaper(
-                    settings = s.copy(wallpaperDarkenPercent = darkenPercent),
-                    modifier =
-                        Modifier.fillMaxSize(),
-                )
-            }
+            WallpaperPreviewWithText(s.copy(wallpaperDarkenPercent = darkenPercent))
 
             Text(
                 text =
@@ -453,6 +456,47 @@ internal fun LazyListScope.wallpaperSettings(
                 },
                 onSelect =
                     viewModel::setWallpaperTextMode,
+            )
+        }
+    }
+}
+
+@Composable
+private fun WallpaperPreviewWithText(settings: UserSettings) {
+    val wallpaperIsDark = when (settings.wallpaperMode) {
+        WallpaperMode.Color -> isDarkColor(settings.wallpaperColor)
+        WallpaperMode.Gradient -> isDarkGradient(settings.wallpaperGradientStart, settings.wallpaperGradientEnd)
+        WallpaperMode.Image -> {
+            val context = LocalContext.current
+            val uri = settings.wallpaperImageUri
+            val darkenAlpha = settings.wallpaperDarkenAlpha
+            produceState(initialValue = true, context, uri, darkenAlpha) {
+                if (uri == null) {
+                    value = true
+                } else {
+                    // Coalesce slider changes before sampling the image off the UI thread.
+                    delay(120)
+                    value = isDarkImage(context, uri, darkenAlpha)
+                }
+            }.value
+        }
+        WallpaperMode.System -> false
+    }
+    val legibleColors = rememberLegibleColors(
+        wallpaperIsDark = wallpaperIsDark,
+        mode = settings.wallpaperTextMode,
+        needsHalo = settings.wallpaperMode == WallpaperMode.Image,
+        adaptToWallpaper = settings.wallpaperMode != WallpaperMode.System,
+    )
+
+    SettingsWallpaperPreview {
+        Box(Modifier.fillMaxSize()) {
+            Wallpaper(settings = settings)
+            Text(
+                text = stringResource(R.string.settings_wallpaper_sample_text),
+                style = settings.textSize.scaled(MaterialTheme.typography.titleMedium.withHalo(legibleColors.halo)),
+                color = legibleColors.onWallpaper,
+                modifier = Modifier.align(Alignment.TopStart).padding(16.dp),
             )
         }
     }

@@ -32,11 +32,13 @@
     <string name="countdown_dates_follow_the_selected_calendar_unconfirmed">تاریخیں منتخب کردہ کیلنڈر کے مطابق ہیں۔ غیر تصدیق شدہ تاریخیں بدل سکتی ہیں۔</string>
     <string name="countdown_today">آج</string>
     <plurals name="countdown_days">
+        <item quantity="one">دن</item>
         <item quantity="other">دن</item>
     </plurals>
     <string name="countdown_refresh">تازہ کریں</string>
     <string name="countdown_next_event">اگلی مناسبت</string>
     <plurals name="countdown_days_remaining">
+        <item quantity="one">دن باقی</item>
         <item quantity="other">دن باقی</item>
     </plurals>
     <string name="countdown_event_information">مناسبت کی معلومات</string>

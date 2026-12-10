@@ -26,6 +26,9 @@ internal fun LazyListScope.layoutSettings(
                 checked = s.widgetPageEnabled,
                 onCheckedChange = viewModel::setWidgetPageEnabled,
             )
+
+            RowDivider()
+            DoubleTapLockSettings(s, viewModel)
         }
     }
 

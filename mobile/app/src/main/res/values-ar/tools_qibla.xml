@@ -22,7 +22,7 @@
     <string name="qibla_compass_not_available">البوصلة غير متاحة</string>
     <string name="qibla_calibrate_your_compass">عاير البوصلة</string>
     <string name="qibla_no_compass_reading_from_this_phone">لا يعطي هذا الهاتف قراءة للبوصلة. بعض الهواتف لا تحتوي على مستشعر بوصلة. تظل زاوية القبلة من الشمال ظاهرة ويمكن استخدامها مع بوصلة أخرى.</string>
-    <string name="qibla_1_keep_your_phone_away_from">١. أبعد الهاتف عن المغناطيس والمعادن والأغطية المغناطيسية.\n٢. حرّك الهاتف على شكل رقم 8 عدة مرات.\n٣. أبقِ الهاتف مستويًا.</string>
+    <string name="qibla_1_keep_your_phone_away_from">١. ابتعد عن المعادن وانزع الغطاء المغناطيسي.\n٢. حرّك الهاتف ببطء على مسار يشبه رقم ٨ عدة مرات مع تدوير معصمك.\n٣. أبقِ الهاتف مستويًا وتحقّق من القراءة مرة أخرى.</string>
     <string name="qibla_accuracy_is_still_low">الدقة ما زالت منخفضة</string>
     <string name="qibla_the_sensor_is_not_reporting_low">لا يشير المستشعر إلى انخفاض الدقة</string>
     <string name="qibla_not_every_phone_has_a_compass">بعض الهواتف لا تحتوي على بوصلة وقد تكون القراءات غير دقيقة. عند الشك قارن الاتجاه بقبلة مسجد قريب.</string>
@@ -49,21 +49,21 @@
     <string name="qibla_location_permission_is_off_your_saved">إذن الموقع متوقف. ما زال التطبيق يستخدم موقعك المحفوظ.</string>
     <string name="qibla_qibla_guide">دليل القبلة</string>
     <string name="qibla_how_to_use">طريقة الاستخدام</string>
-    <string name="qibla_1_lay_the_device_flat_away">١. ضع الجهاز بشكل مستوٍ بعيدًا عن المعادن والمغناطيس.\n٢. أبقِه مستويًا وأدِره ببطء.\n٣. اتبع السهم حتى يمتلئ وتظهر عبارة «أنت تواجه القبلة».</string>
+    <string name="qibla_1_lay_the_device_flat_away">١. شغّل الموقع على الجهاز وامنح التطبيق إذن الوصول إليه.\n٢. أبقِ الهاتف مستويًا بعيدًا عن المعادن والمغناطيس وأدِره ببطء.\n٣. اتبع السهم حتى تشير البوصلة إلى أنك تواجه القبلة.</string>
     <string name="qibla_calibrate_move_in_a_figure_8">عاير البوصلة بحركة على شكل رقم 8</string>
-    <string name="qibla_the_compass_is_a_magnetic_sensor">البوصلة مستشعر مغناطيسي. قد تؤثر المعادن والأغطية المغناطيسية والطاولات الفولاذية والأغطية القريبة في القراءة بضع درجات أو أكثر.\n\nأمسك الهاتف مستويًا وحرّكه ببطء في الهواء على شكل رقم 8 من 3 إلى 5 مرات، كما في معايرة خرائط Google. كرّر ذلك إذا بدا الاتجاه غير صحيح أو بعد اقتراب الهاتف من معدن أو مغناطيس.</string>
+    <string name="qibla_the_compass_is_a_magnetic_sensor">إذا تذبذب الاتجاه، ابتعد عن المعادن وانزع الغطاء المغناطيسي. حرّك الهاتف ببطء على مسار يشبه رقم ٨ عدة مرات مع تدوير معصمك. ثم أبقِ الهاتف مستويًا وتحقّق من البوصلة مرة أخرى.</string>
     <string name="qibla_why_location_is_needed">لماذا نحتاج إلى الموقع</string>
-    <string name="qibla_the_qibla_direction_depends_on_where">يعتمد اتجاه القبلة على موقعك. يبلغ نحو 295° من الشمال في جاكرتا ونحو 119° في لندن. يحتاج التطبيق إلى موقعك لحساب الاتجاه.\n\nيُستخدم الموقع التقريبي بدقة ±2 كم مرة واحدة. يغيّر خطأ قدره 2 كم الاتجاه بنحو 0.01°. يُحفظ الموقع على الهاتف فقط، دون تتبّع أو سجل أو إرسال إلى خادم.</string>
+    <string name="qibla_the_qibla_direction_depends_on_where">يستخدم التطبيق موقع جهازك لحساب اتجاه القبلة على الجهاز. يكفي الموقع التقريبي للبدء.\n\nمثلًا، من %1$s يكون اتجاه القبلة نحو %2$d° باتجاه عقارب الساعة من الشمال الحقيقي.</string>
     <string name="qibla_battery_and_data">البطارية والبيانات</string>
-    <string name="qibla_location_is_requested_only_when_you">يُطلب الموقع عند الضغط على «تحديث» أو فتح صفحة القبلة بعد أكثر من 30 يومًا. لا توجد طلبات موقع في الخلفية، لذا يظل استهلاك البطارية منخفضًا.\n\nيعمل مستشعر الدوران فقط أثناء فتح الصفحة ويتوقف عند مغادرتها. لا يُستخدم الإنترنت لحساب الاتجاه.</string>
+    <string name="qibla_location_is_requested_only_when_you">يحدّد التطبيق موقعك عند الحاجة إلى موقع جديد أو عند الضغط على تحديث. حدّث موقعك إذا انتقلت إلى مدينة أخرى. تعمل البوصلة أثناء فتح هذه الصفحة.</string>
     <string name="qibla_if_your_phone_has_no_google">إذا لم يتوفر Google Play Services على هاتفك</string>
     <string name="qibla_this_app_tries_two_paths_to">يستخدم التطبيق Google Play Services لجلب الموقع بشكل أسرع، وينتقل تلقائيًا إلى مدير الموقع في Android عند غيابها، مثل بعض أجهزة Huawei وHonor أو الأنظمة المعدّلة. قد تكون الطريقة البديلة أبطأ أو أقل دقة قليلًا.\n\nإذا لم يظهر الموقع فامنح الإذن، وشغّل GPS، ثم حاول مجددًا في مكان مفتوح.</string>
-    <string name="qibla_direction_tolerance">هامش اختلاف الاتجاه</string>
-    <string name="qibla_for_prayer_you_do_not_need">لا يلزم توجيه الجهاز إلى الكعبة بدقة تامة للصلاة. يقبل معظم العلماء استقبال الاتجاه العام للقبلة، في حدود ±5° تقريبًا. استخدم البوصلة للاستدلال.</string>
+    <string name="qibla_direction_tolerance">دقة البوصلة</string>
+    <string name="qibla_for_prayer_you_do_not_need">قد تنحرف القراءة قرب المعادن والمغناطيس ومكبّرات الصوت. إذا ظلّ السهم يتذبذب بعد المعايرة أو ساورك شك في الاتجاه، فقارنه بقبلة مسجد قريب.</string>
     <string name="qibla_if_there_is_no_compass">إذا لم تتوفر بوصلة</string>
     <string name="qibla_some_devices_have_no_compass_sensor">بعض الأجهزة لا تحتوي على مستشعر بوصلة. يظل اتجاه القبلة معروضًا بالدرجات من الشمال. حدّد الشمال بتطبيق خرائط ثم أدر الجهاز يدويًا.</string>
     <string name="qibla_if_the_direction_feels_wrong">إذا بدا الاتجاه غير صحيح</string>
-    <string name="qibla_1_check_that_the_location_on">١. تأكد من المدينة في البطاقة تحت البوصلة. اضغط «تحديث» في الموقع الصحيح إن كانت مختلفة.\n٢. أعد المعايرة بحركة على شكل رقم 8.\n٣. أبعد الهاتف عن الأغطية المغناطيسية والسماعات والطاولات المعدنية.\n٤. إذا بقي الشك فقارن الاتجاه بقبلة مسجد قريب.</string>
+    <string name="qibla_1_check_that_the_location_on">١. تحقّق من الموقع المحفوظ في بطاقة الموقع واضغط على تحديث إذا كان خاطئًا.\n٢. أعد المعايرة بحركة على شكل رقم ٨ بعيدًا عن المعادن والمغناطيس.\n٣. إذا بقيت غير متأكد، فقارن الاتجاه بقبلة مسجد قريب.</string>
     <string name="qibla_manual_location">إدخال الموقع يدويًا</string>
     <string name="qibla_latitude_e_g_6_2088">خط العرض (مثلًا ‎-6.2088)</string>
     <string name="qibla_longitude_e_g_106_8456">خط الطول (مثلًا 106.8456)</string>
@@ -92,4 +92,7 @@
     <string name="qibla_onboarding_compass">أبقِ جهازك مستويًا وأدِره ببطء حتى تشير البوصلة إلى أنك تواجه القبلة.</string>
     <string name="qibla_onboarding_help_panel">تشرح لوحة الدليل كيفية معايرة البوصلة وتحديد اتجاه القبلة عند عدم توفر مستشعر بوصلة.</string>
     <string name="qibla_onboarding_help_button">اضغط على زر المساعدة للاطلاع على نصائح المعايرة وطرق تحديد القبلة دون مستشعر بوصلة.</string>
+    <string name="qibla_example_city">الرياض</string>
+    <string name="qibla_calibration_demo_play">تشغيل الحركة</string>
+    <string name="qibla_calibration_demo_stop">إيقاف الحركة</string>
 </resources>

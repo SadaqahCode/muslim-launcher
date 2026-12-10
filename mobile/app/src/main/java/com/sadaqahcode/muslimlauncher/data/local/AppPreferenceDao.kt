@@ -45,6 +45,9 @@ interface AppPreferenceDao {
         }
     }
 
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertMissing(entities: List<AppPreferenceEntity>)
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(entity: AppPreferenceEntity)
 }

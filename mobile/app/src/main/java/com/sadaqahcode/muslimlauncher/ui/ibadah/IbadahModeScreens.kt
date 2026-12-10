@@ -2,6 +2,7 @@ package com.sadaqahcode.muslimlauncher.ui.ibadah
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -14,6 +15,8 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -23,16 +26,21 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -50,7 +58,9 @@ import com.sadaqahcode.muslimlauncher.ui.home.PrayerHeroState
 import com.sadaqahcode.muslimlauncher.ui.ibadah.components.IbadahAppLimit
 import com.sadaqahcode.muslimlauncher.ui.ibadah.components.IbadahAppPicker
 import com.sadaqahcode.muslimlauncher.ui.ibadah.components.IbadahDetailBottomPadding
+import com.sadaqahcode.muslimlauncher.ui.ibadah.components.IbadahGuideTarget
 import com.sadaqahcode.muslimlauncher.ui.ibadah.components.IbadahHomeGrid
+import com.sadaqahcode.muslimlauncher.ui.ibadah.components.IbadahHomeOnboarding
 import com.sadaqahcode.muslimlauncher.ui.ibadah.components.IbadahHomeHeader
 import com.sadaqahcode.muslimlauncher.ui.ibadah.components.IbadahSystemActions
 import com.sadaqahcode.muslimlauncher.ui.ibadah.components.IbadahIcon
@@ -68,9 +78,12 @@ internal fun IbadahHomeScreen(
     apps: List<LauncherApp>,
     appKeys: Set<String>,
     appSelectionInitialized: Boolean,
+    showGuide: Boolean,
+    onGuideComplete: () -> Unit,
     textScale: AppTextSize,
     clockFormat: ClockFormat,
     systemStatus: IbadahSystemStatus,
+    snackbarHostState: SnackbarHostState,
     onDndClick: () -> Unit,
     onBatterySaverClick: () -> Unit,
     onOpenSalatSetup: () -> Unit,
@@ -83,6 +96,19 @@ internal fun IbadahHomeScreen(
 ) {
     BackHandler {}
     var choosingApps by rememberSaveable { mutableStateOf(false) }
+    val guideBounds = remember { mutableStateMapOf<IbadahGuideTarget, Rect>() }
+    val toolsRequester = remember { BringIntoViewRequester() }
+    val appsRequester = remember { BringIntoViewRequester() }
+
+    fun guideTargetModifier(target: IbadahGuideTarget): Modifier =
+        if (showGuide) {
+            Modifier.onGloballyPositioned { coordinates ->
+                val bounds = coordinates.boundsInRoot()
+                if (bounds.isEmpty) guideBounds.remove(target) else guideBounds[target] = bounds
+            }
+        } else {
+            Modifier
+        }
     val sortedApps = remember(apps) { apps.sortedBy { it.label.lowercase() } }
     val selectedApps = remember(sortedApps, appKeys) { sortedApps.filter { it.key in appKeys } }
     val typography = MaterialTheme.typography
@@ -97,47 +123,71 @@ internal fun IbadahHomeScreen(
         }
     }
 
-    IbadahSurface {
-        IbadahSystemActions(
-            status = systemStatus,
-            textScale = textScale,
-            onDndClick = onDndClick,
-            onBatterySaverClick = onBatterySaverClick,
-        )
-        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
-            val viewportHeight = maxHeight
-            val horizontalPadding = if (maxWidth < 480.dp) 12.dp else 20.dp
-            Column(
-                modifier = Modifier.fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
-                    .heightIn(min = viewportHeight)
-                    .padding(horizontal = horizontalPadding, vertical = 8.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(
-                    if (compact) 8.dp else 16.dp,
-                    Alignment.CenterVertically,
-                ),
+    Box(Modifier.fillMaxSize()) {
+        IbadahSurface(snackbarHostState = snackbarHostState) {
+            IbadahSystemActions(
+                status = systemStatus,
+                textScale = textScale,
+                onDndClick = onDndClick,
+                onBatterySaverClick = onBatterySaverClick,
+                dndModifier = guideTargetModifier(IbadahGuideTarget.Dnd),
+                batterySaverModifier = guideTargetModifier(IbadahGuideTarget.BatterySaver),
+            )
+            BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+                val viewportHeight = maxHeight
+                val horizontalPadding = if (maxWidth < 480.dp) 12.dp else 20.dp
+                Column(
+                    modifier = Modifier.fillMaxWidth()
+                        .verticalScroll(rememberScrollState())
+                        .heightIn(min = viewportHeight)
+                        .padding(horizontal = horizontalPadding, vertical = 8.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(
+                        if (compact) 8.dp else 16.dp,
+                        Alignment.CenterVertically,
+                    ),
+                ) {
+                    IbadahHomeHeader(
+                        hero = hero,
+                        textScale = textScale,
+                        clockFormat = clockFormat,
+                        compact = compact,
+                        onOpenSalatSetup = onOpenSalatSetup,
+                        onRetrySalat = onRetrySalat,
+                    )
+                    IbadahHomeGrid(
+                        apps = selectedApps,
+                        textScale = textScale,
+                        onOpenTools = onOpenTools,
+                        onLaunchApp = onLaunchApp,
+                        onEditApps = { choosingApps = true },
+                        toolsModifier = guideTargetModifier(IbadahGuideTarget.Tools).bringIntoViewRequester(toolsRequester),
+                        editAppsModifier = guideTargetModifier(IbadahGuideTarget.Apps).bringIntoViewRequester(appsRequester),
+                    )
+                }
+            }
+
+            OutlinedButton(
+                onClick = onEnd,
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp)
+                    .then(guideTargetModifier(IbadahGuideTarget.Exit)),
             ) {
-                IbadahHomeHeader(
-                    hero = hero,
-                    textScale = textScale,
-                    clockFormat = clockFormat,
-                    compact = compact,
-                    onOpenSalatSetup = onOpenSalatSetup,
-                    onRetrySalat = onRetrySalat,
-                )
-                IbadahHomeGrid(
-                    apps = selectedApps,
-                    textScale = textScale,
-                    onOpenTools = onOpenTools,
-                    onLaunchApp = onLaunchApp,
-                    onEditApps = { choosingApps = true },
-                )
+                Text(stringResource(R.string.ibadah_mode_end), style = textScale.scaled(typography.labelLarge))
             }
         }
 
-        OutlinedButton(onClick = onEnd, modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp)) {
-            Text(stringResource(R.string.ibadah_mode_end), style = textScale.scaled(typography.labelLarge))
+        if (showGuide && !choosingApps) {
+            IbadahHomeOnboarding(
+                bounds = guideBounds,
+                bringIntoView = { target ->
+                    when (target) {
+                        IbadahGuideTarget.Tools -> toolsRequester.bringIntoView()
+                        IbadahGuideTarget.Apps -> appsRequester.bringIntoView()
+                        else -> Unit
+                    }
+                },
+                onComplete = onGuideComplete,
+            )
         }
     }
 

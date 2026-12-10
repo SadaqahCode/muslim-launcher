@@ -1,5 +1,13 @@
 package com.sadaqahcode.muslimlauncher.ui.settings.components
 
+import android.app.role.RoleManager
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.os.Build
+import android.provider.Settings
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
@@ -7,13 +15,16 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Apps
 import androidx.compose.material.icons.automirrored.outlined.Rule
 import androidx.compose.material.icons.outlined.GridView
+import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -105,6 +116,10 @@ internal fun LazyListScope.settingsOverview(
             title = stringResource(R.string.settings_general),
         ) {
 
+            DefaultLauncherRow()
+
+            RowDivider()
+
             SettingsNavigationRow(
                 icon = Icons.AutoMirrored.Outlined.Rule,
                 title = stringResource(R.string.app_opening_settings_title),
@@ -146,4 +161,48 @@ internal fun LazyListScope.settingsOverview(
                 .padding(horizontal = 12.dp),
         )
     }
+}
+
+@Composable
+private fun DefaultLauncherRow() {
+    val context = LocalContext.current
+    val error = stringResource(R.string.welcome_home_settings_error)
+    val requestHomeRole = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult(),
+    ) {}
+
+    fun openHomeSettings() {
+        try {
+            context.startActivity(Intent(Settings.ACTION_HOME_SETTINGS))
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(context, error, Toast.LENGTH_SHORT).show()
+        } catch (_: SecurityException) {
+            Toast.makeText(context, error, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    fun chooseDefaultLauncher() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val roles = context.getSystemService(RoleManager::class.java)
+            try {
+                if (roles != null && roles.isRoleAvailable(RoleManager.ROLE_HOME) &&
+                    !roles.isRoleHeld(RoleManager.ROLE_HOME)
+                ) {
+                    requestHomeRole.launch(roles.createRequestRoleIntent(RoleManager.ROLE_HOME))
+                    return
+                }
+            } catch (_: ActivityNotFoundException) {
+                // Fall back to Android's Home settings.
+            } catch (_: SecurityException) {
+                // Fall back to Android's Home settings.
+            }
+        }
+        openHomeSettings()
+    }
+
+    SettingsNavigationRow(
+        icon = Icons.Outlined.Home,
+        title = stringResource(R.string.welcome_set_default),
+        onClick = ::chooseDefaultLauncher,
+    )
 }

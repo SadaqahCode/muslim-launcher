@@ -4,11 +4,13 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.sadaqahcode.muslimlauncher.domain.model.AppCategory
+import com.sadaqahcode.muslimlauncher.domain.model.AppLanguage
 import com.sadaqahcode.muslimlauncher.domain.model.AppOpeningDayPart
 import com.sadaqahcode.muslimlauncher.domain.model.AppOpeningMessageStyle
 import com.sadaqahcode.muslimlauncher.domain.model.AppOpeningPolicy
 import com.sadaqahcode.muslimlauncher.domain.model.HeroPrayer
 import com.sadaqahcode.muslimlauncher.domain.model.PrayerHighlightDuration
+import com.sadaqahcode.muslimlauncher.domain.model.ScreenLockMethod
 import java.io.File
 import java.time.LocalTime
 import kotlinx.coroutines.flow.first
@@ -24,6 +26,61 @@ import org.junit.rules.TemporaryFolder
 class SettingsDataStoreTest {
     @get:Rule
     val temporaryFolder = TemporaryFolder()
+
+    @Test
+    fun ibadahOnboardingStaysCompletedAcrossModeSessions() = runTest {
+        val store = SettingsDataStore(
+            PreferenceDataStoreFactory.create(scope = backgroundScope) {
+                File(temporaryFolder.root, "settings.preferences_pb")
+            },
+        )
+
+        store.setIbadahModeActive(true)
+        assertFalse(store.ibadahModeSettings.first().onboardingDone)
+
+        store.completeIbadahModeOnboarding()
+        store.setIbadahModeActive(false)
+        store.setIbadahModeActive(true)
+
+        assertTrue(store.ibadahModeSettings.first().onboardingDone)
+    }
+
+    @Test
+    fun doubleTapLockKeepsItsSelectedMethodWhenToggledOffAndOn() = runTest {
+        val store = SettingsDataStore(
+            PreferenceDataStoreFactory.create(scope = backgroundScope) {
+                File(temporaryFolder.root, "settings.preferences_pb")
+            },
+        )
+
+        assertTrue(store.settings.first().doubleTapLockEnabled)
+        assertNull(store.settings.first().screenLockMethod)
+
+        store.setScreenLockMethod(ScreenLockMethod.DeviceAdmin)
+        store.setDoubleTapLockEnabled(false)
+        assertFalse(store.settings.first().doubleTapLockEnabled)
+        assertEquals(ScreenLockMethod.DeviceAdmin, store.settings.first().screenLockMethod)
+
+        store.setDoubleTapLockEnabled(true)
+        assertTrue(store.settings.first().doubleTapLockEnabled)
+        assertEquals(ScreenLockMethod.DeviceAdmin, store.settings.first().screenLockMethod)
+    }
+
+    @Test
+    fun deviceLanguageInitializesPreferenceAndPreservesUserSelection() = runTest {
+        val store = SettingsDataStore(
+            PreferenceDataStoreFactory.create(scope = backgroundScope) {
+                File(temporaryFolder.root, "settings.preferences_pb")
+            },
+        )
+
+        assertEquals(AppLanguage.Indonesian, store.initializeLanguage(AppLanguage.Indonesian))
+        assertEquals(AppLanguage.Indonesian, store.settings.first().language)
+
+        store.setLanguage(AppLanguage.English)
+        assertEquals(AppLanguage.English, store.initializeLanguage(AppLanguage.Arabic))
+        assertEquals(AppLanguage.English, store.settings.first().language)
+    }
 
     @Test
     fun wallpaperDarkeningRetainsIntensityWhenDisabled() = runTest {

@@ -18,6 +18,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.R
@@ -96,20 +99,32 @@ private fun IbadahPrayerSummary(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
         ) {
+            val name = if (hero.salatStatus == HeroCalendarStatus.Ready) {
+                prayerName(recent?.name ?: hero.nextPrayerName.orEmpty())
+            } else {
+                ""
+            }
             val label = when (hero.salatStatus) {
                 HeroCalendarStatus.NeedsSetup -> stringResource(R.string.prayer_hero_salat_setup_needed)
                 HeroCalendarStatus.Loading -> stringResource(R.string.prayer_hero_salat_loading)
                 HeroCalendarStatus.Unavailable -> stringResource(R.string.prayer_hero_salat_unavailable)
                 HeroCalendarStatus.Ready -> {
                     if (recent != null) {
-                        "${prayerName(recent.name)} · ${recent.time}"
+                        "$name · ${recent.time}"
                     } else {
-                        stringResource(R.string.ibadah_mode_next_prayer, prayerName(hero.nextPrayerName.orEmpty()), hero.nextPrayerTime)
+                        stringResource(R.string.ibadah_mode_next_prayer, name, hero.nextPrayerTime)
                     }
                 }
             }
+            val prayerLabel = buildAnnotatedString {
+                append(label)
+                val start = label.indexOf(name)
+                if (name.isNotEmpty() && start >= 0) {
+                    addStyle(SpanStyle(fontWeight = FontWeight.Bold), start, start + name.length)
+                }
+            }
             Text(
-                label,
+                prayerLabel,
                 style = textScale.scaled(typography.bodyMedium),
                 color = colors.onSurface,
                 textAlign = TextAlign.Center,

@@ -30,6 +30,7 @@ import com.sadaqahcode.muslimlauncher.domain.model.HeroPrayer
 import com.sadaqahcode.muslimlauncher.domain.model.PrayerHighlightDuration
 import com.sadaqahcode.muslimlauncher.domain.model.PrayerCountdownInterval
 import com.sadaqahcode.muslimlauncher.domain.model.PrayerHeroDisplay
+import com.sadaqahcode.muslimlauncher.domain.model.ScreenLockMethod
 import com.sadaqahcode.muslimlauncher.domain.model.UserSettings
 import com.sadaqahcode.muslimlauncher.domain.model.WallpaperMode
 import com.sadaqahcode.muslimlauncher.domain.model.WallpaperTextMode
@@ -46,12 +47,15 @@ class SettingsDataStore @Inject constructor(
 
     private object Keys {
         val ibadahModeActive = booleanPreferencesKey("ibadah_mode_active")
+        val ibadahModeOnboardingDone = booleanPreferencesKey("ibadah_mode_onboarding_done")
         val ibadahModeApps = stringSetPreferencesKey("ibadah_mode_apps")
         val appOpeningDaySchedule = stringPreferencesKey("app_opening_day_schedule")
         val appOpeningMessageStyle = stringPreferencesKey("app_opening_message_style")
         val deenOpeningPolicy = stringPreferencesKey("deen_opening_policy")
         val necessaryOpeningPolicy = stringPreferencesKey("necessary_opening_policy")
         val language = stringPreferencesKey("language")
+        val welcomeCompleted = booleanPreferencesKey("welcome_completed")
+        val defaultAppCategoriesInitialized = booleanPreferencesKey("default_app_categories_initialized")
         val iconSize = stringPreferencesKey("icon_size")
         val textSize = stringPreferencesKey("text_size")
         val itemLayout = stringPreferencesKey("item_layout")
@@ -64,6 +68,8 @@ class SettingsDataStore @Inject constructor(
         val maxPinned = intPreferencesKey("max_pinned")
         val paddingTopEnabled = booleanPreferencesKey("padding_top_enabled")
         val widgetPageEnabled = booleanPreferencesKey("widget_page_enabled")
+        val doubleTapLockEnabled = booleanPreferencesKey("double_tap_lock_enabled")
+        val screenLockMethod = stringPreferencesKey("screen_lock_method")
         val prayerCountdownInterval = stringPreferencesKey("prayer_countdown_interval")
         val prayerHeroDisplay = stringPreferencesKey("prayer_hero_display")
         val prayerHighlightDurations = HeroPrayer.entries.associateWith {
@@ -88,6 +94,19 @@ class SettingsDataStore @Inject constructor(
         val wallpaperTextMode = stringPreferencesKey("wallpaper_text_mode")
     }
 
+    internal val welcomeCompleted: Flow<Boolean> = dataStore.data.map { preferences ->
+        preferences[Keys.welcomeCompleted] == true
+    }
+
+    internal suspend fun completeWelcome() = write { it[Keys.welcomeCompleted] = true }
+
+    internal val defaultAppCategoriesInitialized: Flow<Boolean> = dataStore.data.map {
+        it[Keys.defaultAppCategoriesInitialized] == true
+    }
+
+    internal suspend fun markDefaultAppCategoriesInitialized() =
+        write { it[Keys.defaultAppCategoriesInitialized] = true }
+
     val settings: Flow<UserSettings> = dataStore.data.map { p ->
         UserSettings(
             language = p.enumOr(Keys.language, AppLanguage.English),
@@ -105,14 +124,16 @@ class SettingsDataStore @Inject constructor(
             darkMode = p.enumOr(Keys.darkMode, DarkMode.Auto),
             paddingTopEnabled = p[Keys.paddingTopEnabled] ?: true,
             widgetPageEnabled = p[Keys.widgetPageEnabled] ?: true,
+            doubleTapLockEnabled = p[Keys.doubleTapLockEnabled] ?: true,
+            screenLockMethod = ScreenLockMethod.entries.firstOrNull { it.name == p[Keys.screenLockMethod] },
 
             colorSource = p.enumOr(Keys.colorSource, ColorSource.LauncherDefault),
             customSeedColor = p[Keys.customSeedColor] ?: "#FFFF8F00",
 
             wallpaperMode = p.enumOr(Keys.wallpaperMode, WallpaperMode.Gradient),
-            wallpaperColor = p[Keys.wallpaperColor] ?: "#FFF5F1EA",
-            wallpaperGradientStart = p[Keys.wallpaperGradientStart] ?: "#FF36455F",
-            wallpaperGradientEnd = p[Keys.wallpaperGradientEnd] ?: "#FF36B8A5",
+            wallpaperColor = p[Keys.wallpaperColor] ?: "#FF101613",
+            wallpaperGradientStart = p[Keys.wallpaperGradientStart] ?: "#FFB9F547",
+            wallpaperGradientEnd = p[Keys.wallpaperGradientEnd] ?: "#FF69D6A2",
             wallpaperImageUri = p[Keys.wallpaperImageUri]?.takeIf { it.isNotBlank() },
             wallpaperBlurEnabled = p[Keys.wallpaperBlurEnabled] ?: false,
             wallpaperBlurRadius = (p[Keys.wallpaperBlurRadius] ?: 20).coerceIn(1, 50),
@@ -155,10 +176,14 @@ class SettingsDataStore @Inject constructor(
             active = preferences[Keys.ibadahModeActive] ?: false,
             appKeys = preferences[Keys.ibadahModeApps].orEmpty(),
             appSelectionInitialized = Keys.ibadahModeApps in preferences,
+            onboardingDone = preferences[Keys.ibadahModeOnboardingDone] == true,
         )
     }.distinctUntilChanged()
 
     suspend fun setIbadahModeActive(active: Boolean) = write { it[Keys.ibadahModeActive] = active }
+
+    suspend fun completeIbadahModeOnboarding() =
+        write { it[Keys.ibadahModeOnboardingDone] = true }
 
     suspend fun seedIbadahModeApps(appKeys: Set<String>) = write { preferences ->
         if (preferences[Keys.ibadahModeActive] == true && Keys.ibadahModeApps !in preferences) {
@@ -192,6 +217,12 @@ class SettingsDataStore @Inject constructor(
 
     suspend fun setClockFormat(value: ClockFormat) = write { it[Keys.clockFormat] = value.name }
 
+    suspend fun setDoubleTapLockEnabled(enabled: Boolean) =
+        write { it[Keys.doubleTapLockEnabled] = enabled }
+
+    suspend fun setScreenLockMethod(method: ScreenLockMethod) =
+        write { it[Keys.screenLockMethod] = method.name }
+
     suspend fun setWidgetPageEnabled(enabled: Boolean) =
         write { it[Keys.widgetPageEnabled] = enabled }
 
@@ -200,6 +231,11 @@ class SettingsDataStore @Inject constructor(
 
     suspend fun setPrayerHeroDisplay(value: PrayerHeroDisplay) =
         write { it[Keys.prayerHeroDisplay] = value.name }
+
+    internal suspend fun initializeLanguage(default: AppLanguage): AppLanguage =
+        dataStore.edit { preferences ->
+            if (preferences[Keys.language] == null) preferences[Keys.language] = default.name
+        }.enumOr(Keys.language, default)
 
     suspend fun setLanguage(v: AppLanguage) = write { it[Keys.language] = v.name }
     suspend fun setIconSize(v: AppIconSize) = write { it[Keys.iconSize] = v.name }

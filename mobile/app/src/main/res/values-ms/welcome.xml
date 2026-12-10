@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="welcome_title">Mulakan dengan niat</string>
+    <string name="welcome_description">Lihat waktu solat pada skrin utama dan luangkan sedikit masa untuk bermuhasabah sebelum membuka aplikasi.</string>
+    <string name="welcome_privacy">Tiada iklan, tiada analitik, tiada penjejakan.</string>
+    <string name="welcome_try">Cuba dahulu</string>
+    <string name="welcome_set_default">Jadikan pelancar lalai</string>
+    <string name="welcome_home_settings_error">Tetapan skrin utama Android tidak dapat dibuka.</string>
+</resources>

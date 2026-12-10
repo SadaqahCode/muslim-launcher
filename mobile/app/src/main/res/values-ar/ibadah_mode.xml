@@ -9,4 +9,5 @@
     <string name="ibadah_mode_update_failed">تعذّر تحديث وضع العبادة.</string>
     <string name="ibadah_mode_app_capacity">تم اختيار %1$d من %2$d تطبيقات</string>
     <string name="ibadah_mode_app_limit_reached">لقد بلغت الحد الأقصى وهو %1$d تطبيقات.</string>
+    <string name="ibadah_mode_no_apps_found">لم يتم العثور على تطبيقات</string>
 </resources>

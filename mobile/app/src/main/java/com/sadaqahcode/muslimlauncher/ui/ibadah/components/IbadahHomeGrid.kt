@@ -36,6 +36,8 @@ internal fun IbadahHomeGrid(
     onOpenTools: () -> Unit,
     onLaunchApp: (LauncherApp) -> Unit,
     onEditApps: () -> Unit,
+    toolsModifier: Modifier = Modifier,
+    editAppsModifier: Modifier = Modifier,
 ) {
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val spacing = if (maxWidth < 480.dp) 8.dp else 12.dp
@@ -75,11 +77,11 @@ internal fun IbadahHomeGrid(
                 horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
             ) {
                 val labelStyle = textScale.scaled(MaterialTheme.typography.labelLarge)
-                TextButton(onClick = onOpenTools) {
+                TextButton(onClick = onOpenTools, modifier = toolsModifier) {
                     IbadahIcon(Icons.Outlined.Apps, size = 18.dp)
                     Text(stringResource(R.string.ibadah_mode_tools), modifier = Modifier.padding(start = 6.dp), style = labelStyle)
                 }
-                TextButton(onClick = onEditApps) {
+                TextButton(onClick = onEditApps, modifier = editAppsModifier) {
                     IbadahIcon(Icons.Outlined.Add, size = 18.dp)
                     Text(stringResource(R.string.ibadah_mode_edit_apps), modifier = Modifier.padding(start = 6.dp), style = labelStyle)
                 }

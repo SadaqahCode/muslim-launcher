@@ -30,6 +30,7 @@
     <string name="calculator_the_obligation_cannot_be_determined">واجب ہونے کا تعین نہیں کیا جا سکتا۔</string>
     <string name="calculator_this_condition_is_not_supported_by">کیلکولیٹر اس صورت کو سپورٹ نہیں کرتا۔</string>
     <plurals name="calculator_fidya_feeding_count">
+        <item quantity="one">%1$s مرتبہ</item>
         <item quantity="other">%1$s مرتبہ</item>
     </plurals>
     <string name="calculator_fasting_information">روزے کی معلومات</string>
@@ -132,9 +133,11 @@
     <string name="calculator_dismiss">بند کریں</string>
     <string name="calculator_reset">دوبارہ ترتیب دیں</string>
     <plurals name="calculator_kaffarah_fast_days">
+        <item quantity="one">%1$s دن</item>
         <item quantity="other">%1$s دن</item>
     </plurals>
     <plurals name="calculator_kaffarah_lunar_months">
+        <item quantity="one">%1$s قمری مہینہ</item>
         <item quantity="other">%1$s قمری مہینے</item>
     </plurals>
     <string name="calculator_kaffarah_information">کفارے کی معلومات</string>

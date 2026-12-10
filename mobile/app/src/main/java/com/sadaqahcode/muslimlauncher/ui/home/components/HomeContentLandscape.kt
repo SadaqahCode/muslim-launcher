@@ -51,7 +51,7 @@ internal fun HomeContentLandscape(
     onRetryCalendar: (CalendarKind) -> Unit,
     onLaunch: (LauncherApp) -> Unit,
     onAppLongClick: (LauncherApp) -> Unit,
-    onDoubleTapHome: () -> Unit,
+    onDoubleTapHome: (() -> Unit)?,
     isGatingOk: () -> Boolean = { true },
     startPaneContent: (@Composable () -> Unit)? = null,
     homePaneModifier: Modifier = Modifier,

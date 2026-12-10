@@ -8,6 +8,7 @@
     <string name="dua_showing_built_in_content">عرض الأدعية المدمجة</string>
     <string name="dua_unable_to_update_content">تعذر تحديث المحتوى</string>
     <plurals name="dua_reading_count">
+        <item quantity="zero">لا أدعية</item>
         <item quantity="one">دعاء واحد</item>
         <item quantity="two">دعاءان</item>
         <item quantity="few">%1$d أدعية</item>
@@ -15,6 +16,7 @@
         <item quantity="other">%1$d دعاء</item>
     </plurals>
     <plurals name="dua_group_count">
+        <item quantity="zero">لا مجموعات</item>
         <item quantity="one">مجموعة واحدة</item>
         <item quantity="two">مجموعتان</item>
         <item quantity="few">%1$d مجموعات</item>

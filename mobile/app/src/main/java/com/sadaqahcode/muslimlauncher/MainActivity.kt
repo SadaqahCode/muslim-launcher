@@ -3,57 +3,76 @@ package com.sadaqahcode.muslimlauncher
 import android.app.WallpaperManager
 import android.appwidget.AppWidgetHost
 import android.appwidget.AppWidgetManager
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.res.Configuration
+import android.content.res.Resources
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.Process
+import android.provider.Settings
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.core.graphics.drawable.toDrawable
 import androidx.lifecycle.lifecycleScope
 import com.flagodna.debugprint.debugPrint
 import com.sadaqahcode.muslimlauncher.data.local.store.SettingsDataStore
 import com.sadaqahcode.muslimlauncher.data.wallpaper.SystemWallpaperState
+import com.sadaqahcode.muslimlauncher.domain.model.AppLanguage
 import com.sadaqahcode.muslimlauncher.domain.model.ColorSource
 import com.sadaqahcode.muslimlauncher.domain.model.DarkMode
+import com.sadaqahcode.muslimlauncher.domain.model.DefaultLauncherStatus
 import com.sadaqahcode.muslimlauncher.domain.model.UserSettings
 import com.sadaqahcode.muslimlauncher.navigation.AppNavHost
+import com.sadaqahcode.muslimlauncher.ui.onboarding.WelcomeScreen
 import com.sadaqahcode.muslimlauncher.ui.theme.MuslimLauncherTheme
 import com.sadaqahcode.muslimlauncher.ui.theme.NightColorScheme
 import com.sadaqahcode.muslimlauncher.ui.theme.ParchmentColorScheme
 import com.sadaqahcode.muslimlauncher.ui.theme.rememberColorSchemeFromSeed
 import com.sadaqahcode.muslimlauncher.ui.update.AppUpdateViewModel
 import com.sadaqahcode.muslimlauncher.ui.widgets.LauncherAppWidgetHost
+import com.sadaqahcode.muslimlauncher.util.DefaultLauncherDetector
 import com.sadaqahcode.muslimlauncher.util.applySystemBarIconContrast
 import com.sadaqahcode.muslimlauncher.util.applyTransparentSystemBars
 import com.sadaqahcode.muslimlauncher.util.i18n.rememberLocalizedContext
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.IOException
 import javax.inject.Inject
 
 private const val TAG = "MainActivity"
@@ -87,6 +106,26 @@ class MainActivity : ComponentActivity() {
 
     private val _wallpaperVersion = MutableStateFlow(0L)
     val wallpaperVersion: StateFlow<Long> = _wallpaperVersion.asStateFlow()
+
+    private enum class WelcomeEntry { Checking, Welcome, Home }
+
+    private var welcomeEntry by mutableStateOf(WelcomeEntry.Home)
+    private var welcomeLanguage: AppLanguage? = null
+    private var welcomeChecked = false
+    private var welcomeCheck: Job? = null
+    private var welcomeCompletion: Job? = null
+    private val homeSettingsLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+            lifecycleScope.launch {
+                val isDefault = withContext(Dispatchers.IO) {
+                    DefaultLauncherDetector.detect(this@MainActivity) == DefaultLauncherStatus.Default
+                }
+                if (isDefault) {
+                    welcomeCheck?.join()
+                    completeWelcome()
+                }
+            }
+        }
 
     private var wallpaperDebounceJob: Job? = null
     private var systemBarsDarkTheme: Boolean? = null
@@ -124,6 +163,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         updateDefaultLauncherPromptEntry(intent)
+        if (intent.isWelcomeEntry()) checkWelcome(startingActivity = true)
 
         logLifecycle(
             "onCreate",
@@ -153,8 +193,13 @@ class MainActivity : ComponentActivity() {
             val settings by settingsDataStore.settings.collectAsState(initial = UserSettings())
 
             // Context bound to the user's chosen language. Used only for resources.
-            val localizedContext = rememberLocalizedContext(settings.language)
-            val layoutDirection = if (settings.language.isRtl) LayoutDirection.Rtl else LayoutDirection.Ltr
+            val language = if (welcomeEntry == WelcomeEntry.Welcome) {
+                welcomeLanguage ?: settings.language
+            } else {
+                settings.language
+            }
+            val localizedContext = rememberLocalizedContext(language)
+            val layoutDirection = if (language.isRtl) LayoutDirection.Rtl else LayoutDirection.Ltr
 
             val currentWallpaperVersion by wallpaperVersion.collectAsState()
 
@@ -210,7 +255,21 @@ class MainActivity : ComponentActivity() {
                     colorScheme = colorScheme,
                     darkTheme = darkTheme,
                 ) {
-                    AppNavHost(homePressCount = homePressCount, appUpdateViewModel = appUpdateViewModel)
+                    when (welcomeEntry) {
+                        WelcomeEntry.Checking -> Surface(Modifier.fillMaxSize()) {}
+                        WelcomeEntry.Welcome -> {
+                            val settingsError = stringResource(R.string.welcome_home_settings_error)
+                            WelcomeScreen(
+                                textScale = settings.textSize,
+                                onContinue = { completeWelcome() },
+                                onSetDefault = { openHomeSettings(settingsError) },
+                            )
+                        }
+                        WelcomeEntry.Home -> AppNavHost(
+                            homePressCount = homePressCount,
+                            appUpdateViewModel = appUpdateViewModel,
+                        )
+                    }
                 }
             }
         }
@@ -232,8 +291,12 @@ class MainActivity : ComponentActivity() {
         logLifecycle("onNewIntent", "homeIntent=$isHomeIntent")
 
         if (isHomeIntent) {
+            welcomeCheck?.cancel()
+            welcomeEntry = WelcomeEntry.Home
             _homePressCount.update { it + 1 }
             debugPrint.d(TAG, "HOME intent received, count=${_homePressCount.value}")
+        } else if (intent.isWelcomeEntry()) {
+            checkWelcome(startingActivity = false)
         }
     }
 
@@ -241,6 +304,90 @@ class MainActivity : ComponentActivity() {
         _defaultLauncherPromptAllowed.value = intent?.action == Intent.ACTION_MAIN &&
             intent.hasCategory(Intent.CATEGORY_LAUNCHER) &&
             !intent.hasCategory(Intent.CATEGORY_HOME)
+    }
+
+    private fun Intent?.isWelcomeEntry(): Boolean {
+        val entry = this ?: return false
+        if (entry.hasCategory(Intent.CATEGORY_HOME) || entry.data != null) return false
+        if (entry.action == Intent.ACTION_MAIN && entry.hasCategory(Intent.CATEGORY_LAUNCHER)) return true
+
+        // Android Studio can start the activity explicitly without a launcher category.
+        return entry.component != null && entry.categories.isNullOrEmpty() &&
+            (entry.action == null || entry.action == Intent.ACTION_MAIN)
+    }
+
+    private fun checkWelcome(startingActivity: Boolean) {
+        if (welcomeChecked || welcomeCheck?.isActive == true) return
+
+        if (startingActivity) welcomeEntry = WelcomeEntry.Checking
+        welcomeCheck = lifecycleScope.launch {
+            val shouldShow = try {
+                when {
+                    settingsDataStore.welcomeCompleted.first() -> {
+                        debugPrint.d(TAG, "Welcome skipped: already completed")
+                        false
+                    }
+                    // Run from Android Studio often replaces the installed debug APK.
+                    BuildConfig.DEBUG -> true
+                    else -> withContext(Dispatchers.IO) {
+                        @Suppress("DEPRECATION")
+                        val app = packageManager.getPackageInfo(packageName, 0)
+                        val freshInstall = app.firstInstallTime == app.lastUpdateTime
+                        if (!freshInstall) debugPrint.d(TAG, "Welcome skipped: existing installation")
+                        freshInstall
+                    }
+                }
+            } catch (e: IOException) {
+                debugPrint.e(TAG, "Unable to read welcome preference: ${e.message}")
+                false
+            }
+            welcomeChecked = true
+            if (shouldShow) {
+                val deviceLanguage = detectDeviceLanguage()
+                welcomeLanguage = try {
+                    settingsDataStore.initializeLanguage(deviceLanguage)
+                } catch (e: IOException) {
+                    debugPrint.e(TAG, "Unable to save device language: ${e.message}")
+                    deviceLanguage
+                }
+                debugPrint.d(TAG, "Showing welcome")
+                _defaultLauncherPromptAllowed.value = false
+            }
+            welcomeEntry = if (shouldShow) WelcomeEntry.Welcome else WelcomeEntry.Home
+        }
+    }
+
+    private fun detectDeviceLanguage(): AppLanguage {
+        val locales = Resources.getSystem().configuration.locales
+        for (index in 0 until locales.size()) {
+            val code = locales[index].language
+            val normalizedCode = if (code == "in") "id" else code
+            AppLanguage.entries.firstOrNull { it.code == normalizedCode }?.let { return it }
+        }
+        return AppLanguage.English
+    }
+
+    private fun completeWelcome() {
+        if (welcomeCompletion?.isActive == true) return
+        welcomeCompletion = lifecycleScope.launch {
+            try {
+                settingsDataStore.completeWelcome()
+            } catch (e: IOException) {
+                debugPrint.e(TAG, "Unable to save welcome preference: ${e.message}")
+            }
+            if (welcomeEntry == WelcomeEntry.Welcome) {
+                _defaultLauncherPromptAllowed.value = false
+                welcomeEntry = WelcomeEntry.Home
+            }
+        }
+    }
+
+    private fun openHomeSettings(errorMessage: String) {
+        try {
+            homeSettingsLauncher.launch(Intent(Settings.ACTION_HOME_SETTINGS))
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(this, errorMessage, Toast.LENGTH_SHORT).show()
+        }
     }
 
     override fun onStart() {

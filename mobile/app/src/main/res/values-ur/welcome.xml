@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="welcome_title">نیت کے ساتھ آغاز کریں</string>
+    <string name="welcome_description">ہوم اسکرین پر نماز کے اوقات دیکھیں اور کوئی ایپ کھولنے سے پہلے ایک لمحہ رک کر سوچیں۔</string>
+    <string name="welcome_privacy">نہ اشتہارات، نہ تجزیاتی ڈیٹا اکٹھا کرنا، نہ ٹریکنگ۔</string>
+    <string name="welcome_try">پہلے آزما کر دیکھیں</string>
+    <string name="welcome_set_default">ڈیفالٹ لانچر بنائیں</string>
+    <string name="welcome_home_settings_error">اینڈرائیڈ کی ہوم اسکرین کی ترتیبات نہیں کھل سکیں۔</string>
+</resources>

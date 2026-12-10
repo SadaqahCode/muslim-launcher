@@ -59,6 +59,10 @@ data class CalendarProviderCatalog(
     val refreshFailed: Boolean = false,
 )
 
+internal enum class CalendarRefreshResult {
+    Updated, NeedsLocation, NeedsProvider, UnsupportedYear, NoCoverage, LocationNotResolved, Failed,
+}
+
 @Singleton
 class CalendarRepository @Inject internal constructor(
     private val api: ApiService,
@@ -175,28 +179,40 @@ class CalendarRepository @Inject internal constructor(
             }
         }
 
-    suspend fun refreshCurrent(kind: CalendarKind): Unit = withContext(ioDispatcher) {
-        refreshLock.withLock {
-            val location = locations.location.first() ?: return@withLock
-            val zone = safely { ZoneId.of(location.timezone) } ?: return@withLock
-            val today = LocalDate.now(zone)
-            val cache = store.snapshots.first()
-            val choice = cache.choice(kind)?.takeIf {
-                it.countryCode == location.countryCode && it.supports(today.year)
-            } ?: return@withLock
+    internal suspend fun refreshCurrent(kind: CalendarKind): CalendarRefreshResult = withContext(ioDispatcher) {
+        try {
+            refreshLock.withLock {
+                val location = locations.location.first() ?: return@withLock CalendarRefreshResult.NeedsLocation
+                val country = location.countryCode ?: return@withLock CalendarRefreshResult.NeedsLocation
+                val zone = safely { ZoneId.of(location.timezone) } ?: return@withLock CalendarRefreshResult.NeedsLocation
+                val today = LocalDate.now(zone)
+                val cache = store.snapshots.first()
+                val choice = cache.choice(kind)?.takeIf { it.countryCode == country }
+                    ?: return@withLock CalendarRefreshResult.NeedsProvider
+                if (!choice.supports(today.year)) return@withLock CalendarRefreshResult.UnsupportedYear
 
-            when (kind) {
-                CalendarKind.Salat -> {
-                    val coverage = fetchSalat(choice, location, today.year, cache)
-                    val tomorrow = today.plusDays(1)
-                    if (tomorrow.year != today.year && today in coverage && choice.supports(tomorrow.year)) {
-                        fetchSalat(choice, location, tomorrow.year, cache)
+                val coverage = when (kind) {
+                    CalendarKind.Salat -> fetchSalat(choice, location, today.year, cache)
+                    CalendarKind.Hijri -> fetchHijri(choice, today.year, cache)
+                }
+                if (today !in coverage) return@withLock CalendarRefreshResult.NoCoverage
+
+                val tomorrow = today.plusDays(1)
+                if (kind == CalendarKind.Salat && tomorrow.year != today.year) {
+                    if (!choice.supports(tomorrow.year)) return@withLock CalendarRefreshResult.UnsupportedYear
+                    if (tomorrow !in fetchSalat(choice, location, tomorrow.year, cache)) {
+                        return@withLock CalendarRefreshResult.NoCoverage
                     }
                 }
-                CalendarKind.Hijri -> {
-                    fetchHijri(choice, today.year, cache)
-                }
+                CalendarRefreshResult.Updated
             }
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: SalatApiException) {
+            if (error.code == SalatApiException.LOCATION_NOT_RESOLVED) CalendarRefreshResult.LocationNotResolved
+            else CalendarRefreshResult.Failed
+        } catch (_: Exception) {
+            CalendarRefreshResult.Failed
         }
     }
 

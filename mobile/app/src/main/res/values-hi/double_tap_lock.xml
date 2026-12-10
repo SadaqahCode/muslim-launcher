@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="double_tap_lock_title">लॉक करने के लिए दो बार टैप करें</string>
+    <string name="double_tap_lock_hint">स्क्रीन बंद करने के लिए लॉन्चर में किसी खाली जगह पर दो बार टैप करें।</string>
+    <string name="double_tap_lock_method">स्क्रीन लॉक करने का तरीका</string>
+    <string name="double_tap_lock_grant">स्क्रीन लॉक करने की अनुमति दें</string>
+    <string name="double_tap_lock_setup_error">स्क्रीन लॉक की सेटिंग नहीं खुल सकी।</string>
+</resources>

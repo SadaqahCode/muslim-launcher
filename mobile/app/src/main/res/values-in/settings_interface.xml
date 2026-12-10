@@ -86,6 +86,7 @@
     <string name="settings_top_spacing_hint">Menambah jarak di atas konten pada layar yang mendukungnya.</string>
     <string name="settings_wallpaper_current">Wallpaper saat ini</string>
     <string name="settings_wallpaper_preview_hint">Perubahan diterapkan saat kamu menyesuaikan wallpaper.</string>
+    <string name="settings_wallpaper_sample_text">Contoh teks</string>
     <string name="settings_wallpaper_background">Latar belakang</string>
     <string name="settings_wallpaper_source">Sumber wallpaper</string>
     <string name="settings_wallpaper_source_hint">Pilih latar untuk konten launcher.</string>

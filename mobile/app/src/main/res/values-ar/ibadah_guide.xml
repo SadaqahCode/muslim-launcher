@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ibadah_guide_next">التالي</string>
+    <string name="ibadah_guide_battery_title">توفير شحن البطارية</string>
+    <string name="ibadah_guide_dnd">خفّف إزعاج المكالمات والإشعارات لتتفرّغ للعبادة. امنح مسلم لانشر الإذن إذا أردت تشغيل الميزة عند دخول هذا الوضع.</string>
+    <string name="ibadah_guide_battery">افتح إعدادات توفير شحن البطارية في أندرويد لتقليل استهلاك البطارية في الخلفية.</string>
+    <string name="ibadah_guide_exit">عُد إلى الشاشة الرئيسية المعتادة. يؤدي ذلك أيضًا إلى إيقاف قاعدة عدم الإزعاج التي فعّلها وضع العبادة.</string>
+    <string name="ibadah_guide_tools">افتح الأدوات الإسلامية مثل القبلة والتسبيح والأذكار من هنا.</string>
+    <string name="ibadah_guide_apps">اختر التطبيقات التي تريد الوصول إليها بسهولة أثناء وضع العبادة.</string>
+</resources>

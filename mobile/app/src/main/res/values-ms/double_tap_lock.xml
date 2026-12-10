@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="double_tap_lock_title">Ketik dua kali untuk mengunci</string>
+    <string name="double_tap_lock_hint">Ketik dua kali pada ruang kosong dalam pelancar untuk mematikan skrin.</string>
+    <string name="double_tap_lock_method">Kaedah kunci skrin</string>
+    <string name="double_tap_lock_grant">Benarkan skrin dikunci</string>
+    <string name="double_tap_lock_setup_error">Tetapan kunci skrin tidak dapat dibuka.</string>
+</resources>

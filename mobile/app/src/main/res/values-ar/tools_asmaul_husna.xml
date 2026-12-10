@@ -5,6 +5,7 @@
     <string name="asmaul_husna_search_names">ابحث عن اسم...</string>
     <string name="asmaul_husna_clear_search">مسح البحث</string>
     <plurals name="asmaul_husna_name_count">
+        <item quantity="zero">لا أسماء</item>
         <item quantity="one">اسم واحد</item>
         <item quantity="two">اسمان</item>
         <item quantity="few">%1$d أسماء</item>

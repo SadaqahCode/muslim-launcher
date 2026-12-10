@@ -19,6 +19,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -33,6 +35,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -41,13 +44,17 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.sadaqahcode.muslimlauncher.R
+import com.sadaqahcode.muslimlauncher.data.repository.CalendarRefreshResult
 import com.sadaqahcode.muslimlauncher.domain.model.WallpaperMode
 import com.sadaqahcode.muslimlauncher.domain.model.calendar.CalendarKind
 import com.sadaqahcode.muslimlauncher.domain.model.update.AppUpdatePolicy
 import com.sadaqahcode.muslimlauncher.ui.calendar.CalendarSetupScreen
+import com.sadaqahcode.muslimlauncher.ui.components.LauncherSnackbarType
+import com.sadaqahcode.muslimlauncher.ui.components.showLauncherSnackbar
 import com.sadaqahcode.muslimlauncher.ui.home.HomeScreen
 import com.sadaqahcode.muslimlauncher.ui.home.HomeViewModel
 import com.sadaqahcode.muslimlauncher.ui.home.components.AppOpeningConfirmationDialog
+import com.sadaqahcode.muslimlauncher.ui.ibadah.DndFailure
 import com.sadaqahcode.muslimlauncher.ui.ibadah.IbadahDndScreen
 import com.sadaqahcode.muslimlauncher.ui.ibadah.IbadahHomeScreen
 import com.sadaqahcode.muslimlauncher.ui.ibadah.IbadahModeViewModel
@@ -67,6 +74,8 @@ internal fun AppNavHost(
     appUpdateViewModel: AppUpdateViewModel,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
+    val homeSnackbar = remember { SnackbarHostState() }
     val toolLaunchSurfaceColor = MaterialTheme.colorScheme.surface.toArgb()
 
     val navController = rememberNavController()
@@ -81,9 +90,22 @@ internal fun AppNavHost(
         }
     }
 
-    LaunchedEffect(ibadahViewModel, context) {
-        ibadahViewModel.dndFailures.collect {
-            Toast.makeText(context, R.string.ibadah_dnd_update_failed, Toast.LENGTH_SHORT).show()
+    LaunchedEffect(ibadahViewModel, context, resources) {
+        ibadahViewModel.dndFailures.collect { failure ->
+            when (failure) {
+                DndFailure.Update -> Toast.makeText(
+                    context,
+                    resources.getString(R.string.ibadah_dnd_update_failed),
+                    Toast.LENGTH_SHORT,
+                ).show()
+                DndFailure.Cleanup -> homeSnackbar.showLauncherSnackbar(
+                    message = resources.getString(R.string.ibadah_dnd_cleanup_failed),
+                    type = LauncherSnackbarType.Warning,
+                    actionLabel = resources.getString(R.string.accessibility_dialog_open_settings),
+                    duration = SnackbarDuration.Long,
+                    onAction = { context.openIbadahSettings("android.settings.ZEN_MODE_SETTINGS") },
+                )
+            }
         }
     }
 
@@ -182,9 +204,12 @@ internal fun AppNavHost(
             val mode = ibadahSettings
             val openingConfirmation by vm.appOpeningConfirmation.collectAsStateWithLifecycle()
             val updateCheck by appUpdateViewModel.state.collectAsStateWithLifecycle()
+            val deferredRelease by appUpdateViewModel.deferredRequiredRelease.collectAsStateWithLifecycle()
             val currentUpdate = updateCheck
-            val requiresUpdate = currentUpdate?.promptPolicy == AppUpdatePolicy.Required
-            val updateReleaseKey = currentUpdate?.update?.decision?.release?.let {
+            val updateRelease = currentUpdate?.update?.decision?.release
+            val requiresUpdate = currentUpdate?.promptPolicy == AppUpdatePolicy.Required &&
+                updateRelease != deferredRelease
+            val updateReleaseKey = updateRelease?.let {
                 "${it.version}:${it.ptVersion}"
             }
             val optionalUpdate = currentUpdate?.takeIf {
@@ -206,6 +231,45 @@ internal fun AppNavHost(
                 }
             }
 
+            LaunchedEffect(vm, resources) {
+                vm.calendarRefreshFeedback.collect { (kind, result) ->
+                    val isSalat = kind == CalendarKind.Salat
+                    val message = when (result) {
+                        CalendarRefreshResult.NeedsLocation -> R.string.calendar_location_required
+                        CalendarRefreshResult.LocationNotResolved -> R.string.calendar_salat_location_not_resolved
+                        CalendarRefreshResult.NeedsProvider ->
+                            if (isSalat) R.string.prayer_hero_salat_setup_needed else R.string.prayer_hero_hijri_setup_needed
+                        CalendarRefreshResult.UnsupportedYear -> R.string.calendar_refresh_unsupported_year
+                        CalendarRefreshResult.NoCoverage -> R.string.calendar_refresh_no_coverage
+                        CalendarRefreshResult.Failed ->
+                            if (isSalat) R.string.calendar_salat_apply_error else R.string.calendar_apply_error
+                        CalendarRefreshResult.Updated -> return@collect
+                    }
+                    val needsLocation = result == CalendarRefreshResult.NeedsLocation ||
+                        result == CalendarRefreshResult.LocationNotResolved
+                    val actionLabel = when {
+                        needsLocation -> R.string.location_setup_title
+                        result == CalendarRefreshResult.Failed -> R.string.location_setup_retry
+                        else -> R.string.calendar_change_source
+                    }
+                    homeSnackbar.showLauncherSnackbar(
+                        message = resources.getString(message),
+                        type = LauncherSnackbarType.Warning,
+                        actionLabel = resources.getString(actionLabel),
+                        duration = SnackbarDuration.Long,
+                        onAction = {
+                            when {
+                                needsLocation -> navController.navigate(AppRoutes.LOCATION_SETUP) { launchSingleTop = true }
+                                result == CalendarRefreshResult.Failed -> vm.retryCalendar(kind)
+                                else -> navController.navigate("${AppRoutes.CALENDAR_SETUP}/${kind.name}") {
+                                    launchSingleTop = true
+                                }
+                            }
+                        },
+                    )
+                }
+            }
+
             when {
                 mode == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     CircularProgressIndicator()
@@ -219,8 +283,11 @@ internal fun AppNavHost(
                     IbadahHomeScreen(
                         hero = hero,
                         apps = apps,
+                        snackbarHostState = homeSnackbar,
                         appKeys = mode.appKeys,
                         appSelectionInitialized = mode.appSelectionInitialized,
+                        showGuide = !mode.onboardingDone && !requiresUpdate && openingConfirmation == null,
+                        onGuideComplete = ibadahViewModel::completeOnboarding,
                         textScale = settings.textSize,
                         clockFormat = settings.clockFormat,
                         systemStatus = systemStatus,
@@ -253,6 +320,7 @@ internal fun AppNavHost(
                 else -> homeStateHolder.SaveableStateProvider("normal_home") {
                     HomeScreen(
                         viewModel = vm,
+                        snackbarHostState = homeSnackbar,
                         onStartIbadah = { ibadahViewModel.setActive(true) },
                         optionalUpdateContent = {
                             if (optionalUpdate != null && openingConfirmation == null) {
@@ -320,7 +388,7 @@ internal fun AppNavHost(
                 AppUpdateDialog(
                     check = currentUpdate,
                     onRefresh = appUpdateViewModel::refresh,
-                    onDismiss = {},
+                    onDismiss = { updateRelease?.let(appUpdateViewModel::deferRequiredUpdate) },
                 )
             } else if (mode != null) {
                 openingConfirmation?.let { request ->

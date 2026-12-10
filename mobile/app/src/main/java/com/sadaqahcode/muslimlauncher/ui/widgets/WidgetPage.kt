@@ -77,7 +77,7 @@ fun WidgetPage(
     paddingTopEnabled: Boolean,
     showIconBack: Boolean = true,
     topTransparent: Dp,
-    onDoubleTapHome: () -> Unit,
+    onDoubleTapHome: (() -> Unit)?,
     onBack: () -> Unit,
 ) {
     val context = LocalContext.current

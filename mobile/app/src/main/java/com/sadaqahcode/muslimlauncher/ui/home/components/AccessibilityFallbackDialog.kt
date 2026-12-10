@@ -37,14 +37,14 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.sadaqahcode.muslimlauncher.domain.model.ScreenLockMethod
 import com.sadaqahcode.muslimlauncher.ui.components.ScrimDialog
+import com.sadaqahcode.muslimlauncher.ui.home.helper.ScreenLockAccess
 import com.sadaqahcode.muslimlauncher.ui.home.strings.rememberAccessibilityDialogStrings
 import com.sadaqahcode.muslimlauncher.ui.theme.GlassEmphasis
 import com.sadaqahcode.muslimlauncher.ui.theme.glass
 
 enum class AccessibilityDialogKind { Shade, Lock }
-
-private enum class LockMethod { Accessibility, DeviceAdmin }
 
 private val OptionShape = RoundedCornerShape(16.dp)
 
@@ -53,19 +53,19 @@ internal fun AccessibilityFallbackDialog(
     onDismiss: () -> Unit,
     onOpenSettings: () -> Unit,
     kind: AccessibilityDialogKind = AccessibilityDialogKind.Shade,
-    onRequestDeviceAdmin: (() -> Unit)? = null,
+    onConfigureLock: (ScreenLockMethod) -> Unit,
+    lockMethod: ScreenLockMethod,
     isAccessibilityEnabled: Boolean = false,
     isDeviceAdminEnabled: Boolean = false,
 ) {
     val s = rememberAccessibilityDialogStrings()
     val isLock = kind == AccessibilityDialogKind.Lock
-    var selected by remember { mutableStateOf(LockMethod.Accessibility) }
+    var selected by remember(lockMethod) { mutableStateOf(lockMethod) }
     val scrollState = rememberScrollState()
 
     val onContinue = {
         if (isLock) {
-            if (selected == LockMethod.Accessibility) onOpenSettings()
-            else onRequestDeviceAdmin?.invoke()
+            onConfigureLock(selected)
         } else {
             onOpenSettings()
         }
@@ -114,23 +114,25 @@ internal fun AccessibilityFallbackDialog(
                             modifier = Modifier.selectableGroup(),
                             verticalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
-                            LockOptionCard(
-                                title = s.accessibilityTitle,
-                                subtitle = s.accessibilityDesc,
-                                badge = s.accessibilityBadge,
-                                icon = Icons.Default.Fingerprint,
-                                selected = selected == LockMethod.Accessibility,
-                                enabledLabel = if (isAccessibilityEnabled) s.enabledLabel else null,
-                                onClick = { selected = LockMethod.Accessibility },
-                            )
+                            if (ScreenLockAccess.supportsAccessibility) {
+                                LockOptionCard(
+                                    title = s.accessibilityTitle,
+                                    subtitle = s.accessibilityDesc,
+                                    badge = s.accessibilityBadge,
+                                    icon = Icons.Default.Fingerprint,
+                                    selected = selected == ScreenLockMethod.Accessibility,
+                                    enabledLabel = if (isAccessibilityEnabled) s.enabledLabel else null,
+                                    onClick = { selected = ScreenLockMethod.Accessibility },
+                                )
+                            }
                             LockOptionCard(
                                 title = s.deviceAdminTitle,
                                 subtitle = s.deviceAdminDesc,
                                 badge = s.deviceAdminBadge,
                                 icon = Icons.Default.Lock,
-                                selected = selected == LockMethod.DeviceAdmin,
+                                selected = selected == ScreenLockMethod.DeviceAdmin,
                                 enabledLabel = if (isDeviceAdminEnabled) s.enabledLabel else null,
-                                onClick = { selected = LockMethod.DeviceAdmin },
+                                onClick = { selected = ScreenLockMethod.DeviceAdmin },
                             )
                         }
                         Spacer(Modifier.height(20.dp))
@@ -170,25 +172,25 @@ private fun LockOptionCard(
 ) {
     val colors = MaterialTheme.colorScheme
 
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .glass(
-                    shape = OptionShape,
-                    emphasis = if (selected) GlassEmphasis.Selected else GlassEmphasis.Regular,
-                )
-                .selectable(selected = selected, onClick = onClick, role = Role.RadioButton)
-                .padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Icon(imageVector = icon, contentDescription = null, tint = colors.primary)
-            Column(Modifier.weight(1f)) {
-                Text(text = enabledLabel ?: badge, style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
-                Text(text = title, style = MaterialTheme.typography.titleMedium, color = colors.onSurface)
-                Spacer(Modifier.height(2.dp))
-                Text(text = subtitle, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
-            }
-            RadioButton(selected = selected, onClick = null)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .glass(
+                shape = OptionShape,
+                emphasis = if (selected) GlassEmphasis.Selected else GlassEmphasis.Regular,
+            )
+            .selectable(selected = selected, onClick = onClick, role = Role.RadioButton)
+            .padding(16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Icon(imageVector = icon, contentDescription = null, tint = colors.primary)
+        Column(Modifier.weight(1f)) {
+            Text(text = enabledLabel ?: badge, style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
+            Text(text = title, style = MaterialTheme.typography.titleMedium, color = colors.onSurface)
+            Spacer(Modifier.height(2.dp))
+            Text(text = subtitle, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
         }
+        RadioButton(selected = selected, onClick = null)
+    }
 }

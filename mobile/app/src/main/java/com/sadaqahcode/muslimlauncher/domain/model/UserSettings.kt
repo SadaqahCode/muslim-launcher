@@ -83,6 +83,8 @@ enum class PrayerCountdownInterval(val minutes: Int) {
 
 enum class PrayerHeroDisplay { Clean, Detailed }
 
+enum class ScreenLockMethod { Accessibility, DeviceAdmin }
+
 enum class AppOpeningMessageStyle { Brief, Islamic, Casual }
 
 data class UserSettings(
@@ -113,6 +115,8 @@ data class UserSettings(
     val prayerHeroDisplay: PrayerHeroDisplay = PrayerHeroDisplay.Clean,
     val clockFormat: ClockFormat = ClockFormat.TwentyFourHour,
     val widgetPageEnabled: Boolean = true,
+    val doubleTapLockEnabled: Boolean = true,
+    val screenLockMethod: ScreenLockMethod? = null,
     val prayerHighlightDurations: Map<HeroPrayer, PrayerHighlightDuration> = emptyMap(),
     val appOpeningDaySchedule: AppOpeningDaySchedule? = null,
     val appOpeningMessageStyle: AppOpeningMessageStyle = AppOpeningMessageStyle.Islamic,

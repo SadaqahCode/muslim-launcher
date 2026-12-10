@@ -86,6 +86,7 @@
     <string name="settings_top_spacing_hint">Adds more space above content on supported screens.</string>
     <string name="settings_wallpaper_current">Current wallpaper</string>
     <string name="settings_wallpaper_preview_hint">Changes are applied as you customize your wallpaper.</string>
+    <string name="settings_wallpaper_sample_text">Sample text</string>
     <string name="settings_wallpaper_background">Background</string>
     <string name="settings_wallpaper_source">Wallpaper source</string>
     <string name="settings_wallpaper_source_hint">Choose what appears behind your launcher content.</string>
