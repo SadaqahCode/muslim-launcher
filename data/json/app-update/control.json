@@ -1,0 +1,20 @@
+{
+  "pt_version": 32,
+  "min_version": "0.26.14",
+  "recommended_version": "0.26.25",
+  "current_version": "0.26.27",
+  "distribution": {
+    "github": {
+      "enabled": true,
+      "url": "https://github.com/SadaqahCode/muslim-launcher/releases/latest"
+    },
+    "fdroid": {
+      "enabled": false,
+      "url": null
+    },
+    "google_play": {
+      "enabled": false,
+      "url": null
+    }
+  }
+}
