@@ -30,14 +30,16 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.UUID
 import javax.inject.Inject
+import androidx.annotation.StringRes
+import com.sadaqahcode.muslimlauncher.R
 
 private const val TAG = "WidgetPageViewModel"
 
-enum class WidgetPreset(val heightDp: Int, val label: String) {
-    Auto(0, "Auto"),
-    Small(120, "Small"),
-    Medium(200, "Medium"),
-    Large(320, "Large"),
+enum class WidgetPreset(val heightDp: Int, @StringRes val labelRes: Int) {
+    Auto(0, R.string.widgets_size_auto),
+    Small(120, R.string.widgets_size_small),
+    Medium(200, R.string.widgets_size_medium),
+    Large(320, R.string.widgets_size_large),
 }
 
 @HiltViewModel
@@ -282,7 +284,7 @@ class WidgetPageViewModel @Inject constructor(
     }
 
     fun resizeWidget(widgetId: Int, preset: WidgetPreset) {
-        debugPrint.d(TAG, "[WidgetFlow] resizeWidget id=$widgetId preset=${preset.label}")
+        debugPrint.d(TAG, "[WidgetFlow] resizeWidget id=$widgetId preset=$preset")
         viewModelScope.launch(Dispatchers.IO) {
             widgetRepository.updateHeight(widgetId, preset.heightDp)
         }

@@ -88,7 +88,7 @@ internal fun AdhkarPage(
 
                     state.error != null && state.items.isEmpty() -> {
                         AdhkarError(
-                            message = state.error.orEmpty(),
+                            message = stringResource(checkNotNull(state.error)),
                             language = language,
                             onRetry = actions.onRefresh,
                             onClose = onClose,

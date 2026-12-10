@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="countdown_eid_al_fitr">عيد الفطر</string>
+    <string name="countdown_eid_al_adha">عيد الأضحى</string>
+    <string name="countdown_hijri_new_year">رأس السنة الهجرية</string>
+    <string name="countdown_start_of_ramadan">بداية رمضان</string>
+    <string name="countdown_day_of_arafah">يوم عرفة</string>
+    <string name="countdown_day_of_ashura">يوم عاشوراء</string>
+    <string name="countdown_confirmed">مؤكد</string>
+    <string name="countdown_scheduled">مجدول</string>
+    <string name="countdown_estimated">تقديري</string>
+    <string name="countdown_unknown">غير معروف</string>
+    <string name="countdown_failed_to_load_calendars">تعذّر تحميل التقاويم</string>
+    <string name="countdown_no_calendars_available">لا توجد تقاويم متاحة</string>
+    <string name="countdown_failed_to_load_countdown_events">تعذّر تحميل مناسبات العد التنازلي</string>
+    <string name="countdown_no_calendars_available_2">لا توجد تقاويم متاحة</string>
+    <string name="countdown_countdown_events_are_unavailable">بيانات العد التنازلي غير متاحة</string>
+    <string name="countdown_try_again">إعادة المحاولة</string>
+    <string name="countdown_calendar">التقويم</string>
+    <string name="countdown_select_calendar">اختر التقويم</string>
+    <string name="countdown_authority">الجهة المسؤولة</string>
+    <string name="countdown_status">الحالة</string>
+    <string name="countdown_notes">ملاحظات</string>
+    <string name="countdown_view_source">عرض المصدر</string>
+    <string name="countdown_unable_to_open_source">تعذر فتح المصدر</string>
+    <string name="countdown_upcoming_events">المناسبات القادمة</string>
+    <string name="countdown_no_upcoming_events">لا توجد مناسبات قادمة</string>
+    <string name="countdown_no_other_upcoming_events">لا توجد مناسبات قادمة أخرى</string>
+    <string name="countdown_past_events">المناسبات السابقة</string>
+    <string name="countdown_hide_past_events">إخفاء المناسبات السابقة</string>
+    <string name="countdown_show_past_events">عرض المناسبات السابقة</string>
+    <string name="countdown_dates_follow_the_selected_calendar_unconfirmed">تتبع التواريخ التقويم المحدد، وقد تتغير التواريخ غير المؤكدة.</string>
+    <string name="countdown_today">اليوم</string>
+    <plurals name="countdown_days">
+        <item quantity="one">يوم</item>
+        <item quantity="two">يومان</item>
+        <item quantity="few">أيام</item>
+        <item quantity="many">يومًا</item>
+        <item quantity="other">يوم</item>
+    </plurals>
+    <string name="countdown_refresh">تحديث</string>
+    <string name="countdown_next_event">المناسبة القادمة</string>
+    <plurals name="countdown_days_remaining">
+        <item quantity="one">يوم متبقٍ</item>
+        <item quantity="two">يومان متبقيان</item>
+        <item quantity="few">أيام متبقية</item>
+        <item quantity="many">يومًا متبقيًا</item>
+        <item quantity="other">يوم متبقٍ</item>
+    </plurals>
+    <string name="countdown_event_information">معلومات المناسبة</string>
+    <string name="countdown_ah">هـ</string>
+</resources>

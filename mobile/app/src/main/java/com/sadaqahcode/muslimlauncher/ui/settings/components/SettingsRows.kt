@@ -64,7 +64,7 @@ internal fun SettingsPageIntroduction(
 internal fun SettingsNavigationRow(
     icon: ImageVector,
     title: String,
-    description: String,
+    description: String? = null,
     onClick: () -> Unit,
     summary: String? = null,
 ) {
@@ -116,11 +116,13 @@ internal fun SettingsNavigationRow(
                 color = colors.onSurface,
             )
 
-            Text(
-                text = description,
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.onSurfaceVariant,
-            )
+            if (!description.isNullOrBlank()) {
+                Text(
+                    text = description,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.onSurfaceVariant,
+                )
+            }
 
             if (!summary.isNullOrBlank()) {
 
@@ -233,9 +235,9 @@ internal fun <T> ChoiceRow(
     hint: String?,
     options: List<T>,
     selected: T,
-    label: (T) -> String,
+    label: @Composable (T) -> String,
     onSelect: (T) -> Unit,
-    optionDescription: ((T) -> String)? = null,
+    optionDescription: (@Composable (T) -> String)? = null,
     compact: Boolean = false,
 ) {
     val colors = MaterialTheme.colorScheme

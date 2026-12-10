@@ -23,7 +23,9 @@ import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.islamiccalculator.Fi
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.islamiccalculator.FidyaFulfillment
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.islamiccalculator.IslamicCalculatorActions
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.islamiccalculator.IslamicCalculatorUiState
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
+import com.sadaqahcode.muslimlauncher.R
 
 @Composable
 internal fun FidyaContent(
@@ -373,7 +375,7 @@ private fun FidyaCashFields(
 ) {
     val form = state.fidyaForm
 
-    val currency = state.preferences.currency
+    val currency = state.currency
 
     CalculatorConditionSelector(
         title = calculatorCashPermissionLabel(
@@ -420,22 +422,6 @@ private fun FidyaCashFields(
         }
 
         ConditionStatus.MET -> {
-
-            CalculatorCurrencySelector(
-                currency = currency,
-
-                onCurrencyChange = {
-                    actions.onCurrencyChange(it)
-                },
-
-                language = language,
-                colors = colors,
-
-                enabled =
-                    !state.isPreferencesLoading,
-
-                confirmChange = currency != null,
-            )
 
             CalculatorAmountField(
                 value = form.cashAmountPerDay,
@@ -484,7 +470,7 @@ private fun FidyaFoodCostSection(
 ) {
     val form = state.fidyaForm
 
-    val currency = state.preferences.currency
+    val currency = state.currency
 
     CalculatorSection(
         title = calculatorEstimatedCostLabel(language),
@@ -495,22 +481,6 @@ private fun FidyaFoodCostSection(
 
         colors = colors,
     ) {
-
-        CalculatorCurrencySelector(
-            currency = currency,
-
-            onCurrencyChange = {
-                actions.onCurrencyChange(it)
-            },
-
-            language = language,
-            colors = colors,
-
-            enabled =
-                !state.isPreferencesLoading,
-
-            confirmChange = currency != null,
-        )
 
         CalculatorAmountField(
             value = form.estimatedCostPerDay,
@@ -875,6 +845,7 @@ private fun String.withFidyaUnit(
         "$this ($unit)"
     }
 
+@Composable
 private fun fidyaFeedingCountValue(
     count: Int,
     language: String,
@@ -884,464 +855,217 @@ private fun fidyaFeedingCountValue(
         language,
     )
 
-    return tr(
-        language = language,
-        en = if (count == 1) {
-            "$value feeding"
-        } else {
-            "$value feedings"
-        },
-        id = "$value kali",
-        ar = value,
-        ms = "$value kali",
-        ur = "$value مرتبہ",
-        hi = "$value बार",
-    )
+    return pluralStringResource(R.plurals.calculator_fidya_feeding_count, count, value)
 }
 
 // ──────────────────────────────────────────────
 // Fasting information labels
 // ──────────────────────────────────────────────
 
+@Composable
 private fun fidyaFastingInformationLabel(
     language: String,
 ): String =
-    tr(
-        language,
-        en = "Fasting information",
-        id = "Informasi puasa",
-        ar = "معلومات الصيام",
-        ms = "Maklumat puasa",
-        ur = "روزے کی معلومات",
-        hi = "रोज़े की जानकारी",
-    )
+    stringResource(R.string.calculator_fasting_information)
 
+@Composable
 private fun fidyaScopeDescription(
     language: String,
 ): String =
-    tr(
-        language,
-        en = "This calculator supports fidya for confirmed permanent inability to fast. Other cases may have different rulings.",
-        id = "Kalkulator ini mendukung fidyah untuk ketidakmampuan berpuasa secara permanen yang telah dipastikan. Kondisi lainnya dapat memiliki ketentuan berbeda.",
-        ar = "تدعم هذه الحاسبة الفدية عند تحقق العجز الدائم عن الصيام. وقد تختلف أحكام الحالات الأخرى.",
-        ms = "Kalkulator ini menyokong fidyah bagi ketidakmampuan berpuasa secara kekal yang telah dipastikan. Keadaan lain mungkin mempunyai hukum yang berbeza.",
-        ur = "یہ کیلکولیٹر روزہ رکھنے کی مستقل اور تصدیق شدہ عدم استطاعت کی صورت میں فدیے کا حساب کرتا ہے۔ دوسری صورتوں کے احکام مختلف ہو سکتے ہیں۔",
-        hi = "यह कैलकुलेटर रोज़ा रखने की पुष्टि की गई स्थायी असमर्थता के लिए फ़िदया की गणना करता है। अन्य स्थितियों के नियम अलग हो सकते हैं।",
-    )
+    stringResource(R.string.calculator_this_calculator_supports_fidya_for_confirmed)
 
+@Composable
 private fun fidyaConditionLabel(
     language: String,
 ): String =
-    tr(
-        language,
-        en = "Reason for missed fasts",
-        id = "Alasan meninggalkan puasa",
-        ar = "سبب ترك الصيام",
-        ms = "Sebab meninggalkan puasa",
-        ur = "روزے چھوڑنے کی وجہ",
-        hi = "रोज़े छूटने का कारण",
-    )
+    stringResource(R.string.calculator_reason_for_missed_fasts)
 
+@Composable
 private fun FidyaCondition.fidyaConditionLabel(
     language: String,
 ): String =
     when (this) {
 
         FidyaCondition.OLD_AGE ->
-            tr(
-                language,
-                en = "Unable to fast due to old age",
-                id = "Tidak mampu berpuasa karena usia lanjut",
-                ar = "العجز عن الصيام بسبب كبر السن",
-                ms = "Tidak mampu berpuasa kerana usia lanjut",
-                ur = "بڑھاپے کی وجہ سے روزہ رکھنے سے معذوری",
-                hi = "बुढ़ापे के कारण रोज़ा रखने में असमर्थता",
-            )
+            stringResource(R.string.calculator_unable_to_fast_due_to_old)
 
         FidyaCondition.PERMANENT_INABILITY ->
-            tr(
-                language,
-                en = "Permanent inability to fast",
-                id = "Ketidakmampuan berpuasa secara permanen",
-                ar = "العجز الدائم عن الصيام",
-                ms = "Ketidakmampuan berpuasa secara kekal",
-                ur = "روزہ رکھنے کی مستقل عدم استطاعت",
-                hi = "रोज़ा रखने में स्थायी असमर्थता",
-            )
+            stringResource(R.string.calculator_permanent_inability_to_fast)
 
         FidyaCondition.TEMPORARY_ILLNESS ->
-            tr(
-                language,
-                en = "Temporary illness",
-                id = "Sakit sementara",
-                ar = "مرض مؤقت",
-                ms = "Sakit sementara",
-                ur = "عارضی بیماری",
-                hi = "अस्थायी बीमारी",
-            )
+            stringResource(R.string.calculator_temporary_illness)
 
         FidyaCondition.TRAVEL ->
-            tr(
-                language,
-                en = "Travel",
-                id = "Perjalanan",
-                ar = "السفر",
-                ms = "Musafir",
-                ur = "سفر",
-                hi = "सफ़र",
-            )
+            stringResource(R.string.calculator_travel)
 
         FidyaCondition.OTHER ->
-            tr(
-                language,
-                en = "Other condition",
-                id = "Kondisi lainnya",
-                ar = "حالة أخرى",
-                ms = "Keadaan lain",
-                ur = "دیگر صورت",
-                hi = "अन्य स्थिति",
-            )
+            stringResource(R.string.calculator_other_condition)
 
         FidyaCondition.UNKNOWN ->
-            tr(
-                language,
-                en = "Not sure",
-                id = "Tidak tahu",
-                ar = "غير متأكد",
-                ms = "Tidak pasti",
-                ur = "یقین نہیں",
-                hi = "पता नहीं",
-            )
+            stringResource(R.string.calculator_not_sure)
     }
 
+@Composable
 private fun fidyaMissedDaysLabel(
     language: String,
 ): String =
-    tr(
-        language,
-        en = "Days of missed fasting",
-        id = "Jumlah hari puasa yang ditinggalkan",
-        ar = "عدد أيام الصيام المتروكة",
-        ms = "Bilangan hari puasa yang ditinggalkan",
-        ur = "چھوڑے گئے روزوں کے دنوں کی تعداد",
-        hi = "छूटे हुए रोज़ों के दिनों की संख्या",
-    )
+    stringResource(R.string.calculator_days_of_missed_fasting)
 
 // ──────────────────────────────────────────────
 // Financial ability labels
 // ──────────────────────────────────────────────
 
+@Composable
 private fun fidyaFinancialAbilityLabel(
     language: String,
 ): String =
-    tr(
-        language,
-        en = "Financial ability",
-        id = "Kemampuan finansial",
-        ar = "القدرة المالية",
-        ms = "Kemampuan kewangan",
-        ur = "مالی استطاعت",
-        hi = "आर्थिक सामर्थ्य",
-    )
+    stringResource(R.string.calculator_financial_ability)
 
+@Composable
 private fun fidyaFinancialAbilityQuestion(
     language: String,
 ): String =
-    tr(
-        language,
-        en = "Are you financially able to fulfill fidya?",
-        id = "Apakah mampu secara finansial untuk menunaikan fidyah?",
-        ar = "هل لديك القدرة المالية على أداء الفدية؟",
-        ms = "Adakah anda mampu dari segi kewangan untuk menunaikan fidyah?",
-        ur = "کیا آپ فدیہ ادا کرنے کی مالی استطاعت رکھتے ہیں؟",
-        hi = "क्या आप फ़िदया अदा करने में आर्थिक रूप से सक्षम हैं?",
-    )
+    stringResource(R.string.calculator_are_you_financially_able_to_fulfill)
 
+@Composable
 private fun fidyaUnableDescription(
     language: String,
 ): String =
-    tr(
-        language,
-        en = "Financial inability may have different rulings. This calculator does not determine whether the obligation is waived.",
-        id = "Ketidakmampuan finansial dapat memiliki ketentuan berbeda. Kalkulator ini tidak menentukan apakah kewajiban fidyah gugur.",
-        ar = "قد تختلف أحكام العجز المالي. ولا تحدد هذه الحاسبة ما إذا كانت الفدية تسقط.",
-        ms = "Ketidakmampuan kewangan mungkin mempunyai hukum yang berbeza. Kalkulator ini tidak menentukan sama ada kewajipan fidyah gugur.",
-        ur = "مالی عدم استطاعت کے احکام مختلف ہو سکتے ہیں۔ یہ کیلکولیٹر فدیے کے ساقط ہونے کا فیصلہ نہیں کرتا۔",
-        hi = "आर्थिक असमर्थता के नियम अलग हो सकते हैं। यह कैलकुलेटर तय नहीं करता कि फ़िदया का दायित्व समाप्त हो गया है या नहीं।",
-    )
+    stringResource(R.string.calculator_financial_inability_may_have_different_rulings)
 
 // ──────────────────────────────────────────────
 // Fulfillment labels
 // ──────────────────────────────────────────────
 
+@Composable
 private fun fidyaFulfillmentQuestion(
     language: String,
 ): String =
-    tr(
-        language,
-        en = "How will you fulfill fidya?",
-        id = "Bagaimana fidyah akan ditunaikan?",
-        ar = "كيف ستؤدي الفدية؟",
-        ms = "Bagaimanakah fidyah akan ditunaikan?",
-        ur = "آپ فدیہ کیسے ادا کریں گے؟",
-        hi = "आप फ़िदया कैसे अदा करेंगे?",
-    )
+    stringResource(R.string.calculator_how_will_you_fulfill_fidya)
 
+@Composable
 private fun fidyaFulfillmentDescription(
     language: String,
 ): String =
-    tr(
-        language,
-        en = "Use the food quantity or monetary amount prescribed by the method you follow.",
-        id = "Gunakan kadar makanan atau nominal uang sesuai ketentuan metode fikih yang diikuti.",
-        ar = "استخدم مقدار الطعام أو المبلغ النقدي وفق القول الفقهي الذي تتبعه.",
-        ms = "Gunakan kadar makanan atau amaun wang mengikut ketetapan kaedah fiqh yang diikuti.",
-        ur = "اپنے اختیار کردہ فقہی طریقے کے مطابق کھانے کی مقدار یا رقم استعمال کریں۔",
-        hi = "अपनी अपनाई हुई फ़िक़्ही पद्धति के अनुसार भोजन की मात्रा या राशि का उपयोग करें।",
-    )
+    stringResource(R.string.calculator_use_the_food_quantity_or_monetary)
 
+@Composable
 private fun fidyaFeedingLabel(
     language: String,
 ): String =
-    tr(
-        language,
-        en = "Feeding",
-        id = "Memberi makan",
-        ar = "الإطعام",
-        ms = "Memberi makan",
-        ur = "کھانا کھلانا",
-        hi = "भोजन कराना",
-    )
+    stringResource(R.string.calculator_feeding)
 
+@Composable
 private fun fidyaFoodQuantityDescription(
     language: String,
 ): String =
-    tr(
-        language,
-        en = "Food quantity is optional. Enter the applicable quantity per missed day if known. No automatic unit conversion is performed.",
-        id = "Kuantitas makanan bersifat opsional. Masukkan kadar yang berlaku untuk setiap hari puasa yang ditinggalkan jika diketahui. Tidak ada konversi satuan otomatis.",
-        ar = "إدخال مقدار الطعام اختياري. أدخل المقدار المعتمد لكل يوم إذا كنت تعرفه. لا يتم تحويل الوحدات تلقائيًا.",
-        ms = "Kuantiti makanan adalah pilihan. Masukkan kadar yang berkenaan bagi setiap hari jika diketahui. Tiada penukaran unit automatik.",
-        ur = "کھانے کی مقدار درج کرنا اختیاری ہے۔ معلوم ہونے کی صورت میں فی دن متعلقہ مقدار درج کریں۔ اکائیوں کی خودکار تبدیلی نہیں ہوتی۔",
-        hi = "भोजन की मात्रा दर्ज करना वैकल्पिक है। यदि ज्ञात हो तो प्रति छूटे दिन की लागू मात्रा दर्ज करें। इकाइयों का स्वचालित रूपांतरण नहीं होता।",
-    )
+    stringResource(R.string.calculator_food_quantity_is_optional_enter_the)
 
+@Composable
 private fun fidyaQuantityPerDayLabel(
     language: String,
 ): String =
-    tr(
-        language,
-        en = "Food quantity per day",
-        id = "Kadar makanan per hari",
-        ar = "مقدار الطعام لكل يوم",
-        ms = "Kadar makanan setiap hari",
-        ur = "فی دن کھانے کی مقدار",
-        hi = "प्रति दिन भोजन की मात्रा",
-    )
+    stringResource(R.string.calculator_food_quantity_per_day)
 
+@Composable
 private fun fidyaAmountPerDayLabel(
     language: String,
 ): String =
-    tr(
-        language,
-        en = "Fidya amount per day",
-        id = "Nominal fidyah per hari",
-        ar = "مبلغ الفدية لكل يوم",
-        ms = "Amaun fidyah setiap hari",
-        ur = "فی دن فدیے کی رقم",
-        hi = "प्रति दिन फ़िदया की राशि",
-    )
+    stringResource(R.string.calculator_fidya_amount_per_day)
 
+@Composable
 private fun fidyaCostPerDayLabel(
     language: String,
 ): String =
-    tr(
-        language,
-        en = "Food cost per day",
-        id = "Biaya makanan per hari",
-        ar = "تكلفة الطعام لكل يوم",
-        ms = "Kos makanan setiap hari",
-        ur = "فی دن کھانے کی لاگت",
-        hi = "प्रति दिन भोजन का खर्च",
-    )
+    stringResource(R.string.calculator_food_cost_per_day)
 
+@Composable
 private fun fidyaCashAmountDescription(
     language: String,
 ): String =
-    tr(
-        language,
-        en = "Enter the applicable fidya amount per missed day in the selected currency.",
-        id = "Masukkan nominal fidyah yang berlaku untuk setiap hari puasa yang ditinggalkan dalam mata uang pilihan.",
-        ar = "أدخل مبلغ الفدية المعتمد لكل يوم بالعملة المختارة.",
-        ms = "Masukkan amaun fidyah yang berkenaan bagi setiap hari puasa yang ditinggalkan dalam mata wang pilihan.",
-        ur = "منتخب کرنسی میں ہر چھوڑے گئے روزے کے لیے متعلقہ فدیے کی رقم درج کریں۔",
-        hi = "चुनी गई मुद्रा में प्रति छूटे रोज़े के लिए लागू फ़िदया की राशि दर्ज करें।",
-    )
+    stringResource(R.string.calculator_enter_the_applicable_fidya_amount_per)
 
 // ──────────────────────────────────────────────
 // Result labels
 // ──────────────────────────────────────────────
 
+@Composable
 private fun fidyaFeedingCountLabel(
     language: String,
 ): String =
-    tr(
-        language,
-        en = "Number of feedings",
-        id = "Jumlah pemberian makan",
-        ar = "عدد مرات الإطعام",
-        ms = "Bilangan pemberian makanan",
-        ur = "کھانا کھلانے کی تعداد",
-        hi = "भोजन कराने की संख्या",
-    )
+    stringResource(R.string.calculator_number_of_feedings)
 
+@Composable
 private fun fidyaTotalFoodLabel(
     language: String,
 ): String =
-    tr(
-        language,
-        en = "Total food quantity",
-        id = "Total kuantitas makanan",
-        ar = "إجمالي مقدار الطعام",
-        ms = "Jumlah kuantiti makanan",
-        ur = "کھانے کی کل مقدار",
-        hi = "भोजन की कुल मात्रा",
-    )
+    stringResource(R.string.calculator_total_food_quantity)
 
+@Composable
 private fun fidyaTotalCashLabel(
     language: String,
 ): String =
-    tr(
-        language,
-        en = "Total fidya amount",
-        id = "Total nominal fidyah",
-        ar = "إجمالي مبلغ الفدية",
-        ms = "Jumlah amaun fidyah",
-        ur = "فدیے کی کل رقم",
-        hi = "फ़िदया की कुल राशि",
-    )
+    stringResource(R.string.calculator_total_fidya_amount)
 
+@Composable
 private fun fidyaEstimatedResultLabel(
     language: String,
 ): String =
-    tr(
-        language,
-        en = "Estimated fidya",
-        id = "Estimasi fidyah",
-        ar = "الفدية المقدرة",
-        ms = "Anggaran fidyah",
-        ur = "تخمینی فدیہ",
-        hi = "अनुमानित फ़िदया",
-    )
+    stringResource(R.string.calculator_estimated_fidya)
 
+@Composable
 private fun fidyaEstimateNotice(
     language: String,
 ): String =
-    tr(
-        language,
-        en = "An estimate, not a confirmed obligation.",
-        id = "Estimasi, bukan kewajiban yang telah dipastikan.",
-        ar = "تقدير وليس واجبًا مؤكدًا.",
-        ms = "Anggaran, bukan kewajipan yang telah dipastikan.",
-        ur = "یہ تخمینہ ہے، حتمی واجب نہیں۔",
-        hi = "यह एक अनुमान है, निश्चित दायित्व नहीं।",
-    )
+    stringResource(R.string.calculator_an_estimate_not_a_confirmed_obligation)
 
+@Composable
 private fun fidyaCashResultDescription(
     language: String,
 ): String =
-    tr(
-        language,
-        en = "Based on the entered amount and your confirmation that payment in money is permitted.",
-        id = "Berdasarkan nominal yang dimasukkan dan konfirmasi bahwa pembayaran dengan uang diperbolehkan.",
-        ar = "بناءً على المبلغ المدخل وتأكيدك جواز الدفع نقدًا.",
-        ms = "Berdasarkan amaun yang dimasukkan dan pengesahan bahawa pembayaran dengan wang dibenarkan.",
-        ur = "درج کردہ رقم اور نقد ادائیگی کے جائز ہونے کی آپ کی تصدیق کی بنیاد پر۔",
-        hi = "दर्ज राशि और नकद अदायगी की अनुमति की आपकी पुष्टि के आधार पर।",
-    )
+    stringResource(R.string.calculator_based_on_the_entered_amount_and)
 
+@Composable
 private fun fidyaQadaRequiredLabel(
     language: String,
 ): String =
-    tr(
-        language,
-        en = "Make-up fasting required",
-        id = "Wajib mengqada puasa",
-        ar = "يجب قضاء الصيام",
-        ms = "Wajib qada puasa",
-        ur = "روزوں کی قضا لازم ہے",
-        hi = "रोज़ों की क़ज़ा ज़रूरी है",
-    )
+    stringResource(R.string.calculator_make_up_fasting_required)
 
+@Composable
 private fun fidyaQadaDescription(
     language: String,
 ): String =
-    tr(
-        language,
-        en = "For the selected temporary condition, missed fasts are to be made up when able. This calculator does not replace make-up fasting with fidya.",
-        id = "Untuk kondisi sementara yang dipilih, puasa yang ditinggalkan perlu diqada ketika mampu. Kalkulator ini tidak mengganti kewajiban qada dengan fidyah.",
-        ar = "في الحالة المؤقتة المختارة يجب قضاء الصيام عند القدرة. ولا تستبدل هذه الحاسبة القضاء بالفدية.",
-        ms = "Bagi keadaan sementara yang dipilih, puasa yang ditinggalkan perlu diqada apabila mampu. Kalkulator ini tidak menggantikan qada dengan fidyah.",
-        ur = "منتخب عارضی صورت میں استطاعت ہونے پر چھوڑے گئے روزوں کی قضا کی جائے گی۔ یہ کیلکولیٹر قضا کو فدیے سے تبدیل نہیں کرتا۔",
-        hi = "चुनी गई अस्थायी स्थिति में सक्षम होने पर छूटे रोज़ों की क़ज़ा करनी होगी। यह कैलकुलेटर क़ज़ा की जगह फ़िदया नहीं देता।",
-    )
+    stringResource(R.string.calculator_for_the_selected_temporary_condition_missed)
 
+@Composable
 private fun fidyaNotDueLabel(
     language: String,
 ): String =
-    tr(
-        language,
-        en = "Fidya not due",
-        id = "Fidyah tidak wajib",
-        ar = "الفدية غير واجبة",
-        ms = "Fidyah tidak wajib",
-        ur = "فدیہ واجب نہیں",
-        hi = "फ़िदया अनिवार्य नहीं है",
-    )
+    stringResource(R.string.calculator_fidya_not_due)
 
+@Composable
 private fun fidyaEligibilityUnknownDescription(
     language: String,
 ): String =
-    tr(
-        language,
-        en = "Confirm the reason for missed fasts and, where applicable, financial ability.",
-        id = "Pastikan alasan meninggalkan puasa dan kemampuan finansial jika diperlukan.",
-        ar = "تحقق من سبب ترك الصيام والقدرة المالية عند الاقتضاء.",
-        ms = "Pastikan sebab meninggalkan puasa dan kemampuan kewangan jika diperlukan.",
-        ur = "روزے چھوڑنے کی وجہ اور جہاں ضروری ہو مالی استطاعت کی تصدیق کریں۔",
-        hi = "रोज़े छूटने के कारण और जहाँ आवश्यक हो आर्थिक सामर्थ्य की पुष्टि करें।",
-    )
+    stringResource(R.string.calculator_confirm_the_reason_for_missed_fasts)
 
+@Composable
 private fun fidyaUnsupportedDescription(
     language: String,
 ): String =
-    tr(
-        language,
-        en = "This condition is outside the supported calculation scope. See the additional guidance before determining your obligation.",
-        id = "Kondisi ini berada di luar cakupan perhitungan. Pelajari ketentuan lebih lanjut sebelum menentukan kewajiban.",
-        ar = "هذه الحالة خارج نطاق الحساب المدعوم. راجع الإرشادات الإضافية قبل تحديد الواجب.",
-        ms = "Keadaan ini di luar skop pengiraan yang disokong. Rujuk panduan lanjut sebelum menentukan kewajipan.",
-        ur = "یہ صورت معاون حساب کے دائرے سے باہر ہے۔ واجب کا تعین کرنے سے پہلے مزید رہنمائی حاصل کریں۔",
-        hi = "यह स्थिति समर्थित गणना के दायरे से बाहर है। दायित्व निर्धारित करने से पहले अतिरिक्त मार्गदर्शन देखें।",
-    )
+    stringResource(R.string.calculator_this_condition_is_outside_the_supported)
 
+@Composable
 private fun fidyaInvalidDaysDescription(
     language: String,
 ): String =
-    tr(
-        language,
-        en = "The number of days must be greater than zero.",
-        id = "Jumlah hari harus lebih besar dari nol.",
-        ar = "يجب أن يكون عدد الأيام أكبر من صفر.",
-        ms = "Bilangan hari mestilah lebih besar daripada sifar.",
-        ur = "دنوں کی تعداد صفر سے زیادہ ہونی چاہیے۔",
-        hi = "दिनों की संख्या शून्य से अधिक होनी चाहिए।",
-    )
+    stringResource(R.string.calculator_the_number_of_days_must_be)
 
 // ──────────────────────────────────────────────
 // Calculation reasons
 // ──────────────────────────────────────────────
 
+@Composable
 private fun CalculationReason.fidyaReasonLabel(
     language: String,
 ): String =

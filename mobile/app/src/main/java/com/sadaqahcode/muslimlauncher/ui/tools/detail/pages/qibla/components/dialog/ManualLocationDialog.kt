@@ -25,7 +25,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.ui.components.ScrimDialog
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 @Composable
 fun ManualLocationDialog(
@@ -59,7 +60,7 @@ fun ManualLocationDialog(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Text(
-                    text = tr(language, "Lokasi manual", "Manual location"),
+                    text = stringResource(R.string.qibla_manual_location),
                     style = MaterialTheme.typography.titleLarge,
                     color = defaultScheme.onSurface,
                 )
@@ -69,11 +70,7 @@ fun ManualLocationDialog(
                     onValueChange = { latText = it; error = false },
                     label = {
                         Text(
-                            tr(
-                                language,
-                                "Lintang (contoh -6.2088)",
-                                "Latitude (e.g. -6.2088)",
-                            )
+                            stringResource(R.string.qibla_latitude_e_g_6_2088)
                         )
                     },
                     singleLine = true,
@@ -84,11 +81,7 @@ fun ManualLocationDialog(
                     onValueChange = { lonText = it; error = false },
                     label = {
                         Text(
-                            tr(
-                                language,
-                                "Bujur (contoh 106.8456)",
-                                "Longitude (e.g. 106.8456)",
-                            )
+                            stringResource(R.string.qibla_longitude_e_g_106_8456)
                         )
                     },
                     singleLine = true,
@@ -97,17 +90,13 @@ fun ManualLocationDialog(
                 OutlinedTextField(
                     value = label,
                     onValueChange = { label = it },
-                    label = { Text(tr(language, "Nama (opsional)", "Name (optional)")) },
+                    label = { Text(stringResource(R.string.qibla_name_optional)) },
                     singleLine = true,
                 )
 
                 if (error) {
                     Text(
-                        text = tr(
-                            language,
-                            "Koordinat tidak valid. Lintang -90 sampai 90, bujur -180 sampai 180.",
-                            "Invalid coordinates. Latitude -90 to 90, longitude -180 to 180.",
-                        ),
+                        text = stringResource(R.string.qibla_invalid_coordinates_latitude_90_to_90),
                         style = MaterialTheme.typography.bodySmall,
                         color = defaultScheme.error,
                     )
@@ -118,14 +107,14 @@ fun ManualLocationDialog(
                     horizontalArrangement = Arrangement.End,
                 ) {
                     TextButton(onClick = onDismiss) {
-                        Text(tr(language, "Batal", "Cancel"))
+                        Text(stringResource(R.string.qibla_cancel))
                     }
                     TextButton(onClick = {
                         val lat = latText.trim().replace(',', '.').toDoubleOrNull()
                         val lon = lonText.trim().replace(',', '.').toDoubleOrNull()
                         error = lat == null || lon == null || !onConfirm(lat, lon, label)
                     }) {
-                        Text(tr(language, "Simpan", "Save"))
+                        Text(stringResource(R.string.qibla_save))
                     }
                 }
             }

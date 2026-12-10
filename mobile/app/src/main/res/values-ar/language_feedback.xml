@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_feedback_description">ساعد في تحسين الترجمة أو إضافة لغة غير متاحة.</string>
+    <string name="language_feedback_action">ساهم في الترجمة</string>
+</resources>

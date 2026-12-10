@@ -33,7 +33,8 @@ import com.sadaqahcode.muslimlauncher.domain.model.tools.dhikr.DhikrItem
 import com.sadaqahcode.muslimlauncher.domain.model.tools.dhikr.displayTitle
 import com.sadaqahcode.muslimlauncher.ui.theme.glass
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.swipeNavigate
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 
 /**
@@ -67,7 +68,7 @@ fun WordsPane(
             .clip(RoundedCornerShape(24.dp))
             .clickable(
                 role = Role.Button,
-                onClickLabel = tr(language, "Lihat lengkap", "View in full"),
+                onClickLabel = stringResource(R.string.tasbih_view_in_full),
                 onClick = onExpand,
             )
             .padding(horizontal = 28.dp, vertical = 8.dp),
@@ -90,7 +91,7 @@ fun WordsPane(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = tr(language, "Lihat lengkap", "View in full"),
+                        text = stringResource(R.string.tasbih_view_in_full),
                         style = MaterialTheme.typography.labelMedium,
                         color = scheme.onPrimaryContainer,
                     )

@@ -19,7 +19,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.ui.components.ScrimDialog
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.SensorStatus
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 
 @Composable
@@ -50,9 +51,9 @@ internal fun CalibrationDialog(
             ) {
                 Text(
                     text = if (unavailable) {
-                        tr(language, "Kompas tidak tersedia", "Compass not available")
+                        stringResource(R.string.qibla_compass_not_available)
                     } else {
-                        tr(language, "Kalibrasi kompas", "Calibrate your compass")
+                        stringResource(R.string.qibla_calibrate_your_compass)
                     },
                     style = MaterialTheme.typography.titleLarge,
                     color = defaultScheme.onSurface,
@@ -60,40 +61,28 @@ internal fun CalibrationDialog(
 
                 if (unavailable) {
                     Text(
-                        text = tr(
-                            language,
-                            "Sensor kompas tidak terbaca di HP ini. Tidak semua HP punya sensor kompas. Sudut kiblat dari utara tetap ditampilkan, jadi kamu bisa memakainya dengan kompas lain.",
-                            "No compass reading from this phone. Not every phone has a compass sensor. The Qibla angle from north is still shown, so you can use it with another compass.",
-                        ),
+                        text = stringResource(R.string.qibla_no_compass_reading_from_this_phone),
                         style = MaterialTheme.typography.bodyMedium,
                         color = defaultScheme.onSurfaceVariant,
                     )
                 } else {
                     Text(
-                        text = tr(
-                            language,
-                            "1. Jauhkan HP dari magnet, logam, dan casing bermagnet.\n2. Putar dan gerakkan HP membentuk angka 8 beberapa kali.\n3. Letakkan HP mendatar.",
-                            "1. Keep your phone away from magnets, metal, and magnetic cases.\n2. Move and rotate it in a figure 8 a few times.\n3. Hold it flat.",
-                        ),
+                        text = stringResource(R.string.qibla_1_keep_your_phone_away_from),
                         style = MaterialTheme.typography.bodyMedium,
                         color = defaultScheme.onSurfaceVariant,
                     )
                     Text(
                         text = when (sensor) {
-                            SensorStatus.Checking -> tr(language, "Membaca sensor…", "Reading the sensor…")
-                            SensorStatus.NeedsCalibration -> tr(language, "Akurasi masih rendah", "Accuracy is still low")
-                            else -> tr(language, "Sensor tidak melaporkan akurasi rendah", "The sensor is not reporting low accuracy")
+                            SensorStatus.Checking -> stringResource(R.string.qibla_reading_the_sensor)
+                            SensorStatus.NeedsCalibration -> stringResource(R.string.qibla_accuracy_is_still_low)
+                            else -> stringResource(R.string.qibla_the_sensor_is_not_reporting_low)
                         },
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold,
                         color = defaultScheme.onSurface,
                     )
                     Text(
-                        text = tr(
-                            language,
-                            "Tidak semua HP punya sensor kompas, dan hasil sensor bisa meleset. Cocokkan dengan arah kiblat masjid terdekat bila ragu.",
-                            "Not every phone has a compass, and readings can be off. If in doubt, compare with the Qibla at a nearby mosque.",
-                        ),
+                        text = stringResource(R.string.qibla_not_every_phone_has_a_compass),
                         style = MaterialTheme.typography.bodySmall,
                         color = defaultScheme.onSurfaceVariant,
                     )
@@ -104,7 +93,7 @@ internal fun CalibrationDialog(
                     horizontalArrangement = Arrangement.End,
                 ) {
                     TextButton(onClick = onDismiss) {
-                        Text(tr(language, "Mengerti", "Got it"))
+                        Text(stringResource(R.string.qibla_got_it))
                     }
                 }
             }

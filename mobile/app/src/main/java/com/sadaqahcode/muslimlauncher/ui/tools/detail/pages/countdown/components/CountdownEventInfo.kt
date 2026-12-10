@@ -31,7 +31,8 @@ import com.sadaqahcode.muslimlauncher.ui.components.ScrimDialog
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.countdown.CountdownUiState
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.countdown.countdownEventTitle
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.countdown.countdownEventStatusLabel
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 import java.net.URI
 
 @Composable
@@ -153,15 +154,7 @@ fun CountdownEventInfo(
 
                     calendar?.let {
                         CountdownInfoField(
-                            label = tr(
-                                language = language,
-                                en = "Calendar",
-                                id = "Kalender",
-                                ar = "التقويم",
-                                ms = "Kalendar",
-                                ur = "کیلنڈر",
-                                hi = "कैलेंडर",
-                            ),
+                            label = stringResource(R.string.countdown_calendar),
                             value = it.name,
                             colors = colors,
                         )
@@ -173,15 +166,7 @@ fun CountdownEventInfo(
                             }
                             ?.let { authority ->
                                 CountdownInfoField(
-                                    label = tr(
-                                        language = language,
-                                        en = "Authority",
-                                        id = "Otoritas",
-                                        ar = "الجهة المسؤولة",
-                                        ms = "Pihak berkuasa",
-                                        ur = "متعلقہ ادارہ",
-                                        hi = "संबंधित संस्था",
-                                    ),
+                                    label = stringResource(R.string.countdown_authority),
                                     value = authority,
                                     colors = colors,
                                 )
@@ -191,15 +176,7 @@ fun CountdownEventInfo(
                     // Event status
 
                     CountdownInfoField(
-                        label = tr(
-                            language = language,
-                            en = "Status",
-                            id = "Status",
-                            ar = "الحالة",
-                            ms = "Status",
-                            ur = "حیثیت",
-                            hi = "स्थिति",
-                        ),
+                        label = stringResource(R.string.countdown_status),
                         value = countdownEventStatusLabel(
                             status = event.status,
                             language = language,
@@ -213,15 +190,7 @@ fun CountdownEventInfo(
                         ?.takeIf { it.isNotBlank() }
                         ?.let { notes ->
                             CountdownInfoField(
-                                label = tr(
-                                    language = language,
-                                    en = "Notes",
-                                    id = "Catatan",
-                                    ar = "ملاحظات",
-                                    ms = "Catatan",
-                                    ur = "نوٹس",
-                                    hi = "टिप्पणी",
-                                ),
+                                label = stringResource(R.string.countdown_notes),
                                 value = notes,
                                 colors = colors,
                             )
@@ -242,15 +211,7 @@ fun CountdownEventInfo(
                             },
                         ) {
                             Text(
-                                text = tr(
-                                    language = language,
-                                    en = "View source",
-                                    id = "Lihat sumber",
-                                    ar = "عرض المصدر",
-                                    ms = "Lihat sumber",
-                                    ur = "ماخذ دیکھیں",
-                                    hi = "स्रोत देखें",
-                                ),
+                                text = stringResource(R.string.countdown_view_source),
                                 color = colors.primary,
                             )
                         }
@@ -258,15 +219,7 @@ fun CountdownEventInfo(
 
                     if (sourceError) {
                         Text(
-                            text = tr(
-                                language = language,
-                                en = "Unable to open source",
-                                id = "Tidak dapat membuka sumber",
-                                ar = "تعذر فتح المصدر",
-                                ms = "Sumber tidak dapat dibuka",
-                                ur = "ماخذ نہیں کھل سکا",
-                                hi = "स्रोत नहीं खुल सका",
-                            ),
+                            text = stringResource(R.string.countdown_unable_to_open_source),
                             style = MaterialTheme.typography.bodySmall,
                             color = colors.error,
                         )
@@ -285,15 +238,7 @@ fun CountdownEventInfo(
                         onClick = onDismiss,
                     ) {
                         Text(
-                            text = tr(
-                                language = language,
-                                en = "Close",
-                                id = "Tutup",
-                                ar = "إغلاق",
-                                ms = "Tutup",
-                                ur = "بند کریں",
-                                hi = "बंद करें",
-                            ),
+                            text = stringResource(R.string.commons_close),
                             color = colors.primary,
                         )
                     }

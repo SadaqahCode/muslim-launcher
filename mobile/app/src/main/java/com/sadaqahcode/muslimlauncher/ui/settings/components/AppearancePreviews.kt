@@ -1,5 +1,7 @@
 package com.sadaqahcode.muslimlauncher.ui.settings.components
 
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -50,14 +52,14 @@ internal fun AppearancePreview() {
         ) {
 
             Text(
-                text = "Interface preview",
+                text = stringResource(R.string.settings_appearance_preview),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = colors.onBackground,
             )
 
             Text(
-                text = "Sample text on the current background.",
+                text = stringResource(R.string.settings_appearance_preview_sample),
                 style = MaterialTheme.typography.bodySmall,
                 color = colors.onBackground,
             )
@@ -79,7 +81,7 @@ internal fun AppearancePreview() {
                 ) {
 
                     Text(
-                        text = "Card",
+                        text = stringResource(R.string.settings_appearance_card),
                         style =
                             MaterialTheme.typography.labelLarge,
                         color = colors.onPrimaryContainer,
@@ -98,32 +100,13 @@ internal fun AppearancePreview() {
                 ) {
 
                     Text(
-                        text = "Surface",
+                        text = stringResource(R.string.settings_appearance_surface),
                         style =
                             MaterialTheme.typography.labelLarge,
                         color = colors.onSurface,
                         textAlign = TextAlign.Center,
                     )
                 }
-            }
-
-            Box(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(24.dp))
-                    .background(colors.primary)
-                    .padding(
-                        horizontal = 24.dp,
-                        vertical = 12.dp,
-                    ),
-                contentAlignment = Alignment.Center,
-            ) {
-
-                Text(
-                    text = "Primary action",
-                    style =
-                        MaterialTheme.typography.labelLarge,
-                    color = colors.onPrimary,
-                )
             }
         }
 
@@ -134,19 +117,19 @@ internal fun AppearancePreview() {
         ) {
 
             PalettePreviewSwatch(
-                label = "Primary",
+                label = stringResource(R.string.settings_appearance_primary),
                 color = colors.primary,
                 modifier = Modifier.weight(1f),
             )
 
             PalettePreviewSwatch(
-                label = "Secondary",
+                label = stringResource(R.string.settings_appearance_secondary),
                 color = colors.secondary,
                 modifier = Modifier.weight(1f),
             )
 
             PalettePreviewSwatch(
-                label = "Tertiary",
+                label = stringResource(R.string.settings_appearance_tertiary),
                 color = colors.tertiary,
                 modifier = Modifier.weight(1f),
             )

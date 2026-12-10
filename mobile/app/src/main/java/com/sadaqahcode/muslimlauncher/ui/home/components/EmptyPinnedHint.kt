@@ -14,6 +14,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.domain.model.AppTextSize
 import com.sadaqahcode.muslimlauncher.ui.theme.LocalLegibleColors
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 @Composable
 internal fun EmptyPinnedHint(textScale: AppTextSize) {
@@ -24,15 +26,15 @@ internal fun EmptyPinnedHint(textScale: AppTextSize) {
         horizontalAlignment = Alignment.Start,
     ) {
         Text(
-            "Nothing pinned, on purpose.",
+            stringResource(R.string.home_no_pins),
             style = textScale.scaled(MaterialTheme.typography.titleMedium),
             color = lc.scheme.onBackground,
         )
         Spacer(Modifier.height(8.dp))
         Text(
-            "Swipe up for all apps.\nPress and hold one to pin it.",
+            stringResource(R.string.home_no_pins_hint),
             style = textScale.scaled(MaterialTheme.typography.bodySmall),
-            color = lc.scheme.onSurfaceVariant,
+            color = lc.scheme.onBackground.copy(alpha = 0.7f),
             textAlign = TextAlign.Start,
         )
     }

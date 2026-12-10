@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dua_choose_a_supplication">دعا منتخب کریں</string>
+    <string name="dua_no_supplication_content">دعا کا مواد دستیاب نہیں</string>
+    <string name="dua_scroll_to_top">اوپر جائیں</string>
+    <string name="dua_loading">لوڈ ہو رہا ہے...</string>
+    <string name="dua_unable_to_load_supplications">دعائیں لوڈ نہیں ہو سکیں</string>
+    <string name="dua_showing_built_in_content">بلٹ اِن دعائیں دکھائی جا رہی ہیں</string>
+    <string name="dua_unable_to_update_content">مواد اپ ڈیٹ نہیں ہو سکا</string>
+    <plurals name="dua_reading_count">
+        <item quantity="other">%1$d دعائیں</item>
+    </plurals>
+    <plurals name="dua_group_count">
+        <item quantity="other">%1$d گروپ</item>
+    </plurals>
+    <string name="dua_refresh">تازہ کریں</string>
+    <string name="dua_retry">دوبارہ کوشش کریں</string>
+    <string name="dua_remove_from_favorites">پسندیدہ سے ہٹائیں</string>
+    <string name="dua_add_to_favorites">پسندیدہ میں شامل کریں</string>
+    <string name="dua_no_matching_supplications">کوئی متعلقہ دعا نہیں ملی</string>
+    <string name="dua_no_favorites_yet">ابھی کوئی پسندیدہ دعا نہیں</string>
+    <string name="dua_no_supplications_available">کوئی دعا دستیاب نہیں</string>
+    <string name="dua_favorites">پسندیدہ</string>
+    <string name="dua_expanded">کھلا ہوا</string>
+    <string name="dua_collapsed">بند</string>
+    <string name="dua_hadith_reference">حدیث اور حوالہ</string>
+    <string name="dua_search_supplications">دعائیں تلاش کریں...</string>
+    <string name="dua_clear_search">تلاش صاف کریں</string>
+</resources>

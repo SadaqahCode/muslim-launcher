@@ -21,7 +21,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 
 @Composable
@@ -44,7 +45,7 @@ fun ResetControl(
             .clickable(
                 enabled = enabled,
                 role = Role.Button,
-                onClickLabel = tr(language, "Reset hitungan", "Reset count"),
+                onClickLabel = stringResource(R.string.tasbih_reset_count),
                 onClick = onClick,
             )
             .padding(horizontal = 14.dp),
@@ -59,7 +60,7 @@ fun ResetControl(
         )
         if (confirming) {
             Text(
-                text = tr(language, "Ketuk lagi", "Tap again"),
+                text = stringResource(R.string.tasbih_tap_again),
                 style = MaterialTheme.typography.labelLarge,
                 color = content,
                 maxLines = 1,

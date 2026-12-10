@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_required">अपडेट ज़रूरी है</string>
+    <string name="app_update_available">अपडेट उपलब्ध है</string>
+    <string name="app_update_installed_version">इंस्टॉल किया गया संस्करण</string>
+    <string name="app_update_available_version">अपडेट का संस्करण</string>
+    <string name="app_update_whats_new">नया क्या है</string>
+    <string name="app_update_install">अपडेट करें</string>
+    <string name="app_update_later">बाद में</string>
+    <string name="app_update_check_again">दोबारा जाँचें</string>
+    <string name="app_update_refresh_failed">अपडेट की जाँच नहीं हो सकी।</string>
+</resources>

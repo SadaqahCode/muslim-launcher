@@ -1,5 +1,7 @@
 package com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.duas
 
+import androidx.annotation.StringRes
+import com.sadaqahcode.muslimlauncher.R
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sadaqahcode.muslimlauncher.data.local.fallback.DefaultDuaDetail
@@ -37,7 +39,7 @@ data class DuaUiState(
     val items: List<DuaItem> = DefaultDuaItems.ALL,
     val isCatalogueRefreshing: Boolean = false,
     val hasCatalogueLoaded: Boolean = false,
-    val catalogueError: String? = null,
+    @StringRes val catalogueError: Int? = null,
     val isCatalogueFallback: Boolean = true,
 
     // Selection
@@ -51,7 +53,7 @@ data class DuaUiState(
 
     val isDetailRefreshing: Boolean = false,
     val hasDetailLoaded: Boolean = false,
-    val detailError: String? = null,
+    @StringRes val detailError: Int? = null,
     val isDetailFallback: Boolean = true,
 
     // Favorites
@@ -62,7 +64,7 @@ data class DuaUiState(
     val searchQuery: String = "",
 
     // Preferences operation
-    val preferencesError: String? = null,
+    @StringRes val preferencesError: Int? = null,
 
     ) {
 
@@ -225,20 +227,6 @@ class DuaViewModel @Inject constructor(
     private val settingsDs: SettingsDataStore,
 ) : ViewModel() {
 
-    private companion object {
-
-        const val ERROR_CATALOGUE_LOAD_FAILED =
-            "Failed to load dua catalogue."
-
-        const val ERROR_DETAIL_LOAD_FAILED =
-            "Failed to load dua content."
-
-        const val ERROR_PREFERENCES_READ_FAILED =
-            "Failed to read dua preferences."
-
-        const val ERROR_PREFERENCES_WRITE_FAILED =
-            "Failed to save dua preferences."
-    }
 
     // ──────────────────────────────────────────────
     // UI state
@@ -360,7 +348,7 @@ class DuaViewModel @Inject constructor(
                     it.copy(
                         isPrefsLoading = false,
                         preferencesError =
-                            ERROR_PREFERENCES_READ_FAILED,
+                            R.string.tool_dua_preferences_read_failed,
                     )
                 }
 
@@ -410,8 +398,7 @@ class DuaViewModel @Inject constructor(
 
                         is Result.Error -> {
                             handleCatalogueError(
-                                result.message
-                                    ?: ERROR_CATALOGUE_LOAD_FAILED
+                                R.string.tool_dua_catalogue_load_failed
                             )
                         }
                     }
@@ -421,8 +408,7 @@ class DuaViewModel @Inject constructor(
             } catch (e: Exception) {
                 if (generation == catalogueGeneration) {
                     handleCatalogueError(
-                        e.message
-                            ?: ERROR_CATALOGUE_LOAD_FAILED
+                        R.string.tool_dua_catalogue_load_failed
                     )
                 }
             } finally {
@@ -446,7 +432,7 @@ class DuaViewModel @Inject constructor(
     ) {
         if (items.isEmpty()) {
             handleCatalogueError(
-                ERROR_CATALOGUE_LOAD_FAILED
+                R.string.tool_dua_catalogue_load_failed
             )
             return
         }
@@ -466,7 +452,7 @@ class DuaViewModel @Inject constructor(
     }
 
     private fun handleCatalogueError(
-        message: String,
+        @StringRes message: Int,
     ) {
         _state.update {
             it.copy(
@@ -721,8 +707,7 @@ class DuaViewModel @Inject constructor(
                         is Result.Error -> {
                             handleDetailError(
                                 slug = slug,
-                                message = result.message
-                                    ?: ERROR_DETAIL_LOAD_FAILED,
+                                message = R.string.tool_dua_content_load_failed,
                             )
                         }
                     }
@@ -738,8 +723,7 @@ class DuaViewModel @Inject constructor(
                 ) {
                     handleDetailError(
                         slug = slug,
-                        message = e.message
-                            ?: ERROR_DETAIL_LOAD_FAILED,
+                        message = R.string.tool_dua_content_load_failed,
                     )
                 }
             } finally {
@@ -774,7 +758,7 @@ class DuaViewModel @Inject constructor(
         if (detail.slug != requestedSlug) {
             handleDetailError(
                 slug = requestedSlug,
-                message = ERROR_DETAIL_LOAD_FAILED,
+                message = R.string.tool_dua_content_load_failed,
             )
             return
         }
@@ -782,7 +766,7 @@ class DuaViewModel @Inject constructor(
         if (detail.duas.isEmpty()) {
             handleDetailError(
                 slug = requestedSlug,
-                message = ERROR_DETAIL_LOAD_FAILED,
+                message = R.string.tool_dua_content_load_failed,
             )
             return
         }
@@ -807,7 +791,7 @@ class DuaViewModel @Inject constructor(
 
     private fun handleDetailError(
         slug: String,
-        message: String,
+        @StringRes message: Int,
     ) {
         _state.update { current ->
 
@@ -949,7 +933,7 @@ class DuaViewModel @Inject constructor(
             _state.update {
                 it.copy(
                     preferencesError =
-                        ERROR_PREFERENCES_WRITE_FAILED,
+                        R.string.tool_dua_preferences_write_failed,
                 )
             }
         }

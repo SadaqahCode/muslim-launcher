@@ -15,7 +15,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 
 @Composable
@@ -43,7 +44,7 @@ fun PageHeader(
             }else{
                 Icon(
                     imageVector = Icons.AutoMirrored.Outlined.ArrowBackIos,
-                    contentDescription = tr(language, "Kembali", "Back"),
+                    contentDescription = stringResource(R.string.commons_back),
                     tint = scheme.onBackground,
                 )
             }

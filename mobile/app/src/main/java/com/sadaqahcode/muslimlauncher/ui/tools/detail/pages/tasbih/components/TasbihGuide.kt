@@ -1,66 +1,18 @@
 package com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.components
 
-import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
-import com.sadaqahcode.muslimlauncher.ui.common.layout.PageMaxWidthScreen
-import com.sadaqahcode.muslimlauncher.util.tr
+import com.sadaqahcode.muslimlauncher.ui.tools.detail.components.rememberToolGuideStyle
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 import io.github.tharukack.guidekit.GuideKit
 import io.github.tharukack.guidekit.GuideKitAnchor
-import io.github.tharukack.guidekit.GuideKitArrowConfig
 import io.github.tharukack.guidekit.GuideKitArrowConfigOverride
-import io.github.tharukack.guidekit.GuideKitArrowLineStyle
-import io.github.tharukack.guidekit.GuideKitInstructionBoxStyle
 import io.github.tharukack.guidekit.GuideKitStep
 import io.github.tharukack.guidekit.GuideKitStyle
 import io.github.tharukack.guidekit.GuideKitTargetHighlightShape
-import io.github.tharukack.guidekit.GuideKitTargetHighlightStyle
 import io.github.tharukack.guidekit.GuideKitTargetHighlightStyleOverride
-
-@Composable
-fun rememberTasbihGuideStyle(
-    colors: ColorScheme = MaterialTheme.colorScheme,
-): GuideKitStyle = remember(colors) {
-    GuideKitStyle(
-        // spotlight / arrow (render on scrim, not the card)
-        accentColor = colors.primary,
-        overlayColor = colors.scrim.copy(alpha = 0.72f),
-
-        // text INSIDE the instruction box (on inverseSurface)
-        titleColor = colors.inverseOnSurface,
-        descriptionColor = colors.inverseOnSurface.copy(alpha = 0.78f),
-        highlightedDescriptionColor = colors.inversePrimary,
-
-        // step dots INSIDE the instruction box
-        stepIndicatorActiveColor = colors.inversePrimary,
-        stepIndicatorInactiveColor = colors.inverseOnSurface.copy(alpha = 0.30f),
-
-        // primary CTA button INSIDE the instruction box
-        primaryButtonContainerColor = colors.inversePrimary,
-        primaryButtonContentColor = colors.inverseSurface,
-
-        // skip X icon INSIDE the instruction box
-        skipIconTint = colors.inverseOnSurface.copy(alpha = 0.70f),
-
-        arrowConfig = GuideKitArrowConfig(
-            lineStyle = GuideKitArrowLineStyle.SpacedDash,
-        ),
-        targetHighlight = GuideKitTargetHighlightStyle(
-            shape = GuideKitTargetHighlightShape.RoundedRect,
-        ),
-
-        // the card
-        instructionBox = GuideKitInstructionBoxStyle(
-            containerColor = colors.inverseSurface,
-            contentColor = colors.inverseOnSurface,
-            fillMaxWidth = false,
-            maxWidth = PageMaxWidthScreen,
-        ),
-    )
-}
 
 @Composable
 fun TasbihGuide(
@@ -74,65 +26,19 @@ fun TasbihGuide(
     counterBounds: Rect?,
     onComplete: () -> Unit,
     modifier: Modifier = Modifier,
-    style: GuideKitStyle = rememberTasbihGuideStyle(),
+    style: GuideKitStyle = rememberToolGuideStyle(),
 ) {
     if (!visible) return
 
-    val steps = remember(
-        pickerBounds, libraryPickerBounds, permanentSidebar,
-        favoriteBounds, hapticBounds, counterBounds, language,
-    ) {
-        buildList {
-            // step 1: picker (conditional)
-            if (permanentSidebar) {
-                libraryPickerBounds?.let { bounds ->
-                    add(
-                        GuideKitStep(
-                            targetBounds = bounds,
-                            title = tr(language, "Mode dzikir", "Dhikr mode"),
-                            description = tr(
-                                language,
-                                "Pilih dzikir bebas atau rangkaian terpandu.",
-                                "Choose free dhikr or a guided routine.",
-                            ),
-                            arrowConfigOverride = GuideKitArrowConfigOverride(
-                                from = GuideKitAnchor.TopRight,
-                                to = GuideKitAnchor.BottomCenter,
-                            ),
-                        )
-                    )
-                }
-            } else {
-                pickerBounds?.let { bounds ->
-                    add(
-                        GuideKitStep(
-                            targetBounds = bounds,
-                            title = tr(language, "Pilih dzikir", "Choose dhikr"),
-                            description = tr(
-                                language,
-                                "Ketuk di sini untuk membuka perpustakaan dzikir.",
-                                "Tap here to open the dhikr library.",
-                            ),
-                            arrowConfigOverride = GuideKitArrowConfigOverride(
-                                from = GuideKitAnchor.TopRight,
-                                to = GuideKitAnchor.BottomCenter,
-                            ),
-                        )
-                    )
-                }
-            }
-
-            // step 2: favorite
-            favoriteBounds?.let { bounds ->
+    val steps = buildList {
+        // step 1: picker (conditional)
+        if (permanentSidebar) {
+            libraryPickerBounds?.let { bounds ->
                 add(
                     GuideKitStep(
                         targetBounds = bounds,
-                        title = tr(language, "Favorit", "Favorite"),
-                        description = tr(
-                            language,
-                            "Sematkan dzikir ini agar mudah ditemukan nanti.",
-                            "Pin this dhikr so you can find it later.",
-                        ),
+                        title = stringResource(R.string.tasbih_dhikr_mode),
+                        description = stringResource(R.string.tasbih_choose_free_dhikr_or_a_guided),
                         arrowConfigOverride = GuideKitArrowConfigOverride(
                             from = GuideKitAnchor.TopRight,
                             to = GuideKitAnchor.BottomCenter,
@@ -140,54 +46,79 @@ fun TasbihGuide(
                     )
                 )
             }
-
-            // step 3: haptic
-            hapticBounds?.let { bounds ->
+        } else {
+            pickerBounds?.let { bounds ->
                 add(
                     GuideKitStep(
                         targetBounds = bounds,
-                        title = tr(language, "Umpan balik", "Feedback"),
-                        description = tr(
-                            language,
-                            "Atur getaran atau suara setiap kali Anda menghitung.",
-                            "Choose vibration or sound each time you count.",
-                        ),
+                        title = stringResource(R.string.tasbih_choose_dhikr),
+                        description = stringResource(R.string.tasbih_tap_here_to_open_the_dhikr),
                         arrowConfigOverride = GuideKitArrowConfigOverride(
                             from = GuideKitAnchor.TopRight,
                             to = GuideKitAnchor.BottomCenter,
-                        ),
-                    )
-                )
-            }
-
-            // step 4: counter
-            counterBounds?.let { bounds ->
-                add(
-                    GuideKitStep(
-                        targetBounds = bounds,
-                        title = tr(language, "Hitung", "Count"),
-                        description = tr(
-                            language,
-                            "Ketuk di sini untuk mulai menghitung dzikir.",
-                            "Tap here to start counting your dhikr.",
-                        ),
-                        arrowConfigOverride = GuideKitArrowConfigOverride(
-                            from = GuideKitAnchor.TopRight,
-                            to = GuideKitAnchor.BottomCenter,
-                        ),
-                        targetHighlightOverride = GuideKitTargetHighlightStyleOverride(
-                            shape = GuideKitTargetHighlightShape.Circle,
                         ),
                     )
                 )
             }
         }
+
+        // step 2: favorite
+        favoriteBounds?.let { bounds ->
+            add(
+                GuideKitStep(
+                    targetBounds = bounds,
+                    title = stringResource(R.string.tasbih_favorite),
+                    description = stringResource(R.string.tasbih_pin_this_dhikr_so_you_can),
+                    arrowConfigOverride = GuideKitArrowConfigOverride(
+                        from = GuideKitAnchor.TopRight,
+                        to = GuideKitAnchor.BottomCenter,
+                    ),
+                )
+            )
+        }
+
+        // step 3: haptic
+        hapticBounds?.let { bounds ->
+            add(
+                GuideKitStep(
+                    targetBounds = bounds,
+                    title = stringResource(R.string.tasbih_feedback),
+                    description = stringResource(R.string.tasbih_choose_vibration_or_sound_each_time),
+                    arrowConfigOverride = GuideKitArrowConfigOverride(
+                        from = GuideKitAnchor.TopRight,
+                        to = GuideKitAnchor.BottomCenter,
+                    ),
+                )
+            )
+        }
+
+        // step 4: counter
+        counterBounds?.let { bounds ->
+            add(
+                GuideKitStep(
+                    targetBounds = bounds,
+                    title = stringResource(R.string.tasbih_count),
+                    description = stringResource(R.string.tasbih_tap_here_to_start_counting_your),
+                    arrowConfigOverride = GuideKitArrowConfigOverride(
+                        from = GuideKitAnchor.TopRight,
+                        to = GuideKitAnchor.BottomCenter,
+                    ),
+                    targetHighlightOverride = GuideKitTargetHighlightStyleOverride(
+                        shape = GuideKitTargetHighlightShape.Circle,
+                    ),
+                )
+            )
+        }
     }
 
     if (steps.isEmpty()) return
 
+    val nextLabel = stringResource(R.string.tasbih_guide_next)
+    val finishLabel = stringResource(R.string.tasbih_finish)
     GuideKit(
-        steps = steps,
+        steps = steps.mapIndexed { index, step ->
+            step.copy(primaryButtonText = if (index == steps.lastIndex) finishLabel else nextLabel)
+        },
         style = style,
         onSkipped = onComplete,
         onFinished = onComplete,

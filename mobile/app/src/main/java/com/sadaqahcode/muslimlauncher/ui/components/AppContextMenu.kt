@@ -61,6 +61,8 @@ import com.sadaqahcode.muslimlauncher.ui.theme.GlassEmphasis
 import com.sadaqahcode.muslimlauncher.ui.theme.LocalLegibleColors
 import com.sadaqahcode.muslimlauncher.ui.theme.ProvideLegibleColors
 import com.sadaqahcode.muslimlauncher.ui.theme.glass
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 private val GroupShape = RoundedCornerShape(24.dp)
 private val TagShape = RoundedCornerShape(16.dp)
@@ -198,7 +200,7 @@ private fun MenuMain(
         ) {
             Icon(
                 imageVector = Icons.Default.Close,
-                contentDescription = "Close",
+                contentDescription = stringResource(R.string.commons_close),
                 tint = c.onSurfaceVariant,
             )
         }
@@ -207,8 +209,8 @@ private fun MenuMain(
     // Pin and dock
     GlassGroup {
         ToggleRow(
-            title = "Pin to home",
-            subtitle = "Max ${settings.maxPinned}",
+            title = stringResource(R.string.app_menu_pin),
+            subtitle = stringResource(R.string.app_menu_pin_limit, settings.maxPinned),
             checked = isFavorite,
             onCheckedChange = { onToggleFavorite() },
         )
@@ -216,7 +218,7 @@ private fun MenuMain(
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
-            text = "What does this app mean for your heart?",
+            text = stringResource(R.string.app_menu_category_question),
             style = MaterialTheme.typography.titleSmall,
             color = c.onBackground,
             modifier = Modifier.padding(horizontal = 4.dp),
@@ -228,9 +230,9 @@ private fun MenuMain(
 
     // Actions
     GlassGroup {
-        ActionRow(text = "App info", color = c.onBackground, onClick = onAppInfo)
+        ActionRow(text = stringResource(R.string.app_menu_info), color = c.onBackground, onClick = onAppInfo)
         RowDivider()
-        ActionRow(text = "Uninstall", color = c.error, onClick = onUninstall)
+        ActionRow(text = stringResource(R.string.app_menu_uninstall), color = c.error, onClick = onUninstall)
     }
 
     Spacer(Modifier.height(8.dp))
@@ -256,10 +258,10 @@ Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             modifier = Modifier.size(18.dp),
         )
         Spacer(Modifier.width(6.dp))
-        Text("Back", color = c.onBackground)
+        Text(stringResource(R.string.commons_back), color = c.onBackground)
     }
     Text(
-        text = "What does this app mean for your heart?",
+        text = stringResource(R.string.app_menu_category_question),
         style = MaterialTheme.typography.titleMedium,
         color = c.onBackground,
         modifier = Modifier.padding(horizontal = 4.dp),
@@ -280,7 +282,7 @@ Column(
 }
 
 Text(
-    text = "A suggestion from the launcher. Tap a tag to make it yours.",
+    text = stringResource(R.string.app_menu_category_hint),
     style = MaterialTheme.typography.bodySmall,
     color = c.onSurfaceVariant,
     modifier = Modifier.padding(horizontal = 4.dp),
@@ -369,7 +371,7 @@ val c = LocalLegibleColors.current.scheme
 Row(
     modifier = Modifier
         .fillMaxWidth()
-        .clickable(onClickLabel = "Change tag", role = Role.Button, onClick = onClick)
+        .clickable(onClickLabel = stringResource(R.string.app_menu_change_category), role = Role.Button, onClick = onClick)
         .padding(horizontal = 14.dp, vertical = 12.dp),
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(12.dp),

@@ -83,7 +83,7 @@ internal fun SalawatPage(
 
                     // ── hard error with no fallback content ─────────────────
                     state.error != null && state.items.isEmpty() -> SalawatError(
-                        message = state.error.orEmpty(),
+                        message = stringResource(checkNotNull(state.error)),
                         language = language,
                         onRetry = viewModel::retry,
                     )

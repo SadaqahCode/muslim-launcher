@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_no_pins">अभी कोई ऐप पिन नहीं है।</string>
+    <string name="home_no_pins_hint">सभी ऐप देखने के लिए ऊपर स्वाइप करें।\nकिसी ऐप को पिन करने के लिए उसे दबाकर रखें।</string>
+    <string name="home_open_drawer">सभी ऐप खोलें</string>
+    <string name="home_shade_starting">लगभग तैयार है। थोड़ी देर में फिर स्वाइप करें।</string>
+    <string name="home_device_admin_explanation">दो बार टैप करने पर Muslim Launcher को स्क्रीन लॉक करने दें।</string>
+    <string name="home_pause_requires_android_9">वर्क प्रोफ़ाइल रोकने के लिए Android 9 या नया वर्शन चाहिए।</string>
+    <string name="home_pause_requires_default">वर्क प्रोफ़ाइल रोकने के लिए Muslim Launcher को डिफ़ॉल्ट लॉन्चर बनाएं।</string>
+    <string name="home_work_profile_error">वर्क प्रोफ़ाइल की स्थिति बदली नहीं जा सकी।</string>
+    <string name="home_pin_full">होम स्क्रीन पर अधिकतम %1$d ऐप पिन हो सकते हैं। जगह बनाने के लिए एक ऐप अनपिन करें।</string>
+    <string name="app_menu_pin">होम स्क्रीन पर पिन करें</string>
+    <string name="app_menu_pin_limit">अधिकतम %1$d ऐप</string>
+    <string name="app_menu_category_question">यह ऐप आपके दिल के लिए क्या मायने रखता है?</string>
+    <string name="app_menu_category_hint">यह श्रेणी एक सुझाव है। चुनने के लिए किसी श्रेणी पर टैप करें।</string>
+    <string name="app_menu_change_category">श्रेणी बदलें</string>
+    <string name="app_menu_info">ऐप की जानकारी</string>
+    <string name="app_menu_uninstall">अनइंस्टॉल करें</string>
+    <string name="drawer_personal">निजी</string>
+    <string name="drawer_work">कार्य</string>
+    <string name="drawer_work_apps_paused">वर्क ऐप रुके हुए हैं</string>
+    <string name="drawer_work_apps_active">वर्क ऐप चालू हैं</string>
+    <string name="drawer_resume">फिर चालू करें</string>
+    <string name="drawer_pause">रोकें</string>
+    <string name="drawer_close_all_apps">ऐप सूची बंद करें</string>
+    <string name="drawer_work_paused">वर्क प्रोफ़ाइल रुकी हुई है</string>
+    <string name="drawer_work_paused_hint">वर्क ऐप तब तक छिपे रहेंगे जब तक आप उन्हें फिर चालू नहीं करते।</string>
+    <string name="drawer_resume_work">वर्क प्रोफ़ाइल फिर चालू करें</string>
+    <string name="drawer_search">ऐप खोजें</string>
+    <string name="drawer_clear_search">खोज मिटाएं</string>
+</resources>

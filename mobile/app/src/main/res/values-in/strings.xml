@@ -1,10 +1,10 @@
 <resources>
     <string name="app_name">Muslim Launcher</string>
 
-    <string name="accessibility_shade_description">Fallback to open notification panel when swipe down fails on some devices. Does not read screen content.</string>
-    <string name="accessibility_shade_summary">Swipe down for notifications (fallback)</string>
-    <string name="accessibility_lock_description">Locks screen on double tap. Does not read screen content.</string>
-    <string name="accessibility_lock_summary">Double tap to lock</string>
+    <string name="accessibility_shade_description">Alternatif untuk membuka panel notifikasi jika gestur geser ke bawah gagal. Layanan ini tidak membaca isi layar.</string>
+    <string name="accessibility_shade_summary">Geser ke bawah untuk notifikasi (alternatif)</string>
+    <string name="accessibility_lock_description">Mengunci layar saat diketuk dua kali. Layanan ini tidak membaca isi layar.</string>
+    <string name="accessibility_lock_summary">Ketuk dua kali untuk mengunci</string>
     <string name="accessibility_dialog_title_lock">Ketuk dua kali untuk mengunci</string>
     <string name="accessibility_dialog_title_shade">Geser ke bawah</string>
     <string name="accessibility_dialog_subtitle_lock">Pilih cara yang Anda inginkan untuk mengunci. Anda hanya butuh satu.</string>
@@ -21,10 +21,10 @@
     <string name="accessibility_dialog_lock_device_admin_badge">Paling stabil</string>
     <string name="accessibility_dialog_enabled">Diaktifkan</string>
 
-    <string name="commons_back">Back</string>
-    <string name="commons_close">Close</string>
+    <string name="commons_back">Kembali</string>
+    <string name="commons_close">Tutup</string>
     <string name="commons_repeat">Repeat</string>
-    <string name="commons_done">Done</string>
+    <string name="commons_done">Selesai</string>
     <string name="error_open_link">Tidak dapat membuka tautan.</string>
 
     <string name="home_set_default_launcher">Jadikan Muslim Launcher sebagai peluncur default Anda?</string>
@@ -36,14 +36,14 @@
     <string name="tools_empty_title">Tidak ada alat untuk ditampilkan</string>
     <string name="tools_empty_hint">Gunakan tombol Kelola alat di atas untuk mengaktifkan alat yang kamu inginkan.</string>
 
-    <string name="tool_qibla_title">Qibla</string>
-    <string name="tool_qibla_sub">Direction of the Ka\'bah from where you stand</string>
+    <string name="tool_qibla_title">Kiblat</string>
+    <string name="tool_qibla_sub">Arah Ka’bah dari lokasi Anda</string>
     <string name="tool_tasbih_title">Tasbih</string>
-    <string name="tool_tasbih_sub">Hitung dzikir harianmu</string>
-    <string name="tool_salawat_title">Shalawat</string>
-    <string name="tool_salawat_sub">Perbanyak shalawat untuk Nabi ﷺ</string>
-    <string name="tool_adhkar_title">Dzikir Pagi Petang</string>
-    <string name="tool_adhkar_sub">Amalan pagi dan petang</string>
+    <string name="tool_tasbih_sub">Hitung zikir harian</string>
+    <string name="tool_salawat_title">Selawat</string>
+    <string name="tool_salawat_sub">Baca selawat untuk Nabi ﷺ</string>
+    <string name="tool_adhkar_title">Zikir Pagi dan Petang</string>
+    <string name="tool_adhkar_sub">Bacaan zikir untuk pagi dan petang</string>
     <string name="tool_hijri_title">Hijri</string>
     <string name="tool_hijri_sub">Today\'s date in the Islamic calendar</string>
     <string name="tool_fasting_title">Fasting</string>
@@ -64,10 +64,10 @@
     <string name="tool_amal_tracker_sub">Track daily good deeds</string>
     <string name="tool_hafalan_tracker_title">Hafalan Tracker</string>
     <string name="tool_hafalan_tracker_sub">Track memorization</string>
-    <string name="tool_dua_collection_title">Dua Collection</string>
-    <string name="tool_dua_collection_sub">Collection of daily duas</string>
+    <string name="tool_dua_collection_title">Kumpulan Doa</string>
+    <string name="tool_dua_collection_sub">Kumpulan doa sehari-hari</string>
     <string name="tool_asmaul_husna_title">Asmaul Husna</string>
-    <string name="tool_asmaul_husna_sub">99 names of Allah</string>
+    <string name="tool_asmaul_husna_sub">99 nama Allah</string>
     <string name="tool_prayer_focus_title">Prayer Focus</string>
     <string name="tool_prayer_focus_sub">Focus before prayer</string>
     <string name="tool_imsak_iftar_title">Imsak &amp; Iftar</string>
@@ -110,10 +110,10 @@
     <string name="tool_qibla_travel_sub">Qibla while traveling</string>
     <string name="tool_halal_food_finder_title">Halal Food Finder</string>
     <string name="tool_halal_food_finder_sub">Find halal food</string>
-    <string name="tool_islam_calculator_title">Calculator</string>
-    <string name="tool_islam_calculator_sub">Hitung zakat, fidyah, waris Islam &amp; kafarat</string>
-    <string name="tool_islamic_countdown_title">Countdown</string>
-    <string name="tool_islamic_countdown_sub">Ramadan &amp; Eid al-Fitr</string>
+    <string name="tool_islam_calculator_title">Kalkulator</string>
+    <string name="tool_islam_calculator_sub">Hitung zakat, fidyah, dan kafarat</string>
+    <string name="tool_islamic_countdown_title">Hitung Mundur</string>
+    <string name="tool_islamic_countdown_sub">Hitung mundur ke hari penting Islam</string>
     <string name="tool_remind_me_title">Remind Me</string>
     <string name="tool_remind_me_sub">Simple alarm reminder</string>
 

@@ -58,6 +58,7 @@ fun IslamicCalculatorDetailPane(
     modifier: Modifier = Modifier,
     lcColors: ColorScheme,
     defaultColors: ColorScheme,
+    currencyAction: @Composable () -> Unit,
 ) {
     val selected = state.selectedType
 
@@ -74,6 +75,7 @@ fun IslamicCalculatorDetailPane(
             expanded = expanded,
             onClose = onClose,
             colors = lcColors,
+            currencyAction = currencyAction,
         )
 
         if (selected == null) {
@@ -97,7 +99,7 @@ fun IslamicCalculatorDetailPane(
 
             key(
                 selected,
-                state.preferences.currency,
+                state.currency,
                 detailEntryId,
             ) {
 
@@ -223,6 +225,7 @@ private fun IslamicCalculatorDetailHeader(
     expanded: Boolean,
     onClose: () -> Unit,
     colors: ColorScheme,
+    currencyAction: @Composable () -> Unit,
 ) {
     Row(
         modifier = Modifier
@@ -250,6 +253,7 @@ private fun IslamicCalculatorDetailHeader(
                         vertical = 10.dp,
                     ),
             )
+            currencyAction()
         }
     }
 }

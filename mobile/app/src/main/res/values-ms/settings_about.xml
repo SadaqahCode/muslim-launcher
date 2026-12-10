@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_about_heading">Perihal</string>
+    <string name="settings_about_app">Perihal Muslim Launcher</string>
+    <string name="settings_about_version">Versi %1$s</string>
+    <string name="settings_about_review">Beri ulasan</string>
+    <string name="settings_about_review_description">Buka di Google Play</string>
+    <string name="settings_about_share">Kongsi Muslim Launcher</string>
+    <string name="settings_about_share_message">Cuba Muslim Launcher\n%1$s</string>
+    <string name="settings_about_contributors">Penyumbang</string>
+    <string name="settings_about_contribute">Sumbang kepada projek</string>
+    <string name="settings_about_contribute_description">Bantu menambah baik Muslim Launcher</string>
+    <string name="settings_about_privacy">Dasar privasi</string>
+    <string name="settings_about_licenses">Lesen sumber terbuka</string>
+    <string name="settings_about_action_failed">Tindakan ini tidak dapat diselesaikan.</string>
+</resources>

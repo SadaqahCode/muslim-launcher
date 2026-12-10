@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhkar_no_remembrance_available">Tiada bacaan zikir</string>
+    <string name="adhkar_showing_available_offline_content">Memaparkan bacaan luar talian</string>
+    <string name="adhkar_retry">Cuba lagi</string>
+    <string name="adhkar_unable_to_load_remembrance">Gagal memuatkan bacaan zikir</string>
+    <string name="adhkar_scroll_to_top">Kembali ke atas</string>
+    <string name="adhkar_refresh">Muat semula</string>
+    <string name="adhkar_no_favorites_yet">Belum ada kegemaran</string>
+    <string name="adhkar_remove_from_favorites">Alih keluar daripada kegemaran</string>
+    <string name="adhkar_add_to_favorites">Tambah ke kegemaran</string>
+    <plurals name="adhkar_item_count">
+        <item quantity="other">%1$d bacaan</item>
+    </plurals>
+    <string name="adhkar_all">Semua</string>
+    <string name="adhkar_favorites">Kegemaran</string>
+    <string name="adhkar_expanded">Dikembangkan</string>
+    <string name="adhkar_collapsed">Ditutup</string>
+    <string name="adhkar_hadith_reference">Hadis &amp; rujukan</string>
+    <string name="adhkar_morning">Pagi</string>
+    <string name="adhkar_evening">Petang</string>
+    <string name="adhkar_morning_evening">Pagi &amp; Petang</string>
+</resources>

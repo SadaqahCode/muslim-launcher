@@ -38,7 +38,8 @@ import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.Actions
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.TasbihUiState
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.freeKey
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.guidedKey
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 @Composable
 fun MainPane(
@@ -78,7 +79,7 @@ fun MainPane(
                     .clip(RoundedCornerShape(14.dp))
                     .clickable(
                         role = Role.Button,
-                        onClickLabel = tr(language, "Pilih dzikir", "Choose dhikr"),
+                        onClickLabel = stringResource(R.string.tasbih_choose_dhikr),
                         onClick = onOpenLibrary,
                     )
             } else {
@@ -101,14 +102,14 @@ fun MainPane(
                     if (showPicker) {
                         if(guided){
                             Text(
-                                text = tr(language, "Ganti", "Change"),
+                                text = stringResource(R.string.tasbih_change),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = colors.primary,
                                 modifier = Modifier.padding(start = 6.dp),
                             )
                         }else{
                             Text(
-                                text = "•  " + tr(language, "Ganti dzikir", "Change dhikr"),
+                                text = "•  " + stringResource(R.string.tasbih_change_dhikr),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = colors.primary,
                                 modifier = Modifier.padding(start = 6.dp),
@@ -155,7 +156,7 @@ fun MainPane(
                 ) {
                 Icon(
                     imageVector = Icons.Outlined.Vibration,
-                    contentDescription = tr(language, "Umpan balik sentuhan", "Touch feedback"),
+                    contentDescription = stringResource(R.string.tasbih_touch_feedback),
                     tint = colors.onSurfaceVariant,
                 )
             }
@@ -174,7 +175,7 @@ fun MainPane(
         if (guided) {
             GuidedProgress(
                 progress = state.progress,
-                stepLabel = "${tr(language, "Langkah", "Step")} ${state.entryIndex + 1}/${item.entries.size}",
+                stepLabel = stringResource(R.string.tasbih_step_progress, state.entryIndex + 1, item.entries.size),
                 totalLabel = "${state.doneRepetitions}/${state.totalRepetitions}",
                 scheme = colors,
                 modifier = Modifier.padding(horizontal = 20.dp),

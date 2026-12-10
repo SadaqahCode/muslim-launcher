@@ -62,6 +62,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import my.nanihadesuka.compose.LazyColumnScrollbar
 import my.nanihadesuka.compose.ScrollbarSettings
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
+import androidx.compose.ui.res.pluralStringResource
 
 private sealed interface PickerItem {
     val packageName: String
@@ -163,13 +166,13 @@ internal fun WidgetPickerSheet(
                     .padding(horizontal = 20.dp),
             ) {
                 Text(
-                    "Add to widget page",
+                    stringResource(R.string.widgets_picker_title),
                     style = textScale.scaled(MaterialTheme.typography.titleMedium),
                     fontWeight = FontWeight.Medium,
                     modifier = Modifier.padding(top = 4.dp, bottom = 4.dp),
                 )
                 Text(
-                    "Pick an app to see what it offers.",
+                    stringResource(R.string.widgets_picker_hint),
                     style = textScale.scaled(MaterialTheme.typography.bodySmall),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(bottom = 12.dp),
@@ -215,7 +218,7 @@ internal fun WidgetPickerSheet(
                         readyGroups.isEmpty() -> {
                             item(key = "empty") {
                                 Text(
-                                    "Nothing available on this device.",
+                                    stringResource(R.string.widgets_picker_empty),
                                     style = textScale.scaled(MaterialTheme.typography.bodyMedium),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.padding(vertical = 24.dp),
@@ -295,14 +298,18 @@ private fun GroupSection(
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = "${group.items.size} ${if (group.items.size == 1) "item" else "items"}",
+                    text = pluralStringResource(
+                        R.plurals.widgets_item_count,
+                        group.items.size,
+                        group.items.size,
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             Icon(
                 imageVector = if (isExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                contentDescription = if (isExpanded) "Collapse" else "Expand",
+                contentDescription = if (isExpanded) stringResource(R.string.widgets_collapse) else stringResource(R.string.widgets_expand),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(24.dp),
             )

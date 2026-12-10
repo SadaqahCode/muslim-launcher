@@ -34,7 +34,8 @@ import com.sadaqahcode.muslimlauncher.ui.common.layout.rememberSoftScrollbarSett
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.TasbihUiState
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.freeKey
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.guidedKey
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 import my.nanihadesuka.compose.LazyColumnScrollbar
 
 @Composable
@@ -51,7 +52,7 @@ fun LibraryContent(
     val softScrollbar = rememberSoftScrollbarSettings()
     val defaultColors = MaterialTheme.colorScheme
     var tab by remember { mutableIntStateOf(if (state.autoRun) 1 else 0) }
-    val favLabel = tr(language, "Sematkan / lepas favorit", "Pin / unpin favorite")
+    val favLabel = stringResource(R.string.tasbih_pin_unpin_favorite)
     val hPad = Modifier.padding(horizontal = 20.dp)
     val listState = rememberLazyListState()
 
@@ -74,7 +75,7 @@ fun LibraryContent(
                 item(key = "title") {
                     Box(hPad) {
                         Text(
-                            text = tr(language, "Dzikir", "Dhikr"),
+                            text = stringResource(R.string.tasbih_dhikr),
                             style = MaterialTheme.typography.titleLarge,
                             color = defaultColors.onSurface,
                         )
@@ -86,8 +87,8 @@ fun LibraryContent(
                         Box(hPad) {
                             SegmentedPicker(
                                 labels = listOf(
-                                    tr(language, "Bebas", "Free"),
-                                    tr(language, "Terpandu", "Guided"),
+                                    stringResource(R.string.tasbih_free),
+                                    stringResource(R.string.tasbih_guided),
                                 ),
                                 selectedIndex = tab,
                                 onSelect = { tab = it },
@@ -103,17 +104,9 @@ fun LibraryContent(
                     Box(hPad) {
                         Text(
                             text = if (tab == 0) {
-                                tr(
-                                    language,
-                                    "Pilih dzikir apa saja dan hitung sebebasnya, tanpa urutan.",
-                                    "Pick any dhikr and count freely, in no particular order.",
-                                )
+                                stringResource(R.string.tasbih_pick_any_dhikr_and_count_freely)
                             } else {
-                                tr(
-                                    language,
-                                    "Menjalani semua langkah dan berpindah sendiri.",
-                                    "Runs through every step and moves on by itself.",
-                                )
+                                stringResource(R.string.tasbih_runs_through_every_step_and_moves)
                             },
                             style = MaterialTheme.typography.bodySmall,
                             color = defaultColors.onSurfaceVariant,
@@ -128,7 +121,7 @@ fun LibraryContent(
                     if (pinned.isNotEmpty()) {
                         item(key = "free-label-pinned") {
                             Box(hPad) {
-                                SectionLabel(tr(language, "Disematkan", "Pinned"), scheme = defaultColors)
+                                SectionLabel(stringResource(R.string.tasbih_pinned), scheme = defaultColors)
                             }
                         }
                         items(pinned, key = { "free-p-${it.freeKey()}" }) { d ->
@@ -148,7 +141,7 @@ fun LibraryContent(
                         }
                         item(key = "free-label-all") {
                             Box(hPad) {
-                                SectionLabel(tr(language, "Semua dzikir", "All dhikr"), scheme = defaultColors)
+                                SectionLabel(stringResource(R.string.tasbih_all_dhikr), scheme = defaultColors)
                             }
                         }
                     }
@@ -174,7 +167,7 @@ fun LibraryContent(
                     if (pinned.isNotEmpty()) {
                         item(key = "guided-label-pinned") {
                             Box(hPad) {
-                                SectionLabel(tr(language, "Disematkan", "Pinned"), scheme = defaultColors)
+                                SectionLabel(stringResource(R.string.tasbih_pinned), scheme = defaultColors)
                             }
                         }
                         items(pinned, key = { "guided-p-${it.guidedKey()}" }) { item ->
@@ -193,7 +186,7 @@ fun LibraryContent(
                         }
                         item(key = "guided-label-all") {
                             Box(hPad) {
-                                SectionLabel(tr(language, "Semua rangkaian", "All routines"), scheme = defaultColors)
+                                SectionLabel(stringResource(R.string.tasbih_all_routines), scheme = defaultColors)
                             }
                         }
                     }

@@ -36,7 +36,8 @@ import com.sadaqahcode.muslimlauncher.domain.model.tools.dhikr.DhikrItem
 import com.sadaqahcode.muslimlauncher.domain.model.tools.dhikr.displayTitle
 import com.sadaqahcode.muslimlauncher.domain.model.tools.dhikr.name
 import com.sadaqahcode.muslimlauncher.ui.theme.glass
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 @Composable
 fun FinishPanel(
@@ -85,7 +86,7 @@ fun FinishPanel(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 Text(
-                    text = tr(language, "Alhamdulillah, selesai", "Alhamdulillah, completed"),
+                    text = stringResource(R.string.tasbih_alhamdulillah_completed),
                     style = MaterialTheme.typography.titleLarge,
                     color = scheme.onSurface,
                     textAlign = TextAlign.Center,
@@ -136,19 +137,19 @@ fun FinishPanel(
 
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 PillButton(
-                    label = tr(language, "Ulangi", "Repeat"),
+                    label = stringResource(R.string.tasbih_repeat),
                     filled = false,
                     onClick = onRepeat,
                     modifier = Modifier.weight(1f),
                 )
                 PillButton(
-                    label = tr(language, "Menu", "Menu"),
+                    label = stringResource(R.string.tasbih_menu),
                     filled = true,
                     onClick = onDone,
                     modifier = Modifier.weight(1f),
                 )
                 PillButton(
-                    label = tr(language, "Tutup", "Close"),
+                    label = stringResource(R.string.commons_close),
                     filled = false,
                     onClick = onClose,
                     modifier = Modifier.weight(1f),

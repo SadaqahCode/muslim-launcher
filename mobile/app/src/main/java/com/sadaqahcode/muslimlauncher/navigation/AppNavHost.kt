@@ -23,8 +23,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.TransformOrigin
@@ -40,6 +43,7 @@ import androidx.navigation.compose.rememberNavController
 import com.sadaqahcode.muslimlauncher.R
 import com.sadaqahcode.muslimlauncher.domain.model.WallpaperMode
 import com.sadaqahcode.muslimlauncher.domain.model.calendar.CalendarKind
+import com.sadaqahcode.muslimlauncher.domain.model.update.AppUpdatePolicy
 import com.sadaqahcode.muslimlauncher.ui.calendar.CalendarSetupScreen
 import com.sadaqahcode.muslimlauncher.ui.home.HomeScreen
 import com.sadaqahcode.muslimlauncher.ui.home.HomeViewModel
@@ -53,11 +57,14 @@ import com.sadaqahcode.muslimlauncher.ui.settings.AppCategoriesScreen
 import com.sadaqahcode.muslimlauncher.ui.settings.LicensesScreen
 import com.sadaqahcode.muslimlauncher.ui.settings.SettingsScreen
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.ToolDetailActivity
+import com.sadaqahcode.muslimlauncher.ui.update.AppUpdateDialog
+import com.sadaqahcode.muslimlauncher.ui.update.AppUpdateViewModel
 import kotlinx.coroutines.flow.StateFlow
 
 @Composable
-fun AppNavHost(
+internal fun AppNavHost(
     homePressCount: StateFlow<Long>,
+    appUpdateViewModel: AppUpdateViewModel,
 ) {
     val context = LocalContext.current
     val toolLaunchSurfaceColor = MaterialTheme.colorScheme.surface.toArgb()
@@ -66,6 +73,7 @@ fun AppNavHost(
     val ibadahViewModel: IbadahModeViewModel = hiltViewModel()
     val ibadahSettings by ibadahViewModel.settings.collectAsStateWithLifecycle()
     val homeStateHolder = rememberSaveableStateHolder()
+    var dismissedUpdateRelease by rememberSaveable { mutableStateOf<String?>(null) }
 
     LaunchedEffect(ibadahViewModel, context) {
         ibadahViewModel.failures.collect {
@@ -173,6 +181,19 @@ fun AppNavHost(
 
             val mode = ibadahSettings
             val openingConfirmation by vm.appOpeningConfirmation.collectAsStateWithLifecycle()
+            val updateCheck by appUpdateViewModel.state.collectAsStateWithLifecycle()
+            val currentUpdate = updateCheck
+            val requiresUpdate = currentUpdate?.promptPolicy == AppUpdatePolicy.Required
+            val updateReleaseKey = currentUpdate?.update?.decision?.release?.let {
+                "${it.version}:${it.ptVersion}"
+            }
+            val optionalUpdate = currentUpdate?.takeIf {
+                it.promptPolicy == AppUpdatePolicy.Optional && updateReleaseKey != dismissedUpdateRelease
+            }
+
+            LaunchedEffect(requiresUpdate) {
+                if (requiresUpdate) vm.cancelAppOpening()
+            }
             DisposableEffect(vm, mode?.active) {
                 onDispose { vm.cancelAppOpening() }
             }
@@ -233,6 +254,15 @@ fun AppNavHost(
                     HomeScreen(
                         viewModel = vm,
                         onStartIbadah = { ibadahViewModel.setActive(true) },
+                        optionalUpdateContent = {
+                            if (optionalUpdate != null && openingConfirmation == null) {
+                                AppUpdateDialog(
+                                    check = optionalUpdate,
+                                    onRefresh = appUpdateViewModel::refresh,
+                                    onDismiss = { dismissedUpdateRelease = updateReleaseKey },
+                                )
+                            }
+                        },
 
                         onOpenSettings = {
 
@@ -286,7 +316,13 @@ fun AppNavHost(
                 }
             }
 
-            if (mode != null) {
+            if (requiresUpdate && currentUpdate != null) {
+                AppUpdateDialog(
+                    check = currentUpdate,
+                    onRefresh = appUpdateViewModel::refresh,
+                    onDismiss = {},
+                )
+            } else if (mode != null) {
                 openingConfirmation?.let { request ->
                     val settings by vm.settings.collectAsStateWithLifecycle()
                     AppOpeningConfirmationDialog(

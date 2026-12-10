@@ -220,7 +220,7 @@ fun ToolsPage(
     AppBarPage(
         title = {
             Text(
-                text = "Tools",
+                text = stringResource(R.string.tools_tools),
                 style = textScale.scaled(
                     MaterialTheme.typography.titleLarge,
                 ),
@@ -230,7 +230,7 @@ fun ToolsPage(
         },
         subtitle = {
             Text(
-                text = "Daily Islamic essentials",
+                text = stringResource(R.string.tools_daily_islamic_essentials),
                 style = textScale.scaled(
                     MaterialTheme.typography.bodySmall,
                 ),
@@ -244,7 +244,7 @@ fun ToolsPage(
                 IconButton(onClick = back) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Outlined.ArrowBackIos,
-                        contentDescription = "Back to home",
+                        contentDescription = stringResource(R.string.tools_back_to_home),
                         tint = lc.scheme.onBackground,
                     )
                 }
@@ -256,7 +256,7 @@ fun ToolsPage(
             ) {
                 Icon(
                     imageVector = Icons.Outlined.UnfoldMore,
-                    contentDescription = "Manage tools",
+                    contentDescription = stringResource(R.string.tools_manage_tools),
                     tint = lc.scheme.onBackground,
                 )
             }

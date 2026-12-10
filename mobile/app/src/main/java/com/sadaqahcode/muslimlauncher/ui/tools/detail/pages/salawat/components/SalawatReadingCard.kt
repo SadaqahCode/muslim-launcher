@@ -37,7 +37,8 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.ui.theme.ArabicType
 import com.sadaqahcode.muslimlauncher.ui.theme.glass
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 @Composable
 fun SalawatReadingCard(
@@ -206,47 +207,15 @@ private fun SalawatContextSection(
     )
 
     val description = if (expanded) {
-        tr(
-            language = language,
-            en = "Expanded",
-            id = "Terbuka",
-            ar = "موسع",
-            ms = "Dikembangkan",
-            ur = "کھلا ہوا",
-            hi = "विस्तारित",
-        )
+        stringResource(R.string.salawat_expanded)
     } else {
-        tr(
-            language = language,
-            en = "Collapsed",
-            id = "Tertutup",
-            ar = "مطوي",
-            ms = "Ditutup",
-            ur = "بند",
-            hi = "संक्षिप्त",
-        )
+        stringResource(R.string.salawat_collapsed)
     }
 
     val label = if (reference != null) {
-        tr(
-            language = language,
-            en = "Context & reference",
-            id = "Konteks & referensi",
-            ar = "السياق والمصدر",
-            ms = "Konteks & rujukan",
-            ur = "سیاق و سباق اور حوالہ",
-            hi = "प्रसंग और संदर्भ",
-        )
+        stringResource(R.string.salawat_context_reference)
     } else {
-        tr(
-            language = language,
-            en = "Context",
-            id = "Konteks",
-            ar = "السياق",
-            ms = "Konteks",
-            ur = "سیاق و سباق",
-            hi = "प्रसंग",
-        )
+        stringResource(R.string.salawat_context)
     }
 
     Column(

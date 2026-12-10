@@ -57,7 +57,8 @@ import com.sadaqahcode.muslimlauncher.ui.common.layout.rememberSoftScrollbarSett
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.components.PageHeader
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.duas.DuaActions
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.duas.DuaUiState
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 import kotlinx.coroutines.launch
 import my.nanihadesuka.compose.LazyColumnScrollbar
 
@@ -204,15 +205,7 @@ private fun DuaDetailContent(
             when {
                 !state.hasSelection -> {
                     DuaEmpty(
-                        message = tr(
-                            language = language,
-                            en = "Choose a supplication",
-                            id = "Pilih kelompok doa",
-                            ar = "اختر دعاءً",
-                            ms = "Pilih kumpulan doa",
-                            ur = "دعا منتخب کریں",
-                            hi = "दुआ चुनें",
-                        ),
+                        message = stringResource(R.string.dua_choose_a_supplication),
                         colors = lcColors,
                         modifier = Modifier.fillMaxSize(),
                     )
@@ -232,7 +225,7 @@ private fun DuaDetailContent(
                         state.hasDetailError -> {
 
                     DuaError(
-                        message = state.detailError,
+                        message = state.detailError?.let { stringResource(it) },
                         language = language,
                         refreshing = state.isDetailRefreshing,
                         onRetry = actions.onRefreshDetail,
@@ -327,15 +320,7 @@ private fun DuaDetailContent(
 
                 else -> {
                     DuaEmpty(
-                        message = tr(
-                            language = language,
-                            en = "No supplication content",
-                            id = "Bacaan doa belum tersedia",
-                            ar = "محتوى الدعاء غير متاح",
-                            ms = "Bacaan doa belum tersedia",
-                            ur = "دعا کا مواد دستیاب نہیں",
-                            hi = "दुआ की सामग्री उपलब्ध नहीं है",
-                        ),
+                        message = stringResource(R.string.dua_no_supplication_content),
                         colors = lcColors,
                         modifier = Modifier.fillMaxSize(),
                     )
@@ -419,15 +404,7 @@ private fun DuaDetailHeader(
                                 .alpha(titleAlpha)
                                 .clickable(
                                     enabled = showTitle,
-                                    onClickLabel = tr(
-                                        language = language,
-                                        en = "Scroll to top",
-                                        id = "Kembali ke atas",
-                                        ar = "العودة إلى الأعلى",
-                                        ms = "Kembali ke atas",
-                                        ur = "اوپر جائیں",
-                                        hi = "ऊपर जाएँ",
-                                    ),
+                                    onClickLabel = stringResource(R.string.dua_scroll_to_top),
                                     onClick = onScrollToTop,
                                 )
                                 .padding(

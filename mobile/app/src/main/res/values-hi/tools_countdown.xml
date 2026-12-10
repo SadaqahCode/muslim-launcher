@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="countdown_eid_al_fitr">ईद-उल-फ़ित्र</string>
+    <string name="countdown_eid_al_adha">ईद-उल-अज़हा</string>
+    <string name="countdown_hijri_new_year">हिजरी नया साल</string>
+    <string name="countdown_start_of_ramadan">रमज़ान की शुरुआत</string>
+    <string name="countdown_day_of_arafah">अरफ़ा का दिन</string>
+    <string name="countdown_day_of_ashura">आशूरा का दिन</string>
+    <string name="countdown_confirmed">पुष्टि हो चुकी है</string>
+    <string name="countdown_scheduled">निर्धारित</string>
+    <string name="countdown_estimated">अनुमानित</string>
+    <string name="countdown_unknown">अज्ञात</string>
+    <string name="countdown_failed_to_load_calendars">कैलेंडर लोड नहीं हो सके</string>
+    <string name="countdown_no_calendars_available">कोई कैलेंडर उपलब्ध नहीं है</string>
+    <string name="countdown_failed_to_load_countdown_events">कार्यक्रम लोड नहीं हो सके</string>
+    <string name="countdown_no_calendars_available_2">कोई कैलेंडर उपलब्ध नहीं है</string>
+    <string name="countdown_countdown_events_are_unavailable">काउंटडाउन की जानकारी उपलब्ध नहीं है</string>
+    <string name="countdown_try_again">फिर कोशिश करें</string>
+    <string name="countdown_calendar">कैलेंडर</string>
+    <string name="countdown_select_calendar">कैलेंडर चुनें</string>
+    <string name="countdown_authority">संबंधित संस्था</string>
+    <string name="countdown_status">स्थिति</string>
+    <string name="countdown_notes">टिप्पणी</string>
+    <string name="countdown_view_source">स्रोत देखें</string>
+    <string name="countdown_unable_to_open_source">स्रोत नहीं खुल सका</string>
+    <string name="countdown_upcoming_events">आने वाले ख़ास दिन</string>
+    <string name="countdown_no_upcoming_events">कोई आने वाला ख़ास दिन नहीं है</string>
+    <string name="countdown_no_other_upcoming_events">कोई और आने वाला ख़ास दिन नहीं है</string>
+    <string name="countdown_past_events">गुज़रे हुए ख़ास दिन</string>
+    <string name="countdown_hide_past_events">गुज़रे हुए ख़ास दिन छिपाएँ</string>
+    <string name="countdown_show_past_events">गुज़रे हुए ख़ास दिन दिखाएँ</string>
+    <string name="countdown_dates_follow_the_selected_calendar_unconfirmed">तारीख़ें चुने गए कैलेंडर के अनुसार हैं। जिन तारीख़ों की पुष्टि नहीं हुई है, वे बदल सकती हैं।</string>
+    <string name="countdown_today">आज</string>
+    <plurals name="countdown_days">
+        <item quantity="other">दिन</item>
+    </plurals>
+    <string name="countdown_refresh">रीफ़्रेश करें</string>
+    <string name="countdown_next_event">अगला ख़ास दिन</string>
+    <plurals name="countdown_days_remaining">
+        <item quantity="other">दिन बाक़ी</item>
+    </plurals>
+    <string name="countdown_event_information">ख़ास दिन की जानकारी</string>
+    <string name="countdown_ah">हिजरी</string>
+</resources>

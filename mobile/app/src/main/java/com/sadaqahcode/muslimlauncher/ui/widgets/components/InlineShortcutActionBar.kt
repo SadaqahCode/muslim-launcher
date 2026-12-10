@@ -17,6 +17,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 @Composable
 fun InlineShortcutActionBar(
@@ -44,7 +46,7 @@ fun InlineShortcutActionBar(
         ) {
             Icon(
                 imageVector = Icons.Default.Delete,
-                contentDescription = "Remove shortcut",
+                contentDescription = stringResource(R.string.widgets_remove_shortcut),
                 modifier = Modifier.padding(8.dp).size(20.dp),
             )
         }
@@ -57,7 +59,7 @@ fun InlineShortcutActionBar(
         ) {
             Icon(
                 imageVector = Icons.Default.Close,
-                contentDescription = "Done",
+                contentDescription = stringResource(R.string.commons_done),
                 modifier = Modifier.padding(8.dp).size(20.dp),
             )
         }

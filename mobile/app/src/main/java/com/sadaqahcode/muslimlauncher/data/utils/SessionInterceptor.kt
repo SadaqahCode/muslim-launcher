@@ -28,7 +28,9 @@ class SessionInterceptor @Inject constructor(
     override fun intercept(chain: Interceptor.Chain): Response {
         var request = chain.request()
         val path = request.url.encodedPath
-        if (path.contains("/challenge")) return chain.proceed(request)
+        if (request.tag(AuthType::class.java) == AuthType.NONE || path.contains("/challenge")) {
+            return chain.proceed(request)
+        }
 
         var session = sessionManager.getSessionNonce()
         if (session == null) {

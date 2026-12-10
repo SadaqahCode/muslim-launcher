@@ -100,7 +100,7 @@ internal fun LazyListScope.layoutSettings(
     item(key = "drawer-preview") {
 
         SettingsGroup(
-            title = "Layout illustration",
+            title = stringResource(R.string.settings_layout_preview),
         ) {
 
             DrawerLayoutPreview(
@@ -112,13 +112,13 @@ internal fun LazyListScope.layoutSettings(
     item(key = "drawer-layout") {
 
         SettingsGroup(
-            title = "App drawer",
+            title = stringResource(R.string.settings_drawer),
         ) {
 
             ChoiceRow(
-                title = "Drawer layout",
+                title = stringResource(R.string.settings_drawer_layout),
                 hint =
-                    "Changes how your installed apps are arranged in the app drawer.",
+                    stringResource(R.string.settings_drawer_layout_hint),
                 options = DrawerLayout.entries,
                 selected = s.drawerLayout,
                 label = {
@@ -128,13 +128,13 @@ internal fun LazyListScope.layoutSettings(
                     when (it) {
 
                         DrawerLayout.List ->
-                            "Display apps in a vertical list."
+                            stringResource(R.string.settings_drawer_list_hint)
 
                         DrawerLayout.Grid ->
-                            "Arrange apps in rows and columns."
+                            stringResource(R.string.settings_drawer_grid_hint)
 
                         DrawerLayout.HorizontalScroll ->
-                            "Browse apps horizontally."
+                            stringResource(R.string.settings_drawer_horizontal_hint)
                     }
                 },
                 onSelect =
@@ -146,13 +146,13 @@ internal fun LazyListScope.layoutSettings(
     item(key = "screen-spacing") {
 
         SettingsGroup(
-            title = "Screen spacing",
+            title = stringResource(R.string.settings_spacing),
         ) {
 
             SwitchRow(
-                title = "Extra top spacing",
+                title = stringResource(R.string.settings_top_spacing),
                 subtitle =
-                    "Adds more space above content on supported screens.",
+                    stringResource(R.string.settings_top_spacing_hint),
                 checked =
                     s.paddingTopEnabled,
                 onCheckedChange =

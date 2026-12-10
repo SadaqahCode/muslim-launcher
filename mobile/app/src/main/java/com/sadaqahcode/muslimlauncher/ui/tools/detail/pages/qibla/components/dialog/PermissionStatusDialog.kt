@@ -34,7 +34,8 @@ import com.sadaqahcode.muslimlauncher.ui.components.ScrimDialog
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.LocationPrecision
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.LocationProblem
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.PermissionState
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 @Composable
 fun PermissionStatusDialog(
@@ -78,23 +79,15 @@ fun PermissionStatusDialog(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Text(
-                    text = tr(language, "Status lokasi & izin", "Location & permissions"),
+                    text = stringResource(R.string.qibla_location_permissions),
                     style = MaterialTheme.typography.titleLarge,
                     color = defaultScheme.onSurface,
                 )
                 Text(
                     text = if (allGood) {
-                        tr(
-                            language,
-                            "Semua sudah siap — kompas bisa dipakai. Ketuk baris mana pun untuk membuka setelan.",
-                            "Everything is ready — the compass can be used. Tap any row to open settings.",
-                        )
+                        stringResource(R.string.qibla_everything_is_ready_the_compass_can)
                     } else {
-                        tr(
-                            language,
-                            "Kiblat butuh lokasi aktif dan izin yang tepat. Perbaiki item di bawah lalu coba lagi.",
-                            "Qibla needs location turned on and the right permissions. Fix the items below and try again.",
-                        )
+                        stringResource(R.string.qibla_qibla_needs_location_turned_on_and)
                     },
                     style = MaterialTheme.typography.bodyMedium,
                     color = defaultScheme.onSurfaceVariant,
@@ -103,8 +96,8 @@ fun PermissionStatusDialog(
                 /* 1. Location service — always shown, always tappable */
                 if (gpsOff) {
                     StatusRow(
-                        title = tr(language, "Lokasi HP mati", "Location is off"),
-                        subtitle = tr(language, "Ketuk untuk menyalakan", "Tap to turn on"),
+                        title = stringResource(R.string.qibla_location_is_off),
+                        subtitle = stringResource(R.string.qibla_tap_to_turn_on),
                         leadingIcon = Icons.Outlined.LocationOff,
                         leadingTint = defaultScheme.error,
                         trailingIcon = Icons.Outlined.Warning,
@@ -114,8 +107,8 @@ fun PermissionStatusDialog(
                     )
                 } else {
                     StatusRow(
-                        title = tr(language, "Lokasi HP aktif", "Location is on"),
-                        subtitle = tr(language, "Ketuk untuk membuka setelan", "Tap to open settings"),
+                        title = stringResource(R.string.qibla_location_is_on),
+                        subtitle = stringResource(R.string.qibla_tap_to_open_settings),
                         leadingIcon = Icons.Outlined.LocationOn,
                         leadingTint = defaultScheme.primary,
                         trailingIcon = Icons.Outlined.CheckCircle,
@@ -127,14 +120,14 @@ fun PermissionStatusDialog(
 
                 /* 2. Approximate permission — always tappable */
                 StatusRow(
-                    title = tr(language, "Lokasi perkiraan", "Approximate location"),
+                    title = stringResource(R.string.qibla_approximate_location),
                     subtitle = when (permission) {
                         PermissionState.Granted    ->
-                            tr(language, "Diizinkan — ketuk untuk setelan", "Granted — tap for settings")
+                            stringResource(R.string.qibla_granted_tap_for_settings)
                         PermissionState.NotGranted ->
-                            tr(language, "Ketuk untuk meminta izin", "Tap to request permission")
+                            stringResource(R.string.qibla_tap_to_request_permission)
                         PermissionState.Blocked    ->
-                            tr(language, "Diblokir — buka setelan", "Blocked — open settings")
+                            stringResource(R.string.qibla_blocked_open_settings)
                     },
                     leadingIcon = Icons.Outlined.MyLocation,
                     leadingTint = defaultScheme.primary,
@@ -146,16 +139,16 @@ fun PermissionStatusDialog(
 
                 /* 3. Precise permission — always tappable */
                 StatusRow(
-                    title = tr(language, "Lokasi presisi", "Precise location"),
+                    title = stringResource(R.string.qibla_precise_location),
                     subtitle = when {
                         fine == PermissionState.Granted ->
-                            tr(language, "Diizinkan — ketuk untuk setelan", "Granted — tap for settings")
+                            stringResource(R.string.qibla_granted_tap_for_settings)
                         fine == PermissionState.Blocked ->
-                            tr(language, "Diblokir — buka setelan", "Blocked — open settings")
+                            stringResource(R.string.qibla_blocked_open_settings)
                         permission != PermissionState.Granted ->
-                            tr(language, "Butuh izin perkiraan dulu", "Needs approximate permission first")
+                            stringResource(R.string.qibla_needs_approximate_permission_first)
                         else ->
-                            tr(language, "Ketuk untuk meminta izin", "Tap to request permission")
+                            stringResource(R.string.qibla_tap_to_request_permission)
                     },
                     leadingIcon = Icons.Outlined.MyLocation,
                     leadingTint = when {
@@ -177,8 +170,8 @@ fun PermissionStatusDialog(
                 /* 4. Location lookup failed — retry */
                 if (locationFailed) {
                     StatusRow(
-                        title = tr(language, "Lokasi gagal didapat", "Location lookup failed"),
-                        subtitle = tr(language, "Ketuk untuk coba lagi", "Tap to try again"),
+                        title = stringResource(R.string.qibla_location_lookup_failed),
+                        subtitle = stringResource(R.string.qibla_tap_to_try_again),
                         leadingIcon = Icons.Outlined.Warning,
                         leadingTint = defaultScheme.error,
                         trailingIcon = Icons.Outlined.Warning,
@@ -193,10 +186,10 @@ fun PermissionStatusDialog(
                     horizontalArrangement = Arrangement.End,
                 ) {
                     TextButton(onClick = onDismiss) {
-                        Text(tr(language, "Tutup", "Close"))
+                        Text(stringResource(R.string.commons_close))
                     }
                     TextButton(onClick = onOpenAppSettings) {
-                        Text(tr(language, "Setelan aplikasi", "App settings"))
+                        Text(stringResource(R.string.qibla_app_settings))
                     }
                 }
             }

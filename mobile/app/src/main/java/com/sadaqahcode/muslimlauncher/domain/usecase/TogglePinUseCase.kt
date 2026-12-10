@@ -6,7 +6,7 @@ import com.sadaqahcode.muslimlauncher.domain.model.LauncherApp
 
 sealed interface ToggleResult {
     data object Success : ToggleResult
-    data class Rejected(val reason: String) : ToggleResult
+    data class Rejected(val maxPinned: Int) : ToggleResult
 }
 
 class TogglePinUseCase(private val repo: AppPreferencesRepository) {
@@ -23,9 +23,7 @@ class TogglePinUseCase(private val repo: AppPreferencesRepository) {
         }
 
         if (repo.getPinnedCount() >= maxPinned) {
-            return ToggleResult.Rejected(
-                "Home is full at $maxPinned. Unpin one to make room."
-            )
+            return ToggleResult.Rejected(maxPinned)
         }
 
         repo.upsert(

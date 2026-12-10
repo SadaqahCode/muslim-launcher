@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_about_heading">حول التطبيق</string>
+    <string name="settings_about_app">حول Muslim Launcher</string>
+    <string name="settings_about_version">الإصدار %1$s</string>
+    <string name="settings_about_review">اكتب مراجعة</string>
+    <string name="settings_about_review_description">افتح في Google Play</string>
+    <string name="settings_about_share">شارك Muslim Launcher</string>
+    <string name="settings_about_share_message">جرّب Muslim Launcher\n%1$s</string>
+    <string name="settings_about_contributors">المساهمون</string>
+    <string name="settings_about_contribute">ساهم في المشروع</string>
+    <string name="settings_about_contribute_description">ساعد في تحسين Muslim Launcher</string>
+    <string name="settings_about_privacy">سياسة الخصوصية</string>
+    <string name="settings_about_licenses">تراخيص المصادر المفتوحة</string>
+    <string name="settings_about_action_failed">تعذّر إكمال الإجراء.</string>
+</resources>

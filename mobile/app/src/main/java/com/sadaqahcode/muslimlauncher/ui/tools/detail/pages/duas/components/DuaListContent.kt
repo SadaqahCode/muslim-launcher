@@ -41,7 +41,8 @@ import com.sadaqahcode.muslimlauncher.ui.tools.detail.components.PageHeader
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.duas.DuaActions
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.duas.DuaUiState
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.components.LibraryRow
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 import my.nanihadesuka.compose.LazyColumnScrollbar
 
 @Composable
@@ -109,7 +110,7 @@ fun DuaListContent(
 
                 state.hasCatalogueError -> {
                     DuaError(
-                        message = state.catalogueError,
+                        message = state.catalogueError?.let { stringResource(it) },
                         language = language,
                         refreshing = state.isCatalogueRefreshing,
                         onRetry = actions.onRefreshCatalogue,
@@ -187,35 +188,11 @@ fun DuaListContent(
                             if (display.isEmpty()) {
                                 item(key = "catalogue-empty") {
                                     val message = when {
-                                        state.isSearching -> tr(
-                                            language = language,
-                                            en = "No matching supplications",
-                                            id = "Tidak ada doa yang cocok",
-                                            ar = "لا توجد أدعية مطابقة",
-                                            ms = "Tiada doa yang sepadan",
-                                            ur = "کوئی متعلقہ دعا نہیں ملی",
-                                            hi = "कोई मेल खाने वाली दुआ नहीं मिली",
-                                        )
+                                        state.isSearching -> stringResource(R.string.dua_no_matching_supplications)
 
-                                        state.showingFavoritesOnly -> tr(
-                                            language = language,
-                                            en = "No favorites yet",
-                                            id = "Belum ada favorit",
-                                            ar = "لا توجد مفضلات بعد",
-                                            ms = "Belum ada kegemaran",
-                                            ur = "ابھی کوئی پسندیدہ دعا نہیں",
-                                            hi = "अभी कोई पसंदीदा दुआ नहीं है",
-                                        )
+                                        state.showingFavoritesOnly -> stringResource(R.string.dua_no_favorites_yet)
 
-                                        else -> tr(
-                                            language = language,
-                                            en = "No supplications available",
-                                            id = "Tidak ada doa tersedia",
-                                            ar = "لا توجد أدعية متاحة",
-                                            ms = "Tiada doa tersedia",
-                                            ur = "کوئی دعا دستیاب نہیں",
-                                            hi = "कोई दुआ उपलब्ध नहीं है",
-                                        )
+                                        else -> stringResource(R.string.dua_no_supplications_available)
                                     }
 
                                     DuaEmpty(
@@ -421,15 +398,7 @@ private fun DuaCatalogueFilter(
             )
 
             Text(
-                text = tr(
-                    language = language,
-                    en = "Favorites",
-                    id = "Favorit",
-                    ar = "المفضلة",
-                    ms = "Kegemaran",
-                    ur = "پسندیدہ",
-                    hi = "पसंदीदा",
-                ),
+                text = stringResource(R.string.dua_favorites),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = if (favoritesOnly) {
                     FontWeight.SemiBold

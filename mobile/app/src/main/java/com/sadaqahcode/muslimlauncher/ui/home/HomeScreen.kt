@@ -113,8 +113,11 @@ fun HomeScreen(
         needsHalo: Boolean,
         adaptToWallpaper: Boolean,
     ) -> Unit,
+    optionalUpdateContent: @Composable () -> Unit = {},
 ) {
     val context = LocalContext.current
+    val shadeStartingMessage = stringResource(R.string.home_shade_starting)
+    val deviceAdminExplanation = stringResource(R.string.home_device_admin_explanation)
     val scope = rememberCoroutineScope()
 
     val screen = rememberScreenLayout()
@@ -201,8 +204,12 @@ fun HomeScreen(
     val snackbarStrings = rememberHomeSnackbarStrings()
     val currentSnackbarStrings by rememberUpdatedState(snackbarStrings)
 
-    LaunchedEffect(message) {
-        message?.let {
+    val messageText = message?.let {
+        if (it.maxPinned == null) stringResource(it.resId)
+        else stringResource(it.resId, it.maxPinned)
+    }
+    LaunchedEffect(message, messageText) {
+        messageText?.let {
             snackbarHostState.showLauncherSnackbar(it, LauncherSnackbarType.Info)
             viewModel.consumeMessage()
         }
@@ -372,7 +379,7 @@ fun HomeScreen(
                     ShadeOpenResult.EnabledButNotBound -> {
                         scope.launch {
                             snackbarHostState.showLauncherSnackbar(
-                                "Almost ready - try the swipe again in a moment",
+                                shadeStartingMessage,
                                 LauncherSnackbarType.Warning,
                             )
                         }
@@ -685,11 +692,17 @@ fun HomeScreen(
         AccessibilityFallbackDialog(
             onDismiss = { viewModel.dismissAccessibilityDialog() },
             onOpenSettings = { viewModel.onAccessibilityDialogConfirm() },
-            onRequestDeviceAdmin = { activity?.let { viewModel.requestDeviceAdmin(it) } },
+            onRequestDeviceAdmin = { activity?.let { viewModel.requestDeviceAdmin(it, deviceAdminExplanation) } },
             kind = dialogKind,
             isAccessibilityEnabled = if (dialogKind == AccessibilityDialogKind.Shade) shadeEnabled else accessibilityEnabled,
             isDeviceAdminEnabled = deviceAdminEnabled,
         )
+    }
+
+    if (isResumed && !drawerModal && !showDialog && selectedApp == null &&
+        pagerState.settledPage == homePageIndex && !pagerState.isScrollInProgress
+    ) {
+        optionalUpdateContent()
     }
 }
 

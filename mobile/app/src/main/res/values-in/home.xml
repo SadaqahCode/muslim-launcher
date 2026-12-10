@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_no_pins">Belum ada aplikasi yang disematkan.</string>
+    <string name="home_no_pins_hint">Geser ke atas untuk melihat semua aplikasi.\nTekan lama aplikasi untuk menyematkannya.</string>
+    <string name="home_open_drawer">Buka semua aplikasi</string>
+    <string name="home_shade_starting">Hampir siap. Coba geser lagi sebentar lagi.</string>
+    <string name="home_device_admin_explanation">Izinkan Muslim Launcher mengunci layar saat Anda mengetuk dua kali.</string>
+    <string name="home_pause_requires_android_9">Menjeda profil kerja memerlukan Android 9 atau yang lebih baru.</string>
+    <string name="home_pause_requires_default">Jadikan Muslim Launcher peluncur default untuk menjeda profil kerja.</string>
+    <string name="home_work_profile_error">Status profil kerja tidak dapat diubah.</string>
+    <string name="home_pin_full">Layar utama memuat hingga %1$d aplikasi. Lepas sematan satu aplikasi untuk memberi ruang.</string>
+    <string name="app_menu_pin">Sematkan ke layar utama</string>
+    <string name="app_menu_pin_limit">Maksimal %1$d aplikasi</string>
+    <string name="app_menu_category_question">Apa arti aplikasi ini bagi hati Anda?</string>
+    <string name="app_menu_category_hint">Kategori ini hanya saran. Ketuk kategori untuk memilihnya.</string>
+    <string name="app_menu_change_category">Ubah kategori</string>
+    <string name="app_menu_info">Info aplikasi</string>
+    <string name="app_menu_uninstall">Uninstal</string>
+    <string name="drawer_personal">Pribadi</string>
+    <string name="drawer_work">Kerja</string>
+    <string name="drawer_work_apps_paused">Aplikasi kerja dijeda</string>
+    <string name="drawer_work_apps_active">Aplikasi kerja aktif</string>
+    <string name="drawer_resume">Lanjutkan</string>
+    <string name="drawer_pause">Jeda</string>
+    <string name="drawer_close_all_apps">Tutup daftar aplikasi</string>
+    <string name="drawer_work_paused">Profil kerja dijeda</string>
+    <string name="drawer_work_paused_hint">Aplikasi kerja disembunyikan sampai Anda mengaktifkannya kembali.</string>
+    <string name="drawer_resume_work">Aktifkan kembali profil kerja</string>
+    <string name="drawer_search">Cari aplikasi</string>
+    <string name="drawer_clear_search">Hapus pencarian</string>
+</resources>

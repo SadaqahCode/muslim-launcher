@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhkar_no_remembrance_available">کوئی ذکر دستیاب نہیں</string>
+    <string name="adhkar_showing_available_offline_content">آف لائن مواد دکھایا جا رہا ہے</string>
+    <string name="adhkar_retry">دوبارہ کوشش کریں</string>
+    <string name="adhkar_unable_to_load_remembrance">اذکار لوڈ نہیں ہو سکے</string>
+    <string name="adhkar_scroll_to_top">اوپر جائیں</string>
+    <string name="adhkar_refresh">تازہ کریں</string>
+    <string name="adhkar_no_favorites_yet">ابھی کوئی پسندیدہ نہیں</string>
+    <string name="adhkar_remove_from_favorites">پسندیدہ سے ہٹائیں</string>
+    <string name="adhkar_add_to_favorites">پسندیدہ میں شامل کریں</string>
+    <plurals name="adhkar_item_count">
+        <item quantity="other">%1$d اذکار</item>
+    </plurals>
+    <string name="adhkar_all">تمام</string>
+    <string name="adhkar_favorites">پسندیدہ</string>
+    <string name="adhkar_expanded">کھلا ہوا</string>
+    <string name="adhkar_collapsed">بند</string>
+    <string name="adhkar_hadith_reference">حدیث اور حوالہ</string>
+    <string name="adhkar_morning">صبح</string>
+    <string name="adhkar_evening">شام</string>
+    <string name="adhkar_morning_evening">صبح اور شام</string>
+</resources>

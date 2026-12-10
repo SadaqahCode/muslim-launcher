@@ -28,7 +28,7 @@ class SessionAuthenticator @Inject constructor(
 
     override fun authenticate(route: Route?, response: Response): Request? {
         val path = response.request.url.encodedPath
-        if (path.contains("/challenge")) return null
+        if (response.request.tag(AuthType::class.java) == AuthType.NONE || path.contains("/challenge")) return null
         if (responseCount(response) >= 2) return null
 
         synchronized(lock) {

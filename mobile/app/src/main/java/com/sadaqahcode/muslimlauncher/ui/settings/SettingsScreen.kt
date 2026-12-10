@@ -8,6 +8,7 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -24,6 +25,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ScaffoldDefaults
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -48,6 +50,7 @@ import com.sadaqahcode.muslimlauncher.ui.common.layout.AppBarPage
 import com.sadaqahcode.muslimlauncher.ui.common.layout.ScreenTopPadding
 import com.sadaqahcode.muslimlauncher.ui.common.layout.rememberScreenLayout
 import com.sadaqahcode.muslimlauncher.ui.common.layout.rememberSoftScrollbarSettings
+import com.sadaqahcode.muslimlauncher.ui.components.LauncherSnackbarHost
 import com.sadaqahcode.muslimlauncher.ui.settings.components.SettingsPageIntroduction
 import com.sadaqahcode.muslimlauncher.ui.settings.components.appOpeningSettings
 import com.sadaqahcode.muslimlauncher.ui.settings.components.appearanceSettings
@@ -67,35 +70,17 @@ private val ScreenGutter = 16.dp
 // ──────────────────────────────────────────────
 
 internal enum class SettingsDestination(
-    val title: String = "",
-    val description: String = "",
+    @StringRes val titleRes: Int,
+    @StringRes val descriptionRes: Int? = null,
 ) {
-    Overview(
-        title = "Settings",
-        description = "",
-    ),
-    Appearance(
-        title = "Appearance",
-        description = "Personalize the theme and colors used throughout the launcher.",
-    ),
-    Wallpaper(
-        title = "Wallpaper",
-        description = "Customize your background and the readability of content over it.",
-    ),
-    Layout(
-        title = "Home & app drawer",
-        description = "Control how apps are arranged and how screen space is used.",
-    ),
-    PrayerHighlight,
-    AppOpening,
-    Icons(
-        title = "Icons & labels",
-        description = "Customize the appearance of app icons and their names.",
-    ),
-    Language(
-        title = "Language",
-        description = "Choose the language used throughout supported parts of the app.",
-    ),
+    Overview(R.string.settings_title),
+    Appearance(R.string.settings_appearance, R.string.settings_appearance_description),
+    Wallpaper(R.string.settings_wallpaper, R.string.settings_wallpaper_description),
+    Layout(R.string.settings_layout, R.string.settings_layout_description),
+    PrayerHighlight(R.string.prayer_highlight_title, R.string.prayer_highlight_description),
+    AppOpening(R.string.app_opening_settings_title, R.string.app_opening_settings_description),
+    Icons(R.string.settings_icons_and_labels, R.string.settings_icons_description),
+    Language(R.string.settings_language, R.string.settings_language_description),
 }
 
 // ──────────────────────────────────────────────
@@ -189,14 +174,11 @@ fun SettingsScreen(
     CompositionLocalProvider(LocalContentColor provides colors.onBackground) {
         ProvideLegibleColors(wallpaperIsDark = false, adaptToWallpaper = false, needsHalo = false) {
             key(destination) {
+                val snackbarHost = remember { SnackbarHostState() }
                 AppBarPage(
                     title = {
                         Text(
-                            text = when (destination) {
-                                SettingsDestination.AppOpening -> stringResource(R.string.app_opening_settings_title)
-                                SettingsDestination.PrayerHighlight -> stringResource(R.string.prayer_highlight_title)
-                                else -> destination.title
-                            },
+                            text = stringResource(destination.titleRes),
                             style = s.textSize.scaled(MaterialTheme.typography.titleLarge),
                             fontWeight = FontWeight.Medium,
                             color = colors.onSurface,
@@ -216,6 +198,7 @@ fun SettingsScreen(
                     wrapperModifier = Modifier.background(colors.background),
                     contentWindowInsets = ScaffoldDefaults.contentWindowInsets,
                     showLoadingIndicator = destination == SettingsDestination.Wallpaper && wallpaperApplying,
+                    snackbarHost = { LauncherSnackbarHost(snackbarHost) },
                 ) { innerPadding ->
                     LazyColumnScrollbar(
                         state = listState,
@@ -239,19 +222,9 @@ fun SettingsScreen(
                                 Arrangement.spacedBy(24.dp),
                         ) {
 
-                            if (!isOverview) {
-
+                            destination.descriptionRes?.let { descriptionRes ->
                                 item(key = "introduction") {
-
-                                    SettingsPageIntroduction(
-                                        description = when (destination) {
-                                            SettingsDestination.AppOpening ->
-                                                stringResource(R.string.app_opening_settings_description)
-                                            SettingsDestination.PrayerHighlight ->
-                                                stringResource(R.string.prayer_highlight_description)
-                                            else -> destination.description
-                                        },
-                                    )
+                                    SettingsPageIntroduction(description = stringResource(descriptionRes))
                                 }
                             }
 
@@ -319,6 +292,7 @@ fun SettingsScreen(
                                 SettingsDestination.Language -> languageSettings(
                                     s = s,
                                     viewModel = viewModel,
+                                    snackbarHost = snackbarHost,
                                 )
                             }
                         }

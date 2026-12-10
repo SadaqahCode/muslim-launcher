@@ -13,6 +13,7 @@ import android.os.Looper
 import android.os.Process
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.viewModels
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
@@ -40,6 +41,7 @@ import com.sadaqahcode.muslimlauncher.ui.theme.MuslimLauncherTheme
 import com.sadaqahcode.muslimlauncher.ui.theme.NightColorScheme
 import com.sadaqahcode.muslimlauncher.ui.theme.ParchmentColorScheme
 import com.sadaqahcode.muslimlauncher.ui.theme.rememberColorSchemeFromSeed
+import com.sadaqahcode.muslimlauncher.ui.update.AppUpdateViewModel
 import com.sadaqahcode.muslimlauncher.ui.widgets.LauncherAppWidgetHost
 import com.sadaqahcode.muslimlauncher.util.applySystemBarIconContrast
 import com.sadaqahcode.muslimlauncher.util.applyTransparentSystemBars
@@ -74,6 +76,8 @@ class MainActivity : ComponentActivity() {
 
     @Inject
     lateinit var settingsDataStore: SettingsDataStore
+
+    private val appUpdateViewModel: AppUpdateViewModel by viewModels()
 
     private val _homePressCount = MutableStateFlow(0L)
     val homePressCount: StateFlow<Long> = _homePressCount.asStateFlow()
@@ -206,7 +210,7 @@ class MainActivity : ComponentActivity() {
                     colorScheme = colorScheme,
                     darkTheme = darkTheme,
                 ) {
-                    AppNavHost(homePressCount = homePressCount)
+                    AppNavHost(homePressCount = homePressCount, appUpdateViewModel = appUpdateViewModel)
                 }
             }
         }
@@ -260,9 +264,11 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         logLifecycle("onResume")
+        appUpdateViewModel.setForeground(true)
     }
 
     override fun onPause() {
+        appUpdateViewModel.setForeground(false)
         logLifecycle("onPause")
         super.onPause()
     }

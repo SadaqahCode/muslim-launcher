@@ -11,7 +11,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 
 @Composable
@@ -33,7 +34,7 @@ fun SalawatError(
                 modifier = Modifier.padding(24.dp),
             )
             TextButton(onClick = onRetry) {
-                Text(tr(language, "Coba lagi", "Retry"))
+                Text(stringResource(R.string.salawat_retry))
             }
         }
     }

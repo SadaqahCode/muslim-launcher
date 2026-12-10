@@ -54,6 +54,19 @@ fun IslamicCalculatorBody(
     val keyboardController =
         LocalSoftwareKeyboardController.current
 
+    var showCurrencyPicker by rememberSaveable { mutableStateOf(false) }
+    val currencyAction: @Composable () -> Unit = {
+        CalculatorCurrencyAction(
+            currency = state.currency,
+            onClick = {
+                focusManager.clearFocus()
+                keyboardController?.hide()
+                showCurrencyPicker = true
+            },
+            colors = lcColors,
+        )
+    }
+
     val expanded =
         screen.isTablet && screen.isLargeLandscape
 
@@ -168,6 +181,7 @@ fun IslamicCalculatorBody(
                         modifier = Modifier.fillMaxSize(),
                         lcColors = lcColors,
                         defaultColors = defaultColors,
+                        currencyAction = currencyAction,
                     )
                 },
 
@@ -187,9 +201,21 @@ fun IslamicCalculatorBody(
                             .imePadding(),
                         lcColors = lcColors,
                         defaultColors = defaultColors,
+                        currencyAction = currencyAction,
                     )
                 },
             )
         }
     }
+
+    CalculatorCurrencyPicker(
+        visible = showCurrencyPicker,
+        currency = state.currency,
+        defaultCurrency = state.defaultCurrency,
+        hasCurrencyOverride = state.preferences.currency != null,
+        onDismiss = { showCurrencyPicker = false },
+        onCurrencyChange = actions.onCurrencyChange,
+        language = language,
+        colors = defaultColors,
+    )
 }

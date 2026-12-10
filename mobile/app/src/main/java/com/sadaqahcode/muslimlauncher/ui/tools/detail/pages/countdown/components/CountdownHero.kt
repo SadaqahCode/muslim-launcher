@@ -19,7 +19,9 @@ import com.sadaqahcode.muslimlauncher.domain.model.tools.countdown.CountdownEven
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.countdown.CountdownUiState
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.countdown.countdownEventTitle
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.countdown.countdownEventStatusLabel
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
+import com.sadaqahcode.muslimlauncher.R
 
 @Composable
 fun CountdownHero(
@@ -44,15 +46,7 @@ fun CountdownHero(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
-                text = tr(
-                    language = language,
-                    en = "No upcoming events",
-                    id = "Belum ada hari penting mendatang",
-                    ar = "لا توجد مناسبات قادمة",
-                    ms = "Tiada acara akan datang",
-                    ur = "کوئی آنے والی مناسبت نہیں",
-                    hi = "कोई आने वाला ख़ास दिन नहीं है",
-                ),
+                text = stringResource(R.string.countdown_no_upcoming_events),
                 style = MaterialTheme.typography.titleMedium,
                 color = colors.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -75,15 +69,7 @@ fun CountdownHero(
         ),
     ) {
         Text(
-            text = tr(
-                language = language,
-                en = "Next event",
-                id = "Hari penting terdekat",
-                ar = "المناسبة القادمة",
-                ms = "Acara terdekat",
-                ur = "اگلی مناسبت",
-                hi = "अगला ख़ास दिन",
-            ),
+            text = stringResource(R.string.countdown_next_event),
             style = MaterialTheme.typography.labelMedium,
             color = colors.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -121,29 +107,9 @@ fun CountdownHero(
 
         Text(
             text = if (remaining == 0L) {
-                tr(
-                    language = language,
-                    en = "Today",
-                    id = "Hari ini",
-                    ar = "اليوم",
-                    ms = "Hari ini",
-                    ur = "آج",
-                    hi = "आज",
-                )
+                stringResource(R.string.countdown_today)
             } else {
-                tr(
-                    language = language,
-                    en = if (remaining == 1L) {
-                        "day remaining"
-                    } else {
-                        "days remaining"
-                    },
-                    id = "hari lagi",
-                    ar = "الأيام المتبقية",
-                    ms = "hari lagi",
-                    ur = "دن باقی",
-                    hi = "दिन बाक़ी",
-                )
+                pluralStringResource(R.plurals.countdown_days_remaining, remaining.toInt())
             },
             style = MaterialTheme.typography.bodyMedium,
             color = colors.onSurfaceVariant,
@@ -200,15 +166,7 @@ fun CountdownHero(
             },
         ) {
             Text(
-                text = tr(
-                    language = language,
-                    en = "Event information",
-                    id = "Informasi hari penting",
-                    ar = "معلومات المناسبة",
-                    ms = "Maklumat acara",
-                    ur = "مناسبت کی معلومات",
-                    hi = "ख़ास दिन की जानकारी",
-                ),
+                text = stringResource(R.string.countdown_event_information),
                 style = MaterialTheme.typography.labelLarge,
                 color = colors.primary,
             )

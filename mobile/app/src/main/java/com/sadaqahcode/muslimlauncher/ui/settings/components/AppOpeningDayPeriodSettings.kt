@@ -141,7 +141,7 @@ private fun DayPeriodTimePicker(
                     horizontalArrangement = Arrangement.End,
                 ) {
                     TextButton(onClick = onDismiss) {
-                        Text(stringResource(android.R.string.cancel))
+                        Text(stringResource(R.string.settings_cancel))
                     }
                     TextButton(onClick = { onSave(selected) }, enabled = isValid) {
                         Text(stringResource(R.string.app_opening_day_period_save))

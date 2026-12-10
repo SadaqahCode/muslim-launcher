@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tools_tools">Alat</string>
+    <string name="tools_daily_islamic_essentials">Keperluan ibadah harian</string>
+    <string name="tools_back_to_home">Kembali ke skrin utama</string>
+    <string name="tools_manage_tools">Urus alat</string>
+    <string name="tools_reorder">Susun semula</string>
+    <string name="tools_use_arrows_to_reorder_toggle_to">Gunakan anak panah untuk menyusun semula. Gunakan suis untuk menghidupkan atau mematikan alat.</string>
+    <string name="tools_move_up">Alih ke atas</string>
+    <string name="tools_move_down">Alih ke bawah</string>
+    <string name="tools_tool_not_found">Alat tidak ditemukan</string>
+    <string name="tools_this_tool_is_not_available">Alat ini tidak tersedia.</string>
+    <string name="tools_it_may_have_been_removed_or">Alat ini mungkin telah dibuang atau dinamakan semula dalam versi ini.</string>
+    <string name="tools_this_tool_is_not_ready_yet">Alat ini belum sedia.</string>
+</resources>

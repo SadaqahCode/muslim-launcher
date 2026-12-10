@@ -1,5 +1,6 @@
 package com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.duas.components
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.WindowInsets
@@ -53,11 +54,10 @@ fun DuaBody(
         SnackbarHostState()
     }
 
-    LaunchedEffect(state.preferencesError) {
-        val message = state.preferencesError
-            ?: return@LaunchedEffect
-
-        snackbarHostState.showSnackbar(message)
+    val preferencesMessage = state.preferencesError?.let { stringResource(it) }
+    LaunchedEffect(preferencesMessage) {
+        if (preferencesMessage == null) return@LaunchedEffect
+        snackbarHostState.showSnackbar(preferencesMessage)
 
         actions.onClearPreferencesError()
     }

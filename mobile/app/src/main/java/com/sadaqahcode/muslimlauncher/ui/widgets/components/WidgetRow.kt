@@ -51,6 +51,8 @@ import com.flagodna.debugprint.debugPrint
 import com.sadaqahcode.muslimlauncher.ui.widgets.LauncherAppWidgetHostView
 import com.sadaqahcode.muslimlauncher.ui.widgets.WidgetPageViewModel
 import com.sadaqahcode.muslimlauncher.ui.widgets.WidgetPreset
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 private const val TAG = "WidgetRow"
 
@@ -72,7 +74,7 @@ internal fun WidgetRow(
     val density = LocalDensity.current
 
     LaunchedEffect(widgetId, preset) {
-        debugPrint.d(TAG, "[WidgetFlow] composed id=$widgetId preset=${preset.label} isEditing=$isEditing")
+        debugPrint.d(TAG, "[WidgetFlow] composed id=$widgetId preset=$preset isEditing=$isEditing")
     }
 
     LaunchedEffect(pageActive) {
@@ -208,7 +210,7 @@ private fun InlineActionBar(
                     )
                     Spacer(Modifier.size(8.dp))
                     Text(
-                        text = currentPreset.label,
+                        text = stringResource(currentPreset.labelRes),
                         style = MaterialTheme.typography.labelLarge,
                     )
                     Spacer(Modifier.size(4.dp))
@@ -229,7 +231,7 @@ private fun InlineActionBar(
                     DropdownMenuItem(
                         text = {
                             Text(
-                                text = p.label,
+                                text = stringResource(p.labelRes),
                                 fontWeight = if (p == currentPreset) FontWeight.Medium
                                 else FontWeight.Normal,
                             )
@@ -242,7 +244,7 @@ private fun InlineActionBar(
                             {
                                 Icon(
                                     imageVector = Icons.Default.Check,
-                                    contentDescription = "Selected",
+                                    contentDescription = stringResource(R.string.widgets_selected),
                                     tint = MaterialTheme.colorScheme.primary,
                                 )
                             }
@@ -267,7 +269,7 @@ private fun InlineActionBar(
             ) {
                 Icon(
                     imageVector = Icons.Default.Delete,
-                    contentDescription = "Remove widget",
+                    contentDescription = stringResource(R.string.widgets_remove_widget),
                     modifier = Modifier.padding(8.dp).size(20.dp),
                 )
             }
@@ -280,7 +282,7 @@ private fun InlineActionBar(
             ) {
                 Icon(
                     imageVector = Icons.Default.Close,
-                    contentDescription = "Done",
+                    contentDescription = stringResource(R.string.commons_done),
                     modifier = Modifier.padding(8.dp).size(20.dp),
                 )
             }

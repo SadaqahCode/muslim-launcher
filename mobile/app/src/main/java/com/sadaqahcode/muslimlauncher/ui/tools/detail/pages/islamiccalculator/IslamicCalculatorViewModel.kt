@@ -3,6 +3,7 @@ package com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.islamiccalculator
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sadaqahcode.muslimlauncher.data.local.store.SettingsDataStore
+import com.sadaqahcode.muslimlauncher.domain.model.AppLanguage
 import com.sadaqahcode.muslimlauncher.domain.model.UserSettings
 import com.sadaqahcode.muslimlauncher.domain.model.tools.islamiccalculator.CalculationResult
 import com.sadaqahcode.muslimlauncher.domain.model.tools.islamiccalculator.FidyaInput
@@ -55,6 +56,8 @@ data class IslamicCalculatorUiState(
 
     val preferences: IslamicCalculatorPreferences =
         IslamicCalculatorPreferences(),
+
+    val defaultCurrency: Currency? = null,
 
     // Income zakat
 
@@ -110,6 +113,9 @@ data class IslamicCalculatorUiState(
 
     val isLoading: Boolean
         get() = isSettingsLoading || isPreferencesLoading
+
+    val currency: Currency?
+        get() = preferences.currency ?: defaultCurrency
 
     val totalCount: Int
         get() = items.size
@@ -180,10 +186,12 @@ class IslamicCalculatorViewModel @Inject constructor(
 
                 _settings.value = settings
 
-                _state.update {
-                    it.copy(
+                val defaultCurrency = settings.language.calculatorDefaultCurrency()
+                _state.update { current ->
+                    current.copy(
                         isSettingsLoading = false,
-                    )
+                        defaultCurrency = defaultCurrency,
+                    ).clearIfCurrencyChangedFrom(current)
                 }
             }
         }
@@ -226,29 +234,11 @@ class IslamicCalculatorViewModel @Inject constructor(
 
                     _state.update { current ->
 
-                        val currencyChanged =
-                            current.preferences.currency !=
-                                    preferences.currency
-
-                        // Do not reinterpret existing monetary
-                        // inputs using a different currency.
-
-                        val shouldClearCalculations =
-                            currencyChanged &&
-                                    current.preferences.currency != null
-
-                        val updated = if (shouldClearCalculations) {
-                            current.withoutCalculations()
-                        } else {
-                            current
-                        }
-
-
-                        updated.copy(
+                        current.copy(
                             preferences = preferences,
                             isPreferencesLoading = false,
                             hasPreferencesReadError = false,
-                        )
+                        ).clearIfCurrencyChangedFrom(current)
                     }
                 }
         }
@@ -404,7 +394,7 @@ class IslamicCalculatorViewModel @Inject constructor(
         _state.update { current ->
 
             val input = form.toInput(
-                currency = current.preferences.currency,
+                currency = current.currency,
             )
 
             val result = input?.let {
@@ -548,7 +538,7 @@ class IslamicCalculatorViewModel @Inject constructor(
             )
 
             val input = updatedForm.toInput(
-                currency = current.preferences.currency,
+                currency = current.currency,
             )
 
             val result = input?.let {
@@ -601,7 +591,7 @@ class IslamicCalculatorViewModel @Inject constructor(
             )
 
             val input = updatedForm.toInput(
-                currency = current.preferences.currency,
+                currency = current.currency,
                 preferredUnit = preferredUnit,
             )
 
@@ -655,7 +645,7 @@ class IslamicCalculatorViewModel @Inject constructor(
             )
 
             val input = updatedForm.toInput(
-                currency = current.preferences.currency,
+                currency = current.currency,
                 preferredUnit = preferredUnit,
             )
 
@@ -709,7 +699,7 @@ class IslamicCalculatorViewModel @Inject constructor(
             )
 
             val input = updatedForm.toInput(
-                currency = current.preferences.currency,
+                currency = current.currency,
                 preferredUnit = preferredUnit,
             )
 
@@ -801,6 +791,12 @@ class IslamicCalculatorViewModel @Inject constructor(
         }
     }
 
+    private fun IslamicCalculatorUiState.clearIfCurrencyChangedFrom(
+        previous: IslamicCalculatorUiState,
+    ): IslamicCalculatorUiState =
+        if (previous.currency != null && currency != previous.currency) withoutCalculations()
+        else this
+
     private fun IslamicCalculatorUiState.withoutCalculations():
             IslamicCalculatorUiState =
 
@@ -826,3 +822,14 @@ class IslamicCalculatorViewModel @Inject constructor(
             kaffarahResult = null,
         )
 }
+
+private fun AppLanguage.calculatorDefaultCurrency(): Currency = Currency.getInstance(
+    when (this) {
+        AppLanguage.English -> "USD"
+        AppLanguage.Indonesian -> "IDR"
+        AppLanguage.Arabic -> "SAR"
+        AppLanguage.Malay -> "MYR"
+        AppLanguage.Urdu -> "PKR"
+        AppLanguage.Hindi -> "INR"
+    },
+)

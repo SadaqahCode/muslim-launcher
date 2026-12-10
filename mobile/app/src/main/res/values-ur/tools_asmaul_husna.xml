@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="asmaul_husna_expanded">کھلا ہوا</string>
+    <string name="asmaul_husna_collapsed">بند</string>
+    <string name="asmaul_husna_search_names">اسماء تلاش کریں...</string>
+    <string name="asmaul_husna_clear_search">تلاش صاف کریں</string>
+    <plurals name="asmaul_husna_name_count">
+        <item quantity="other">%1$d نام</item>
+    </plurals>
+    <string name="asmaul_husna_search_count">%2$d میں سے %1$d نام</string>
+    <string name="asmaul_husna_no_matching_names">کوئی مماثل نام نہیں ملا</string>
+    <string name="asmaul_husna_no_names_available">کوئی نام دستیاب نہیں</string>
+    <string name="asmaul_husna_select_a_name">ایک نام منتخب کریں</string>
+    <string name="asmaul_husna_previous_name">پچھلا نام</string>
+    <string name="asmaul_husna_next_name">اگلا نام</string>
+    <string name="asmaul_husna_scroll_to_top">اوپر جائیں</string>
+    <string name="asmaul_husna_explanation">وضاحت</string>
+    <string name="asmaul_husna_references">حوالہ جات</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="countdown_eid_al_fitr">Idul Fitri</string>
+    <string name="countdown_eid_al_adha">Idul Adha</string>
+    <string name="countdown_hijri_new_year">Tahun Baru Hijriah</string>
+    <string name="countdown_start_of_ramadan">Awal Ramadhan</string>
+    <string name="countdown_day_of_arafah">Hari Arafah</string>
+    <string name="countdown_day_of_ashura">Hari Asyura</string>
+    <string name="countdown_confirmed">Ditetapkan</string>
+    <string name="countdown_scheduled">Terjadwal</string>
+    <string name="countdown_estimated">Perkiraan</string>
+    <string name="countdown_unknown">Belum diketahui</string>
+    <string name="countdown_failed_to_load_calendars">Gagal memuat kalender</string>
+    <string name="countdown_no_calendars_available">Tidak ada kalender yang tersedia</string>
+    <string name="countdown_failed_to_load_countdown_events">Gagal memuat agenda hitung mundur</string>
+    <string name="countdown_no_calendars_available_2">Belum ada kalender tersedia</string>
+    <string name="countdown_countdown_events_are_unavailable">Data hitung mundur belum tersedia</string>
+    <string name="countdown_try_again">Coba lagi</string>
+    <string name="countdown_calendar">Kalender</string>
+    <string name="countdown_select_calendar">Pilih kalender</string>
+    <string name="countdown_authority">Otoritas</string>
+    <string name="countdown_status">Status</string>
+    <string name="countdown_notes">Catatan</string>
+    <string name="countdown_view_source">Lihat sumber</string>
+    <string name="countdown_unable_to_open_source">Tidak dapat membuka sumber</string>
+    <string name="countdown_upcoming_events">Hari penting mendatang</string>
+    <string name="countdown_no_upcoming_events">Belum ada hari penting mendatang</string>
+    <string name="countdown_no_other_upcoming_events">Belum ada hari penting lainnya</string>
+    <string name="countdown_past_events">Hari penting sebelumnya</string>
+    <string name="countdown_hide_past_events">Sembunyikan hari penting sebelumnya</string>
+    <string name="countdown_show_past_events">Tampilkan hari penting sebelumnya</string>
+    <string name="countdown_dates_follow_the_selected_calendar_unconfirmed">Tanggal mengikuti kalender yang dipilih. Tanggal yang belum ditetapkan dapat berubah.</string>
+    <string name="countdown_today">Hari ini</string>
+    <plurals name="countdown_days">
+        <item quantity="other">hari</item>
+    </plurals>
+    <string name="countdown_refresh">Perbarui</string>
+    <string name="countdown_next_event">Hari penting terdekat</string>
+    <plurals name="countdown_days_remaining">
+        <item quantity="other">hari lagi</item>
+    </plurals>
+    <string name="countdown_event_information">Informasi hari penting</string>
+    <string name="countdown_ah">H</string>
+</resources>

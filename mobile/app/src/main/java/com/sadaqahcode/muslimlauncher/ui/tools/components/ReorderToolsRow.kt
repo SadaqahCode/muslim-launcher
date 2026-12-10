@@ -1,5 +1,7 @@
 package com.sadaqahcode.muslimlauncher.ui.tools.components
 
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
@@ -43,7 +45,7 @@ internal fun ReorderToolsRow(
             ) {
                 Icon(
                     imageVector = Icons.Default.ArrowUpward,
-                    contentDescription = "Move up",
+                    contentDescription = stringResource(R.string.tools_move_up),
                     modifier = Modifier.size(12.dp),
                 )
             }
@@ -61,7 +63,7 @@ internal fun ReorderToolsRow(
             ) {
                 Icon(
                     imageVector = Icons.Default.ArrowDownward,
-                    contentDescription = "Move down",
+                    contentDescription = stringResource(R.string.tools_move_down),
                     modifier = Modifier.size(12.dp),
                 )
             }

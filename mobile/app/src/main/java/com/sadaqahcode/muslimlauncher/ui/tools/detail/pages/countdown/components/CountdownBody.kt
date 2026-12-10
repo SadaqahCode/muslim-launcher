@@ -40,7 +40,8 @@ import com.sadaqahcode.muslimlauncher.ui.common.layout.rememberSoftScrollbarSett
 import com.sadaqahcode.muslimlauncher.ui.components.AdaptiveSidebarLayout
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.countdown.CountdownActions
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.countdown.CountdownUiState
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 import my.nanihadesuka.compose.LazyColumnScrollbar
 
 @Composable
@@ -291,16 +292,8 @@ private fun CountdownContentPane(
                             )
                         } else {
                             CountdownError(
-                                message = state.calendarsError
-                                    ?: tr(
-                                        language = language,
-                                        en = "No calendars available",
-                                        id = "Belum ada kalender tersedia",
-                                        ar = "لا توجد تقاويم متاحة",
-                                        ms = "Tiada kalendar tersedia",
-                                        ur = "کوئی کیلنڈر دستیاب نہیں",
-                                        hi = "कोई कैलेंडर उपलब्ध नहीं है",
-                                    ),
+                                message = state.calendarsError?.let { stringResource(it) }
+                                    ?: stringResource(R.string.countdown_no_calendars_available_2),
                                 language = language,
                                 refreshing = state.isRefreshing,
                                 onRetry = actions.onRetryCalendars,
@@ -348,16 +341,8 @@ private fun CountdownContentPane(
                                     )
                                 } else {
                                     CountdownError(
-                                        message = state.detailError
-                                            ?: tr(
-                                                language = language,
-                                                en = "Countdown events are unavailable",
-                                                id = "Data hitung mundur belum tersedia",
-                                                ar = "بيانات العد التنازلي غير متاحة",
-                                                ms = "Data kira detik belum tersedia",
-                                                ur = "الٹی گنتی کی معلومات دستیاب نہیں",
-                                                hi = "काउंटडाउन की जानकारी उपलब्ध नहीं है",
-                                            ),
+                                        message = state.detailError?.let { stringResource(it) }
+                                            ?: stringResource(R.string.countdown_countdown_events_are_unavailable),
                                         language = language,
                                         refreshing = state.isRefreshing,
                                         onRetry = actions.onRetryDetail,
@@ -621,15 +606,7 @@ private fun CountdownError(
                 enabled = !refreshing,
             ) {
                 Text(
-                    text = tr(
-                        language = language,
-                        en = "Try again",
-                        id = "Coba lagi",
-                        ar = "إعادة المحاولة",
-                        ms = "Cuba lagi",
-                        ur = "دوبارہ کوشش کریں",
-                        hi = "फिर कोशिश करें",
-                    ),
+                    text = stringResource(R.string.countdown_try_again),
                     color = colors.primary,
                 )
             }

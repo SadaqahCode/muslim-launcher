@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="qibla_qibla_compass">Kompas arah kiblat</string>
+    <string name="qibla_set_your_location_first">Tentukan lokasi dulu</string>
+    <string name="qibla_you_are_right_next_to_the">Kamu berada di dekat Ka\'bah</string>
+    <string name="qibla_working_out_the_direction">Menghitung arah…</string>
+    <string name="qibla_missing_compass_bearing">Sensor kompas tidak terbaca. Kiblat %1$d° dari utara.</string>
+    <string name="qibla_reading_the_sensor">Membaca sensor…</string>
+    <string name="qibla_hold_your_device_flat">Letakkan perangkat mendatar</string>
+    <string name="qibla_facing_the_qibla">Menghadap kiblat</string>
+    <string name="qibla_turn_your_device">Putar perangkat</string>
+    <string-array name="qibla_compass_directions">
+        <item>U</item>
+        <item>TL</item>
+        <item>T</item>
+        <item>TG</item>
+        <item>S</item>
+        <item>BD</item>
+        <item>B</item>
+        <item>BL</item>
+    </string-array>
+    <string name="qibla_compass_not_available">Kompas tidak tersedia</string>
+    <string name="qibla_calibrate_your_compass">Kalibrasi kompas</string>
+    <string name="qibla_no_compass_reading_from_this_phone">Sensor kompas tidak terbaca di HP ini. Tidak semua HP punya sensor kompas. Sudut kiblat dari utara tetap ditampilkan, jadi kamu bisa memakainya dengan kompas lain.</string>
+    <string name="qibla_1_keep_your_phone_away_from">1. Jauhkan HP dari magnet, logam, dan casing bermagnet.\n2. Putar dan gerakkan HP membentuk angka 8 beberapa kali.\n3. Letakkan HP mendatar.</string>
+    <string name="qibla_accuracy_is_still_low">Akurasi masih rendah</string>
+    <string name="qibla_the_sensor_is_not_reporting_low">Sensor tidak melaporkan akurasi rendah</string>
+    <string name="qibla_not_every_phone_has_a_compass">Tidak semua HP punya sensor kompas, dan hasil sensor bisa meleset. Cocokkan dengan arah kiblat masjid terdekat bila ragu.</string>
+    <string name="qibla_got_it">Mengerti</string>
+    <string name="qibla_location_permission_status">Status Izin Lokasi</string>
+    <string name="qibla_guide">Panduan</string>
+    <string name="qibla_distance_from_kaaba">%1$s km dari Ka’bah</string>
+    <string name="qibla_the_compass_is_not_accurate_tap">Kompas kurang akurat. Ketuk untuk cara kalibrasi.</string>
+    <string name="qibla_no_compass_reading_tap_for_details">Kompas tidak terbaca. Ketuk untuk info.</string>
+    <string name="qibla_from_your_device">Dari perangkat</string>
+    <string name="qibla_entered_manually">Diisi manual</string>
+    <string name="qibla_location_needed">Lokasi dibutuhkan</string>
+    <string name="qibla_finding_your_location">Mencari lokasi…</string>
+    <string name="qibla_location_permission_was_denied_enable_it">Izin lokasi ditolak. Aktifkan lewat pengaturan aplikasi, atau isi lokasi manual.</string>
+    <string name="qibla_approximate_location_is_used_to_work">Lokasi perkiraan dipakai untuk menghitung arah dan disimpan di HP ini.</string>
+    <string name="qibla_could_not_get_your_location_try">Lokasi belum didapat. Coba lagi atau isi manual.</string>
+    <string name="qibla_location_services_are_turned_off">Layanan lokasi di perangkat sedang mati.</string>
+    <string name="qibla_could_not_get_a_new_location">Lokasi baru belum didapat.</string>
+    <string name="qibla_finding">Mencari…</string>
+    <string name="qibla_refresh">Perbarui</string>
+    <string name="qibla_try_again">Coba lagi</string>
+    <string name="qibla_allow_location">Izinkan lokasi</string>
+    <string name="qibla_open_settings">Buka pengaturan</string>
+    <string name="qibla_location_permission_is_off_your_saved">Izin lokasi mati. Lokasi tersimpan tetap dipakai.</string>
+    <string name="qibla_qibla_guide">Panduan kiblat</string>
+    <string name="qibla_how_to_use">Cara memakai</string>
+    <string name="qibla_1_lay_the_device_flat_away">1. Letakkan perangkat mendatar, jauh dari logam dan magnet.\n2. Pegang sejajar dengan tanah lalu putar perlahan.\n3. Ikuti panah sampai warnanya penuh dan teks berubah menjadi “Menghadap kiblat”.</string>
+    <string name="qibla_calibrate_move_in_a_figure_8">Kalibrasi: gerakkan membentuk angka 8</string>
+    <string name="qibla_the_compass_is_a_magnetic_sensor">Sensor kompas adalah sensor magnetik. Logam, casing bermagnet, meja besi, dan casing HP lain bisa membuat arahnya melenceng beberapa derajat — kadang sampai puluhan derajat.\n\nCara paling cepat memperbaikinya: pegang HP dan gerakkan membentuk angka 8 di udara, pelan dan rata, sekitar 3–5 kali. Ini sama seperti saat Google Maps meminta kalibrasi kompas.\n\nLakukan setiap kali arah terasa janggal, atau setelah meletakkan HP di dekat benda logam/magnet.</string>
+    <string name="qibla_why_location_is_needed">Kenapa perlu GPS</string>
+    <string name="qibla_the_qibla_direction_depends_on_where">Arah kiblat berbeda tergantung di mana kamu berada. Dari Jakarta, kiblat sekitar 295° dari utara; dari London, sekitar 119°. Tanpa tahu posisi, aplikasi tidak bisa menghitung arah.\n\nKami hanya memakai lokasi perkiraan (akurasi ±2 km), sekali, untuk menghitung arah. Selisih 2 km hanya mengubah arah sekitar 0,01° — jauh di bawah toleransi kompas. Lokasi disimpan di HP ini saja; tidak ada pelacakan, tidak ada riwayat, tidak dikirim ke server.</string>
+    <string name="qibla_battery_and_data">Baterai dan data</string>
+    <string name="qibla_location_is_requested_only_when_you">Lokasi hanya diminta saat kamu menekan Perbarui, atau saat halaman kiblat dibuka setelah lebih dari 30 hari. Tidak ada permintaan lokasi di latar belakang, jadi tidak menguras baterai.\n\nKompas memakai sensor rotasi HP. Sensor ini aktif hanya saat halaman ini terbuka, dan berhenti otomatis saat kamu pindah halaman. Tidak ada penggunaan data internet untuk menentukan arah.</string>
+    <string name="qibla_if_your_phone_has_no_google">Jika HP tidak punya Google Play Services</string>
+    <string name="qibla_this_app_tries_two_paths_to">Aplikasi ini mencoba dua jalur untuk mengambil lokasi: Google Play Services (lebih cepat dan lebih stabil), dan Location Manager bawaan Android (cadangan).\n\nDi HP tanpa Google Play Services — misalnya Huawei/Honor terbaru atau ROM kustom — jalur pertama tidak tersedia, dan aplikasi memakai jalur kedua secara otomatis. Di beberapa perangkat, jalur cadangan bisa lebih lambat atau memakai lokasi yang sedikit kurang akurat, tetapi arah kiblat tetap bisa dihitung.\n\nBila lokasi tetap tidak muncul, pastikan izin lokasi diberikan dan GPS HP menyala, lalu coba lagi di area terbuka.</string>
+    <string name="qibla_direction_tolerance">Toleransi arah</string>
+    <string name="qibla_for_prayer_you_do_not_need">Untuk salat, tidak harus tepat mengenai Ka\'bah. Menghadap ke arah umum kiblat (sekitar ±5°) sudah diterima oleh mayoritas ulama. Gunakan kompas sebagai panduan, bukan alat ukur presisi.</string>
+    <string name="qibla_if_there_is_no_compass">Jika kompas tidak tersedia</string>
+    <string name="qibla_some_devices_have_no_compass_sensor">Beberapa perangkat tidak memiliki sensor kompas. Bila begitu, arah kiblat tetap ditampilkan sebagai derajat dari utara. Gunakan aplikasi peta untuk menemukan arah utara, lalu putar perangkat secara manual.</string>
+    <string name="qibla_if_the_direction_feels_wrong">Bila arah terasa salah</string>
+    <string name="qibla_1_check_that_the_location_on">1. Pastikan lokasi di kartu bawah kompas adalah kota yang benar. Jika salah, ketuk Perbarui saat kamu berada di lokasi yang benar.\n2. Kalibrasi ulang kompas dengan gerakan angka 8.\n3. Jauhkan HP dari casing bermagnet, speaker, atau meja logam.\n4. Bandingkan dengan arah kiblat masjid terdekat bila masih ragu.</string>
+    <string name="qibla_manual_location">Lokasi manual</string>
+    <string name="qibla_latitude_e_g_6_2088">Lintang (contoh -6.2088)</string>
+    <string name="qibla_longitude_e_g_106_8456">Bujur (contoh 106.8456)</string>
+    <string name="qibla_name_optional">Nama (opsional)</string>
+    <string name="qibla_invalid_coordinates_latitude_90_to_90">Koordinat tidak valid. Lintang -90 sampai 90, bujur -180 sampai 180.</string>
+    <string name="qibla_cancel">Batal</string>
+    <string name="qibla_save">Simpan</string>
+    <string name="qibla_location_permissions">Status lokasi &amp; izin</string>
+    <string name="qibla_everything_is_ready_the_compass_can">Semua sudah siap — kompas bisa dipakai. Ketuk baris mana pun untuk membuka setelan.</string>
+    <string name="qibla_qibla_needs_location_turned_on_and">Kiblat butuh lokasi aktif dan izin yang tepat. Perbaiki item di bawah lalu coba lagi.</string>
+    <string name="qibla_location_is_off">Lokasi HP mati</string>
+    <string name="qibla_tap_to_turn_on">Ketuk untuk menyalakan</string>
+    <string name="qibla_location_is_on">Lokasi HP aktif</string>
+    <string name="qibla_tap_to_open_settings">Ketuk untuk membuka setelan</string>
+    <string name="qibla_approximate_location">Lokasi perkiraan</string>
+    <string name="qibla_granted_tap_for_settings">Diizinkan — ketuk untuk setelan</string>
+    <string name="qibla_tap_to_request_permission">Ketuk untuk meminta izin</string>
+    <string name="qibla_blocked_open_settings">Diblokir — buka setelan</string>
+    <string name="qibla_precise_location">Lokasi presisi</string>
+    <string name="qibla_needs_approximate_permission_first">Butuh izin perkiraan dulu</string>
+    <string name="qibla_location_lookup_failed">Lokasi gagal didapat</string>
+    <string name="qibla_tap_to_try_again">Ketuk untuk coba lagi</string>
+    <string name="qibla_app_settings">Setelan aplikasi</string>
+    <string name="qibla_onboarding_next">Berikutnya</string>
+    <string name="qibla_onboarding_location">Gunakan tombol ini untuk memeriksa izin lokasi. Kiblat memakai lokasi perkiraan untuk menentukan arah.</string>
+    <string name="qibla_onboarding_compass">Pegang perangkat dalam posisi mendatar dan putar perlahan hingga kompas menunjukkan bahwa Anda menghadap kiblat.</string>
+    <string name="qibla_onboarding_help_panel">Panel panduan menjelaskan cara mengalibrasi kompas dan mencari arah kiblat tanpa sensor kompas.</string>
+    <string name="qibla_onboarding_help_button">Ketuk Bantuan untuk melihat cara mengalibrasi kompas dan mencari arah kiblat tanpa sensor kompas.</string>
+</resources>

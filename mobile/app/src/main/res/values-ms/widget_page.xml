@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widgets_title">Widget</string>
+    <string name="widgets_reorder_action">Susun widget dan pintasan</string>
+    <string name="widgets_back_home">Kembali ke skrin utama</string>
+    <string name="widgets_adding">Menambah widget…</string>
+    <string name="widgets_picker_title">Tambah pada halaman widget</string>
+    <string name="widgets_picker_hint">Pilih aplikasi untuk melihat widget dan pintasannya.</string>
+    <string name="widgets_picker_empty">Tiada widget atau pintasan tersedia pada peranti ini.</string>
+    <string name="widgets_collapse">Runtuhkan</string>
+    <string name="widgets_expand">Kembangkan</string>
+    <string name="widgets_empty_title">Belum ada widget.</string>
+    <string name="widgets_empty_hint">Tambah widget kalendar, senarai tugas atau yang lain.</string>
+    <string name="widgets_add">Tambah widget</string>
+    <string name="widgets_add_inline">+ Tambah widget</string>
+    <string name="widgets_reorder_title">Susun semula</string>
+    <string name="widgets_reorder_hint">Gunakan anak panah untuk menyusun semula. Ketik ikon tong sampah untuk membuang item.</string>
+    <string name="widgets_move_up">Alih ke atas</string>
+    <string name="widgets_move_down">Alih ke bawah</string>
+    <string name="widgets_remove">Buang</string>
+    <string name="widgets_remove_shortcut">Buang pintasan</string>
+    <string name="widgets_remove_widget">Buang widget</string>
+    <string name="widgets_selected">Dipilih</string>
+    <string name="widgets_size_auto">Automatik</string>
+    <string name="widgets_size_small">Kecil</string>
+    <string name="widgets_size_medium">Sederhana</string>
+    <string name="widgets_size_large">Besar</string>
+    <string name="widgets_counts">%1$s · %2$s</string>
+
+    <plurals name="widgets_count">
+        <item quantity="other">%1$d widget</item>
+    </plurals>
+
+    <plurals name="widgets_shortcut_count">
+        <item quantity="other">%1$d pintasan</item>
+    </plurals>
+
+    <plurals name="widgets_item_count">
+        <item quantity="other">%1$d item</item>
+    </plurals>
+</resources>

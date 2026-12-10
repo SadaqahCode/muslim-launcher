@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widgets_title">وجٹس</string>
+    <string name="widgets_reorder_action">وجٹس اور شارٹ کٹس کی ترتیب بدلیں</string>
+    <string name="widgets_back_home">ہوم اسکرین پر واپس جائیں</string>
+    <string name="widgets_adding">وجٹ شامل ہو رہا ہے…</string>
+    <string name="widgets_picker_title">وجٹ صفحے میں شامل کریں</string>
+    <string name="widgets_picker_hint">وجٹس اور شارٹ کٹس دیکھنے کے لیے کوئی ایپ منتخب کریں۔</string>
+    <string name="widgets_picker_empty">اس ڈیوائس پر کوئی وجٹ یا شارٹ کٹ دستیاب نہیں ہے۔</string>
+    <string name="widgets_collapse">سمیٹیں</string>
+    <string name="widgets_expand">پھیلائیں</string>
+    <string name="widgets_empty_title">ابھی کوئی وجٹ موجود نہیں ہے۔</string>
+    <string name="widgets_empty_hint">کیلنڈر، کاموں کی فہرست یا کوئی اور وجٹ شامل کریں۔</string>
+    <string name="widgets_add">وجٹ شامل کریں</string>
+    <string name="widgets_add_inline">+ وجٹ شامل کریں</string>
+    <string name="widgets_reorder_title">ترتیب بدلیں</string>
+    <string name="widgets_reorder_hint">ترتیب بدلنے کے لیے تیر استعمال کریں۔ کسی آئٹم کو ہٹانے کے لیے کوڑے دان کے آئیکن پر ٹیپ کریں۔</string>
+    <string name="widgets_move_up">اوپر لے جائیں</string>
+    <string name="widgets_move_down">نیچے لے جائیں</string>
+    <string name="widgets_remove">ہٹائیں</string>
+    <string name="widgets_remove_shortcut">شارٹ کٹ ہٹائیں</string>
+    <string name="widgets_remove_widget">وجٹ ہٹائیں</string>
+    <string name="widgets_selected">منتخب</string>
+    <string name="widgets_size_auto">خودکار</string>
+    <string name="widgets_size_small">چھوٹا</string>
+    <string name="widgets_size_medium">درمیانہ</string>
+    <string name="widgets_size_large">بڑا</string>
+    <string name="widgets_counts">%1$s · %2$s</string>
+
+    <plurals name="widgets_count">
+        <item quantity="one">%1$d وجٹ</item>
+        <item quantity="other">%1$d وجٹس</item>
+    </plurals>
+
+    <plurals name="widgets_shortcut_count">
+        <item quantity="one">%1$d شارٹ کٹ</item>
+        <item quantity="other">%1$d شارٹ کٹس</item>
+    </plurals>
+
+    <plurals name="widgets_item_count">
+        <item quantity="one">%1$d آئٹم</item>
+        <item quantity="other">%1$d آئٹمز</item>
+    </plurals>
+</resources>

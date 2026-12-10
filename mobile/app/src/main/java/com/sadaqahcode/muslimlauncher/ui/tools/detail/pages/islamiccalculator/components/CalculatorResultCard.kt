@@ -16,7 +16,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.ui.theme.glass
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 import java.math.BigDecimal
 import java.text.NumberFormat
 import java.util.Currency
@@ -211,67 +212,32 @@ internal fun formatCalculatorPercent(
 // Shared labels
 // ──────────────────────────────────────────────
 
+@Composable
 internal fun calculatorResultLabel(
     language: String,
 ): String =
-    tr(
-        language = language,
-        en = "Calculation result",
-        id = "Hasil perhitungan",
-        ar = "نتيجة الحساب",
-        ms = "Hasil pengiraan",
-        ur = "حساب کا نتیجہ",
-        hi = "गणना का परिणाम",
-    )
+    stringResource(R.string.calculator_calculation_result)
 
+@Composable
 internal fun calculatorBreakdownLabel(
     language: String,
 ): String =
-    tr(
-        language = language,
-        en = "Calculation breakdown",
-        id = "Rincian perhitungan",
-        ar = "تفاصيل الحساب",
-        ms = "Butiran pengiraan",
-        ur = "حساب کی تفصیلات",
-        hi = "गणना का विवरण",
-    )
+    stringResource(R.string.calculator_calculation_breakdown)
 
+@Composable
 internal fun calculatorIncompleteLabel(
     language: String,
 ): String =
-    tr(
-        language = language,
-        en = "Complete the required information.",
-        id = "Lengkapi informasi yang diperlukan.",
-        ar = "أكمل المعلومات المطلوبة.",
-        ms = "Lengkapkan maklumat yang diperlukan.",
-        ur = "درکار معلومات مکمل کریں۔",
-        hi = "आवश्यक जानकारी पूरी करें।",
-    )
+    stringResource(R.string.calculator_complete_the_required_information)
 
+@Composable
 internal fun calculatorUndeterminedLabel(
     language: String,
 ): String =
-    tr(
-        language = language,
-        en = "The obligation cannot be determined.",
-        id = "Kewajiban belum dapat ditentukan.",
-        ar = "لا يمكن تحديد الواجب.",
-        ms = "Kewajipan belum dapat ditentukan.",
-        ur = "واجب ہونے کا تعین نہیں کیا جا سکتا۔",
-        hi = "दायित्व निर्धारित नहीं किया जा सकता।",
-    )
+    stringResource(R.string.calculator_the_obligation_cannot_be_determined)
 
+@Composable
 internal fun calculatorUnsupportedLabel(
     language: String,
 ): String =
-    tr(
-        language = language,
-        en = "This condition is not supported by the calculator.",
-        id = "Kondisi ini belum didukung oleh kalkulator.",
-        ar = "هذه الحالة غير مدعومة في الحاسبة.",
-        ms = "Keadaan ini tidak disokong oleh kalkulator.",
-        ur = "کیلکولیٹر اس صورت کو سپورٹ نہیں کرتا۔",
-        hi = "यह स्थिति कैलकुलेटर में समर्थित नहीं है।",
-    )
+    stringResource(R.string.calculator_this_condition_is_not_supported_by)

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_adhkar_load_failed">Gagal memuat bacaan zikir.</string>
+    <string name="tool_dua_catalogue_load_failed">Gagal memuat daftar doa.</string>
+    <string name="tool_dua_content_load_failed">Gagal memuat bacaan doa.</string>
+    <string name="tool_dua_preferences_read_failed">Gagal membaca preferensi doa.</string>
+    <string name="tool_dua_preferences_write_failed">Gagal menyimpan preferensi doa.</string>
+    <string name="tool_salawat_load_failed">Gagal memuat bacaan selawat.</string>
+    <string name="tool_tasbih_load_failed">Gagal memuat bacaan zikir.</string>
+</resources>

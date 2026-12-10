@@ -38,7 +38,8 @@ import com.sadaqahcode.muslimlauncher.domain.model.tools.countdown.CountdownCale
 import com.sadaqahcode.muslimlauncher.ui.components.ScrimDialog
 import com.sadaqahcode.muslimlauncher.ui.theme.GlassEmphasis
 import com.sadaqahcode.muslimlauncher.ui.theme.glass
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 @Composable
 fun CountdownCalendarSelector(
@@ -54,25 +55,9 @@ fun CountdownCalendarSelector(
         mutableStateOf(false)
     }
 
-    val calendarLabel = tr(
-        language = language,
-        en = "Calendar",
-        id = "Kalender",
-        ar = "التقويم",
-        ms = "Kalendar",
-        ur = "کیلنڈر",
-        hi = "कैलेंडर",
-    )
+    val calendarLabel = stringResource(R.string.countdown_calendar)
 
-    val selectCalendarLabel = tr(
-        language = language,
-        en = "Select calendar",
-        id = "Pilih kalender",
-        ar = "اختر التقويم",
-        ms = "Pilih kalendar",
-        ur = "کیلنڈر منتخب کریں",
-        hi = "कैलेंडर चुनें",
-    )
+    val selectCalendarLabel = stringResource(R.string.countdown_select_calendar)
 
     val selectedName =
         selectedCalendar?.name ?: selectCalendarLabel
@@ -262,15 +247,7 @@ private fun CountdownCalendarDialog(
                         onClick = onDismiss,
                     ) {
                         Text(
-                            text = tr(
-                                language = language,
-                                en = "Close",
-                                id = "Tutup",
-                                ar = "إغلاق",
-                                ms = "Tutup",
-                                ur = "بند کریں",
-                                hi = "बंद करें",
-                            ),
+                            text = stringResource(R.string.commons_close),
                             color = colors.primary,
                         )
                     }

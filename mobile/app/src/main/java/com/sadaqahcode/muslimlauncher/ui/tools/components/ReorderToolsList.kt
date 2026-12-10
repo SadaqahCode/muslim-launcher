@@ -1,5 +1,7 @@
 package com.sadaqahcode.muslimlauncher.ui.tools.components
 
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -48,13 +50,13 @@ fun ReorderToolsList(
         ) {
             Column(Modifier.weight(1f)) {
                 Text(
-                    text = "Reorder",
+                    text = stringResource(R.string.tools_reorder),
                     style = textScale.scaled(MaterialTheme.typography.titleLarge),
                     fontWeight = FontWeight.Medium,
                     color = lc.scheme.onBackground,
                 )
                 Text(
-                    text = "Use arrows to reorder · toggle to enable / disable",
+                    text = stringResource(R.string.tools_use_arrows_to_reorder_toggle_to),
                     style = textScale.scaled(MaterialTheme.typography.bodySmall),
                     color = lc.scheme.onBackground.copy(alpha = 0.72f),
                     maxLines = 1,
@@ -68,7 +70,7 @@ fun ReorderToolsList(
                 },
             ) {
                 Text(
-                    text = "Done",
+                    text = stringResource(R.string.commons_done),
                     color = lc.scheme.primary,
                     fontWeight = FontWeight.Medium,
                 )

@@ -1,5 +1,6 @@
 package com.sadaqahcode.muslimlauncher.ui.settings
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -46,7 +47,7 @@ fun LicensesScreen(
             topBar = {
                 TopAppBar(
                     title = {
-                        Text("Open source licenses")
+                        Text(stringResource(R.string.settings_about_licenses))
                     },
                     navigationIcon = {
                         IconButton(
@@ -55,7 +56,7 @@ fun LicensesScreen(
                             Icon(
                                 imageVector =
                                     Icons.AutoMirrored.Outlined.ArrowBackIos,
-                                contentDescription = "Back",
+                                contentDescription = stringResource(R.string.location_setup_back),
                             )
                         }
                     },

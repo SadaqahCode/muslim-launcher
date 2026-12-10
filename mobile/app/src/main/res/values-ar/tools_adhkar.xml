@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhkar_no_remembrance_available">لا توجد أذكار متاحة</string>
+    <string name="adhkar_showing_available_offline_content">عرض المحتوى المتاح دون اتصال</string>
+    <string name="adhkar_retry">إعادة المحاولة</string>
+    <string name="adhkar_unable_to_load_remembrance">تعذر تحميل الأذكار</string>
+    <string name="adhkar_scroll_to_top">العودة إلى الأعلى</string>
+    <string name="adhkar_refresh">تحديث</string>
+    <string name="adhkar_no_favorites_yet">لا توجد مفضلات بعد</string>
+    <string name="adhkar_remove_from_favorites">إزالة من المفضلة</string>
+    <string name="adhkar_add_to_favorites">إضافة إلى المفضلة</string>
+    <plurals name="adhkar_item_count">
+        <item quantity="one">ذكر واحد</item>
+        <item quantity="two">ذكران</item>
+        <item quantity="few">%1$d أذكار</item>
+        <item quantity="many">%1$d ذكرًا</item>
+        <item quantity="other">%1$d ذكر</item>
+    </plurals>
+    <string name="adhkar_all">الكل</string>
+    <string name="adhkar_favorites">المفضلة</string>
+    <string name="adhkar_expanded">موسع</string>
+    <string name="adhkar_collapsed">مطوي</string>
+    <string name="adhkar_hadith_reference">الحديث والمصدر</string>
+    <string name="adhkar_morning">الصباح</string>
+    <string name="adhkar_evening">المساء</string>
+    <string name="adhkar_morning_evening">الصباح والمساء</string>
+</resources>

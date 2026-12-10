@@ -1,5 +1,7 @@
 package com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih
 
+import androidx.annotation.StringRes
+import com.sadaqahcode.muslimlauncher.R
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sadaqahcode.muslimlauncher.data.local.fallback.DefaultDhikrItems
@@ -59,7 +61,7 @@ fun DhikrItem.guidedKey(): String = name("en")
 
 data class TasbihUiState(
     val isRefreshing: Boolean = false,
-    val error: String? = null,
+    @StringRes val error: Int? = null,
     val items: List<DhikrItem> = DefaultDhikrItems.ALL,
 
     // General
@@ -207,8 +209,6 @@ class TasbihViewModel @Inject constructor(
     companion object {
         private const val RESET_CONFIRM_TIMEOUT_MS = 3_000L
 
-        private const val ERROR_LOAD_FAILED =
-            "Failed to load dhikr content."
     }
 
     private val _state = MutableStateFlow(TasbihUiState())
@@ -388,7 +388,7 @@ class TasbihViewModel @Inject constructor(
 
                         is Result.Error -> {
                             handleLoadError(
-                                result.message ?: ERROR_LOAD_FAILED
+                                R.string.tool_tasbih_load_failed
                             )
                         }
                     }
@@ -398,7 +398,7 @@ class TasbihViewModel @Inject constructor(
             } catch (e: Exception) {
                 if (generation == loadGeneration) {
                     handleLoadError(
-                        e.message ?: ERROR_LOAD_FAILED
+                        R.string.tool_tasbih_load_failed
                     )
                 }
             } finally {
@@ -411,7 +411,7 @@ class TasbihViewModel @Inject constructor(
         }
     }
 
-    private fun handleLoadError(message: String) {
+    private fun handleLoadError(@StringRes message: Int) {
         _state.update { current ->
             current.copy(
                 error = if (current.items.isEmpty()) {

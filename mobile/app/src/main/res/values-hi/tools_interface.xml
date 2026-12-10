@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tools_tools">उपकरण</string>
+    <string name="tools_daily_islamic_essentials">रोज़मर्रा की इस्लामी ज़रूरतें</string>
+    <string name="tools_back_to_home">होम स्क्रीन पर लौटें</string>
+    <string name="tools_manage_tools">उपकरण प्रबंधित करें</string>
+    <string name="tools_reorder">क्रम बदलें</string>
+    <string name="tools_use_arrows_to_reorder_toggle_to">क्रम बदलने के लिए तीरों का इस्तेमाल करें। उपकरण चालू या बंद करने के लिए स्विच इस्तेमाल करें।</string>
+    <string name="tools_move_up">ऊपर ले जाएं</string>
+    <string name="tools_move_down">नीचे ले जाएं</string>
+    <string name="tools_tool_not_found">उपकरण नहीं मिला</string>
+    <string name="tools_this_tool_is_not_available">यह उपकरण उपलब्ध नहीं है।</string>
+    <string name="tools_it_may_have_been_removed_or">शायद इस वर्शन में इसे हटा दिया गया है या इसका नाम बदल गया है।</string>
+    <string name="tools_this_tool_is_not_ready_yet">यह उपकरण अभी तैयार नहीं है।</string>
+</resources>

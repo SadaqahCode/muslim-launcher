@@ -22,7 +22,8 @@ import com.sadaqahcode.muslimlauncher.domain.model.tools.salawat.title
 import com.sadaqahcode.muslimlauncher.domain.model.tools.salawat.transliteration
 import com.sadaqahcode.muslimlauncher.ui.common.layout.rememberSoftScrollbarSettings
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.salawat.SalawatUiState
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 import my.nanihadesuka.compose.LazyColumnScrollbar
 
 @Composable
@@ -110,11 +111,7 @@ private fun SalawatDetailContent(
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        text = tr(
-                            language,
-                            "Pilih shalawat",
-                            "Choose a salawat",
-                        ),
+                        text = stringResource(R.string.salawat_choose_a_salawat),
                         style = MaterialTheme.typography.bodyMedium,
                         color = lcColors.onSurfaceVariant,
                     )

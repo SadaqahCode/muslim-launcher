@@ -26,7 +26,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.ui.common.layout.rememberSoftScrollbarSettings
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.adhkar.AdhkarUiState
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 import kotlinx.coroutines.launch
 import my.nanihadesuka.compose.LazyColumnScrollbar
 
@@ -193,15 +194,7 @@ private fun AdhkarReaderContent(
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
-                                text = tr(
-                                    language = language,
-                                    en = "No remembrance available",
-                                    id = "Tidak ada bacaan zikir",
-                                    ar = "لا توجد أذكار متاحة",
-                                    ms = "Tiada bacaan zikir",
-                                    ur = "کوئی ذکر دستیاب نہیں",
-                                    hi = "कोई ज़िक्र उपलब्ध नहीं है",
-                                ),
+                                text = stringResource(R.string.adhkar_no_remembrance_available),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = lcColors.onSurfaceVariant,
                                 textAlign = TextAlign.Center,
@@ -249,15 +242,7 @@ private fun AdhkarOfflineNotice(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(
-            text = tr(
-                language = language,
-                en = "Showing available offline content",
-                id = "Menampilkan bacaan offline",
-                ar = "عرض المحتوى المتاح دون اتصال",
-                ms = "Memaparkan bacaan luar talian",
-                ur = "آف لائن مواد دکھایا جا رہا ہے",
-                hi = "ऑफ़लाइन सामग्री दिखाई जा रही है",
-            ),
+            text = stringResource(R.string.adhkar_showing_available_offline_content),
             style = MaterialTheme.typography.labelMedium,
             color = colors.onSurfaceVariant,
             modifier = Modifier.weight(1f),
@@ -268,15 +253,7 @@ private fun AdhkarOfflineNotice(
             enabled = !refreshing,
         ) {
             Text(
-                text = tr(
-                    language = language,
-                    en = "Retry",
-                    id = "Coba lagi",
-                    ar = "إعادة المحاولة",
-                    ms = "Cuba lagi",
-                    ur = "دوبارہ کوشش کریں",
-                    hi = "फिर कोशिश करें",
-                ),
+                text = stringResource(R.string.adhkar_retry),
                 color = colors.primary,
             )
         }

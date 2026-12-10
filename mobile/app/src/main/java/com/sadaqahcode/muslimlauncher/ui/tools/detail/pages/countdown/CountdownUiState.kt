@@ -5,7 +5,10 @@ import com.sadaqahcode.muslimlauncher.domain.model.tools.countdown.CountdownCale
 import com.sadaqahcode.muslimlauncher.domain.model.tools.countdown.CountdownDetail
 import com.sadaqahcode.muslimlauncher.domain.model.tools.countdown.CountdownEvent
 import com.sadaqahcode.muslimlauncher.util.normalizeLanguage
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
+import androidx.compose.runtime.Composable
+import androidx.annotation.StringRes
 import java.text.NumberFormat
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -24,8 +27,8 @@ data class CountdownUiState(
     val isDetailLoading: Boolean = false,
     val isRefreshing: Boolean = false,
 
-    val calendarsError: String? = null,
-    val detailError: String? = null,
+    @StringRes val calendarsError: Int? = null,
+    @StringRes val detailError: Int? = null,
 
     val isSettingsLoading: Boolean = true,
     val isPrefsLoading: Boolean = true,
@@ -87,19 +90,12 @@ data class CountdownUiState(
     fun hijriMonthName(event: CountdownEvent, language: String): String? =
         HijriMonthDefaults.getName(event.hijriMonth, language)
 
+    @Composable
     fun hijriDateText(event: CountdownEvent, language: String): String? {
         val month = hijriMonthName(event, language) ?: return null
         val day = numberText(event.hijriDay.toLong(), language)
         val year = numberText(event.hijriYear.toLong(), language)
-        val era = tr(
-            language = language,
-            en = "AH",
-            id = "H",
-            ar = "هـ",
-            ms = "H",
-            ur = "ھ",
-            hi = "हिजरी",
-        )
+        val era = stringResource(R.string.countdown_ah)
         return "$day $month $year $era"
     }
 

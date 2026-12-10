@@ -62,6 +62,9 @@ import com.sadaqahcode.muslimlauncher.ui.widgets.components.ShortcutTile
 import com.sadaqahcode.muslimlauncher.ui.widgets.components.WidgetPickerSheet
 import com.sadaqahcode.muslimlauncher.ui.widgets.components.WidgetRow
 import my.nanihadesuka.compose.LazyColumnScrollbar
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
+import androidx.compose.ui.res.pluralStringResource
 
 private const val TAG = "WidgetPage"
 
@@ -262,15 +265,15 @@ fun WidgetPage(
 
     Box(Modifier.fillMaxSize()) {
         AppBarPage(
-            title = "Widgets",
-            subtitle = countLine.ifEmpty { null },
+            title = stringResource(R.string.widgets_title),
+            subtitle = countLine,
             textScale = textScale,
             actions = {
                 if (isNotEmptyData) {
                     IconButton(onClick = { enterReorder() }) {
                         Icon(
                             imageVector = Icons.Outlined.UnfoldMore,
-                            contentDescription = "Reorder widgets and shortcuts",
+                            contentDescription = stringResource(R.string.widgets_reorder_action),
                             tint = lc.scheme.onBackground,
                         )
                     }
@@ -279,7 +282,7 @@ fun WidgetPage(
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Outlined.ArrowForwardIos,
-                            contentDescription = "Back to home",
+                            contentDescription = stringResource(R.string.widgets_back_home),
                             tint = lc.scheme.onBackground,
                         )
                     }
@@ -427,7 +430,7 @@ fun WidgetPage(
                             color = MaterialTheme.colorScheme.primary,
                         )
                         Text(
-                            text = "Adding widget…",
+                            text = stringResource(R.string.widgets_adding),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
@@ -502,16 +505,20 @@ private fun extractShortcutResult(data: Intent): Pair<Intent, String>? {
     return intent to label
 }
 
-private fun buildCountLine(widgetCount: Int, shortcutCount: Int): String {
-    if (widgetCount == 0 && shortcutCount == 0) return ""
-    val parts = mutableListOf<String>()
-    if (widgetCount > 0) {
-        parts.add("$widgetCount ${if (widgetCount == 1) "widget" else "widgets"}")
+@Composable
+private fun buildCountLine(widgetCount: Int, shortcutCount: Int): String? {
+    val widgets = if (widgetCount > 0) {
+        pluralStringResource(R.plurals.widgets_count, widgetCount, widgetCount)
+    } else null
+    val shortcuts = if (shortcutCount > 0) {
+        pluralStringResource(R.plurals.widgets_shortcut_count, shortcutCount, shortcutCount)
+    } else null
+
+    return when {
+        widgets != null && shortcuts != null ->
+            stringResource(R.string.widgets_counts, widgets, shortcuts)
+        else -> widgets ?: shortcuts
     }
-    if (shortcutCount > 0) {
-        parts.add("$shortcutCount ${if (shortcutCount == 1) "shortcut" else "shortcuts"}")
-    }
-    return parts.joinToString(" · ")
 }
 
 private fun proceedAfterBind(

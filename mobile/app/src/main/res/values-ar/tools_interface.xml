@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tools_tools">الأدوات</string>
+    <string name="tools_daily_islamic_essentials">أدوات للعبادة اليومية</string>
+    <string name="tools_back_to_home">العودة إلى الشاشة الرئيسية</string>
+    <string name="tools_manage_tools">إدارة الأدوات</string>
+    <string name="tools_reorder">إعادة الترتيب</string>
+    <string name="tools_use_arrows_to_reorder_toggle_to">استخدم الأسهم لتغيير الترتيب والمفاتيح لتفعيل الأدوات أو إيقافها.</string>
+    <string name="tools_move_up">نقل لأعلى</string>
+    <string name="tools_move_down">نقل لأسفل</string>
+    <string name="tools_tool_not_found">الأداة غير موجودة</string>
+    <string name="tools_this_tool_is_not_available">هذه الأداة غير متاحة.</string>
+    <string name="tools_it_may_have_been_removed_or">ربما أُزيلت الأداة أو تغيّر اسمها في هذا الإصدار.</string>
+    <string name="tools_this_tool_is_not_ready_yet">هذه الأداة غير جاهزة بعد.</string>
+</resources>

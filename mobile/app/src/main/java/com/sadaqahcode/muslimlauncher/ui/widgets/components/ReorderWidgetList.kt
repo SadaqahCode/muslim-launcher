@@ -45,6 +45,8 @@ import com.sadaqahcode.muslimlauncher.domain.model.AppTextSize
 import com.sadaqahcode.muslimlauncher.ui.theme.LocalLegibleColors
 import com.sadaqahcode.muslimlauncher.ui.widgets.WidgetPageViewModel
 import com.sadaqahcode.muslimlauncher.ui.widgets.WidgetPreset
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 @Composable
 internal fun ReorderWidgetList(
@@ -92,13 +94,13 @@ internal fun ReorderWidgetList(
         ) {
             Column(Modifier.weight(1f)) {
                 Text(
-                    text = "Reorder",
+                    text = stringResource(R.string.widgets_reorder_title),
                     style = textScale.scaled(MaterialTheme.typography.titleLarge),
                     fontWeight = FontWeight.Medium,
                     color = lc.scheme.onBackground,
                 )
                 Text(
-                    text = "Use arrows to reorder · tap trash to remove",
+                    text = stringResource(R.string.widgets_reorder_hint),
                     style = textScale.scaled(MaterialTheme.typography.bodySmall),
                     color = lc.scheme.onBackground.copy(alpha = 0.72f),
                     maxLines = 1,
@@ -115,7 +117,7 @@ internal fun ReorderWidgetList(
                 },
             ) {
                 Text(
-                    "Done",
+                    stringResource(R.string.commons_done),
                     color = lc.scheme.primary,
                     fontWeight = FontWeight.Medium,
                 )
@@ -262,7 +264,7 @@ private fun ReorderRow(
             ) {
                 Icon(
                     imageVector = Icons.Default.ArrowUpward,
-                    contentDescription = "Move up",
+                    contentDescription = stringResource(R.string.widgets_move_up),
                     modifier = Modifier.size(12.dp),
                 )
             }
@@ -280,7 +282,7 @@ private fun ReorderRow(
             ) {
                 Icon(
                     imageVector = Icons.Default.ArrowDownward,
-                    contentDescription = "Move down",
+                    contentDescription = stringResource(R.string.widgets_move_down),
                     modifier = Modifier.size(12.dp),
                 )
             }
@@ -299,7 +301,7 @@ private fun ReorderRow(
         ) {
             Icon(
                 imageVector = Icons.Default.Delete,
-                contentDescription = "Remove",
+                contentDescription = stringResource(R.string.widgets_remove),
                 modifier = Modifier.size(14.dp),
             )
         }

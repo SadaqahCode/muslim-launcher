@@ -3,6 +3,7 @@ package com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.doublePreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
@@ -47,10 +48,21 @@ class QiblaLocationSource @Inject constructor(
         val Label = stringPreferencesKey("label")
         val SavedAt = longPreferencesKey("saved_at")
         val Origin = stringPreferencesKey("origin")
+        val OnboardingDone = booleanPreferencesKey("onboarding_done")
     }
 
-    val saved: Flow<SavedLocation?> = context.qiblaDataStore.data
+    private val preferences = context.qiblaDataStore.data
         .catch { e -> if (e is IOException) emit(emptyPreferences()) else throw e }
+
+    val onboardingDone: Flow<Boolean> = preferences
+        .map { it[Keys.OnboardingDone] ?: false }
+        .distinctUntilChanged()
+
+    suspend fun markOnboardingDone() {
+        context.qiblaDataStore.edit { it[Keys.OnboardingDone] = true }
+    }
+
+    val saved: Flow<SavedLocation?> = preferences
         .map { p ->
             val lat = p[Keys.Lat]
             val lon = p[Keys.Lon]

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="asmaul_husna_expanded">Terbuka</string>
+    <string name="asmaul_husna_collapsed">Tertutup</string>
+    <string name="asmaul_husna_search_names">Cari nama Allah...</string>
+    <string name="asmaul_husna_clear_search">Hapus pencarian</string>
+    <plurals name="asmaul_husna_name_count">
+        <item quantity="other">%1$d nama</item>
+    </plurals>
+    <string name="asmaul_husna_search_count">%1$d dari %2$d nama</string>
+    <string name="asmaul_husna_no_matching_names">Tidak ada nama yang cocok</string>
+    <string name="asmaul_husna_no_names_available">Tidak ada nama tersedia</string>
+    <string name="asmaul_husna_select_a_name">Pilih salah satu nama</string>
+    <string name="asmaul_husna_previous_name">Nama sebelumnya</string>
+    <string name="asmaul_husna_next_name">Nama berikutnya</string>
+    <string name="asmaul_husna_scroll_to_top">Kembali ke atas</string>
+    <string name="asmaul_husna_explanation">Penjelasan</string>
+    <string name="asmaul_husna_references">Referensi</string>
+</resources>

@@ -1,5 +1,7 @@
 package com.sadaqahcode.muslimlauncher.ui.tools.detail.components
 
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBackIos
@@ -39,7 +41,7 @@ internal fun ToolTopAppBar(
         IconButton(onClick = onClose) {
             Icon(
                 imageVector = Icons.AutoMirrored.Outlined.ArrowBackIos,
-                contentDescription = "Back",
+                contentDescription = stringResource(R.string.commons_back),
             )
         }
     }

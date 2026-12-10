@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dua_choose_a_supplication">दुआ चुनें</string>
+    <string name="dua_no_supplication_content">दुआ की सामग्री उपलब्ध नहीं है</string>
+    <string name="dua_scroll_to_top">ऊपर जाएँ</string>
+    <string name="dua_loading">लोड हो रहा है...</string>
+    <string name="dua_unable_to_load_supplications">दुआ लोड नहीं हो सकी</string>
+    <string name="dua_showing_built_in_content">अंतर्निहित दुआ दिखाई जा रही है</string>
+    <string name="dua_unable_to_update_content">सामग्री अपडेट नहीं हो सकी</string>
+    <plurals name="dua_reading_count">
+        <item quantity="other">%1$d दुआएँ</item>
+    </plurals>
+    <plurals name="dua_group_count">
+        <item quantity="other">%1$d समूह</item>
+    </plurals>
+    <string name="dua_refresh">रीफ़्रेश करें</string>
+    <string name="dua_retry">फिर कोशिश करें</string>
+    <string name="dua_remove_from_favorites">पसंदीदा से हटाएँ</string>
+    <string name="dua_add_to_favorites">पसंदीदा में जोड़ें</string>
+    <string name="dua_no_matching_supplications">कोई मेल खाने वाली दुआ नहीं मिली</string>
+    <string name="dua_no_favorites_yet">अभी कोई पसंदीदा दुआ नहीं है</string>
+    <string name="dua_no_supplications_available">कोई दुआ उपलब्ध नहीं है</string>
+    <string name="dua_favorites">पसंदीदा</string>
+    <string name="dua_expanded">विस्तारित</string>
+    <string name="dua_collapsed">संक्षिप्त</string>
+    <string name="dua_hadith_reference">हदीस और संदर्भ</string>
+    <string name="dua_search_supplications">दुआ खोजें...</string>
+    <string name="dua_clear_search">खोज साफ़ करें</string>
+</resources>

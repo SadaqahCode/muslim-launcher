@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_feedback_description">Bantu perbaiki terjemahan atau tambahkan bahasa yang belum tersedia.</string>
+    <string name="language_feedback_action">Berkontribusi pada terjemahan</string>
+</resources>

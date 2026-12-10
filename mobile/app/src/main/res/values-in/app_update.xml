@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_required">Pembaruan wajib</string>
+    <string name="app_update_available">Pembaruan tersedia</string>
+    <string name="app_update_installed_version">Versi terpasang</string>
+    <string name="app_update_available_version">Versi pembaruan</string>
+    <string name="app_update_whats_new">Yang baru</string>
+    <string name="app_update_install">Perbarui</string>
+    <string name="app_update_later">Nanti</string>
+    <string name="app_update_check_again">Cek ulang</string>
+    <string name="app_update_refresh_failed">Gagal memeriksa pembaruan.</string>
+</resources>

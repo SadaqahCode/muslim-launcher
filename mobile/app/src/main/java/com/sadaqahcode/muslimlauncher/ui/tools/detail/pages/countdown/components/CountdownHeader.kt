@@ -17,7 +17,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.components.PageHeader
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 @Composable
 fun CountdownHeader(
@@ -66,15 +67,7 @@ fun CountdownHeader(
         ) {
             Icon(
                 imageVector = Icons.Default.Refresh,
-                contentDescription = tr(
-                    language = language,
-                    en = "Refresh",
-                    id = "Perbarui",
-                    ar = "تحديث",
-                    ms = "Muat semula",
-                    ur = "تازہ کریں",
-                    hi = "रीफ़्रेश करें",
-                ),
+                contentDescription = stringResource(R.string.countdown_refresh),
                 tint = colors.onSurfaceVariant,
             )
         }

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widgets_title">विजेट</string>
+    <string name="widgets_reorder_action">विजेट और शॉर्टकट का क्रम बदलें</string>
+    <string name="widgets_back_home">होम स्क्रीन पर लौटें</string>
+    <string name="widgets_adding">विजेट जोड़ा जा रहा है…</string>
+    <string name="widgets_picker_title">विजेट पेज में जोड़ें</string>
+    <string name="widgets_picker_hint">विजेट और शॉर्टकट देखने के लिए कोई ऐप चुनें।</string>
+    <string name="widgets_picker_empty">इस डिवाइस पर कोई विजेट या शॉर्टकट उपलब्ध नहीं है।</string>
+    <string name="widgets_collapse">समेटें</string>
+    <string name="widgets_expand">फैलाएं</string>
+    <string name="widgets_empty_title">अभी कोई विजेट नहीं है।</string>
+    <string name="widgets_empty_hint">कैलेंडर, कामों की सूची या कोई अन्य विजेट जोड़ें।</string>
+    <string name="widgets_add">विजेट जोड़ें</string>
+    <string name="widgets_add_inline">+ विजेट जोड़ें</string>
+    <string name="widgets_reorder_title">क्रम बदलें</string>
+    <string name="widgets_reorder_hint">क्रम बदलने के लिए तीरों का इस्तेमाल करें। किसी आइटम को हटाने के लिए ट्रैश आइकॉन पर टैप करें।</string>
+    <string name="widgets_move_up">ऊपर ले जाएं</string>
+    <string name="widgets_move_down">नीचे ले जाएं</string>
+    <string name="widgets_remove">हटाएं</string>
+    <string name="widgets_remove_shortcut">शॉर्टकट हटाएं</string>
+    <string name="widgets_remove_widget">विजेट हटाएं</string>
+    <string name="widgets_selected">चुना गया</string>
+    <string name="widgets_size_auto">अपने आप</string>
+    <string name="widgets_size_small">छोटा</string>
+    <string name="widgets_size_medium">मध्यम</string>
+    <string name="widgets_size_large">बड़ा</string>
+    <string name="widgets_counts">%1$s · %2$s</string>
+
+    <plurals name="widgets_count">
+        <item quantity="one">%1$d विजेट</item>
+        <item quantity="other">%1$d विजेट</item>
+    </plurals>
+
+    <plurals name="widgets_shortcut_count">
+        <item quantity="one">%1$d शॉर्टकट</item>
+        <item quantity="other">%1$d शॉर्टकट</item>
+    </plurals>
+
+    <plurals name="widgets_item_count">
+        <item quantity="one">%1$d आइटम</item>
+        <item quantity="other">%1$d आइटम</item>
+    </plurals>
+</resources>

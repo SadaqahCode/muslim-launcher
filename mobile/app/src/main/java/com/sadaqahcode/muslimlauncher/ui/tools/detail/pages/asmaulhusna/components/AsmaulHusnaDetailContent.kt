@@ -51,7 +51,8 @@ import com.sadaqahcode.muslimlauncher.domain.model.tools.asmaulhusna.translitera
 import com.sadaqahcode.muslimlauncher.ui.common.layout.rememberSoftScrollbarSettings
 import com.sadaqahcode.muslimlauncher.ui.theme.ArabicType
 import com.sadaqahcode.muslimlauncher.ui.theme.glass
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 import my.nanihadesuka.compose.LazyColumnScrollbar
 
 @Composable
@@ -426,25 +427,9 @@ private fun AsmaulHusnaReferenceSection(
     )
 
     val description = if (expanded) {
-        tr(
-            language = language,
-            en = "Expanded",
-            id = "Terbuka",
-            ar = "موسع",
-            ms = "Dikembangkan",
-            ur = "کھلا ہوا",
-            hi = "विस्तारित",
-        )
+        stringResource(R.string.asmaul_husna_expanded)
     } else {
-        tr(
-            language = language,
-            en = "Collapsed",
-            id = "Tertutup",
-            ar = "مطوي",
-            ms = "Ditutup",
-            ur = "بند",
-            hi = "संक्षिप्त",
-        )
+        stringResource(R.string.asmaul_husna_collapsed)
     }
 
     Column(

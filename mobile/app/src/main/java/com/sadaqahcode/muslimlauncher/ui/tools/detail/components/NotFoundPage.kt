@@ -1,5 +1,7 @@
 package com.sadaqahcode.muslimlauncher.ui.tools.detail.components
 
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,7 +35,7 @@ internal fun NotFoundPage(
     Box(Modifier.fillMaxSize()) {
         Wallpaper(settings = settings, modifier = Modifier.fillMaxSize())
         AppBarPage(
-            title = "Tool not found",
+            title = stringResource(R.string.tools_tool_not_found),
             textScale = textScale,
             onBack = onClose,
             useCollapsingBar = useCollapsingBar,
@@ -64,12 +66,12 @@ private fun NotFoundContent(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(
-                    text = "This tool is not available.",
+                    text = stringResource(R.string.tools_this_tool_is_not_available),
                     style = textScale.scaled(MaterialTheme.typography.bodyLarge),
                     color = scheme.onSurface,
                 )
                 Text(
-                    text = "It may have been removed or renamed in this version.",
+                    text = stringResource(R.string.tools_it_may_have_been_removed_or),
                     style = textScale.scaled(MaterialTheme.typography.bodySmall),
                     color = scheme.onSurfaceVariant,
                 )

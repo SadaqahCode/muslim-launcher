@@ -57,7 +57,7 @@ internal fun LazyListScope.wallpaperSettings(
     item(key = "wallpaper-preview") {
 
         SettingsGroup(
-            title = "Current wallpaper",
+            title = stringResource(R.string.settings_wallpaper_current),
         ) {
 
             SettingsWallpaperPreview {
@@ -70,7 +70,7 @@ internal fun LazyListScope.wallpaperSettings(
 
             Text(
                 text =
-                    "Changes are applied as you customize your wallpaper.",
+                    stringResource(R.string.settings_wallpaper_preview_hint),
                 style =
                     MaterialTheme.typography.bodySmall,
                 color =
@@ -87,13 +87,13 @@ internal fun LazyListScope.wallpaperSettings(
     item(key = "wallpaper-source") {
 
         SettingsGroup(
-            title = "Background",
+            title = stringResource(R.string.settings_wallpaper_background),
         ) {
 
             ChoiceRow(
-                title = "Wallpaper source",
+                title = stringResource(R.string.settings_wallpaper_source),
                 hint =
-                    "Choose what appears behind your launcher content.",
+                    stringResource(R.string.settings_wallpaper_source_hint),
                 options = WallpaperMode.entries,
                 selected = s.wallpaperMode,
                 label = {
@@ -103,16 +103,16 @@ internal fun LazyListScope.wallpaperSettings(
                     when (it) {
 
                         WallpaperMode.System ->
-                            "Use your device's wallpaper."
+                            stringResource(R.string.settings_wallpaper_system_hint)
 
                         WallpaperMode.Color ->
-                            "Use a single solid color."
+                            stringResource(R.string.settings_wallpaper_solid_hint)
 
                         WallpaperMode.Gradient ->
-                            "Blend two colors vertically."
+                            stringResource(R.string.settings_wallpaper_gradient_hint)
 
                         WallpaperMode.Image ->
-                            "Use a photo from your gallery."
+                            stringResource(R.string.settings_wallpaper_image_hint)
                     }
                 },
                 onSelect = { mode ->
@@ -134,7 +134,7 @@ internal fun LazyListScope.wallpaperSettings(
             item(key = "wallpaper-color") {
 
                 SettingsGroup(
-                    title = "Wallpaper color",
+                    title = stringResource(R.string.settings_wallpaper_color_group),
                 ) {
 
                     Column(
@@ -146,9 +146,9 @@ internal fun LazyListScope.wallpaperSettings(
                     ) {
 
                         RowText(
-                            title = "Solid color",
+                            title = stringResource(R.string.settings_wallpaper_solid),
                             hint =
-                                "Choose a background color. The theme also adjusts to its brightness.",
+                                stringResource(R.string.settings_wallpaper_color_hint),
                         )
 
                         ColorSwatchGrid(
@@ -168,7 +168,7 @@ internal fun LazyListScope.wallpaperSettings(
             item(key = "wallpaper-gradient") {
 
                 SettingsGroup(
-                    title = "Wallpaper gradient",
+                    title = stringResource(R.string.settings_wallpaper_gradient_group),
                 ) {
 
                     Column(
@@ -180,9 +180,9 @@ internal fun LazyListScope.wallpaperSettings(
                     ) {
 
                         RowText(
-                            title = "Color gradient",
+                            title = stringResource(R.string.settings_wallpaper_gradient_choice),
                             hint =
-                                "Choose a top-to-bottom color combination. The theme adjusts to its average brightness.",
+                                stringResource(R.string.settings_wallpaper_gradient_colors_hint),
                         )
 
                         GradientSwatchGrid(
@@ -209,7 +209,7 @@ internal fun LazyListScope.wallpaperSettings(
             item(key = "wallpaper-image") {
 
                 SettingsGroup(
-                    title = "Wallpaper image",
+                    title = stringResource(R.string.settings_wallpaper_image_group),
                 ) {
 
                     Column(
@@ -221,9 +221,9 @@ internal fun LazyListScope.wallpaperSettings(
                     ) {
 
                         RowText(
-                            title = "Choose a photo",
+                            title = stringResource(R.string.settings_wallpaper_photo),
                             hint =
-                                "Use an image from your device as the launcher background.",
+                                stringResource(R.string.settings_wallpaper_photo_hint),
                         )
 
                         FlowRow(
@@ -253,9 +253,9 @@ internal fun LazyListScope.wallpaperSettings(
                                     text = if (
                                         s.wallpaperImageUri == null
                                     ) {
-                                        "Pick image"
+                                        stringResource(R.string.settings_wallpaper_pick_image)
                                     } else {
-                                        "Change image"
+                                        stringResource(R.string.settings_wallpaper_change_image)
                                     },
                                 )
                             }
@@ -283,7 +283,7 @@ internal fun LazyListScope.wallpaperSettings(
                                         Modifier.width(8.dp),
                                     )
 
-                                    Text("Remove")
+                                    Text(stringResource(R.string.settings_wallpaper_remove_image))
                                 }
                             }
                         }
@@ -294,17 +294,17 @@ internal fun LazyListScope.wallpaperSettings(
             item(key = "wallpaper-blur") {
 
                 SettingsGroup(
-                    title = "Image effects",
+                    title = stringResource(R.string.settings_wallpaper_effects),
                 ) {
 
                     SwitchRow(
-                        title = "Blur wallpaper",
+                        title = stringResource(R.string.settings_wallpaper_blur),
                         subtitle = if (
                             atLeastAndroid12
                         ) {
-                            "Softens background details to make foreground content easier to see."
+                            stringResource(R.string.settings_wallpaper_blur_hint)
                         } else {
-                            "Requires Android 12 or newer."
+                            stringResource(R.string.settings_wallpaper_blur_min_version)
                         },
                         checked =
                             s.wallpaperBlurEnabled &&
@@ -336,7 +336,7 @@ internal fun LazyListScope.wallpaperSettings(
                             ) {
 
                                 Text(
-                                    text = "Blur intensity",
+                                    text = stringResource(R.string.settings_wallpaper_blur_intensity),
                                     style =
                                         MaterialTheme
                                             .typography
@@ -347,7 +347,7 @@ internal fun LazyListScope.wallpaperSettings(
 
                                 Text(
                                     text =
-                                        "${s.wallpaperBlurRadius} dp",
+                                        stringResource(R.string.settings_wallpaper_blur_value, s.wallpaperBlurRadius),
                                     style =
                                         MaterialTheme
                                             .typography
@@ -424,13 +424,13 @@ internal fun LazyListScope.wallpaperSettings(
     item(key = "wallpaper-text") {
 
         SettingsGroup(
-            title = "Readability",
+            title = stringResource(R.string.settings_wallpaper_readability),
         ) {
 
             ChoiceRow(
-                title = "Text over wallpaper",
+                title = stringResource(R.string.settings_wallpaper_text),
                 hint =
-                    "Changes labels, icons and text placed directly over the wallpaper.",
+                    stringResource(R.string.settings_wallpaper_text_hint),
                 options =
                     WallpaperTextMode.entries,
                 selected =
@@ -442,13 +442,13 @@ internal fun LazyListScope.wallpaperSettings(
                     when (it) {
 
                         WallpaperTextMode.Auto ->
-                            "Choose based on wallpaper brightness."
+                            stringResource(R.string.settings_wallpaper_text_auto_hint)
 
                         WallpaperTextMode.Light ->
-                            "Use light foreground text and icons."
+                            stringResource(R.string.settings_wallpaper_text_light_hint)
 
                         WallpaperTextMode.Dark ->
-                            "Use dark foreground text and icons."
+                            stringResource(R.string.settings_wallpaper_text_dark_hint)
                     }
                 },
                 onSelect =

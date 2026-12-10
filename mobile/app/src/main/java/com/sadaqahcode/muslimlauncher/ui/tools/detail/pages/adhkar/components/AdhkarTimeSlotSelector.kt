@@ -30,7 +30,8 @@ import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.domain.model.tools.adhkar.AdhkarTimeSlot
 import com.sadaqahcode.muslimlauncher.ui.theme.GlassEmphasis
 import com.sadaqahcode.muslimlauncher.ui.theme.glass
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 @Composable
 fun AdhkarTimeSlotSelector(
@@ -156,35 +157,12 @@ private fun TimeSlotItem(
     }
 }
 
+@Composable
 fun AdhkarTimeSlot.label(language: String): String =
     when (this) {
-        AdhkarTimeSlot.Morning -> tr(
-            language = language,
-            en = "Morning",
-            id = "Pagi",
-            ar = "الصباح",
-            ms = "Pagi",
-            ur = "صبح",
-            hi = "सुबह",
-        )
+        AdhkarTimeSlot.Morning -> stringResource(R.string.adhkar_morning)
 
-        AdhkarTimeSlot.Evening -> tr(
-            language = language,
-            en = "Evening",
-            id = "Petang",
-            ar = "المساء",
-            ms = "Petang",
-            ur = "شام",
-            hi = "शाम",
-        )
+        AdhkarTimeSlot.Evening -> stringResource(R.string.adhkar_evening)
 
-        AdhkarTimeSlot.Both -> tr(
-            language = language,
-            en = "Morning & Evening",
-            id = "Pagi & Petang",
-            ar = "الصباح والمساء",
-            ms = "Pagi & Petang",
-            ur = "صبح اور شام",
-            hi = "सुबह और शाम",
-        )
+        AdhkarTimeSlot.Both -> stringResource(R.string.adhkar_morning_evening)
     }

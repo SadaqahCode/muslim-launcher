@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="salawat_choose_a_salawat">कोई सलवात चुनें</string>
+    <string name="salawat_retry">फिर कोशिश करें</string>
+    <string name="salawat_no_favorites_yet">अभी कोई पसंदीदा नहीं है</string>
+    <string name="salawat_no_salawat_available">कोई सलवात उपलब्ध नहीं है</string>
+    <string name="salawat_remove_from_favorites">पसंदीदा से हटाएं</string>
+    <string name="salawat_add_to_favorites">पसंदीदा में जोड़ें</string>
+    <string name="salawat_all">सभी</string>
+    <string name="salawat_favorites">पसंदीदा</string>
+    <string name="salawat_expanded">विस्तारित</string>
+    <string name="salawat_collapsed">संक्षिप्त</string>
+    <string name="salawat_context_reference">प्रसंग और संदर्भ</string>
+    <string name="salawat_context">प्रसंग</string>
+</resources>

@@ -23,12 +23,6 @@ object AppUtils {
     private const val PLAY_STORE_PACKAGE =
         "com.android.vending"
 
-    private const val MARKET_BASE_URL =
-        "market://details"
-
-    private const val PLAY_STORE_BASE_URL =
-        "https://play.google.com/store/apps/details"
-
     // ── PACKAGE AVAILABILITY ────────────────────────────────────────
 
     /**
@@ -129,7 +123,7 @@ object AppUtils {
     ): Boolean {
         if (packageName.isBlank()) return false
 
-        val marketUri = MARKET_BASE_URL
+        val marketUri = AppLinks.PLAY_STORE_MARKET_DETAILS
             .toUri()
             .buildUpon()
             .appendQueryParameter("id", packageName)
@@ -152,7 +146,7 @@ object AppUtils {
             return true
         }
 
-        val webUri = PLAY_STORE_BASE_URL
+        val webUri = AppLinks.PLAY_STORE_WEB_DETAILS
             .toUri()
             .buildUpon()
             .appendQueryParameter("id", packageName)
@@ -207,6 +201,18 @@ object AppUtils {
             context = context,
             intent = intent,
             operation = "Open external link",
+        )
+    }
+
+    fun shareText(context: Context, text: String, chooserTitle: String): Boolean {
+        val shareIntent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_TEXT, text)
+        }
+        return dispatchIntent(
+            context = context,
+            intent = Intent.createChooser(shareIntent, chooserTitle),
+            operation = "Share text",
         )
     }
 

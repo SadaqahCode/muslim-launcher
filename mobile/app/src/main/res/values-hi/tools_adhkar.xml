@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhkar_no_remembrance_available">कोई ज़िक्र उपलब्ध नहीं है</string>
+    <string name="adhkar_showing_available_offline_content">ऑफ़लाइन सामग्री दिखाई जा रही है</string>
+    <string name="adhkar_retry">फिर कोशिश करें</string>
+    <string name="adhkar_unable_to_load_remembrance">ज़िक्र लोड नहीं हो सके</string>
+    <string name="adhkar_scroll_to_top">ऊपर जाएँ</string>
+    <string name="adhkar_refresh">रीफ़्रेश करें</string>
+    <string name="adhkar_no_favorites_yet">अभी कोई पसंदीदा नहीं है</string>
+    <string name="adhkar_remove_from_favorites">पसंदीदा से हटाएँ</string>
+    <string name="adhkar_add_to_favorites">पसंदीदा में जोड़ें</string>
+    <plurals name="adhkar_item_count">
+        <item quantity="other">%1$d पाठ</item>
+    </plurals>
+    <string name="adhkar_all">सभी</string>
+    <string name="adhkar_favorites">पसंदीदा</string>
+    <string name="adhkar_expanded">विस्तारित</string>
+    <string name="adhkar_collapsed">संक्षिप्त</string>
+    <string name="adhkar_hadith_reference">हदीस और संदर्भ</string>
+    <string name="adhkar_morning">सुबह</string>
+    <string name="adhkar_evening">शाम</string>
+    <string name="adhkar_morning_evening">सुबह और शाम</string>
+</resources>

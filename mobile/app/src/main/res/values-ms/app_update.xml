@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_required">Kemas kini diperlukan</string>
+    <string name="app_update_available">Kemas kini tersedia</string>
+    <string name="app_update_installed_version">Versi dipasang</string>
+    <string name="app_update_available_version">Versi kemas kini</string>
+    <string name="app_update_whats_new">Perkara baharu</string>
+    <string name="app_update_install">Kemas kini</string>
+    <string name="app_update_later">Nanti</string>
+    <string name="app_update_check_again">Semak semula</string>
+    <string name="app_update_refresh_failed">Gagal menyemak kemas kini.</string>
+</resources>

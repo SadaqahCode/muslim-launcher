@@ -26,6 +26,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
+import java.io.IOException
 import javax.inject.Inject
 import kotlin.math.abs
 import kotlin.time.Duration.Companion.milliseconds
@@ -59,6 +60,7 @@ data class QiblaUiState(
 
     val dialRotation: Float = 0f,
     val aligned: Boolean = false,
+    val onboardingDone: Boolean? = null,
 ) {
     val atKaaba: Boolean get() = distanceKm == 0
 }
@@ -105,7 +107,26 @@ class QiblaViewModel @Inject constructor(
                 applyLocation(it)
             }
             .launchIn(viewModelScope)
+        locationSource.onboardingDone
+            .onEach { done ->
+                _state.update { it.copy(onboardingDone = it.onboardingDone == true || done) }
+                maybeAutoStart()
+            }
+            .launchIn(viewModelScope)
         syncPermission()
+    }
+
+    fun completeOnboarding() {
+        if (_state.value.onboardingDone == true) return
+        _state.update { it.copy(onboardingDone = true) }
+        viewModelScope.launch {
+            try {
+                locationSource.markOnboardingDone()
+            } catch (error: IOException) {
+                debugPrint.e(TAG, "Unable to save Qibla onboarding: ${error.message}")
+            }
+        }
+        maybeAutoStart()
     }
 
     fun onResume() {
@@ -382,6 +403,7 @@ class QiblaViewModel @Inject constructor(
 
     private fun maybeAutoStart() {
         val s = _state.value
+        if (s.onboardingDone != true) return
         if (!locationLoaded) {
             debugPrint.d(TAG, "maybeAutoStart skipped: location not loaded yet")
             return

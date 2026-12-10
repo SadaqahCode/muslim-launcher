@@ -2,6 +2,7 @@ package com.sadaqahcode.muslimlauncher.data.remote.api
 
 import com.sadaqahcode.muslimlauncher.data.remote.dto.AdhkarResponseDto
 import com.sadaqahcode.muslimlauncher.data.remote.dto.AnnualDataResponseDto
+import com.sadaqahcode.muslimlauncher.data.remote.dto.AppUpdateResponseDto
 import com.sadaqahcode.muslimlauncher.data.remote.dto.AsmaulHusnaDetailResponseDto
 import com.sadaqahcode.muslimlauncher.data.remote.dto.ChallengeResponseDto
 import com.sadaqahcode.muslimlauncher.data.remote.dto.CountdownCalendarsResponseDto
@@ -71,6 +72,12 @@ interface ApiService {
         @Query("end_date") endDate: String,
         @Tag authType: AuthType = AuthType.SESSION,
     ): CountdownDetailResponseDto
+
+    @GET(ApiConfig.API_VERSION + "/muslim-launcher/app-update/get")
+    suspend fun getAppUpdate(
+        @Query("lang") language: String,
+        @Tag authType: AuthType = AuthType.NONE,
+    ): AppUpdateResponseDto
 
     @GET(ApiConfig.API_VERSION + "/muslim-launcher/location/reverse")
     suspend fun getReverseLocation(

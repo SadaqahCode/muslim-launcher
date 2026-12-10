@@ -1,9 +1,10 @@
 package com.sadaqahcode.muslimlauncher.ui.settings.components
 
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 import com.sadaqahcode.muslimlauncher.domain.model.AppIconShape
 import com.sadaqahcode.muslimlauncher.domain.model.AppIconSize
-import com.sadaqahcode.muslimlauncher.domain.model.AppItemLayout
 import com.sadaqahcode.muslimlauncher.domain.model.AppTextSize
 import com.sadaqahcode.muslimlauncher.domain.model.UserSettings
 import com.sadaqahcode.muslimlauncher.ui.settings.SettingsViewModel
@@ -15,29 +16,27 @@ internal fun LazyListScope.iconSettings(
     item(key = "label-preview") {
 
         SettingsGroup(
-            title = "Label position illustration",
+            title = stringResource(R.string.settings_icon_preview),
         ) {
 
-            AppLabelPreview(
-                layout = s.itemLayout,
-            )
+            AppLabelPreview(settings = s)
         }
     }
 
     item(key = "app-icons") {
 
         SettingsGroup(
-            title = "App icons",
+            title = stringResource(R.string.settings_icons),
         ) {
 
             ChoiceRow(
-                title = "Icon size",
+                title = stringResource(R.string.settings_icon_size),
                 hint =
-                    "Changes app icon size on the home screen, dock and app drawer.",
+                    stringResource(R.string.settings_icon_size_hint),
                 options = AppIconSize.entries,
                 selected = s.iconSize,
                 label = {
-                    it.name.humanize()
+                    it.settingsLabel()
                 },
                 compact = true,
                 onSelect =
@@ -47,13 +46,13 @@ internal fun LazyListScope.iconSettings(
             RowDivider()
 
             ChoiceRow(
-                title = "Icon shape",
+                title = stringResource(R.string.settings_icon_shape),
                 hint =
-                    "Changes the outline used to clip app icons.",
+                    stringResource(R.string.settings_icon_shape_hint),
                 options = AppIconShape.entries,
                 selected = s.iconShape,
                 label = {
-                    it.name.humanize()
+                    it.settingsLabel()
                 },
                 compact = true,
                 onSelect =
@@ -65,49 +64,21 @@ internal fun LazyListScope.iconSettings(
     item(key = "app-labels") {
 
         SettingsGroup(
-            title = "App labels",
+            title = stringResource(R.string.settings_labels),
         ) {
 
             ChoiceRow(
-                title = "Text size",
+                title = stringResource(R.string.settings_text_size),
                 hint =
-                    "Changes the size of app names below or beside icons.",
+                    stringResource(R.string.settings_text_size_hint),
                 options = AppTextSize.entries,
                 selected = s.textSize,
                 label = {
-                    it.name.humanize()
+                    it.settingsLabel()
                 },
                 compact = true,
                 onSelect =
                     viewModel::setTextSize,
-            )
-
-            RowDivider()
-
-            ChoiceRow(
-                title = "Label position",
-                hint =
-                    "Choose where app names appear relative to their icons.",
-                options = AppItemLayout.entries,
-                selected = s.itemLayout,
-                label = {
-                    it.settingsLabel()
-                },
-                optionDescription = {
-                    when (it) {
-
-                        AppItemLayout.TextBelow ->
-                            "Show the app name below its icon."
-
-                        AppItemLayout.TextBeside ->
-                            "Show the app name beside its icon."
-
-                        AppItemLayout.IconOnly ->
-                            "Hide the app name."
-                    }
-                },
-                onSelect =
-                    viewModel::setItemLayout,
             )
         }
     }

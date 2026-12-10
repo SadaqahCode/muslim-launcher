@@ -19,7 +19,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.components.PageHeader
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 @Composable
 fun AdhkarHeader(
@@ -54,15 +55,7 @@ fun AdhkarHeader(
                     modifier = Modifier
                         .weight(1f)
                         .clickable(
-                            onClickLabel = tr(
-                                language = language,
-                                en = "Scroll to top",
-                                id = "Kembali ke atas",
-                                ar = "العودة إلى الأعلى",
-                                ms = "Kembali ke atas",
-                                ur = "اوپر جائیں",
-                                hi = "ऊपर जाएँ",
-                            ),
+                            onClickLabel = stringResource(R.string.adhkar_scroll_to_top),
                             onClick = onScrollToTop,
                         )
                         .padding(horizontal = 8.dp, vertical = 8.dp),
@@ -102,15 +95,7 @@ internal fun AdhkarRefreshButton(
     ) {
         Icon(
             imageVector = Icons.Default.Refresh,
-            contentDescription = tr(
-                language = language,
-                en = "Refresh",
-                id = "Muat ulang",
-                ar = "تحديث",
-                ms = "Muat semula",
-                ur = "تازہ کریں",
-                hi = "रीफ़्रेश करें",
-            ),
+            contentDescription = stringResource(R.string.adhkar_refresh),
             tint = colors.onSurfaceVariant,
         )
     }

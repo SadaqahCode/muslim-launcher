@@ -64,6 +64,8 @@ import com.sadaqahcode.muslimlauncher.ui.drawer.components.DrawerListContent
 import com.sadaqahcode.muslimlauncher.ui.drawer.components.DrawerSearchField
 import com.sadaqahcode.muslimlauncher.ui.drawer.components.SheetNestedScroll
 import com.sadaqahcode.muslimlauncher.ui.theme.ProvideLegibleColors
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 @SuppressLint("ConfigurationScreenWidthHeight")
 @Composable
@@ -227,7 +229,7 @@ fun AppDrawer(
                                                     contentAlignment = Alignment.Center,
                                                 ) {
                                                     Text(
-                                                        text = "Personal",
+                                                        text = stringResource(R.string.drawer_personal),
                                                         style = MaterialTheme.typography.labelLarge,
                                                         fontWeight = if (!showWork) FontWeight.SemiBold else FontWeight.Normal,
                                                         color = if (!showWork) MaterialTheme.colorScheme.onPrimary
@@ -247,7 +249,7 @@ fun AppDrawer(
                                                     contentAlignment = Alignment.Center,
                                                 ) {
                                                     Text(
-                                                        text = "Work",
+                                                        text = stringResource(R.string.drawer_work),
                                                         style = MaterialTheme.typography.labelLarge,
                                                         fontWeight = if (showWork) FontWeight.SemiBold else FontWeight.Normal,
                                                         color = if (showWork) MaterialTheme.colorScheme.onPrimary
@@ -271,7 +273,7 @@ fun AppDrawer(
                                                 verticalAlignment = Alignment.CenterVertically,
                                             ) {
                                                 Text(
-                                                    text = if (isWorkPaused) "Work apps are paused" else "Work apps are active",
+                                                    text = if (isWorkPaused) stringResource(R.string.drawer_work_apps_paused) else stringResource(R.string.drawer_work_apps_active),
                                                     style = MaterialTheme.typography.bodySmall,
                                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                                 )
@@ -287,7 +289,7 @@ fun AppDrawer(
                                                     contentAlignment = Alignment.Center,
                                                 ) {
                                                     Text(
-                                                        text = if (isWorkPaused) "Resume" else "Pause",
+                                                        text = if (isWorkPaused) stringResource(R.string.drawer_resume) else stringResource(R.string.drawer_pause),
                                                         style = MaterialTheme.typography.labelMedium,
                                                         fontWeight = FontWeight.SemiBold,
                                                         color = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -302,7 +304,7 @@ fun AppDrawer(
                                                 .fillMaxWidth()
                                                 .height(if (useHorizontalHeader) 24.dp else 32.dp)
                                                 .clickable(
-                                                    onClickLabel = "Close all apps",
+                                                    onClickLabel = stringResource(R.string.drawer_close_all_apps),
                                                     onClick = onClose,
                                                 ),
                                             contentAlignment = Alignment.Center,
@@ -390,13 +392,13 @@ fun AppDrawer(
                                     modifier = Modifier.padding(horizontal = 32.dp),
                                 ) {
                                     Text(
-                                        text = "Work is paused",
+                                        text = stringResource(R.string.drawer_work_paused),
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.SemiBold,
                                         textAlign = TextAlign.Center,
                                     )
                                     Text(
-                                        text = "Work apps are hidden until you resume them.",
+                                        text = stringResource(R.string.drawer_work_paused_hint),
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         textAlign = TextAlign.Center,
@@ -410,7 +412,7 @@ fun AppDrawer(
                                         contentAlignment = Alignment.Center,
                                     ) {
                                         Text(
-                                            text = "Resume work",
+                                            text = stringResource(R.string.drawer_resume_work),
                                             style = MaterialTheme.typography.labelLarge,
                                             fontWeight = FontWeight.SemiBold,
                                             color = MaterialTheme.colorScheme.onPrimary,

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_adhkar_load_failed">تعذّر تحميل الأذكار.</string>
+    <string name="tool_dua_catalogue_load_failed">تعذّر تحميل قائمة الأدعية.</string>
+    <string name="tool_dua_content_load_failed">تعذّر تحميل الدعاء.</string>
+    <string name="tool_dua_preferences_read_failed">تعذّرت قراءة تفضيلات الأدعية.</string>
+    <string name="tool_dua_preferences_write_failed">تعذّر حفظ تفضيلات الأدعية.</string>
+    <string name="tool_salawat_load_failed">تعذّر تحميل صيغ الصلاة على النبي.</string>
+    <string name="tool_tasbih_load_failed">تعذّر تحميل الذكر.</string>
+</resources>

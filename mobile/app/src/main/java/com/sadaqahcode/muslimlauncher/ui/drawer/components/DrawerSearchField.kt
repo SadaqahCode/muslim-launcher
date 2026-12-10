@@ -19,6 +19,8 @@ import androidx.compose.ui.focus.FocusManager
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.domain.model.LauncherApp
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 @Composable
 internal fun DrawerSearchField(
@@ -35,7 +37,7 @@ internal fun DrawerSearchField(
         modifier = modifier.fillMaxWidth(),
         placeholder = {
             Text(
-                "Search apps",
+                stringResource(R.string.drawer_search),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
             )
@@ -52,7 +54,7 @@ internal fun DrawerSearchField(
                 IconButton(onClick = { onValueChange("") }) {
                     Icon(
                         Icons.Default.Close,
-                        contentDescription = "Clear",
+                        contentDescription = stringResource(R.string.drawer_clear_search),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }

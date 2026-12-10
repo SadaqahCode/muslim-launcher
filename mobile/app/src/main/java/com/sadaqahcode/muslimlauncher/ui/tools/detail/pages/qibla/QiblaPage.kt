@@ -33,7 +33,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -57,7 +60,9 @@ import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.components.Inf
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.components.dialog.PermissionStatusDialog
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.components.QiblaCompass
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.components.QiblaGuideContent
-import com.sadaqahcode.muslimlauncher.util.tr
+import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.components.QiblaOnboarding
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 private const val PERMISSION_COARSE = Manifest.permission.ACCESS_COARSE_LOCATION
 private const val PERMISSION_FINE = Manifest.permission.ACCESS_FINE_LOCATION
@@ -79,6 +84,10 @@ internal fun QiblaPage(
     val context = LocalContext.current
     val language = userSettings.language.code
     var showGuide by remember { mutableStateOf(false) }
+    var compassBounds by remember { mutableStateOf<Rect?>(null) }
+    var permissionBounds by remember { mutableStateOf<Rect?>(null) }
+    var helpButtonBounds by remember { mutableStateOf<Rect?>(null) }
+    var guideHeaderBounds by remember { mutableStateOf<Rect?>(null) }
 
     LaunchedEffect(viewModel) {
         viewModel.haptics.collect { haptic.performHapticFeedback(HapticFeedbackType.LongPress) }
@@ -136,7 +145,7 @@ internal fun QiblaPage(
         context.openSettings(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
     }
 
-    val labels = compassLabels(language)
+    val labels = compassLabels()
 
     val compass: @Composable (Modifier) -> Unit = { m ->
         BoxWithConstraints(m, contentAlignment = Alignment.Center) {
@@ -148,12 +157,13 @@ internal fun QiblaPage(
                 aligned = state.aligned,
                 labels = labels,
                 centerPrimary = bearing?.let { "${it.toInt()}°" } ?: "—",
-                centerSecondary = bearing?.let { compassName(language, it) },
-                description = tr(language, "Kompas arah kiblat", "Qibla compass"),
+                centerSecondary = bearing?.let { compassName(it) },
+                description = stringResource(R.string.qibla_qibla_compass),
                 stateText = statusText(state, language),
                 lsScheme = lcColors,
                 defaultScheme = defaultColors,
-                modifier = Modifier.size(side),
+                modifier = Modifier.size(side)
+                    .onGloballyPositioned { compassBounds = it.boundsInRoot() },
             )
         }
     }
@@ -181,6 +191,20 @@ internal fun QiblaPage(
 
     val permanentSidebar = screen.isLargeLandscape
     val contentMaxWidth = if (permanentSidebar) PageMaxWidthLargeScreen else PageMaxWidthScreen
+
+    val header: @Composable () -> Unit = {
+        HeaderQibla(
+            lcScheme = lcColors,
+            tool = tool,
+            language = language,
+            showSidebar = permanentSidebar,
+            onClose = onClose,
+            onOpenGuide = if (!permanentSidebar) ({ showGuide = true }) else null,
+            onOpenPermissionStatus = viewModel::showPermissionStatus,
+            permissionModifier = Modifier.onGloballyPositioned { permissionBounds = it.boundsInRoot() },
+            guideModifier = Modifier.onGloballyPositioned { helpButtonBounds = it.boundsInRoot() },
+        )
+    }
 
     @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
     Box(
@@ -214,6 +238,9 @@ internal fun QiblaPage(
                             onClose = if (!permanentSidebar) ({ showGuide = false }) else null,
                             defaultScheme = defaultColors,
                             modifier = Modifier.fillMaxSize(),
+                            headerModifier = Modifier.onGloballyPositioned {
+                                guideHeaderBounds = it.boundsInRoot()
+                            },
                         )
                     },
                     content = {
@@ -225,15 +252,7 @@ internal fun QiblaPage(
                         ) {
                             if (screen.isSplit) {
                                 Column(Modifier.fillMaxSize()) {
-                                    HeaderQibla(
-                                        lcScheme = lcColors,
-                                        tool = tool,
-                                        language = language,
-                                        showSidebar = permanentSidebar,
-                                        onClose = onClose,
-                                        onOpenGuide = if (!permanentSidebar) ({ showGuide = true }) else null,
-                                        onOpenPermissionStatus = (viewModel::showPermissionStatus)
-                                    )
+                                    header()
                                     Row(Modifier.weight(1f).fillMaxWidth()) {
                                         compass(Modifier.weight(1f).fillMaxSize())
                                         info(
@@ -246,15 +265,7 @@ internal fun QiblaPage(
                                 }
                             } else {
                                 Column(Modifier.fillMaxSize()) {
-                                    HeaderQibla(
-                                        lcScheme = lcColors,
-                                        tool = tool,
-                                        showSidebar = permanentSidebar,
-                                        language = language,
-                                        onClose = onClose,
-                                        onOpenGuide = if (!permanentSidebar) ({ showGuide = true }) else null,
-                                        onOpenPermissionStatus = (viewModel::showPermissionStatus)
-                                    )
+                                    header()
                                     compass(Modifier.weight(1f).fillMaxWidth())
                                     info(Modifier.fillMaxWidth())
                                 }
@@ -263,6 +274,20 @@ internal fun QiblaPage(
                     },
                 )
             }
+        }
+        if (state.onboardingDone == false && state.dialog == QiblaDialog.None &&
+            (!showGuide || permanentSidebar)
+        ) {
+            QiblaOnboarding(
+                permissionBounds = permissionBounds,
+                compassBounds = compassBounds,
+                helpBounds = if (permanentSidebar) guideHeaderBounds else helpButtonBounds,
+                permanentSidebar = permanentSidebar,
+                wideLayout = screen.isSplit,
+                colors = defaultColors,
+                onComplete = viewModel::completeOnboarding,
+                modifier = Modifier.fillMaxSize(),
+            )
         }
     }
 

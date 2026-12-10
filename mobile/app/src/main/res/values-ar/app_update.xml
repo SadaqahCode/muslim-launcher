@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_required">التحديث مطلوب</string>
+    <string name="app_update_available">يتوفّر تحديث</string>
+    <string name="app_update_installed_version">الإصدار المثبّت</string>
+    <string name="app_update_available_version">إصدار التحديث</string>
+    <string name="app_update_whats_new">ما الجديد</string>
+    <string name="app_update_install">تحديث</string>
+    <string name="app_update_later">لاحقًا</string>
+    <string name="app_update_check_again">تحقّق مجددًا</string>
+    <string name="app_update_refresh_failed">تعذّر التحقّق من التحديثات.</string>
+</resources>

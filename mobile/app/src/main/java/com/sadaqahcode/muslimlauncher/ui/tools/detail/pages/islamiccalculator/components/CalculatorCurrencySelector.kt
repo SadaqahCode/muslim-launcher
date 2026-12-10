@@ -17,10 +17,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
@@ -30,6 +30,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,115 +38,69 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.ui.components.ScrimDialog
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 import java.util.Currency
 import java.util.Locale
 
 @Composable
-internal fun CalculatorCurrencySelector(
+internal fun CalculatorCurrencyAction(
     currency: Currency?,
+    onClick: () -> Unit,
+    colors: ColorScheme,
+) {
+    TextButton(
+        onClick = onClick,
+        colors = ButtonDefaults.textButtonColors(contentColor = colors.onSurface),
+    ) {
+        currency?.let { Text(it.currencyCode) }
+        Icon(
+            imageVector = Icons.Default.ExpandMore,
+            contentDescription = stringResource(R.string.calculator_change_currency),
+        )
+    }
+}
+
+@Composable
+internal fun CalculatorCurrencyPicker(
+    visible: Boolean,
+    currency: Currency?,
+    defaultCurrency: Currency?,
+    hasCurrencyOverride: Boolean,
+    onDismiss: () -> Unit,
     onCurrencyChange: (Currency) -> Unit,
     language: String,
     colors: ColorScheme,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true,
-    confirmChange: Boolean = true,
 ) {
-    val locale = remember(language) {
-        calculatorLocale(language)
-    }
+    val locale = remember(language) { calculatorLocale(language) }
+    var pendingCurrencyCode by rememberSaveable { mutableStateOf<String?>(null) }
 
-    var showPicker by remember {
-        mutableStateOf(false)
-    }
-
-    var pendingCurrency by remember {
-        mutableStateOf<Currency?>(null)
-    }
-
-    MaterialTheme(
-        colorScheme = colors,
-    ) {
-        Column(
-            modifier = modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            Text(
-                text = calculatorCurrencyLabel(language),
-                style = MaterialTheme.typography.labelLarge,
-                color = colors.onSurface,
-                fontWeight = FontWeight.Medium,
-            )
-
-            OutlinedButton(
-                onClick = {
-                    showPicker = true
-                },
-                enabled = enabled,
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp),
-            ) {
-                Text(
-                    text = currency?.let {
-                        "${it.currencyCode} — ${it.getDisplayName(locale)}"
-                    } ?: calculatorChooseCurrencyLabel(language),
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(vertical = 8.dp),
-                )
-
-                Icon(
-                    imageVector = Icons.Default.ExpandMore,
-                    contentDescription = null,
-                )
-            }
-        }
-
-        // ──────────────────────────────────────
-        // Currency picker
-        // ──────────────────────────────────────
-
-        if (showPicker) {
-
+    MaterialTheme(colorScheme = colors) {
+        if (visible) {
             CalculatorCurrencyDialog(
                 selected = currency,
+                preferredCurrency = defaultCurrency?.currencyCode,
                 language = language,
                 locale = locale,
-                onDismiss = {
-                    showPicker = false
-                },
+                onDismiss = onDismiss,
                 onSelect = { selected ->
-
-                    showPicker = false
-
-                    if (selected != currency) {
-
-                        if (confirmChange) {
-                            pendingCurrency = selected
-                        } else {
-                            onCurrencyChange(selected)
-                        }
+                    onDismiss()
+                    if (currency != null && selected != currency) {
+                        pendingCurrencyCode = selected.currencyCode
+                    } else if (!hasCurrencyOverride) {
+                        onCurrencyChange(selected)
                     }
                 },
             )
         }
 
-        // ──────────────────────────────────────
-        // Change confirmation
-        // ──────────────────────────────────────
-
-        pendingCurrency?.let { selected ->
-
+        pendingCurrencyCode?.let { selectedCode ->
             CalculatorCurrencyConfirmationDialog(
                 language = language,
-                onDismiss = {
-                    pendingCurrency = null
-                },
+                onDismiss = { pendingCurrencyCode = null },
                 onConfirm = {
-
-                    pendingCurrency = null
-
-                    onCurrencyChange(selected)
+                    pendingCurrencyCode = null
+                    onCurrencyChange(Currency.getInstance(selectedCode))
                 },
             )
         }
@@ -159,6 +114,7 @@ internal fun CalculatorCurrencySelector(
 @Composable
 private fun CalculatorCurrencyDialog(
     selected: Currency?,
+    preferredCurrency: String?,
     language: String,
     locale: Locale,
     onDismiss: () -> Unit,
@@ -166,18 +122,7 @@ private fun CalculatorCurrencyDialog(
 ) {
     val colors = MaterialTheme.colorScheme
 
-    val currencies = remember(locale) {
-
-        val preferredCurrency = when (locale.language) {
-            "en" -> "USD"
-            "id", "in" -> "IDR"
-            "ar" -> "SAR"
-            "ms" -> "MYR"
-            "ur" -> "PKR"
-            "hi" -> "INR"
-            else -> null
-        }
-
+    val currencies = remember(preferredCurrency) {
         val priorityCodes = (
                 listOfNotNull(preferredCurrency) +
                         listOf(
@@ -507,106 +452,44 @@ private fun CalculatorCurrencyConfirmationDialog(
 // Localized labels
 // ──────────────────────────────────────────────
 
-internal fun calculatorCurrencyLabel(
-    language: String,
-): String =
-    tr(
-        language = language,
-        en = "Currency",
-        id = "Mata uang",
-        ar = "العملة",
-        ms = "Mata wang",
-        ur = "کرنسی",
-        hi = "मुद्रा",
-    )
-
+@Composable
 private fun calculatorChooseCurrencyLabel(
     language: String,
 ): String =
-    tr(
-        language = language,
-        en = "Choose currency",
-        id = "Pilih mata uang",
-        ar = "اختر العملة",
-        ms = "Pilih mata wang",
-        ur = "کرنسی منتخب کریں",
-        hi = "मुद्रा चुनें",
-    )
+    stringResource(R.string.calculator_choose_currency)
 
+@Composable
 private fun calculatorSearchCurrencyLabel(
     language: String,
 ): String =
-    tr(
-        language = language,
-        en = "Search currency",
-        id = "Cari mata uang",
-        ar = "ابحث عن عملة",
-        ms = "Cari mata wang",
-        ur = "کرنسی تلاش کریں",
-        hi = "मुद्रा खोजें",
-    )
+    stringResource(R.string.calculator_search_currency)
 
+@Composable
 private fun calculatorNoCurrencyFoundLabel(
     language: String,
 ): String =
-    tr(
-        language = language,
-        en = "No currency found",
-        id = "Mata uang tidak ditemukan",
-        ar = "لم يتم العثور على عملة",
-        ms = "Mata wang tidak ditemui",
-        ur = "کوئی کرنسی نہیں ملی",
-        hi = "कोई मुद्रा नहीं मिली",
-    )
+    stringResource(R.string.calculator_no_currency_found)
 
+@Composable
 private fun calculatorChangeCurrencyLabel(
     language: String,
 ): String =
-    tr(
-        language = language,
-        en = "Change currency?",
-        id = "Ganti mata uang?",
-        ar = "تغيير العملة؟",
-        ms = "Tukar mata wang?",
-        ur = "کرنسی تبدیل کریں؟",
-        hi = "मुद्रा बदलें?",
-    )
+    stringResource(R.string.calculator_change_currency)
 
+@Composable
 private fun calculatorChangeCurrencyDescription(
     language: String,
 ): String =
-    tr(
-        language = language,
-        en = "All current calculations and inputs will be cleared. Amounts will not be converted.",
-        id = "Semua input dan perhitungan saat ini akan dihapus. Nominal tidak akan dikonversi.",
-        ar = "سيتم مسح جميع المدخلات والحسابات الحالية دون تحويل المبالغ.",
-        ms = "Semua input dan pengiraan semasa akan dikosongkan. Amaun tidak akan ditukar.",
-        ur = "تمام موجودہ اندراجات اور حسابات مٹا دیے جائیں گے۔ رقوم تبدیل نہیں ہوں گی۔",
-        hi = "सभी मौजूदा इनपुट और गणनाएँ मिटा दी जाएँगी। राशियों का रूपांतरण नहीं होगा।",
-    )
+    stringResource(R.string.calculator_all_current_calculations_and_inputs_will)
 
+@Composable
 private fun calculatorContinueLabel(
     language: String,
 ): String =
-    tr(
-        language = language,
-        en = "Continue",
-        id = "Lanjutkan",
-        ar = "متابعة",
-        ms = "Teruskan",
-        ur = "جاری رکھیں",
-        hi = "जारी रखें",
-    )
+    stringResource(R.string.calculator_continue)
 
+@Composable
 internal fun calculatorCancelLabel(
     language: String,
 ): String =
-    tr(
-        language = language,
-        en = "Cancel",
-        id = "Batal",
-        ar = "إلغاء",
-        ms = "Batal",
-        ur = "منسوخ کریں",
-        hi = "रद्द करें",
-    )
+    stringResource(R.string.calculator_cancel)

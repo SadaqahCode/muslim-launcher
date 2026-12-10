@@ -15,7 +15,8 @@ import com.sadaqahcode.muslimlauncher.ui.theme.glass
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.Actions
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.DefaultDhikrTargets
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.TasbihUiState
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 
 @Composable
@@ -37,7 +38,7 @@ fun ControlDock(
     ) {
         if (state.autoRun) {
             DockAction(
-                label = tr(language, "Sebelumnya", "Back"),
+                label = stringResource(R.string.tasbih_previous),
                 enabled = state.entryIndex > 0,
                 onClick = actions.onPrevious,
                 scheme = scheme,
@@ -45,8 +46,8 @@ fun ControlDock(
             )
             ResetControl(state.confirmingReset, state.count > 0, language, actions.onReset)
             DockAction(
-                label = if (state.isLastEntry) tr(language, "Selesai", "Finish")
-                else tr(language, "Lewati", "Skip"),
+                label = if (state.isLastEntry) stringResource(R.string.tasbih_finish)
+                else stringResource(R.string.tasbih_skip),
                 enabled = true,
                 onClick = actions.onNext,
                 scheme = scheme,
@@ -54,7 +55,7 @@ fun ControlDock(
             )
         } else {
             SegmentedPicker(
-                labels = DefaultDhikrTargets.map { if (it == 0) tr(language, "Bebas", "Free") else "$it" },
+                labels = DefaultDhikrTargets.map { if (it == 0) stringResource(R.string.tasbih_free) else "$it" },
                 selectedIndex = DefaultDhikrTargets.indexOf(state.freeTarget),
                 onSelect = { i -> actions.onSelectTarget(DefaultDhikrTargets[i]) },
                 scheme = scheme,

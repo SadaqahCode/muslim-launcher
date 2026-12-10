@@ -45,7 +45,8 @@ import com.sadaqahcode.muslimlauncher.domain.model.tools.adhkar.text
 import com.sadaqahcode.muslimlauncher.domain.model.tools.adhkar.transliteration
 import com.sadaqahcode.muslimlauncher.ui.theme.ArabicType
 import com.sadaqahcode.muslimlauncher.ui.theme.glass
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 @Composable
 fun AdhkarReadingCard(
@@ -211,25 +212,9 @@ private fun ReadingCardHeader(
                     Icons.Outlined.FavoriteBorder
                 },
                 contentDescription = if (favorite) {
-                    tr(
-                        language = language,
-                        en = "Remove from favorites",
-                        id = "Hapus dari favorit",
-                        ar = "إزالة من المفضلة",
-                        ms = "Alih keluar daripada kegemaran",
-                        ur = "پسندیدہ سے ہٹائیں",
-                        hi = "पसंदीदा से हटाएँ",
-                    )
+                    stringResource(R.string.adhkar_remove_from_favorites)
                 } else {
-                    tr(
-                        language = language,
-                        en = "Add to favorites",
-                        id = "Tambah ke favorit",
-                        ar = "إضافة إلى المفضلة",
-                        ms = "Tambah ke kegemaran",
-                        ur = "پسندیدہ میں شامل کریں",
-                        hi = "पसंदीदा में जोड़ें",
-                    )
+                    stringResource(R.string.adhkar_add_to_favorites)
                 },
                 tint = if (favorite) {
                     colors.primary
@@ -257,25 +242,9 @@ private fun AdhkarHadithSection(
     )
 
     val description = if (expanded) {
-        tr(
-            language = language,
-            en = "Expanded",
-            id = "Terbuka",
-            ar = "موسع",
-            ms = "Dikembangkan",
-            ur = "کھلا ہوا",
-            hi = "विस्तारित",
-        )
+        stringResource(R.string.adhkar_expanded)
     } else {
-        tr(
-            language = language,
-            en = "Collapsed",
-            id = "Tertutup",
-            ar = "مطوي",
-            ms = "Ditutup",
-            ur = "بند",
-            hi = "संक्षिप्त",
-        )
+        stringResource(R.string.adhkar_collapsed)
     }
 
     Column(Modifier.fillMaxWidth()) {
@@ -300,15 +269,7 @@ private fun AdhkarHadithSection(
             )
 
             Text(
-                text = tr(
-                    language = language,
-                    en = "Hadith & reference",
-                    id = "Hadis & referensi",
-                    ar = "الحديث والمصدر",
-                    ms = "Hadis & rujukan",
-                    ur = "حدیث اور حوالہ",
-                    hi = "हदीस और संदर्भ",
-                ),
+                text = stringResource(R.string.adhkar_hadith_reference),
                 style = MaterialTheme.typography.labelLarge,
                 color = colors.onSurfaceVariant,
                 modifier = Modifier.weight(1f),

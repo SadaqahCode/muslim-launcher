@@ -16,7 +16,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.components.PageHeader
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 
 @Composable
@@ -60,7 +61,7 @@ fun MessagePane(
                     textAlign = TextAlign.Center,
                 )
                 if (onRetry != null) {
-                    TextButton(onClick = onRetry) { Text(tr(language, "Coba lagi", "Retry")) }
+                    TextButton(onClick = onRetry) { Text(stringResource(R.string.tasbih_retry)) }
                 }
             }
         }

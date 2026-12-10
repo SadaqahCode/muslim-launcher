@@ -32,6 +32,7 @@ import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.TasbihUiState
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.freeKey
 import kotlinx.coroutines.delay
 import kotlin.collections.orEmpty
+import com.sadaqahcode.muslimlauncher.ui.tools.detail.components.rememberToolGuideStyle
 import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
@@ -43,7 +44,6 @@ fun TasbihBody(
     onClose: () -> Unit,
     screen: ScreenLayout,
     colors: ColorScheme,
-    onboardingDone: Boolean = false,
 ) {
     val topTransparentModal = screen.topTransparent
 
@@ -212,17 +212,17 @@ fun TasbihBody(
         )
     }
 
-        TasbihGuide(
-            visible = onboardingDone,
-            language = language,
-            libraryPickerBounds = libraryPickerBounds,
-            permanentSidebar = usesPermanentSidebar,
-            pickerBounds = pickerBounds,
-            favoriteBounds = favoriteBounds,
-            hapticBounds = hapticBounds,
-            counterBounds = counterBounds,
-            onComplete = actions.onCompleteOnboarding,
-            style = rememberTasbihGuideStyle(colors),
-            modifier = Modifier.fillMaxSize(),
-        )
+    TasbihGuide(
+        visible = state.prefsLoaded && !state.onboardingDone,
+        language = language,
+        libraryPickerBounds = libraryPickerBounds,
+        permanentSidebar = usesPermanentSidebar,
+        pickerBounds = pickerBounds,
+        favoriteBounds = favoriteBounds,
+        hapticBounds = hapticBounds,
+        counterBounds = counterBounds,
+        onComplete = actions.onCompleteOnboarding,
+        style = rememberToolGuideStyle(colors),
+        modifier = Modifier.fillMaxSize(),
+    )
 }

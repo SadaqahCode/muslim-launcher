@@ -1,29 +1,29 @@
 package com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla
 
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.components.CompassLabels
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.stringArrayResource
+import com.sadaqahcode.muslimlauncher.R
+import androidx.compose.runtime.Composable
 
+@Composable
 fun statusText(state: QiblaUiState, language: String): String = when {
-    state.location == null -> tr(language, "Tentukan lokasi dulu", "Set your location first")
-    state.atKaaba -> tr(language, "Kamu berada di dekat Ka'bah", "You are right next to the Kaaba")
-    state.qiblaBearing == null -> tr(language, "Menghitung arah…", "Working out the direction…")
-    state.sensor == SensorStatus.Unavailable -> tr(
-        language,
-        "Sensor kompas tidak terbaca. Kiblat ${state.qiblaBearing.toInt()}° dari utara.",
-        "No compass reading. Qibla is ${state.qiblaBearing.toInt()}° from north.",
-    )
-    state.sensor == SensorStatus.Checking -> tr(language, "Membaca sensor…", "Reading the sensor…")
-    !state.flat -> tr(language, "Letakkan perangkat mendatar", "Hold your device flat")
-    state.aligned -> tr(language, "Menghadap kiblat", "Facing the Qibla")
-    else -> tr(language, "Putar perangkat", "Turn your device")
+    state.location == null -> stringResource(R.string.qibla_set_your_location_first)
+    state.atKaaba -> stringResource(R.string.qibla_you_are_right_next_to_the)
+    state.qiblaBearing == null -> stringResource(R.string.qibla_working_out_the_direction)
+    state.sensor == SensorStatus.Unavailable -> stringResource(R.string.qibla_missing_compass_bearing, state.qiblaBearing.toInt())
+    state.sensor == SensorStatus.Checking -> stringResource(R.string.qibla_reading_the_sensor)
+    !state.flat -> stringResource(R.string.qibla_hold_your_device_flat)
+    state.aligned -> stringResource(R.string.qibla_facing_the_qibla)
+    else -> stringResource(R.string.qibla_turn_your_device)
 }
 
-fun compassLabels(language: String) =
-    if (language == "id") CompassLabels("U", "T", "S", "B") else CompassLabels("N", "E", "S", "W")
-
-fun compassName(language: String, deg: Float): String {
-    val index = QiblaCalculator.compassIndex(deg)
-    val id = listOf("U", "TL", "T", "TG", "S", "BD", "B", "BL")
-    val en = listOf("N", "NE", "E", "SE", "S", "SW", "W", "NW")
-    return if (language == "id") id[index] else en[index]
+@Composable
+fun compassLabels(): CompassLabels {
+    val directions = stringArrayResource(R.array.qibla_compass_directions)
+    return CompassLabels(directions[0], directions[2], directions[4], directions[6])
 }
+
+@Composable
+fun compassName(degrees: Float): String =
+    stringArrayResource(R.array.qibla_compass_directions)[QiblaCalculator.compassIndex(degrees)]

@@ -26,7 +26,8 @@ import com.sadaqahcode.muslimlauncher.ui.common.layout.rememberSoftScrollbarSett
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.components.PageHeader
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.salawat.SalawatUiState
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.components.LibraryRow
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 import my.nanihadesuka.compose.LazyColumnScrollbar
 
 @Composable
@@ -78,17 +79,9 @@ fun SalawatListContent(
                 ) {
                     Text(
                         text = if (state.showingFavoritesOnly) {
-                            tr(
-                                language,
-                                "Tidak ada favorit",
-                                "No favorites yet",
-                            )
+                            stringResource(R.string.salawat_no_favorites_yet)
                         } else {
-                            tr(
-                                language,
-                                "Tidak ada shalawat",
-                                "No salawat available",
-                            )
+                            stringResource(R.string.salawat_no_salawat_available)
                         },
                         style = MaterialTheme.typography.bodyMedium,
                         color = colors.onSurfaceVariant,
@@ -134,17 +127,9 @@ fun SalawatListContent(
                                 favorite = favorite,
 
                                 favLabel = if (favorite) {
-                                    tr(
-                                        language,
-                                        "Hapus dari favorit",
-                                        "Remove from favorites",
-                                    )
+                                    stringResource(R.string.salawat_remove_from_favorites)
                                 } else {
-                                    tr(
-                                        language,
-                                        "Tambah ke favorit",
-                                        "Add to favorites",
-                                    )
+                                    stringResource(R.string.salawat_add_to_favorites)
                                 },
 
                                 onClick = {
@@ -228,9 +213,9 @@ private fun SalawatCatalogueHeader(
         ) {
             Text(
                 text = if (favoritesOnly) {
-                    tr(language, "Semua", "All")
+                    stringResource(R.string.salawat_all)
                 } else {
-                    tr(language, "Favorit", "Favorites")
+                    stringResource(R.string.salawat_favorites)
                 },
                 style = MaterialTheme.typography.labelMedium,
                 color = colors.onSurface,

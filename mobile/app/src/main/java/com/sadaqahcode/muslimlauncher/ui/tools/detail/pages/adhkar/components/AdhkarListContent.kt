@@ -36,7 +36,7 @@ import com.sadaqahcode.muslimlauncher.domain.model.tools.adhkar.displayTitle
 import com.sadaqahcode.muslimlauncher.ui.common.layout.rememberSoftScrollbarSettings
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.adhkar.AdhkarUiState
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.components.LibraryRow
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.pluralStringResource
 import my.nanihadesuka.compose.LazyColumnScrollbar
 
 @Composable
@@ -145,25 +145,9 @@ fun AdhkarListContent(
                                 text = if (
                                     state.showingFavoritesOnly
                                 ) {
-                                    tr(
-                                        language = language,
-                                        en = "No favorites yet",
-                                        id = "Belum ada favorit",
-                                        ar = "لا توجد مفضلات بعد",
-                                        ms = "Belum ada kegemaran",
-                                        ur = "ابھی کوئی پسندیدہ نہیں",
-                                        hi = "अभी कोई पसंदीदा नहीं है",
-                                    )
+                                    stringResource(R.string.adhkar_no_favorites_yet)
                                 } else {
-                                    tr(
-                                        language = language,
-                                        en = "No remembrance available",
-                                        id = "Tidak ada bacaan zikir",
-                                        ar = "لا توجد أذكار متاحة",
-                                        ms = "Tiada bacaan zikir",
-                                        ur = "کوئی ذکر دستیاب نہیں",
-                                        hi = "कोई ज़िक्र उपलब्ध नहीं है",
-                                    )
+                                    stringResource(R.string.adhkar_no_remembrance_available)
                                 },
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = colors.onSurfaceVariant,
@@ -189,25 +173,9 @@ fun AdhkarListContent(
                             selected = item.id == selectedId,
                             favorite = favorite,
                             favLabel = if (favorite) {
-                                tr(
-                                    language = language,
-                                    en = "Remove from favorites",
-                                    id = "Hapus dari favorit",
-                                    ar = "إزالة من المفضلة",
-                                    ms = "Alih keluar daripada kegemaran",
-                                    ur = "پسندیدہ سے ہٹائیں",
-                                    hi = "पसंदीदा से हटाएँ",
-                                )
+                                stringResource(R.string.adhkar_remove_from_favorites)
                             } else {
-                                tr(
-                                    language = language,
-                                    en = "Add to favorites",
-                                    id = "Tambah ke favorit",
-                                    ar = "إضافة إلى المفضلة",
-                                    ms = "Tambah ke kegemaran",
-                                    ur = "پسندیدہ میں شامل کریں",
-                                    hi = "पसंदीदा में जोड़ें",
-                                )
+                                stringResource(R.string.adhkar_add_to_favorites)
                             },
                             onClick = {
                                 onPick(item.id)
@@ -239,15 +207,7 @@ private fun LibraryFilterRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = tr(
-                language = language,
-                en = "$count items",
-                id = "$count bacaan",
-                ar = "$count أذكار",
-                ms = "$count bacaan",
-                ur = "$count اذکار",
-                hi = "$count पाठ",
-            ),
+            text = pluralStringResource(R.plurals.adhkar_item_count, count, count),
             style = MaterialTheme.typography.labelMedium,
             color = colors.onSurfaceVariant,
             modifier = Modifier.weight(1f),
@@ -274,25 +234,9 @@ private fun LibraryFilterRow(
 
                 Text(
                     text = if (favoritesOnly) {
-                        tr(
-                            language = language,
-                            en = "All",
-                            id = "Semua",
-                            ar = "الكل",
-                            ms = "Semua",
-                            ur = "تمام",
-                            hi = "सभी",
-                        )
+                        stringResource(R.string.adhkar_all)
                     } else {
-                        tr(
-                            language = language,
-                            en = "Favorites",
-                            id = "Favorit",
-                            ar = "المفضلة",
-                            ms = "Kegemaran",
-                            ur = "پسندیدہ",
-                            hi = "पसंदीदा",
-                        )
+                        stringResource(R.string.adhkar_favorites)
                     },
                     style = MaterialTheme.typography.labelMedium,
                     color = if (favoritesOnly) {

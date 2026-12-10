@@ -30,7 +30,8 @@ import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.domain.model.tools.dhikr.Dhikr
 import com.sadaqahcode.muslimlauncher.ui.components.ScrimBottomSheet
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.freeKey
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -110,7 +111,7 @@ fun ReaderSheet(
             IconButton(onClick = onDismiss) {
                 Icon(
                     imageVector = Icons.Default.Close,
-                    contentDescription = tr(language, "Tutup", "Close"),
+                    contentDescription = stringResource(R.string.commons_close),
                 )
             }
         }
@@ -138,9 +139,9 @@ fun ReaderSheet(
         ) {
             PillButton(
                 label = if (isCurrent) {
-                    tr(language, "Sedang dipakai", "In use")
+                    stringResource(R.string.tasbih_in_use)
                 } else {
-                    tr(language, "Pakai dzikir ini", "Use this dhikr")
+                    stringResource(R.string.tasbih_use_this_dhikr)
                 },
                 filled = !isCurrent,
                 enabled = selectable && !isCurrent,
@@ -151,7 +152,7 @@ fun ReaderSheet(
                 modifier = Modifier.weight(1f),
             )
             PillButton(
-                label = tr(language, "Tutup", "Close"),
+                label = stringResource(R.string.commons_close),
                 filled = false,
                 enabled = true,
                 onClick = onDismiss,

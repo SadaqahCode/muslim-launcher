@@ -1,5 +1,7 @@
 package com.sadaqahcode.muslimlauncher.ui.settings.components
 
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -21,7 +23,7 @@ internal fun LazyListScope.appearanceSettings(
     item(key = "appearance-preview") {
 
         SettingsGroup(
-            title = "Current appearance",
+            title = stringResource(R.string.settings_appearance_current),
         ) {
             AppearancePreview()
         }
@@ -30,13 +32,13 @@ internal fun LazyListScope.appearanceSettings(
     item(key = "theme") {
 
         SettingsGroup(
-            title = "Theme",
+            title = stringResource(R.string.settings_theme),
         ) {
 
             ChoiceRow(
-                title = "Light and dark mode",
+                title = stringResource(R.string.settings_theme_mode),
                 hint =
-                    "Changes the brightness of screens, cards and menus.",
+                    stringResource(R.string.settings_theme_mode_hint),
                 options = DarkMode.entries,
                 selected = s.darkMode,
                 label = {
@@ -45,13 +47,13 @@ internal fun LazyListScope.appearanceSettings(
                 optionDescription = {
                     when (it) {
                         DarkMode.Auto ->
-                            "Follow your device theme."
+                            stringResource(R.string.settings_theme_system_hint)
 
                         DarkMode.Light ->
-                            "Use light backgrounds."
+                            stringResource(R.string.settings_theme_light_hint)
 
                         DarkMode.Dark ->
-                            "Use dark backgrounds."
+                            stringResource(R.string.settings_theme_dark_hint)
                     }
                 },
                 onSelect = viewModel::setDarkMode,
@@ -62,13 +64,13 @@ internal fun LazyListScope.appearanceSettings(
     item(key = "color-source") {
 
         SettingsGroup(
-            title = "Interface colors",
+            title = stringResource(R.string.settings_interface_colors),
         ) {
 
             ChoiceRow(
-                title = "Color source",
+                title = stringResource(R.string.settings_color_source),
                 hint =
-                    "Changes the palette used by buttons, cards and other interface elements.",
+                    stringResource(R.string.settings_color_source_hint),
                 options =
                     ColorSource.entries.filter {
                         it != ColorSource.AdaptivePhone ||
@@ -81,13 +83,13 @@ internal fun LazyListScope.appearanceSettings(
                 optionDescription = {
                     when (it) {
                         ColorSource.LauncherDefault ->
-                            "Use the Muslim Launcher palette."
+                            stringResource(R.string.settings_color_launcher_hint)
 
                         ColorSource.AdaptivePhone ->
-                            "Follow your device's Material You colors."
+                            stringResource(R.string.settings_color_adaptive_hint)
 
                         ColorSource.CustomColor ->
-                            "Create a palette from a color you choose."
+                            stringResource(R.string.settings_color_custom_hint)
                     }
                 },
                 onSelect =
@@ -110,9 +112,9 @@ internal fun LazyListScope.appearanceSettings(
                 ) {
 
                     RowText(
-                        title = "Base color",
+                        title = stringResource(R.string.settings_base_color),
                         hint =
-                            "Used to generate the interface color palette.",
+                            stringResource(R.string.settings_base_color_hint),
                     )
 
                     ColorSwatchGrid(

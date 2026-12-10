@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_feedback_description">अनुवाद सुधारने या कोई नई भाषा जोड़ने में मदद करें।</string>
+    <string name="language_feedback_action">अनुवाद में योगदान दें</string>
+</resources>

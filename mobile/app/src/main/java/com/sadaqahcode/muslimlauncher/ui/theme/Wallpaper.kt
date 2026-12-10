@@ -11,10 +11,12 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.size.Size
+import com.sadaqahcode.muslimlauncher.R
 import com.sadaqahcode.muslimlauncher.domain.model.UserSettings
 import com.sadaqahcode.muslimlauncher.domain.model.WallpaperMode
 import androidx.core.graphics.toColorInt
@@ -64,7 +66,7 @@ fun Wallpaper(
                                     .size(decodeSize)
                                     .build()
                             },
-                            contentDescription = "Custom wallpaper",
+                            contentDescription = stringResource(R.string.settings_wallpaper_custom_image),
                             modifier = Modifier
                                 .fillMaxSize()
                                 .then(if (blurEnabled) Modifier.blur(settings.wallpaperBlurRadius.dp) else Modifier),

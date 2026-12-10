@@ -9,9 +9,7 @@ object AppLinks {
 
     const val TOOLS = "$BASE_URL/tools"
 
-    const val SOURCE = "$BASE_URL/source"
-
-    const val ISSUES = "$BASE_URL/issues"
+    const val CONTRIBUTORS = "$BASE_URL/contributors"
 
     const val CONTRIBUTE = "$BASE_URL/contribute"
 
@@ -19,9 +17,10 @@ object AppLinks {
 
     const val DOWNLOAD = "$BASE_URL/download"
 
-    const val RELEASES = "$BASE_URL/releases"
-
     const val TRANSLATE = "$BASE_URL/translate"
+
+    internal const val PLAY_STORE_MARKET_DETAILS = "market://details"
+    internal const val PLAY_STORE_WEB_DETAILS = "https://play.google.com/store/apps/details"
 
     // Islamic Calculator educational resources
 

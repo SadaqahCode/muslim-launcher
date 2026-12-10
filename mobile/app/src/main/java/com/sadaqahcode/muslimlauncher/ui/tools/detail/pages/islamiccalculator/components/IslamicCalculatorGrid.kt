@@ -20,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.domain.model.tools.islamiccalculator.IslamicCalculatorCategory
 import com.sadaqahcode.muslimlauncher.domain.model.tools.islamiccalculator.IslamicCalculatorType
@@ -39,6 +40,7 @@ fun IslamicCalculatorGrid(
     modifier: Modifier = Modifier,
     lcColors: ColorScheme,
     defaultColors: ColorScheme,
+    currencyAction: @Composable () -> Unit,
 ) {
     val fontScale = LocalDensity.current.fontScale
 
@@ -81,6 +83,7 @@ fun IslamicCalculatorGrid(
                 expanded = expanded,
                 onClose = onClose,
                 colors = if(expanded) defaultColors else lcColors,
+                currencyAction = currencyAction,
             )
 
             LazyVerticalGridScrollbar(
@@ -168,6 +171,7 @@ private fun IslamicCalculatorCatalogueHeader(
     expanded: Boolean,
     onClose: () -> Unit,
     colors: ColorScheme,
+    currencyAction: @Composable () -> Unit,
 ) {
     if (expanded) {
 
@@ -203,11 +207,14 @@ private fun IslamicCalculatorCatalogueHeader(
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.onSurface,
-                    modifier = Modifier.padding(
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f).padding(
                         horizontal = 8.dp,
                         vertical = 10.dp,
                     ),
                 )
+                currencyAction()
             }
         }
     }

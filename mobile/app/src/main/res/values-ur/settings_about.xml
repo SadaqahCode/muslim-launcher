@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_about_heading">تعارف</string>
+    <string name="settings_about_app">Muslim Launcher کے بارے میں</string>
+    <string name="settings_about_version">ورژن %1$s</string>
+    <string name="settings_about_review">جائزہ لکھیں</string>
+    <string name="settings_about_review_description">Google Play میں کھولیں</string>
+    <string name="settings_about_share">Muslim Launcher شیئر کریں</string>
+    <string name="settings_about_share_message">Muslim Launcher آزمائیں\n%1$s</string>
+    <string name="settings_about_contributors">معاونین</string>
+    <string name="settings_about_contribute">تعاون کریں</string>
+    <string name="settings_about_contribute_description">Muslim Launcher کو بہتر بنانے میں مدد کریں</string>
+    <string name="settings_about_privacy">رازداری کی پالیسی</string>
+    <string name="settings_about_licenses">اوپن سورس لائسنس</string>
+    <string name="settings_about_action_failed">یہ کارروائی مکمل نہیں ہو سکی۔</string>
+</resources>

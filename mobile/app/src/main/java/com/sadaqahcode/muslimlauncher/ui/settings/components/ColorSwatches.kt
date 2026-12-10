@@ -2,6 +2,8 @@
 
 package com.sadaqahcode.muslimlauncher.ui.settings.components
 
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -54,7 +56,7 @@ internal fun ColorSwatchGrid(
                     ignoreCase = true,
                 ),
                 description =
-                    "Color ${index + 1} of ${presets.size}",
+                    stringResource(R.string.settings_color_swatch, index + 1, presets.size),
                 outerShape = CircleShape,
                 innerShape = CircleShape,
                 fill = Modifier.background(color),
@@ -107,7 +109,7 @@ internal fun GradientSwatchGrid(
                                 ignoreCase = true,
                             ),
                 description =
-                    "Gradient ${index + 1} of ${presets.size}",
+                    stringResource(R.string.settings_gradient_swatch, index + 1, presets.size),
                 outerShape = RoundedCornerShape(16.dp),
                 innerShape = RoundedCornerShape(11.dp),
                 fill = Modifier.background(

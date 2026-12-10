@@ -29,7 +29,8 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.ui.theme.glass
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 @Composable
 fun DuaSearchField(
@@ -43,15 +44,7 @@ fun DuaSearchField(
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
 
-    val placeholder = tr(
-        language = language,
-        en = "Search supplications...",
-        id = "Cari doa...",
-        ar = "البحث عن الأدعية...",
-        ms = "Cari doa...",
-        ur = "دعائیں تلاش کریں...",
-        hi = "दुआ खोजें...",
-    )
+    val placeholder = stringResource(R.string.dua_search_supplications)
 
     BasicTextField(
         value = query,
@@ -115,15 +108,7 @@ fun DuaSearchField(
                     IconButton(onClick = onClear) {
                         Icon(
                             imageVector = Icons.Default.Close,
-                            contentDescription = tr(
-                                language = language,
-                                en = "Clear search",
-                                id = "Hapus pencarian",
-                                ar = "مسح البحث",
-                                ms = "Kosongkan carian",
-                                ur = "تلاش صاف کریں",
-                                hi = "खोज साफ़ करें",
-                            ),
+                            contentDescription = stringResource(R.string.dua_clear_search),
                             tint = colors.onSurfaceVariant,
                             modifier = Modifier.size(18.dp),
                         )

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dua_choose_a_supplication">Pilih kumpulan doa</string>
+    <string name="dua_no_supplication_content">Bacaan doa belum tersedia</string>
+    <string name="dua_scroll_to_top">Kembali ke atas</string>
+    <string name="dua_loading">Memuatkan...</string>
+    <string name="dua_unable_to_load_supplications">Gagal memuatkan doa</string>
+    <string name="dua_showing_built_in_content">Memaparkan doa terbina dalam</string>
+    <string name="dua_unable_to_update_content">Kandungan tidak dapat dikemas kini</string>
+    <plurals name="dua_reading_count">
+        <item quantity="other">%1$d bacaan</item>
+    </plurals>
+    <plurals name="dua_group_count">
+        <item quantity="other">%1$d kumpulan</item>
+    </plurals>
+    <string name="dua_refresh">Muat semula</string>
+    <string name="dua_retry">Cuba lagi</string>
+    <string name="dua_remove_from_favorites">Alih keluar daripada kegemaran</string>
+    <string name="dua_add_to_favorites">Tambah ke kegemaran</string>
+    <string name="dua_no_matching_supplications">Tiada doa yang sepadan</string>
+    <string name="dua_no_favorites_yet">Belum ada kegemaran</string>
+    <string name="dua_no_supplications_available">Tiada doa tersedia</string>
+    <string name="dua_favorites">Kegemaran</string>
+    <string name="dua_expanded">Dikembangkan</string>
+    <string name="dua_collapsed">Ditutup</string>
+    <string name="dua_hadith_reference">Hadis &amp; rujukan</string>
+    <string name="dua_search_supplications">Cari doa...</string>
+    <string name="dua_clear_search">Kosongkan carian</string>
+</resources>

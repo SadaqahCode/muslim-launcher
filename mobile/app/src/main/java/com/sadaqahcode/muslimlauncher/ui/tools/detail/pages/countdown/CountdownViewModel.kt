@@ -11,7 +11,8 @@ import com.sadaqahcode.muslimlauncher.domain.model.tools.countdown.CountdownCale
 import com.sadaqahcode.muslimlauncher.domain.model.tools.countdown.CountdownDateRange
 import com.sadaqahcode.muslimlauncher.domain.usecase.tools.GetCountdownCalendarsUseCase
 import com.sadaqahcode.muslimlauncher.domain.usecase.tools.GetCountdownDetailUseCase
-import com.sadaqahcode.muslimlauncher.util.tr
+import com.sadaqahcode.muslimlauncher.R
+import androidx.annotation.StringRes
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -73,15 +74,11 @@ class CountdownViewModel @Inject constructor(
             try {
                 settingsDs.settings.collect { settings ->
                     _settings.value = settings
-                    val language = settings.language.code
                     _uiState.update { current ->
                         current.copy(
                             isSettingsLoading = false,
                             calendarsError = calendarFailure?.let {
-                                calendarErrorText(it, language)
-                            },
-                            detailError = current.detailError?.let {
-                                detailErrorText(language)
+                                calendarErrorRes(it)
                             },
                         )
                     }
@@ -194,7 +191,7 @@ class CountdownViewModel @Inject constructor(
                     today = null,
                     isCalendarsLoading = false,
                     isDetailLoading = false,
-                    calendarsError = calendarErrorText(CalendarFailure.Empty),
+                    calendarsError = calendarErrorRes(CalendarFailure.Empty),
                     detailError = null,
                 )
             }
@@ -239,7 +236,7 @@ class CountdownViewModel @Inject constructor(
         _uiState.update {
             it.copy(
                 isCalendarsLoading = false,
-                calendarsError = visibleFailure?.let { calendarErrorText(it) },
+                calendarsError = visibleFailure?.let { calendarErrorRes(it) },
             )
         }
     }
@@ -367,7 +364,7 @@ class CountdownViewModel @Inject constructor(
         _uiState.update {
             it.copy(
                 isDetailLoading = false,
-                detailError = if (it.detail == null) detailErrorText() else null,
+                detailError = if (it.detail == null) R.string.countdown_failed_to_load_countdown_events else null,
             )
         }
     }
@@ -415,37 +412,10 @@ class CountdownViewModel @Inject constructor(
 
     // Localized errors
 
-    private fun calendarErrorText(
-        failure: CalendarFailure,
-        language: String = _settings.value.language.code,
-    ): String = when (failure) {
-        CalendarFailure.LoadFailed -> tr(
-            language = language,
-            en = "Failed to load calendars",
-            id = "Gagal memuat kalender",
-            ar = "تعذّر تحميل التقاويم",
-            ms = "Gagal memuatkan kalendar",
-            ur = "کیلنڈر لوڈ نہیں ہو سکے",
-            hi = "कैलेंडर लोड नहीं हो सके",
-        )
-        CalendarFailure.Empty -> tr(
-            language = language,
-            en = "No calendars available",
-            id = "Tidak ada kalender yang tersedia",
-            ar = "لا توجد تقاويم متاحة",
-            ms = "Tiada kalendar tersedia",
-            ur = "کوئی کیلنڈر دستیاب نہیں ہے",
-            hi = "कोई कैलेंडर उपलब्ध नहीं है",
-        )
+    @StringRes
+    private fun calendarErrorRes(failure: CalendarFailure): Int = when (failure) {
+        CalendarFailure.LoadFailed -> R.string.countdown_failed_to_load_calendars
+        CalendarFailure.Empty -> R.string.countdown_no_calendars_available
     }
 
-    private fun detailErrorText(language: String = _settings.value.language.code): String = tr(
-        language = language,
-        en = "Failed to load countdown events",
-        id = "Gagal memuat agenda hitung mundur",
-        ar = "تعذّر تحميل مناسبات العد التنازلي",
-        ms = "Gagal memuatkan acara kira detik",
-        ur = "تقریبات لوڈ نہیں ہو سکیں",
-        hi = "कार्यक्रम लोड नहीं हो सके",
-    )
 }

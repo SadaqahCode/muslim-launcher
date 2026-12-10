@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Policy
 import androidx.compose.material.icons.outlined.Apps
 import androidx.compose.material.icons.automirrored.outlined.Rule
 import androidx.compose.material.icons.outlined.GridView
@@ -12,7 +11,6 @@ import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
@@ -33,21 +31,21 @@ internal fun LazyListScope.settingsOverview(
 
         SettingsPageIntroduction(
             description =
-                "Make Muslim Launcher look and work the way you prefer.",
+                stringResource(R.string.settings_intro),
         )
     }
 
     item(key = "personalization") {
 
         SettingsGroup(
-            title = "Personalization",
+            title = stringResource(R.string.settings_personalization),
         ) {
 
             SettingsNavigationRow(
                 icon = Icons.Outlined.Palette,
-                title = "Appearance",
+                title = stringResource(R.string.settings_appearance),
                 description =
-                    "Theme and interface colors",
+                    stringResource(R.string.settings_appearance_summary),
                 summary =
                     "${s.darkMode.settingsLabel()} · " +
                             s.colorSource.settingsLabel(),
@@ -60,9 +58,9 @@ internal fun LazyListScope.settingsOverview(
 
             SettingsNavigationRow(
                 icon = Icons.Outlined.Image,
-                title = "Wallpaper",
+                title = stringResource(R.string.settings_wallpaper),
                 description =
-                    "Background, blur and text contrast",
+                    stringResource(R.string.settings_wallpaper_summary),
                 summary =
                     s.wallpaperMode.settingsLabel(),
                 onClick = {
@@ -74,9 +72,9 @@ internal fun LazyListScope.settingsOverview(
 
             SettingsNavigationRow(
                 icon = Icons.Outlined.GridView,
-                title = "Home & app drawer",
+                title = stringResource(R.string.settings_layout),
                 description =
-                    "App arrangement and screen spacing",
+                    stringResource(R.string.settings_layout_summary),
                 summary =
                     s.drawerLayout.settingsLabel(),
                 onClick = {
@@ -88,12 +86,12 @@ internal fun LazyListScope.settingsOverview(
 
             SettingsNavigationRow(
                 icon = Icons.Outlined.Apps,
-                title = "Icons & labels",
+                title = stringResource(R.string.settings_icons_and_labels),
                 description =
-                    "Icon size, shape and app names",
+                    stringResource(R.string.settings_icons_summary),
                 summary =
-                    "${s.iconSize.name.humanize()} · " +
-                            s.iconShape.name.humanize(),
+                    "${s.iconSize.settingsLabel()} · " +
+                            s.iconShape.settingsLabel(),
                 onClick = {
                     onNavigate(SettingsDestination.Icons)
                 },
@@ -104,7 +102,7 @@ internal fun LazyListScope.settingsOverview(
     item(key = "general") {
 
         SettingsGroup(
-            title = "General",
+            title = stringResource(R.string.settings_general),
         ) {
 
             SettingsNavigationRow(
@@ -119,9 +117,9 @@ internal fun LazyListScope.settingsOverview(
 
             SettingsNavigationRow(
                 icon = Icons.Outlined.Language,
-                title = "Language",
+                title = stringResource(R.string.settings_language),
                 description =
-                    "Language used in the app",
+                    stringResource(R.string.settings_language_summary),
                 summary = s.language.nativeName,
                 onClick = {
                     onNavigate(SettingsDestination.Language)
@@ -131,26 +129,14 @@ internal fun LazyListScope.settingsOverview(
     }
 
     item(key = "about") {
-
-        SettingsGroup(
-            title = "About",
-        ) {
-
-            SettingsNavigationRow(
-                icon = Icons.Default.Policy,
-                title = "Open source licenses",
-                description =
-                    "Libraries and software licenses",
-                onClick = onOpenLicenses,
-            )
-        }
+        SettingsAbout(onOpenLicenses = onOpenLicenses)
     }
 
     item(key = "footer") {
 
         Text(
             text =
-                "Your launcher preferences are stored on this device.",
+                stringResource(R.string.settings_local_preferences),
             style =
                 MaterialTheme.typography.bodySmall,
             color = colors.onSurfaceVariant,

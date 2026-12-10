@@ -20,7 +20,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.ui.theme.glass
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
+import com.sadaqahcode.muslimlauncher.R
 
 // ──────────────────────────────────────────────
 // Loading
@@ -46,15 +48,7 @@ fun DuaLoading(
             )
 
             Text(
-                text = tr(
-                    language = language,
-                    en = "Loading...",
-                    id = "Memuat...",
-                    ar = "جارٍ التحميل...",
-                    ms = "Memuatkan...",
-                    ur = "لوڈ ہو رہا ہے...",
-                    hi = "लोड हो रहा है...",
-                ),
+                text = stringResource(R.string.dua_loading),
                 style = MaterialTheme.typography.bodyMedium,
                 color = colors.onSurfaceVariant,
             )
@@ -110,15 +104,7 @@ fun DuaError(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text(
-                text = tr(
-                    language = language,
-                    en = "Unable to load supplications",
-                    id = "Gagal memuat doa",
-                    ar = "تعذر تحميل الأدعية",
-                    ms = "Gagal memuatkan doa",
-                    ur = "دعائیں لوڈ نہیں ہو سکیں",
-                    hi = "दुआ लोड नहीं हो सकी",
-                ),
+                text = stringResource(R.string.dua_unable_to_load_supplications),
                 style = MaterialTheme.typography.titleMedium,
                 color = colors.onSurface,
                 textAlign = TextAlign.Center,
@@ -177,25 +163,9 @@ fun DuaContentNotice(
     ) {
         Text(
             text = if (fallback) {
-                tr(
-                    language = language,
-                    en = "Showing built-in content",
-                    id = "Menampilkan doa bawaan",
-                    ar = "عرض الأدعية المدمجة",
-                    ms = "Memaparkan doa terbina dalam",
-                    ur = "بلٹ اِن دعائیں دکھائی جا رہی ہیں",
-                    hi = "अंतर्निहित दुआ दिखाई जा रही है",
-                )
+                stringResource(R.string.dua_showing_built_in_content)
             } else {
-                tr(
-                    language = language,
-                    en = "Unable to update content",
-                    id = "Konten belum dapat diperbarui",
-                    ar = "تعذر تحديث المحتوى",
-                    ms = "Kandungan tidak dapat dikemas kini",
-                    ur = "مواد اپ ڈیٹ نہیں ہو سکا",
-                    hi = "सामग्री अपडेट नहीं हो सकी",
-                )
+                stringResource(R.string.dua_unable_to_update_content)
             },
             style = MaterialTheme.typography.labelMedium,
             color = glassColors.onSurfaceVariant,
@@ -224,90 +194,39 @@ fun DuaContentNotice(
 // Localized labels
 // ──────────────────────────────────────────────
 
+@Composable
 internal fun duaReadingCountLabel(
     count: Int,
     language: String,
 ): String =
-    tr(
-        language = language,
-        en = if (count == 1) {
-            "1 supplication"
-        } else {
-            "$count supplications"
-        },
-        id = "$count bacaan",
-        ar = "$count أدعية",
-        ms = "$count bacaan",
-        ur = "$count دعائیں",
-        hi = "$count दुआएँ",
-    )
+    pluralStringResource(R.plurals.dua_reading_count, count, count)
 
+@Composable
 internal fun duaGroupCountLabel(
     count: Int,
     language: String,
 ): String =
-    tr(
-        language = language,
-        en = if (count == 1) {
-            "1 group"
-        } else {
-            "$count groups"
-        },
-        id = "$count kelompok",
-        ar = "$count مجموعات",
-        ms = "$count kumpulan",
-        ur = "$count گروپ",
-        hi = "$count समूह",
-    )
+    pluralStringResource(R.plurals.dua_group_count, count, count)
 
+@Composable
 internal fun duaRefreshLabel(
     language: String,
 ): String =
-    tr(
-        language = language,
-        en = "Refresh",
-        id = "Muat ulang",
-        ar = "تحديث",
-        ms = "Muat semula",
-        ur = "تازہ کریں",
-        hi = "रीफ़्रेश करें",
-    )
+    stringResource(R.string.dua_refresh)
 
+@Composable
 internal fun duaRetryLabel(
     language: String,
 ): String =
-    tr(
-        language = language,
-        en = "Retry",
-        id = "Coba lagi",
-        ar = "إعادة المحاولة",
-        ms = "Cuba lagi",
-        ur = "دوبارہ کوشش کریں",
-        hi = "फिर कोशिश करें",
-    )
+    stringResource(R.string.dua_retry)
 
+@Composable
 internal fun duaFavoriteLabel(
     favorite: Boolean,
     language: String,
 ): String =
     if (favorite) {
-        tr(
-            language = language,
-            en = "Remove from favorites",
-            id = "Hapus dari favorit",
-            ar = "إزالة من المفضلة",
-            ms = "Alih keluar daripada kegemaran",
-            ur = "پسندیدہ سے ہٹائیں",
-            hi = "पसंदीदा से हटाएँ",
-        )
+        stringResource(R.string.dua_remove_from_favorites)
     } else {
-        tr(
-            language = language,
-            en = "Add to favorites",
-            id = "Tambah ke favorit",
-            ar = "إضافة إلى المفضلة",
-            ms = "Tambah ke kegemaran",
-            ur = "پسندیدہ میں شامل کریں",
-            hi = "पसंदीदा में जोड़ें",
-        )
+        stringResource(R.string.dua_add_to_favorites)
     }

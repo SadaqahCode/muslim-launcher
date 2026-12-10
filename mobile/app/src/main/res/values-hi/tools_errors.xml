@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_adhkar_load_failed">अज़कार लोड नहीं हो सके।</string>
+    <string name="tool_dua_catalogue_load_failed">दुआओं की सूची लोड नहीं हो सकी।</string>
+    <string name="tool_dua_content_load_failed">दुआ लोड नहीं हो सकी।</string>
+    <string name="tool_dua_preferences_read_failed">दुआ की प्राथमिकताएं पढ़ी नहीं जा सकीं।</string>
+    <string name="tool_dua_preferences_write_failed">दुआ की प्राथमिकताएं सेव नहीं हो सकीं।</string>
+    <string name="tool_salawat_load_failed">सलवात लोड नहीं हो सकी।</string>
+    <string name="tool_tasbih_load_failed">ज़िक्र लोड नहीं हो सका।</string>
+</resources>

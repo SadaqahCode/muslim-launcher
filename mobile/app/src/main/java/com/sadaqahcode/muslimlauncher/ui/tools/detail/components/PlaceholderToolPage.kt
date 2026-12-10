@@ -1,5 +1,6 @@
 package com.sadaqahcode.muslimlauncher.ui.tools.detail.components
 
+import com.sadaqahcode.muslimlauncher.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -76,7 +77,7 @@ private fun PlaceholderContent(
                     color = colors.onSurface,
                 )
                 Text(
-                    text = "This tool is not ready yet.",
+                    text = stringResource(R.string.tools_this_tool_is_not_ready_yet),
                     style = textScale.scaled(MaterialTheme.typography.bodySmall),
                     color = colors.onSurfaceVariant,
                 )

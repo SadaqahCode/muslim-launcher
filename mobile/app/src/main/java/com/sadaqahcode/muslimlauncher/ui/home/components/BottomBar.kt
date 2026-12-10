@@ -38,6 +38,8 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.ui.theme.LocalLegibleColors
 import kotlin.time.Duration.Companion.milliseconds
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 @Composable
 fun BottomBar(
@@ -157,7 +159,7 @@ fun BottomBar(
                         d += gap
                     }
                 }
-                .clickable(onClickLabel = "Open all apps", onClick = { openDrawer() })
+                .clickable(onClickLabel = stringResource(R.string.home_open_drawer), onClick = { openDrawer() })
                 .draggable(
                     state = dragState,
                     orientation = Orientation.Vertical,

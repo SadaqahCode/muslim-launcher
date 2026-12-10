@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_no_pins">ابھی کوئی ایپ پن نہیں کی گئی۔</string>
+    <string name="home_no_pins_hint">سبھی ایپس دیکھنے کے لیے اوپر سوائپ کریں۔\nکسی ایپ کو پن کرنے کے لیے اسے دبا کر رکھیں۔</string>
+    <string name="home_open_drawer">سبھی ایپس کھولیں</string>
+    <string name="home_shade_starting">بس تیار ہونے والا ہے۔ تھوڑی دیر میں دوبارہ سوائپ کریں۔</string>
+    <string name="home_device_admin_explanation">دو بار ٹیپ کرنے پر Muslim Launcher کو اسکرین لاک کرنے کی اجازت دیں۔</string>
+    <string name="home_pause_requires_android_9">ورک پروفائل روکنے کے لیے Android 9 یا اس سے نیا ورژن درکار ہے۔</string>
+    <string name="home_pause_requires_default">ورک پروفائل روکنے کے لیے Muslim Launcher کو ڈیفالٹ لانچر بنائیں۔</string>
+    <string name="home_work_profile_error">ورک پروفائل کی حالت تبدیل نہیں ہو سکی۔</string>
+    <string name="home_pin_full">ہوم اسکرین پر زیادہ سے زیادہ %1$d ایپس پن ہو سکتی ہیں۔ جگہ بنانے کے لیے ایک ایپ اَن پن کریں۔</string>
+    <string name="app_menu_pin">ہوم اسکرین پر پن کریں</string>
+    <string name="app_menu_pin_limit">زیادہ سے زیادہ %1$d ایپس</string>
+    <string name="app_menu_category_question">یہ ایپ آپ کے دل کے لیے کیا معنی رکھتی ہے؟</string>
+    <string name="app_menu_category_hint">یہ زمرہ ایک تجویز ہے۔ منتخب کرنے کے لیے کسی زمرے پر ٹیپ کریں۔</string>
+    <string name="app_menu_change_category">زمرہ بدلیں</string>
+    <string name="app_menu_info">ایپ کی معلومات</string>
+    <string name="app_menu_uninstall">اَن انسٹال کریں</string>
+    <string name="drawer_personal">ذاتی</string>
+    <string name="drawer_work">کام</string>
+    <string name="drawer_work_apps_paused">ورک ایپس رکی ہوئی ہیں</string>
+    <string name="drawer_work_apps_active">ورک ایپس فعال ہیں</string>
+    <string name="drawer_resume">بحال کریں</string>
+    <string name="drawer_pause">روکیں</string>
+    <string name="drawer_close_all_apps">ایپس کی فہرست بند کریں</string>
+    <string name="drawer_work_paused">ورک پروفائل رکی ہوئی ہے</string>
+    <string name="drawer_work_paused_hint">ورک ایپس تب تک پوشیدہ رہیں گی جب تک آپ انہیں بحال نہیں کرتے۔</string>
+    <string name="drawer_resume_work">ورک پروفائل بحال کریں</string>
+    <string name="drawer_search">ایپس تلاش کریں</string>
+    <string name="drawer_clear_search">تلاش صاف کریں</string>
+</resources>

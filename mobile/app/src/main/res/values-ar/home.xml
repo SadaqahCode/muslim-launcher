@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_no_pins">لم تُثبّت أي تطبيقات بعد.</string>
+    <string name="home_no_pins_hint">اسحب لأعلى لعرض جميع التطبيقات.\nاضغط مطولًا على تطبيق لتثبيته.</string>
+    <string name="home_open_drawer">فتح جميع التطبيقات</string>
+    <string name="home_shade_starting">أوشك على الاستعداد. جرّب السحب مجددًا بعد قليل.</string>
+    <string name="home_device_admin_explanation">اسمح لـ Muslim Launcher بقفل الشاشة عند النقر مرتين.</string>
+    <string name="home_pause_requires_android_9">يتطلب إيقاف ملف العمل مؤقتًا الإصدار Android 9 أو أحدث.</string>
+    <string name="home_pause_requires_default">عيّن Muslim Launcher مشغّلًا افتراضيًا لإيقاف ملف العمل مؤقتًا.</string>
+    <string name="home_work_profile_error">تعذّر تغيير حالة ملف العمل.</string>
+    <string name="home_pin_full">تتّسع الشاشة الرئيسية لما يصل إلى %1$d من التطبيقات المثبّتة. ألغِ تثبيت أحدها لإخلاء مساحة.</string>
+    <string name="app_menu_pin">تثبيت على الشاشة الرئيسية</string>
+    <string name="app_menu_pin_limit">الحد الأقصى: %1$d</string>
+    <string name="app_menu_category_question">ماذا يعني هذا التطبيق لقلبك؟</string>
+    <string name="app_menu_category_hint">هذه فئة مقترحة. اضغط على فئة لاختيارها.</string>
+    <string name="app_menu_change_category">تغيير الفئة</string>
+    <string name="app_menu_info">معلومات التطبيق</string>
+    <string name="app_menu_uninstall">إلغاء التثبيت</string>
+    <string name="drawer_personal">شخصي</string>
+    <string name="drawer_work">العمل</string>
+    <string name="drawer_work_apps_paused">تطبيقات العمل متوقفة مؤقتًا</string>
+    <string name="drawer_work_apps_active">تطبيقات العمل نشطة</string>
+    <string name="drawer_resume">استئناف</string>
+    <string name="drawer_pause">إيقاف مؤقت</string>
+    <string name="drawer_close_all_apps">إغلاق قائمة التطبيقات</string>
+    <string name="drawer_work_paused">ملف العمل متوقف مؤقتًا</string>
+    <string name="drawer_work_paused_hint">تظل تطبيقات العمل مخفية إلى أن تستأنفها.</string>
+    <string name="drawer_resume_work">استئناف ملف العمل</string>
+    <string name="drawer_search">البحث في التطبيقات</string>
+    <string name="drawer_clear_search">مسح البحث</string>
+</resources>

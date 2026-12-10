@@ -83,6 +83,7 @@ import java.time.Instant
 import java.time.ZoneId
 import java.util.Locale
 import javax.inject.Inject
+import com.sadaqahcode.muslimlauncher.R
 
 // ──────────────────────────────────────────────────
 // Prayer hero
@@ -268,7 +269,7 @@ class HomeViewModel @Inject internal constructor(
         MutableStateFlow<LauncherApp?>(null)
 
     private val _message =
-        MutableStateFlow<String?>(null)
+        MutableStateFlow<HomeMessage?>(null)
 
     val drawerVisible: StateFlow<Boolean> =
         _drawerVisible.asStateFlow()
@@ -279,7 +280,7 @@ class HomeViewModel @Inject internal constructor(
     val selectedApp: StateFlow<LauncherApp?> =
         _selectedApp.asStateFlow()
 
-    val message: StateFlow<String?> =
+    val message: StateFlow<HomeMessage?> =
         _message.asStateFlow()
 
     // ──────────────────────────────────────────────
@@ -1156,7 +1157,7 @@ class HomeViewModel @Inject internal constructor(
 
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
             _message.value =
-                "Pausing work requires Android 9+"
+                HomeMessage(R.string.home_pause_requires_android_9)
 
             return
         }
@@ -1194,12 +1195,12 @@ class HomeViewModel @Inject internal constructor(
             _message.value = when (detectDefaultLauncher()) {
 
                 DefaultLauncherStatus.NotDefault -> {
-                    "Set Muslim Launcher as default launcher to pause work"
+                    HomeMessage(R.string.home_pause_requires_default)
                 }
 
                 DefaultLauncherStatus.Default,
                 DefaultLauncherStatus.Unknown -> {
-                    "Unable to change work profile state"
+                    HomeMessage(R.string.home_work_profile_error)
                 }
             }
         }
@@ -1372,7 +1373,7 @@ class HomeViewModel @Inject internal constructor(
     // Device administration
     // ──────────────────────────────────────────────
 
-    fun requestDeviceAdmin(activity: Activity) {
+    fun requestDeviceAdmin(activity: Activity, explanation: String) {
 
         val component = ComponentName(
             activity,
@@ -1396,7 +1397,7 @@ class HomeViewModel @Inject internal constructor(
 
                 putExtra(
                     DevicePolicyManager.EXTRA_ADD_EXPLANATION,
-                    "Allow Muslim Launcher to lock screen on double-tap",
+                    explanation,
                 )
             }
 
@@ -1584,7 +1585,7 @@ class HomeViewModel @Inject internal constructor(
                 is ToggleResult.Success -> Unit
 
                 is ToggleResult.Rejected -> {
-                    _message.value = result.reason
+                    _message.value = HomeMessage(R.string.home_pin_full, result.maxPinned)
                 }
             }
 
@@ -1601,7 +1602,7 @@ class HomeViewModel @Inject internal constructor(
                 is ToggleResult.Success -> Unit
 
                 is ToggleResult.Rejected -> {
-                    _message.value = result.reason
+                    _message.value = HomeMessage(R.string.home_pin_full, result.maxPinned)
                 }
             }
 

@@ -5,7 +5,8 @@ import androidx.compose.runtime.Composable
 import com.sadaqahcode.muslimlauncher.ui.common.layout.ScreenLayout
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.Actions
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.tasbih.TasbihUiState
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 @Composable
 fun TasbihContent(
@@ -16,12 +17,11 @@ fun TasbihContent(
     onClose: () -> Unit,
     scheme: ColorScheme,
     screen: ScreenLayout,
-    onboardingDone: Boolean = false,
 ) {
     when {
         state.items.isEmpty() && state.error != null -> MessagePane(
             title = toolTitle,
-            message = state.error,
+            message = stringResource(state.error),
             language = language,
             onClose = onClose,
             onRetry = actions.onRetry,
@@ -31,7 +31,7 @@ fun TasbihContent(
 
         state.items.isEmpty() -> MessagePane(
             title = toolTitle,
-            message = tr(language, "Dzikir tidak tersedia.", "No dhikr available."),
+            message = stringResource(R.string.tasbih_no_dhikr_available),
             language = language,
             onClose = onClose,
             onRetry = null,
@@ -47,7 +47,6 @@ fun TasbihContent(
             onClose,
             colors = scheme,
             screen = screen,
-            onboardingDone = onboardingDone
         )
     }
 }

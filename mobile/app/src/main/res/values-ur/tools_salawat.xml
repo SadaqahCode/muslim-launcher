@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="salawat_choose_a_salawat">کوئی درود منتخب کریں</string>
+    <string name="salawat_retry">دوبارہ کوشش کریں</string>
+    <string name="salawat_no_favorites_yet">ابھی کوئی پسندیدہ نہیں ہے</string>
+    <string name="salawat_no_salawat_available">کوئی درود دستیاب نہیں ہے</string>
+    <string name="salawat_remove_from_favorites">پسندیدہ سے ہٹائیں</string>
+    <string name="salawat_add_to_favorites">پسندیدہ میں شامل کریں</string>
+    <string name="salawat_all">سب</string>
+    <string name="salawat_favorites">پسندیدہ</string>
+    <string name="salawat_expanded">کھلا ہوا</string>
+    <string name="salawat_collapsed">بند</string>
+    <string name="salawat_context_reference">سیاق و سباق اور حوالہ</string>
+    <string name="salawat_context">سیاق و سباق</string>
+</resources>

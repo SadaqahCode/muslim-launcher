@@ -32,7 +32,9 @@ import com.sadaqahcode.muslimlauncher.ui.theme.glass
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.countdown.CountdownUiState
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.countdown.countdownEventTitle
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.countdown.countdownEventStatusLabel
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
+import com.sadaqahcode.muslimlauncher.R
 
 @Composable
 fun CountdownEventList(
@@ -63,15 +65,7 @@ fun CountdownEventList(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
-                text = tr(
-                    language = language,
-                    en = "Upcoming events",
-                    id = "Hari penting mendatang",
-                    ar = "المناسبات القادمة",
-                    ms = "Acara akan datang",
-                    ur = "آنے والی مناسبتیں",
-                    hi = "आने वाले ख़ास दिन",
-                ),
+                text = stringResource(R.string.countdown_upcoming_events),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = lcColors.onSurface,
@@ -81,25 +75,9 @@ fun CountdownEventList(
             if (upcoming.isEmpty()) {
                 Text(
                     text = if (state.nextEvent == null) {
-                        tr(
-                            language = language,
-                            en = "No upcoming events",
-                            id = "Belum ada hari penting mendatang",
-                            ar = "لا توجد مناسبات قادمة",
-                            ms = "Tiada acara akan datang",
-                            ur = "کوئی آنے والی مناسبت نہیں",
-                            hi = "कोई आने वाला ख़ास दिन नहीं है",
-                        )
+                        stringResource(R.string.countdown_no_upcoming_events)
                     } else {
-                        tr(
-                            language = language,
-                            en = "No other upcoming events",
-                            id = "Belum ada hari penting lainnya",
-                            ar = "لا توجد مناسبات قادمة أخرى",
-                            ms = "Tiada acara lain yang akan datang",
-                            ur = "کوئی اور آنے والی مناسبت نہیں",
-                            hi = "कोई और आने वाला ख़ास दिन नहीं है",
-                        )
+                        stringResource(R.string.countdown_no_other_upcoming_events)
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = lcColors.onSurfaceVariant,
@@ -142,15 +120,7 @@ fun CountdownEventList(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(
-                    text = tr(
-                        language = language,
-                        en = "Past events",
-                        id = "Hari penting sebelumnya",
-                        ar = "المناسبات السابقة",
-                        ms = "Acara yang lalu",
-                        ur = "گزشتہ مناسبتیں",
-                        hi = "गुज़रे हुए ख़ास दिन",
-                    ),
+                    text = stringResource(R.string.countdown_past_events),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = lcColors.onSurface,
@@ -174,25 +144,9 @@ fun CountdownEventList(
                             Icons.Default.KeyboardArrowDown
                         },
                         contentDescription = if (pastExpanded) {
-                            tr(
-                                language = language,
-                                en = "Hide past events",
-                                id = "Sembunyikan hari penting sebelumnya",
-                                ar = "إخفاء المناسبات السابقة",
-                                ms = "Sembunyikan acara yang lalu",
-                                ur = "گزشتہ مناسبتیں چھپائیں",
-                                hi = "गुज़रे हुए ख़ास दिन छिपाएँ",
-                            )
+                            stringResource(R.string.countdown_hide_past_events)
                         } else {
-                            tr(
-                                language = language,
-                                en = "Show past events",
-                                id = "Tampilkan hari penting sebelumnya",
-                                ar = "عرض المناسبات السابقة",
-                                ms = "Paparkan acara yang lalu",
-                                ur = "گزشتہ مناسبتیں دکھائیں",
-                                hi = "गुज़रे हुए ख़ास दिन दिखाएँ",
-                            )
+                            stringResource(R.string.countdown_show_past_events)
                         },
                         tint = lcColors.onSurfaceVariant,
                     )
@@ -217,15 +171,7 @@ fun CountdownEventList(
         // ──────────────────────────────────────
 
         Text(
-            text = tr(
-                language = language,
-                en = "Dates follow the selected calendar. Unconfirmed dates may change.",
-                id = "Tanggal mengikuti kalender yang dipilih. Tanggal yang belum ditetapkan dapat berubah.",
-                ar = "تتبع التواريخ التقويم المحدد، وقد تتغير التواريخ غير المؤكدة.",
-                ms = "Tarikh mengikut kalendar yang dipilih. Tarikh yang belum disahkan mungkin berubah.",
-                ur = "تاریخیں منتخب کردہ کیلنڈر کے مطابق ہیں۔ غیر تصدیق شدہ تاریخیں بدل سکتی ہیں۔",
-                hi = "तारीख़ें चुने गए कैलेंडर के अनुसार हैं। जिन तारीख़ों की पुष्टि नहीं हुई है, वे बदल सकती हैं।",
-            ),
+            text = stringResource(R.string.countdown_dates_follow_the_selected_calendar_unconfirmed),
             style = MaterialTheme.typography.bodySmall,
             color = lcColors.onSurfaceVariant,
             modifier = Modifier.padding(
@@ -443,25 +389,9 @@ private fun CountdownEventRow(
 
                 Text(
                     text = if (remaining == 0L) {
-                        tr(
-                            language = language,
-                            en = "Today",
-                            id = "Hari ini",
-                            ar = "اليوم",
-                            ms = "Hari ini",
-                            ur = "آج",
-                            hi = "आज",
-                        )
+                        stringResource(R.string.countdown_today)
                     } else {
-                        tr(
-                            language = language,
-                            en = if (remaining == 1L) "day" else "days",
-                            id = "hari",
-                            ar = "يوم",
-                            ms = "hari",
-                            ur = "دن",
-                            hi = "दिन",
-                        )
+                        pluralStringResource(R.plurals.countdown_days, remaining.toInt())
                     },
                     style = MaterialTheme.typography.labelSmall,
                     color = colors.onSurfaceVariant,

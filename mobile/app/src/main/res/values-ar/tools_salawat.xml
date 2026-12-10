@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="salawat_choose_a_salawat">اختر صيغة الصلاة على النبي</string>
+    <string name="salawat_retry">حاول مجددًا</string>
+    <string name="salawat_no_favorites_yet">لا توجد مفضّلات بعد</string>
+    <string name="salawat_no_salawat_available">لا تتوفر صيغ للصلاة على النبي</string>
+    <string name="salawat_remove_from_favorites">إزالة من المفضّلة</string>
+    <string name="salawat_add_to_favorites">إضافة إلى المفضّلة</string>
+    <string name="salawat_all">الكل</string>
+    <string name="salawat_favorites">المفضّلة</string>
+    <string name="salawat_expanded">موسع</string>
+    <string name="salawat_collapsed">مطوي</string>
+    <string name="salawat_context_reference">السياق والمصدر</string>
+    <string name="salawat_context">السياق</string>
+</resources>

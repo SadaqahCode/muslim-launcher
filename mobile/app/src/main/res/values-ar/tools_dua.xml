@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dua_choose_a_supplication">اختر دعاءً</string>
+    <string name="dua_no_supplication_content">محتوى الدعاء غير متاح</string>
+    <string name="dua_scroll_to_top">العودة إلى الأعلى</string>
+    <string name="dua_loading">جارٍ التحميل...</string>
+    <string name="dua_unable_to_load_supplications">تعذر تحميل الأدعية</string>
+    <string name="dua_showing_built_in_content">عرض الأدعية المدمجة</string>
+    <string name="dua_unable_to_update_content">تعذر تحديث المحتوى</string>
+    <plurals name="dua_reading_count">
+        <item quantity="one">دعاء واحد</item>
+        <item quantity="two">دعاءان</item>
+        <item quantity="few">%1$d أدعية</item>
+        <item quantity="many">%1$d دعاءً</item>
+        <item quantity="other">%1$d دعاء</item>
+    </plurals>
+    <plurals name="dua_group_count">
+        <item quantity="one">مجموعة واحدة</item>
+        <item quantity="two">مجموعتان</item>
+        <item quantity="few">%1$d مجموعات</item>
+        <item quantity="many">%1$d مجموعةً</item>
+        <item quantity="other">%1$d مجموعة</item>
+    </plurals>
+    <string name="dua_refresh">تحديث</string>
+    <string name="dua_retry">إعادة المحاولة</string>
+    <string name="dua_remove_from_favorites">إزالة من المفضلة</string>
+    <string name="dua_add_to_favorites">إضافة إلى المفضلة</string>
+    <string name="dua_no_matching_supplications">لا توجد أدعية مطابقة</string>
+    <string name="dua_no_favorites_yet">لا توجد مفضلات بعد</string>
+    <string name="dua_no_supplications_available">لا توجد أدعية متاحة</string>
+    <string name="dua_favorites">المفضلة</string>
+    <string name="dua_expanded">موسع</string>
+    <string name="dua_collapsed">مطوي</string>
+    <string name="dua_hadith_reference">الحديث والمصدر</string>
+    <string name="dua_search_supplications">البحث عن الأدعية...</string>
+    <string name="dua_clear_search">مسح البحث</string>
+</resources>

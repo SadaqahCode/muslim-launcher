@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="asmaul_husna_expanded">موسع</string>
+    <string name="asmaul_husna_collapsed">مطوي</string>
+    <string name="asmaul_husna_search_names">ابحث عن اسم...</string>
+    <string name="asmaul_husna_clear_search">مسح البحث</string>
+    <plurals name="asmaul_husna_name_count">
+        <item quantity="one">اسم واحد</item>
+        <item quantity="two">اسمان</item>
+        <item quantity="few">%1$d أسماء</item>
+        <item quantity="many">%1$d اسمًا</item>
+        <item quantity="other">%1$d اسم</item>
+    </plurals>
+    <string name="asmaul_husna_search_count">%1$d من %2$d اسمًا</string>
+    <string name="asmaul_husna_no_matching_names">لا توجد أسماء مطابقة</string>
+    <string name="asmaul_husna_no_names_available">لا توجد أسماء متاحة</string>
+    <string name="asmaul_husna_select_a_name">اختر اسمًا</string>
+    <string name="asmaul_husna_previous_name">الاسم السابق</string>
+    <string name="asmaul_husna_next_name">الاسم التالي</string>
+    <string name="asmaul_husna_scroll_to_top">العودة إلى الأعلى</string>
+    <string name="asmaul_husna_explanation">الشرح</string>
+    <string name="asmaul_husna_references">المراجع</string>
+</resources>

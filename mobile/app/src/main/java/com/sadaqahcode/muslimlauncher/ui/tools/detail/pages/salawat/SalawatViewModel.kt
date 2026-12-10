@@ -1,5 +1,7 @@
 package com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.salawat
 
+import androidx.annotation.StringRes
+import com.sadaqahcode.muslimlauncher.R
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sadaqahcode.muslimlauncher.data.local.fallback.DefaultSalawatItems
@@ -24,7 +26,7 @@ import javax.inject.Inject
 data class SalawatUiState(
     val isRefreshing: Boolean = false,
     val hasLoaded: Boolean = false,
-    val error: String? = null,
+    @StringRes val error: Int? = null,
 
     // Dependency loading
     val isSettingsLoading: Boolean = true,
@@ -78,10 +80,6 @@ class SalawatViewModel @Inject constructor(
     private val settingsDs: SettingsDataStore,
 ) : ViewModel() {
 
-    private companion object {
-        const val ERROR_LOAD_FAILED =
-            "Failed to load salawat content."
-    }
 
     private val _state = MutableStateFlow(SalawatUiState())
     val state: StateFlow<SalawatUiState> =
@@ -215,7 +213,7 @@ class SalawatViewModel @Inject constructor(
 
                         is Result.Error -> {
                             handleLoadError(
-                                result.message ?: ERROR_LOAD_FAILED
+                                R.string.tool_salawat_load_failed
                             )
                         }
                     }
@@ -225,7 +223,7 @@ class SalawatViewModel @Inject constructor(
             } catch (e: Exception) {
                 if (generation == loadGeneration) {
                     handleLoadError(
-                        e.message ?: ERROR_LOAD_FAILED
+                        R.string.tool_salawat_load_failed
                     )
                 }
             } finally {
@@ -247,7 +245,7 @@ class SalawatViewModel @Inject constructor(
      */
     private fun applyCatalogue(items: List<Salawat>) {
         if (items.isEmpty()) {
-            handleLoadError(ERROR_LOAD_FAILED)
+            handleLoadError(R.string.tool_salawat_load_failed)
             return
         }
 
@@ -264,7 +262,7 @@ class SalawatViewModel @Inject constructor(
         }
     }
 
-    private fun handleLoadError(message: String) {
+    private fun handleLoadError(@StringRes message: Int) {
         _state.update { current ->
             current.copy(
                 hasLoaded = true,

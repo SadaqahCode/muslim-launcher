@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widgets_title">الأدوات المصغّرة</string>
+    <string name="widgets_reorder_action">إعادة ترتيب الأدوات المصغّرة والاختصارات</string>
+    <string name="widgets_back_home">العودة إلى الشاشة الرئيسية</string>
+    <string name="widgets_adding">تجري إضافة الأداة المصغّرة…</string>
+    <string name="widgets_picker_title">إضافة إلى صفحة الأدوات المصغّرة</string>
+    <string name="widgets_picker_hint">اختر تطبيقًا لعرض أدواته المصغّرة واختصاراته.</string>
+    <string name="widgets_picker_empty">لا تتوفر أدوات مصغّرة أو اختصارات على هذا الجهاز.</string>
+    <string name="widgets_collapse">طيّ</string>
+    <string name="widgets_expand">توسيع</string>
+    <string name="widgets_empty_title">لا توجد أدوات مصغّرة بعد.</string>
+    <string name="widgets_empty_hint">أضف أداة للتقويم أو المهام أو غيرها.</string>
+    <string name="widgets_add">إضافة أداة مصغّرة</string>
+    <string name="widgets_add_inline">+ إضافة أداة مصغّرة</string>
+    <string name="widgets_reorder_title">إعادة الترتيب</string>
+    <string name="widgets_reorder_hint">استخدم الأسهم لتغيير الترتيب. اضغط على رمز سلة المهملات لإزالة عنصر.</string>
+    <string name="widgets_move_up">نقل لأعلى</string>
+    <string name="widgets_move_down">نقل لأسفل</string>
+    <string name="widgets_remove">إزالة</string>
+    <string name="widgets_remove_shortcut">إزالة الاختصار</string>
+    <string name="widgets_remove_widget">إزالة الأداة المصغّرة</string>
+    <string name="widgets_selected">محدّد</string>
+    <string name="widgets_size_auto">تلقائي</string>
+    <string name="widgets_size_small">صغير</string>
+    <string name="widgets_size_medium">متوسط</string>
+    <string name="widgets_size_large">كبير</string>
+    <string name="widgets_counts">%1$s · %2$s</string>
+
+    <plurals name="widgets_count">
+        <item quantity="zero">%1$d أداة مصغّرة</item>
+        <item quantity="one">%1$d أداة مصغّرة</item>
+        <item quantity="two">أداتان مصغّرتان</item>
+        <item quantity="few">%1$d أدوات مصغّرة</item>
+        <item quantity="many">%1$d أداة مصغّرة</item>
+        <item quantity="other">%1$d أداة مصغّرة</item>
+    </plurals>
+
+    <plurals name="widgets_shortcut_count">
+        <item quantity="zero">%1$d اختصار</item>
+        <item quantity="one">%1$d اختصار</item>
+        <item quantity="two">اختصاران</item>
+        <item quantity="few">%1$d اختصارات</item>
+        <item quantity="many">%1$d اختصارًا</item>
+        <item quantity="other">%1$d اختصار</item>
+    </plurals>
+
+    <plurals name="widgets_item_count">
+        <item quantity="zero">%1$d عنصر</item>
+        <item quantity="one">%1$d عنصر</item>
+        <item quantity="two">عنصران</item>
+        <item quantity="few">%1$d عناصر</item>
+        <item quantity="many">%1$d عنصرًا</item>
+        <item quantity="other">%1$d عنصر</item>
+    </plurals>
+</resources>

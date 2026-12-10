@@ -13,7 +13,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.domain.model.tools.dhikr.HapticMode
 import com.sadaqahcode.muslimlauncher.ui.components.ScrimDialog
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 
 @Composable
@@ -36,47 +37,31 @@ fun HapticFeedbackDialog(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 Text(
-                    text = tr(language, "Umpan balik sentuhan", "Touch feedback"),
+                    text = stringResource(R.string.tasbih_touch_feedback),
                     style = MaterialTheme.typography.titleLarge,
                     color = colors.onSurface,
                 )
                 Text(
-                    text = tr(
-                        language,
-                        "Pilih bagaimana perangkat merespons setiap ketukan.",
-                        "Choose how your device responds to each tap.",
-                    ),
+                    text = stringResource(R.string.tasbih_choose_how_your_device_responds_to),
                     style = MaterialTheme.typography.bodySmall,
                     color = colors.onSurfaceVariant,
                     modifier = Modifier.padding(bottom = 12.dp),
                 )
                 FeedbackRow(
-                    title = tr(language, "Haptik", "Haptic"),
-                    subtitle = tr(
-                        language,
-                        "Getaran halus bawaan sistem. Menghormati pengaturan sentuhan Anda.",
-                        "Subtle system-tuned vibration. Respects your touch-feedback settings.",
-                    ),
+                    title = stringResource(R.string.tasbih_haptic),
+                    subtitle = stringResource(R.string.tasbih_subtle_system_tuned_vibration_respects_your),
                     selected = current == HapticMode.Haptic,
                     onClick = { onSelect(HapticMode.Haptic) },
                 )
                 FeedbackRow(
-                    title = tr(language, "Getaran", "Vibration"),
-                    subtitle = tr(
-                        language,
-                        "Getaran langsung. Tetap terasa meski haptik sistem dimatikan.",
-                        "Direct motor vibration. Fires even when system haptics is off.",
-                    ),
+                    title = stringResource(R.string.tasbih_vibration),
+                    subtitle = stringResource(R.string.tasbih_direct_motor_vibration_fires_even_when),
                     selected = current == HapticMode.Vibration,
                     onClick = { onSelect(HapticMode.Vibration) },
                 )
                 FeedbackRow(
-                    title = tr(language, "Senyap", "Silent"),
-                    subtitle = tr(
-                        language,
-                        "Tanpa umpan balik sentuhan.",
-                        "No tactile feedback.",
-                    ),
+                    title = stringResource(R.string.tasbih_silent),
+                    subtitle = stringResource(R.string.tasbih_no_tactile_feedback),
                     selected = current == HapticMode.Silent,
                     onClick = { onSelect(HapticMode.Silent) },
                 )

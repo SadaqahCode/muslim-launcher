@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="countdown_eid_al_fitr">عید الفطر</string>
+    <string name="countdown_eid_al_adha">عید الاضحیٰ</string>
+    <string name="countdown_hijri_new_year">ہجری نیا سال</string>
+    <string name="countdown_start_of_ramadan">رمضان کا آغاز</string>
+    <string name="countdown_day_of_arafah">یومِ عرفہ</string>
+    <string name="countdown_day_of_ashura">یومِ عاشورہ</string>
+    <string name="countdown_confirmed">تصدیق شدہ</string>
+    <string name="countdown_scheduled">طے شدہ</string>
+    <string name="countdown_estimated">تخمینی</string>
+    <string name="countdown_unknown">نامعلوم</string>
+    <string name="countdown_failed_to_load_calendars">کیلنڈر لوڈ نہیں ہو سکے</string>
+    <string name="countdown_no_calendars_available">کوئی کیلنڈر دستیاب نہیں ہے</string>
+    <string name="countdown_failed_to_load_countdown_events">تقریبات لوڈ نہیں ہو سکیں</string>
+    <string name="countdown_no_calendars_available_2">کوئی کیلنڈر دستیاب نہیں</string>
+    <string name="countdown_countdown_events_are_unavailable">الٹی گنتی کی معلومات دستیاب نہیں</string>
+    <string name="countdown_try_again">دوبارہ کوشش کریں</string>
+    <string name="countdown_calendar">کیلنڈر</string>
+    <string name="countdown_select_calendar">کیلنڈر منتخب کریں</string>
+    <string name="countdown_authority">متعلقہ ادارہ</string>
+    <string name="countdown_status">حیثیت</string>
+    <string name="countdown_notes">نوٹس</string>
+    <string name="countdown_view_source">ماخذ دیکھیں</string>
+    <string name="countdown_unable_to_open_source">ماخذ نہیں کھل سکا</string>
+    <string name="countdown_upcoming_events">آنے والی مناسبتیں</string>
+    <string name="countdown_no_upcoming_events">کوئی آنے والی مناسبت نہیں</string>
+    <string name="countdown_no_other_upcoming_events">کوئی اور آنے والی مناسبت نہیں</string>
+    <string name="countdown_past_events">گزشتہ مناسبتیں</string>
+    <string name="countdown_hide_past_events">گزشتہ مناسبتیں چھپائیں</string>
+    <string name="countdown_show_past_events">گزشتہ مناسبتیں دکھائیں</string>
+    <string name="countdown_dates_follow_the_selected_calendar_unconfirmed">تاریخیں منتخب کردہ کیلنڈر کے مطابق ہیں۔ غیر تصدیق شدہ تاریخیں بدل سکتی ہیں۔</string>
+    <string name="countdown_today">آج</string>
+    <plurals name="countdown_days">
+        <item quantity="other">دن</item>
+    </plurals>
+    <string name="countdown_refresh">تازہ کریں</string>
+    <string name="countdown_next_event">اگلی مناسبت</string>
+    <plurals name="countdown_days_remaining">
+        <item quantity="other">دن باقی</item>
+    </plurals>
+    <string name="countdown_event_information">مناسبت کی معلومات</string>
+    <string name="countdown_ah">ھ</string>
+</resources>

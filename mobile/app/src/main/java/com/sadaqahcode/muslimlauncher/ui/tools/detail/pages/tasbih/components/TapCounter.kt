@@ -39,7 +39,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sadaqahcode.muslimlauncher.ui.theme.GlassEmphasis
 import com.sadaqahcode.muslimlauncher.ui.theme.glass
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 @Composable
 fun TapCounter(
@@ -74,9 +75,9 @@ fun TapCounter(
     val track = scheme.onSurface.copy(alpha = 0.10f)
     val arc = scheme.onSurface
 
-    val label = tr(language, "Penghitung tasbih", "Tasbih counter")
-    val addOne = tr(language, "Tambah satu", "Add one")
-    val stateText = if (hasTarget) "$count ${tr(language, "dari", "of")} $target" else "$count"
+    val label = stringResource(R.string.tasbih_tasbih_counter)
+    val addOne = stringResource(R.string.tasbih_add_one)
+    val stateText = if (hasTarget) stringResource(R.string.tasbih_count_progress, count, target) else "$count"
 
     BoxWithConstraints(
         modifier = modifier
@@ -157,7 +158,7 @@ fun TapCounter(
                 )
                 if (hasTarget) {
                     Text(
-                        text = "${tr(language, "dari", "of")} $target",
+                        text = stringResource(R.string.tasbih_count_target, target),
                         style = MaterialTheme.typography.bodyMedium,
                         color = defaultColors.onSurfaceVariant,
                     )

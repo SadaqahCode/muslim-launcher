@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="salawat_choose_a_salawat">Pilih shalawat</string>
+    <string name="salawat_retry">Coba lagi</string>
+    <string name="salawat_no_favorites_yet">Tidak ada favorit</string>
+    <string name="salawat_no_salawat_available">Tidak ada shalawat</string>
+    <string name="salawat_remove_from_favorites">Hapus dari favorit</string>
+    <string name="salawat_add_to_favorites">Tambah ke favorit</string>
+    <string name="salawat_all">Semua</string>
+    <string name="salawat_favorites">Favorit</string>
+    <string name="salawat_expanded">Terbuka</string>
+    <string name="salawat_collapsed">Tertutup</string>
+    <string name="salawat_context_reference">Konteks &amp; referensi</string>
+    <string name="salawat_context">Konteks</string>
+</resources>

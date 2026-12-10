@@ -20,7 +20,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.ui.theme.glass
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 @Composable
 fun AdhkarError(
@@ -47,15 +48,7 @@ fun AdhkarError(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(
-                text = tr(
-                    language = language,
-                    en = "Unable to load remembrance",
-                    id = "Gagal memuat bacaan zikir",
-                    ar = "تعذر تحميل الأذكار",
-                    ms = "Gagal memuatkan bacaan zikir",
-                    ur = "اذکار لوڈ نہیں ہو سکے",
-                    hi = "ज़िक्र लोड नहीं हो सके",
-                ),
+                text = stringResource(R.string.adhkar_unable_to_load_remembrance),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center,
@@ -76,30 +69,14 @@ fun AdhkarError(
             ) {
                 TextButton(onClick = onClose) {
                     Text(
-                        text = tr(
-                            language = language,
-                            en = "Back",
-                            id = "Kembali",
-                            ar = "رجوع",
-                            ms = "Kembali",
-                            ur = "واپس",
-                            hi = "वापस",
-                        ),
+                        text = stringResource(R.string.commons_back),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
 
                 TextButton(onClick = onRetry) {
                     Text(
-                        text = tr(
-                            language = language,
-                            en = "Retry",
-                            id = "Coba lagi",
-                            ar = "إعادة المحاولة",
-                            ms = "Cuba lagi",
-                            ur = "دوبارہ کوشش کریں",
-                            hi = "फिर कोशिश करें",
-                        ),
+                        text = stringResource(R.string.adhkar_retry),
                         color = MaterialTheme.colorScheme.primary,
                     )
                 }

@@ -33,7 +33,8 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.domain.model.tools.islamiccalculator.ConditionStatus
 import com.sadaqahcode.muslimlauncher.ui.theme.glass
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 import java.text.DecimalFormatSymbols
 import java.text.NumberFormat
 import java.util.Locale
@@ -428,7 +429,7 @@ internal fun <T> CalculatorOptionSelector(
     title: String,
     options: List<T>,
     selected: T?,
-    optionLabel: (T) -> String,
+    optionLabel: @Composable (T) -> String,
     onSelect: (T) -> Unit,
     colors: ColorScheme,
     modifier: Modifier = Modifier,
@@ -647,55 +648,27 @@ private fun normalizeDecimalInput(
 // Localized field labels
 // ──────────────────────────────────────────────
 
+@Composable
 private fun calculatorOptionalLabel(
     language: String,
 ): String =
-    tr(
-        language = language,
-        en = "Optional",
-        id = "Opsional",
-        ar = "اختياري",
-        ms = "Pilihan",
-        ur = "اختیاری",
-        hi = "वैकल्पिक",
-    )
+    stringResource(R.string.calculator_optional)
 
+@Composable
 private fun calculatorInvalidNumberLabel(
     language: String,
 ): String =
-    tr(
-        language = language,
-        en = "Invalid number or input limit exceeded.",
-        id = "Angka tidak valid atau melebihi batas input.",
-        ar = "رقم غير صالح أو تجاوز الحد المسموح للإدخال.",
-        ms = "Nombor tidak sah atau melebihi had input.",
-        ur = "غلط عدد یا اندراج کی حد سے تجاوز۔",
-        hi = "अमान्य संख्या या इनपुट सीमा पार हो गई है।",
-    )
+    stringResource(R.string.calculator_invalid_number_or_input_limit_exceeded)
 
+@Composable
 private fun calculatorIntegerHint(
     language: String,
 ): String =
-    tr(
-        language = language,
-        en = "Enter a whole number.",
-        id = "Masukkan bilangan bulat.",
-        ar = "أدخل عددًا صحيحًا.",
-        ms = "Masukkan nombor bulat.",
-        ur = "صحیح عدد درج کریں۔",
-        hi = "पूर्ण संख्या दर्ज करें।",
-    )
+    stringResource(R.string.calculator_enter_a_whole_number)
 
+@Composable
 private fun calculatorNumberHint(
     language: String,
     separator: Char,
 ): String =
-    tr(
-        language = language,
-        en = "Use $separator for decimals.",
-        id = "Gunakan $separator untuk desimal.",
-        ar = "استخدم $separator للفاصلة العشرية.",
-        ms = "Gunakan $separator untuk perpuluhan.",
-        ur = "اعشاریہ کے لیے $separator استعمال کریں۔",
-        hi = "दशमलव के लिए $separator का उपयोग करें।",
-    )
+    stringResource(R.string.calculator_decimal_separator_hint, separator)

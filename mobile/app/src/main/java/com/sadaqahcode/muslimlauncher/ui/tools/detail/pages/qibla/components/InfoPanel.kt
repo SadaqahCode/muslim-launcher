@@ -33,7 +33,8 @@ import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.PermissionStat
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.QiblaUiState
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.SensorStatus
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.pages.qibla.statusText
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 import java.text.DateFormat
 import java.text.NumberFormat
 import java.util.Date
@@ -68,8 +69,7 @@ fun InfoPanel(
         )
         if (distance != null && distance > 0) {
             Text(
-                text = "${NumberFormat.getIntegerInstance().format(distance)} km " +
-                        tr(language, "dari Ka'bah", "from the Kaaba"),
+                text = stringResource(R.string.qibla_distance_from_kaaba, NumberFormat.getIntegerInstance().format(distance)),
                 style = MaterialTheme.typography.bodyMedium,
                 color = lsScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -78,21 +78,13 @@ fun InfoPanel(
 
         when (state.sensor) {
             SensorStatus.NeedsCalibration -> NoticeCard(
-                text = tr(
-                    language,
-                    "Kompas kurang akurat. Ketuk untuk cara kalibrasi.",
-                    "The compass is not accurate. Tap to see how to calibrate.",
-                ),
+                text = stringResource(R.string.qibla_the_compass_is_not_accurate_tap),
                 onClick = onShowCalibration,
                 scheme = defaultScheme,
             )
 
             SensorStatus.Unavailable -> NoticeCard(
-                text = tr(
-                    language,
-                    "Kompas tidak terbaca. Ketuk untuk info.",
-                    "No compass reading. Tap for details.",
-                ),
+                text = stringResource(R.string.qibla_no_compass_reading_tap_for_details),
                 onClick = onShowCalibration,
                 scheme = defaultScheme,
             )
@@ -159,8 +151,8 @@ private fun LocationCard(
                 color = defaultScheme.onSurface,
             )
             val source = when (location.origin) {
-                LocationOrigin.Device -> tr(language, "Dari perangkat", "From your device")
-                LocationOrigin.Manual -> tr(language, "Diisi manual", "Entered manually")
+                LocationOrigin.Device -> stringResource(R.string.qibla_from_your_device)
+                LocationOrigin.Manual -> stringResource(R.string.qibla_entered_manually)
             }
             val timeFormatted = remember(location.savedAtMillis) {
                 DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.MEDIUM)
@@ -185,28 +177,16 @@ private fun LocationCard(
 
         } else {
             Text(
-                text = tr(language, "Lokasi dibutuhkan", "Location needed"),
+                text = stringResource(R.string.qibla_location_needed),
                 style = MaterialTheme.typography.titleSmall,
                 color = defaultScheme.onSurface,
             )
             Text(
                 text = when {
-                    state.locationBusy -> tr(language, "Mencari lokasi…", "Finding your location…")
-                    state.permission == PermissionState.Blocked -> tr(
-                        language,
-                        "Izin lokasi ditolak. Aktifkan lewat pengaturan aplikasi, atau isi lokasi manual.",
-                        "Location permission was denied. Enable it in app settings, or enter a location manually.",
-                    )
-                    state.permission == PermissionState.NotGranted -> tr(
-                        language,
-                        "Lokasi perkiraan dipakai untuk menghitung arah dan disimpan di HP ini.",
-                        "Approximate location is used to work out the direction and is saved on this phone.",
-                    )
-                    else -> tr(
-                        language,
-                        "Lokasi belum didapat. Coba lagi atau isi manual.",
-                        "Could not get your location. Try again or enter it manually.",
-                    )
+                    state.locationBusy -> stringResource(R.string.qibla_finding_your_location)
+                    state.permission == PermissionState.Blocked -> stringResource(R.string.qibla_location_permission_was_denied_enable_it)
+                    state.permission == PermissionState.NotGranted -> stringResource(R.string.qibla_approximate_location_is_used_to_work)
+                    else -> stringResource(R.string.qibla_could_not_get_your_location_try)
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = defaultScheme.onSurfaceVariant,
@@ -215,10 +195,10 @@ private fun LocationCard(
 
         val problem = when (state.locationProblem) {
             LocationProblem.LocationOff ->
-                tr(language, "Layanan lokasi di perangkat sedang mati.", "Location services are turned off.")
+                stringResource(R.string.qibla_location_services_are_turned_off)
 
             LocationProblem.Failed ->
-                tr(language, "Lokasi baru belum didapat.", "Could not get a new location.")
+                stringResource(R.string.qibla_could_not_get_a_new_location)
 
             LocationProblem.None -> null
         }
@@ -239,9 +219,9 @@ private fun LocationCard(
             when (state.permission) {
                 PermissionState.Granted -> SmallButton(
                     label = when {
-                        state.locationBusy -> tr(language, "Mencari…", "Finding…")
-                        location != null -> tr(language, "Perbarui", "Refresh")
-                        else -> tr(language, "Coba lagi", "Try again")
+                        state.locationBusy -> stringResource(R.string.qibla_finding)
+                        location != null -> stringResource(R.string.qibla_refresh)
+                        else -> stringResource(R.string.qibla_try_again)
                     },
                     filled = true,
                     enabled = !state.locationBusy,
@@ -251,7 +231,7 @@ private fun LocationCard(
                 )
 
                 PermissionState.NotGranted -> SmallButton(
-                    label = tr(language, "Izinkan lokasi", "Allow location"),
+                    label = stringResource(R.string.qibla_allow_location),
                     filled = true,
                     onClick = onRequestPermission,
                     scheme = defaultScheme,
@@ -259,7 +239,7 @@ private fun LocationCard(
                 )
 
                 PermissionState.Blocked -> SmallButton(
-                    label = tr(language, "Buka pengaturan", "Open settings"),
+                    label = stringResource(R.string.qibla_open_settings),
                     filled = true,
                     onClick = onOpenSettings,
                     scheme = defaultScheme,
@@ -270,11 +250,7 @@ private fun LocationCard(
 
         if (location != null && state.permission != PermissionState.Granted) {
             Text(
-                text = tr(
-                    language,
-                    "Izin lokasi mati. Lokasi tersimpan tetap dipakai.",
-                    "Location permission is off. Your saved location is still used.",
-                ),
+                text = stringResource(R.string.qibla_location_permission_is_off_your_saved),
                 style = MaterialTheme.typography.bodySmall,
                 color = defaultScheme.onSurfaceVariant,
                 modifier = Modifier.fillMaxWidth(),

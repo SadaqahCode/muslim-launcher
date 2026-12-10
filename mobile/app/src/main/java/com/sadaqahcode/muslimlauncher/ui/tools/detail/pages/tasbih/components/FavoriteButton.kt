@@ -7,7 +7,8 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
-import com.sadaqahcode.muslimlauncher.util.tr
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 
 @Composable
@@ -21,9 +22,9 @@ fun FavoriteButton(
         Icon(
             imageVector = if (favorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
             contentDescription = if (favorite) {
-                tr(language, "Lepas dari favorit", "Remove from favorites")
+                stringResource(R.string.tasbih_remove_from_favorites)
             } else {
-                tr(language, "Sematkan ke favorit", "Pin to favorites")
+                stringResource(R.string.tasbih_pin_to_favorites)
             },
             tint = if (favorite) scheme.onSurface else scheme.onSurfaceVariant,
         )

@@ -20,7 +20,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.domain.model.Tool
 import com.sadaqahcode.muslimlauncher.ui.tools.detail.components.PageHeader
-import com.sadaqahcode.muslimlauncher.util.tr
+import com.sadaqahcode.muslimlauncher.R
 
 @Composable
 fun HeaderQibla(
@@ -31,6 +31,8 @@ fun HeaderQibla(
     onClose: () -> Unit,
     onOpenGuide: (() -> Unit)? = null,
     onOpenPermissionStatus: (() -> Unit)? = null,
+    permissionModifier: Modifier = Modifier,
+    guideModifier: Modifier = Modifier,
 ) {
     Row(
         modifier = Modifier
@@ -66,23 +68,19 @@ fun HeaderQibla(
         // right
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (onOpenPermissionStatus != null) {
-                IconButton(onClick = onOpenPermissionStatus) {
+                IconButton(onClick = onOpenPermissionStatus, modifier = permissionModifier) {
                     Icon(
                         imageVector = Icons.Outlined.MyLocation,
-                        contentDescription = tr(
-                            language,
-                            "Status Izin Lokasi",
-                            "Location Permission Status",
-                        ),
+                        contentDescription = stringResource(R.string.qibla_location_permission_status),
                         tint = lcScheme.onSurfaceVariant,
                     )
                 }
             }
             if (onOpenGuide != null) {
-                IconButton(onClick = onOpenGuide) {
+                IconButton(onClick = onOpenGuide, modifier = guideModifier) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Outlined.HelpOutline,
-                        contentDescription = tr(language, "Panduan", "Guide"),
+                        contentDescription = stringResource(R.string.qibla_guide),
                         tint = lcScheme.onSurfaceVariant,
                     )
                 }

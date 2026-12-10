@@ -26,6 +26,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.sadaqahcode.muslimlauncher.domain.model.AppTextSize
 import com.sadaqahcode.muslimlauncher.ui.theme.glass
+import androidx.compose.ui.res.stringResource
+import com.sadaqahcode.muslimlauncher.R
 
 @Composable
 internal fun EmptyWidgetState(
@@ -47,13 +49,13 @@ internal fun EmptyWidgetState(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
-                "No widgets yet.",
+                stringResource(R.string.widgets_empty_title),
                 style = textScale.scaled(MaterialTheme.typography.titleMedium),
                 color = lc.onBackground,
             )
             Spacer(Modifier.height(6.dp))
             Text(
-                "Add tasks, calendar, or others.",
+                stringResource(R.string.widgets_empty_hint),
                 style = textScale.scaled(MaterialTheme.typography.bodySmall),
                 color = lc.onBackground.copy(alpha = 0.65f),
             )
@@ -70,7 +72,7 @@ internal fun EmptyWidgetState(
                 ),
             ) {
                 Text(
-                    text = "Add a widget",
+                    text = stringResource(R.string.widgets_add),
                     style = textScale.scaled(MaterialTheme.typography.bodyMedium).copy(
                         fontWeight = FontWeight.Medium
                     ),
@@ -103,7 +105,7 @@ internal fun AddWidgetRow(
             ),
         ) {
             Text(
-                text = "+ Add widget",
+                text = stringResource(R.string.widgets_add_inline),
                 style = textScale.scaled(MaterialTheme.typography.bodyMedium).copy(
                     fontWeight = FontWeight.Medium
                 ),

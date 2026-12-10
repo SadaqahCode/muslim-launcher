@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_adhkar_load_failed">اذکار لوڈ نہیں ہو سکے۔</string>
+    <string name="tool_dua_catalogue_load_failed">دعاؤں کی فہرست لوڈ نہیں ہو سکی۔</string>
+    <string name="tool_dua_content_load_failed">دعا لوڈ نہیں ہو سکی۔</string>
+    <string name="tool_dua_preferences_read_failed">دعاؤں کی ترجیحات پڑھی نہیں جا سکیں۔</string>
+    <string name="tool_dua_preferences_write_failed">دعاؤں کی ترجیحات محفوظ نہیں ہو سکیں۔</string>
+    <string name="tool_salawat_load_failed">درود لوڈ نہیں ہو سکا۔</string>
+    <string name="tool_tasbih_load_failed">ذکر لوڈ نہیں ہو سکا۔</string>
+</resources>
