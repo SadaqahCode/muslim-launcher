@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_all_apps">All</string>
+    <string name="app_category_deen_drawer">Deen (Religion)</string>
+    <string name="app_category_necessary_short">Necessary</string>
+    <string name="app_category_optional_short">Optional</string>
+    <string name="app_category_deen_description">Quran, prayer, Islamic learning, and zakat</string>
+    <string name="app_category_necessary_description">Work, banking, family, and maps</string>
+    <string name="app_category_optional_description">Shopping, news, and entertainment</string>
+    <string name="app_category_fitnah_description">Social media feeds, dating, short videos, and gossip</string>
+</resources>
