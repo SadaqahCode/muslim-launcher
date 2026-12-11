@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="asmaul_husna_expanded">Expanded</string>
+    <string name="asmaul_husna_collapsed">Collapsed</string>
+    <string name="asmaul_husna_search_names">Search names...</string>
+    <string name="asmaul_husna_clear_search">Clear search</string>
+    <plurals name="asmaul_husna_name_count">
+        <item quantity="zero">%1$d names</item>
+        <item quantity="one">%1$d name</item>
+        <item quantity="two">%1$d names</item>
+        <item quantity="few">%1$d names</item>
+        <item quantity="many">%1$d names</item>
+        <item quantity="other">%1$d names</item>
+    </plurals>
+    <string name="asmaul_husna_search_count">%1$d of %2$d names</string>
+    <string name="asmaul_husna_no_matching_names">No matching names</string>
+    <string name="asmaul_husna_no_names_available">No names available</string>
+    <string name="asmaul_husna_select_a_name">Select a name</string>
+    <string name="asmaul_husna_previous_name">Previous name</string>
+    <string name="asmaul_husna_next_name">Next name</string>
+    <string name="asmaul_husna_scroll_to_top">Scroll to top</string>
+    <string name="asmaul_husna_explanation">Explanation</string>
+    <string name="asmaul_husna_references">References</string>
+</resources>
