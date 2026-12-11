@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhkar_no_remembrance_available">No remembrance available</string>
+    <string name="adhkar_showing_available_offline_content">Showing available offline content</string>
+    <string name="adhkar_retry">Retry</string>
+    <string name="adhkar_unable_to_load_remembrance">Unable to load remembrance</string>
+    <string name="adhkar_scroll_to_top">Scroll to top</string>
+    <string name="adhkar_refresh">Refresh</string>
+    <string name="adhkar_no_favorites_yet">No favorites yet</string>
+    <string name="adhkar_remove_from_favorites">Remove from favorites</string>
+    <string name="adhkar_add_to_favorites">Add to favorites</string>
+    <plurals name="adhkar_item_count">
+        <item quantity="one">%1$d item</item>
+        <item quantity="few">%1$d items</item>
+        <item quantity="many">%1$d items</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+    <string name="adhkar_all">All</string>
+    <string name="adhkar_favorites">Favorites</string>
+    <string name="adhkar_expanded">Expanded</string>
+    <string name="adhkar_collapsed">Collapsed</string>
+    <string name="adhkar_hadith_reference">Hadith &amp; reference</string>
+    <string name="adhkar_morning">Morning</string>
+    <string name="adhkar_evening">Evening</string>
+    <string name="adhkar_morning_evening">Morning &amp; Evening</string>
+</resources>
