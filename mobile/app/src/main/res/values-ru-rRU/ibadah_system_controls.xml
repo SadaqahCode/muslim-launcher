@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ibadah_dnd_title">Do Not Disturb</string>
+    <string name="ibadah_dnd_turn_on">Turn on DND</string>
+    <string name="ibadah_dnd_turn_off">Turn off DND</string>
+    <string name="ibadah_dnd_back">Back</string>
+    <string name="ibadah_dnd_intro">Do Not Disturb quiets calls and notifications so you can focus on worship. Android applies your Do Not Disturb exceptions.</string>
+    <string name="ibadah_dnd_access_step">1. Allow access</string>
+    <string name="ibadah_dnd_access_hint">Open Android Settings, select Muslim Launcher, and allow Do Not Disturb access.</string>
+    <string name="ibadah_dnd_access_granted">Muslim Launcher has Do Not Disturb access.</string>
+    <string name="ibadah_dnd_open_access">Open Do Not Disturb access settings</string>
+    <string name="ibadah_dnd_enable_step">2. Turn on Do Not Disturb</string>
+    <string name="ibadah_dnd_enable_hint">Once access is granted, DND turns on when you enter Ibadah Mode. Ending the mode turns off the rule created by Muslim Launcher.</string>
+    <string name="ibadah_dnd_update_failed">Could not update Do Not Disturb.</string>
+    <string name="ibadah_battery_saver">Battery Saver settings</string>
+    <string name="ibadah_battery_saver_on">Battery Saver is on. Open settings</string>
+    <string name="ibadah_system_settings_unavailable">This setting is unavailable on this device.</string>
+</resources>

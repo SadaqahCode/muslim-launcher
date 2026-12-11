@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallpaper_darken_title">Darken image</string>
+    <string name="wallpaper_darken_hint">Dim bright wallpaper to make light text easier to read.</string>
+    <string name="wallpaper_darken_intensity">Darkening intensity</string>
+</resources>

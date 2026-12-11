@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_no_pins">No pinned apps yet.</string>
+    <string name="home_no_pins_hint">Swipe up for all apps.\nPress and hold one to pin it.</string>
+    <string name="home_open_drawer">Open all apps</string>
+    <string name="home_shade_starting">Almost ready. Try swiping again in a moment.</string>
+    <string name="home_device_admin_explanation">Allow Muslim Launcher to lock the screen when you double-tap.</string>
+    <string name="home_pause_requires_android_9">Pausing work requires Android 9 or later.</string>
+    <string name="home_pause_requires_default">Set Muslim Launcher as your default launcher to pause work.</string>
+    <string name="home_work_profile_error">Unable to change the work profile state.</string>
+    <string name="home_pin_full">Home holds up to %1$d pinned apps. Unpin one to make room.</string>
+    <string name="app_menu_pin">Pin to Home</string>
+    <string name="app_menu_pin_limit">Limit: %1$d apps</string>
+    <string name="app_menu_category_question">What does this app mean for your heart?</string>
+    <string name="app_menu_category_hint">This category is a suggestion. Tap a category to choose it.</string>
+    <string name="app_menu_change_category">Change category</string>
+    <string name="app_menu_info">App info</string>
+    <string name="app_menu_uninstall">Uninstall</string>
+    <string name="drawer_personal">Personal</string>
+    <string name="drawer_work">Work</string>
+    <string name="drawer_work_apps_paused">Work apps are paused</string>
+    <string name="drawer_work_apps_active">Work apps are active</string>
+    <string name="drawer_resume">Resume</string>
+    <string name="drawer_pause">Pause</string>
+    <string name="drawer_close_all_apps">Close the app drawer</string>
+    <string name="drawer_work_paused">Work profile is paused</string>
+    <string name="drawer_work_paused_hint">Work apps are hidden until you resume them.</string>
+    <string name="drawer_resume_work">Resume work profile</string>
+    <string name="drawer_search">Search apps</string>
+    <string name="drawer_clear_search">Clear search</string>
+</resources>

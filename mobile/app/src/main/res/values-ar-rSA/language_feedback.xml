@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_feedback_description">Help improve a translation or add a language that’s missing.</string>
+    <string name="language_feedback_action">Contribute a translation</string>
+</resources>

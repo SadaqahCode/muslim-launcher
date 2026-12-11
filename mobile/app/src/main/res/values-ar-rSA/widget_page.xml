@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widgets_title">Widgets</string>
+    <string name="widgets_reorder_action">Reorder widgets and shortcuts</string>
+    <string name="widgets_back_home">Back to Home</string>
+    <string name="widgets_adding">Adding widget…</string>
+    <string name="widgets_picker_title">Add to widget page</string>
+    <string name="widgets_picker_hint">Choose an app to see its widgets and shortcuts.</string>
+    <string name="widgets_picker_empty">No widgets or shortcuts are available on this device.</string>
+    <string name="widgets_collapse">Collapse</string>
+    <string name="widgets_expand">Expand</string>
+    <string name="widgets_empty_title">No widgets yet.</string>
+    <string name="widgets_empty_hint">Add a calendar, tasks, or other widgets.</string>
+    <string name="widgets_add">Add a widget</string>
+    <string name="widgets_add_inline">+ Add widget</string>
+    <string name="widgets_reorder_title">Reorder</string>
+    <string name="widgets_reorder_hint">Use the arrows to reorder. Tap the trash icon to remove an item.</string>
+    <string name="widgets_move_up">Move up</string>
+    <string name="widgets_move_down">Move down</string>
+    <string name="widgets_remove">Remove</string>
+    <string name="widgets_remove_shortcut">Remove shortcut</string>
+    <string name="widgets_remove_widget">Remove widget</string>
+    <string name="widgets_selected">Selected</string>
+    <string name="widgets_size_auto">Auto</string>
+    <string name="widgets_size_small">Small</string>
+    <string name="widgets_size_medium">Medium</string>
+    <string name="widgets_size_large">Large</string>
+    <string name="widgets_counts">%1$s · %2$s</string>
+    <plurals name="widgets_count">
+        <item quantity="zero">%1$d widgets</item>
+        <item quantity="one">%1$d widget</item>
+        <item quantity="two">%1$d widgets</item>
+        <item quantity="few">%1$d widgets</item>
+        <item quantity="many">%1$d widgets</item>
+        <item quantity="other">%1$d widgets</item>
+    </plurals>
+    <plurals name="widgets_shortcut_count">
+        <item quantity="zero">%1$d shortcuts</item>
+        <item quantity="one">%1$d shortcut</item>
+        <item quantity="two">%1$d shortcuts</item>
+        <item quantity="few">%1$d shortcuts</item>
+        <item quantity="many">%1$d shortcuts</item>
+        <item quantity="other">%1$d shortcuts</item>
+    </plurals>
+    <plurals name="widgets_item_count">
+        <item quantity="zero">%1$d items</item>
+        <item quantity="one">%1$d item</item>
+        <item quantity="two">%1$d items</item>
+        <item quantity="few">%1$d items</item>
+        <item quantity="many">%1$d items</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+</resources>

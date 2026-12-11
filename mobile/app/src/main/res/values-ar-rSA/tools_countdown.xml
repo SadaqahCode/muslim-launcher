@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="countdown_eid_al_fitr">Eid al-Fitr</string>
+    <string name="countdown_eid_al_adha">Eid al-Adha</string>
+    <string name="countdown_hijri_new_year">Hijri New Year</string>
+    <string name="countdown_start_of_ramadan">Start of Ramadan</string>
+    <string name="countdown_day_of_arafah">Day of Arafah</string>
+    <string name="countdown_day_of_ashura">Day of Ashura</string>
+    <string name="countdown_confirmed">Confirmed</string>
+    <string name="countdown_scheduled">Scheduled</string>
+    <string name="countdown_estimated">Estimated</string>
+    <string name="countdown_unknown">Unknown</string>
+    <string name="countdown_failed_to_load_calendars">Failed to load calendars</string>
+    <string name="countdown_no_calendars_available">No calendars available</string>
+    <string name="countdown_failed_to_load_countdown_events">Failed to load countdown events</string>
+    <string name="countdown_no_calendars_available_2">No calendars available</string>
+    <string name="countdown_countdown_events_are_unavailable">Countdown events are unavailable</string>
+    <string name="countdown_try_again">Try again</string>
+    <string name="countdown_calendar">Calendar</string>
+    <string name="countdown_select_calendar">Select calendar</string>
+    <string name="countdown_authority">Authority</string>
+    <string name="countdown_status">Status</string>
+    <string name="countdown_notes">Notes</string>
+    <string name="countdown_view_source">View source</string>
+    <string name="countdown_unable_to_open_source">Unable to open source</string>
+    <string name="countdown_upcoming_events">Upcoming events</string>
+    <string name="countdown_no_upcoming_events">No upcoming events</string>
+    <string name="countdown_no_other_upcoming_events">No other upcoming events</string>
+    <string name="countdown_past_events">Past events</string>
+    <string name="countdown_hide_past_events">Hide past events</string>
+    <string name="countdown_show_past_events">Show past events</string>
+    <string name="countdown_dates_follow_the_selected_calendar_unconfirmed">Dates follow the selected calendar. Unconfirmed dates may change.</string>
+    <string name="countdown_today">Today</string>
+    <plurals name="countdown_days">
+        <item quantity="zero">days</item>
+        <item quantity="one">day</item>
+        <item quantity="two">days</item>
+        <item quantity="few">days</item>
+        <item quantity="many">days</item>
+        <item quantity="other">days</item>
+    </plurals>
+    <string name="countdown_refresh">Refresh</string>
+    <string name="countdown_next_event">Next event</string>
+    <plurals name="countdown_days_remaining">
+        <item quantity="zero">days remaining</item>
+        <item quantity="one">day remaining</item>
+        <item quantity="two">days remaining</item>
+        <item quantity="few">days remaining</item>
+        <item quantity="many">days remaining</item>
+        <item quantity="other">days remaining</item>
+    </plurals>
+    <string name="countdown_event_information">Event information</string>
+    <string name="countdown_ah">AH</string>
+</resources>

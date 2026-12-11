@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ibadah_guide_next">Next</string>
+    <string name="ibadah_guide_battery_title">Battery Saver</string>
+    <string name="ibadah_guide_dnd">Quiet calls and notifications so you can focus on worship. Allow access if you want Muslim Launcher to turn it on when you enter this mode.</string>
+    <string name="ibadah_guide_battery">Open Android’s Battery Saver settings to reduce battery use in the background.</string>
+    <string name="ibadah_guide_exit">Return to the regular Home screen. This also turns off the Do Not Disturb rule started by Ibadah Mode.</string>
+    <string name="ibadah_guide_tools">Open Islamic tools such as Qibla, Tasbih, and Adhkar from here.</string>
+    <string name="ibadah_guide_apps">Choose the apps you want within reach while in Ibadah Mode.</string>
+</resources>

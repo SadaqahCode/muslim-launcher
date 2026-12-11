@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_opening_settings_title">Opening apps</string>
+    <string name="app_opening_overview_hint">Confirmation and app categories</string>
+    <string name="app_opening_settings_description">Choose which apps open directly and which show a short pause before opening.</string>
+    <string name="app_opening_policy_heading">Opening policy</string>
+    <string name="app_opening_direct">Open directly</string>
+    <string name="app_opening_confirm">Confirm first</string>
+    <string name="app_opening_always_confirm">Always ask for confirmation.</string>
+    <string name="app_opening_reset">Reset to defaults</string>
+    <string name="app_opening_policy_details">Dunya covers everyday responsibilities and optional activities. Fitnah Risk is a category for apps you prefer to approach with extra care. Your default Phone and SMS apps always open directly.</string>
+    <string name="app_opening_settings_failed">Could not save your changes.</string>
+    <string name="app_categories_title">App categories</string>
+    <string name="app_categories_manage">Organize apps</string>
+    <string name="app_categories_description">Select one or more apps and move them to a category.</string>
+    <string name="app_categories_selected">Selected (%1$d)</string>
+    <string name="app_categories_move">Move to…</string>
+    <string name="app_categories_search">Search apps</string>
+    <string name="app_categories_empty">No matching apps.</string>
+    <string name="app_categories_profile">%1$s · Work profile</string>
+    <string name="app_categories_saved">App categories updated.</string>
+</resources>
