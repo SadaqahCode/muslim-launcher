@@ -1,0 +1,82 @@
+name: Islamic Tool Request
+description: Suggest a new Islamic tool or an improvement to an existing tool.
+title: "[Tool]: "
+labels:
+  - enhancement
+  - islamic-tools
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for sharing your suggestion.
+
+        Muslim Launcher aims to provide practical Islamic tools that support Muslims in their daily lives.
+
+        Please describe the need behind your suggestion. Submitting a request does not necessarily guarantee its implementation.
+
+  - type: input
+    id: tool_name
+    attributes:
+      label: Tool name
+      placeholder: "e.g. Zakat Calculator"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: request_type
+    attributes:
+      label: Request type
+      options:
+        - New Islamic tool
+        - Improvement to an existing tool
+    validations:
+      required: true
+
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Purpose and need
+      description: What need would this tool address, and how would it benefit Muslims in their daily lives?
+    validations:
+      required: true
+
+  - type: textarea
+    id: functionality
+    attributes:
+      label: Suggested functionality
+      description: Describe how you would expect the tool to work.
+    validations:
+      required: false
+
+  - type: textarea
+    id: use_cases
+    attributes:
+      label: Use cases
+      description: Describe situations in which this tool would be useful.
+    validations:
+      required: false
+
+  - type: textarea
+    id: references
+    attributes:
+      label: Islamic sources or references
+      description: Provide relevant Islamic sources, scholarly references, or authoritative resources, if applicable.
+    validations:
+      required: false
+
+  - type: textarea
+    id: considerations
+    attributes:
+      label: Special considerations
+      description: Describe any relevant differences in Islamic jurisprudence, regional practices, languages, or data sources.
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional information
+      description: Include any examples, screenshots, or other relevant information.
+    validations:
+      required: false
