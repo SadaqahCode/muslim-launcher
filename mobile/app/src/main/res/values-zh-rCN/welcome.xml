@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="welcome_title">Begin with intention</string>
+    <string name="welcome_description">See prayer times on Home and take a moment to reflect before opening an app.</string>
+    <string name="welcome_privacy">No ads. No analytics. No tracking.</string>
+    <string name="welcome_try">Try it first</string>
+    <string name="welcome_set_default">Set as default launcher</string>
+    <string name="welcome_home_settings_error">Unable to open Android Home settings.</string>
+</resources>
