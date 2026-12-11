@@ -46,3 +46,20 @@ jobs:
             git commit -m "docs: update contributors"
             git push
           fi
+
+      - name: Redeploy website
+        env:
+          URL_REDEPLOY_WEBSITE: ${{ secrets.URL_REDEPLOY_WEBSITE }}
+        run: |
+          if [ -z "$URL_REDEPLOY_WEBSITE" ]; then
+            echo "::error::URL_REDEPLOY_WEBSITE secret is not configured."
+            exit 1
+          fi
+
+          curl --fail --silent --show-error \
+            --max-time 30 \
+            --request POST \
+            --output /dev/null \
+            "$URL_REDEPLOY_WEBSITE"
+
+          echo "Website redeployment triggered successfully."
