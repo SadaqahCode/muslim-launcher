@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="salawat_choose_a_salawat">Choose a salawat</string>
+    <string name="salawat_retry">Retry</string>
+    <string name="salawat_no_favorites_yet">No favorites yet</string>
+    <string name="salawat_no_salawat_available">No salawat available</string>
+    <string name="salawat_remove_from_favorites">Remove from favorites</string>
+    <string name="salawat_add_to_favorites">Add to favorites</string>
+    <string name="salawat_all">All</string>
+    <string name="salawat_favorites">Favorites</string>
+    <string name="salawat_expanded">Expanded</string>
+    <string name="salawat_collapsed">Collapsed</string>
+    <string name="salawat_context_reference">Context &amp; reference</string>
+    <string name="salawat_context">Context</string>
+</resources>
