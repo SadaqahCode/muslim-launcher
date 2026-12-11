@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_adhkar_load_failed">Failed to load adhkar content.</string>
+    <string name="tool_dua_catalogue_load_failed">Failed to load dua catalogue.</string>
+    <string name="tool_dua_content_load_failed">Failed to load dua content.</string>
+    <string name="tool_dua_preferences_read_failed">Failed to read dua preferences.</string>
+    <string name="tool_dua_preferences_write_failed">Failed to save dua preferences.</string>
+    <string name="tool_salawat_load_failed">Failed to load salawat content.</string>
+    <string name="tool_tasbih_load_failed">Failed to load dhikr content.</string>
+</resources>
