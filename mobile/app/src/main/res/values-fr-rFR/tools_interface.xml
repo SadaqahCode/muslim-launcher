@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tools_tools">Tools</string>
+    <string name="tools_daily_islamic_essentials">Daily Islamic essentials</string>
+    <string name="tools_back_to_home">Back to home</string>
+    <string name="tools_manage_tools">Manage tools</string>
+    <string name="tools_reorder">Reorder</string>
+    <string name="tools_use_arrows_to_reorder_toggle_to">Use arrows to reorder · toggle to enable / disable</string>
+    <string name="tools_move_up">Move up</string>
+    <string name="tools_move_down">Move down</string>
+    <string name="tools_tool_not_found">Tool not found</string>
+    <string name="tools_this_tool_is_not_available">This tool is not available.</string>
+    <string name="tools_it_may_have_been_removed_or">It may have been removed or renamed in this version.</string>
+    <string name="tools_this_tool_is_not_ready_yet">This tool is not ready yet.</string>
+</resources>
