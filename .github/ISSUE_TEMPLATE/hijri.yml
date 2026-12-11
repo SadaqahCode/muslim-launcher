@@ -1,0 +1,131 @@
+name: Hijri Calendar Issue
+description: Report missing, incorrect, or unexpected Hijri calendar dates.
+title: "[Hijri]: "
+labels:
+  - hijri
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a Hijri calendar issue.
+
+        Hijri dates may vary depending on calendar providers, calculation methods, moon sightings, and local Islamic authorities.
+
+        A difference between two sources does not necessarily indicate an error. Please provide the relevant details to help us investigate.
+
+  - type: input
+    id: app_version
+    attributes:
+      label: App version
+      placeholder: "e.g. 0.26.33"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: Issue type
+      options:
+        - Incorrect Hijri date
+        - Missing Hijri date
+        - Unable to retrieve Hijri calendar data
+        - Hijri date not updated
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: country
+    attributes:
+      label: Country
+      placeholder: "e.g. Indonesia"
+    validations:
+      required: true
+
+  - type: input
+    id: region
+    attributes:
+      label: City or region
+      placeholder: "e.g. Central Java"
+    validations:
+      required: false
+
+  - type: input
+    id: provider
+    attributes:
+      label: Hijri calendar provider
+      description: Enter the provider currently selected in Muslim Launcher.
+    validations:
+      required: true
+
+  - type: input
+    id: calendar_method
+    attributes:
+      label: Calendar method
+      description: Enter the selected calendar method, if applicable.
+    validations:
+      required: false
+
+  - type: input
+    id: gregorian_date
+    attributes:
+      label: Affected Gregorian date or date range
+      placeholder: "e.g. 2026-12-11"
+    validations:
+      required: true
+
+  - type: input
+    id: displayed_date
+    attributes:
+      label: Hijri date displayed in Muslim Launcher
+      placeholder: "e.g. 1 Rajab 1448 AH"
+    validations:
+      required: false
+
+  - type: input
+    id: expected_date
+    attributes:
+      label: Expected Hijri date
+      description: Provide the expected Hijri date, if known.
+    validations:
+      required: false
+
+  - type: textarea
+    id: references
+    attributes:
+      label: Reference or comparison source
+      description: Provide the source of the expected Hijri date, such as an official calendar, moon sighting announcement, Islamic authority, or website.
+    validations:
+      required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the issue
+      description: Explain what happened or what appears to be incorrect.
+    validations:
+      required: true
+
+  - type: textarea
+    id: error_details
+    attributes:
+      label: Error message or error code
+      description: Provide any error message displayed by Muslim Launcher, if applicable.
+    validations:
+      required: false
+
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Screenshots
+      description: Attach relevant screenshots, preferably showing the Hijri date and selected provider. Remove sensitive information before uploading.
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional information
+    validations:
+      required: false
