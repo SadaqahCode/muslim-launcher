@@ -1,0 +1,119 @@
+name: Manual Location Issue
+description: Report missing, incorrect, or unavailable locations when selecting a location manually.
+title: "[Location]: "
+labels:
+  - location
+  - manual-location
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a manual location issue.
+
+        Location availability may depend on the location directory, administrative boundaries, and supported data providers.
+
+        Please provide the relevant location details to help us investigate.
+
+  - type: input
+    id: app_version
+    attributes:
+      label: App version
+      placeholder: "e.g. 0.26.33"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: Issue type
+      options:
+        - Country not listed
+        - City or locality not listed
+        - Incorrect location name
+        - Incorrect administrative region
+        - Duplicate location
+        - Unable to select or save location
+        - Location not supported by the provider
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: country
+    attributes:
+      label: Country
+      placeholder: "e.g. Indonesia"
+    validations:
+      required: true
+
+  - type: input
+    id: administrative_region
+    attributes:
+      label: State, province, or administrative region
+      placeholder: "e.g. Central Java"
+    validations:
+      required: false
+
+  - type: input
+    id: city
+    attributes:
+      label: City or locality
+      placeholder: "e.g. Ambarawa"
+    validations:
+      required: false
+
+  - type: input
+    id: provider
+    attributes:
+      label: Selected provider
+      description: Enter the selected prayer times or Hijri calendar provider, if relevant.
+    validations:
+      required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the issue
+      description: Explain what happened when searching for or selecting the location.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_location
+    attributes:
+      label: Expected location information
+      description: Provide the correct location name, administrative region, or other expected information, if known.
+    validations:
+      required: false
+
+  - type: textarea
+    id: references
+    attributes:
+      label: Sources or references
+      description: Provide relevant geographic references, official administrative data, or public map links, if available.
+    validations:
+      required: false
+
+  - type: textarea
+    id: error_details
+    attributes:
+      label: Error message or error code
+      description: Provide any error message displayed by Muslim Launcher, if applicable.
+    validations:
+      required: false
+
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Screenshots
+      description: Attach relevant screenshots. Remove personal or sensitive information before uploading.
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional information
+    validations:
+      required: false
