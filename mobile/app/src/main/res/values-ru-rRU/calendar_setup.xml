@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calendar_salat">Prayer times</string>
+    <string name="calendar_hijri">Hijri date</string>
+    <string name="calendar_next_prayer">Next prayer</string>
+    <string name="calendar_time_remaining">in %1$s</string>
+    <string name="calendar_provider">Provider</string>
+    <string name="calendar_loading">Loading…</string>
+    <string name="calendar_apply">Save and load</string>
+    <string name="calendar_location_required">Choose a location with a country and time zone.</string>
+    <string name="calendar_provider_error">Could not load providers.</string>
+    <string name="calendar_no_providers">No providers are available for this country.</string>
+    <string name="calendar_method">Calculation method</string>
+    <string name="calendar_asr">Asr method</string>
+    <string name="calendar_high_latitude">High latitude rule</string>
+    <string name="calendar_timezone">Time zone</string>
+    <string name="calendar_rule_unavailable">This option is unavailable for the selected year.</string>
+    <string name="calendar_apply_error">Could not load the calendar. Try again.</string>
+    <string name="calendar_cached">Saved for %1$s to %2$s</string>
+    <string name="calendar_partial">Partial data saved for %1$s to %2$s</string>
+    <string name="calendar_provider_cached_warning">Using your saved provider list. Could not refresh it.</string>
+    <string name="calendar_saved_notice">Calendar saved.</string>
+    <string name="calendar_partial_notice">Part of the calendar was saved.</string>
+    <string name="calendar_feedback_salat">Missing a prayer schedule provider for your country? Let us know which one you use.</string>
+    <string name="calendar_feedback_hijri">Missing a Hijri calendar provider for your country? Let us know which one you use.</string>
+    <string name="calendar_feedback_action">Suggest a provider</string>
+    <string name="calendar_salat_saved_notice">Prayer schedule saved.</string>
+    <string name="calendar_salat_partial_notice">Part of the prayer schedule was saved.</string>
+    <string name="calendar_salat_apply_error">Could not load the prayer schedule.</string>
+    <string name="calendar_salat_location_not_resolved">The prayer time provider couldn’t recognize this location.</string>
+</resources>
