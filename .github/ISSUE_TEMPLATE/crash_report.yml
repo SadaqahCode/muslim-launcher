@@ -1,0 +1,115 @@
+name: Crash Report
+description: Report an unexpected crash or app closing.
+title: "[Crash]: "
+labels:
+  - crash
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a crash in Muslim Launcher.
+        Please provide as much information as possible to help us identify the cause.
+
+  - type: input
+    id: app_version
+    attributes:
+      label: App version
+      placeholder: "e.g. 0.26.33"
+    validations:
+      required: true
+
+  - type: input
+    id: android_version
+    attributes:
+      label: Android version
+      placeholder: "e.g. Android 15"
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: Device manufacturer and model
+      placeholder: "e.g. Samsung Galaxy A55"
+    validations:
+      required: true
+
+  - type: input
+    id: app_language
+    attributes:
+      label: App language
+      placeholder: "e.g. English"
+    validations:
+      required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the crash
+      description: What were you doing immediately before the app crashed?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Describe how to reproduce the crash, if known.
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often does the crash occur?
+      options:
+        - Every time
+        - Sometimes
+        - Only once
+        - Not sure
+    validations:
+      required: true
+
+  - type: dropdown
+    id: recovery
+    attributes:
+      label: Can you reopen Muslim Launcher after the crash?
+      options:
+        - "Yes, the app works normally"
+        - "Yes, but it crashes again"
+        - "No, the app cannot be opened"
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: crash_logs
+    attributes:
+      label: Crash logs or stack trace
+      description: |
+        If available, paste the relevant crash logs or stack trace.
+        Remove any personal or sensitive information before submitting.
+      render: shell
+    validations:
+      required: false
+
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Screenshots or screen recordings
+      description: Attach any relevant screenshots or recordings. Remove personal or sensitive information before uploading.
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional information
+      description: Anything else that may help us investigate the crash.
+    validations:
+      required: false
