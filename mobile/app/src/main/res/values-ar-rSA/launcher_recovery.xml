@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_continue_for_now">Continue for now</string>
+    <string name="ibadah_dnd_cleanup_failed">Ibadah Mode ended. Check Do Not Disturb in Android settings.</string>
+    <string name="calendar_change_source">Change provider</string>
+    <string name="calendar_refresh_unsupported_year">This method does not support the year you need. Choose another method or provider.</string>
+    <string name="calendar_refresh_no_coverage">Your provider has no data for the date you need.</string>
+</resources>
