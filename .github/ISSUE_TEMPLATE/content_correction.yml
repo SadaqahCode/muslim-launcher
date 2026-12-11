@@ -1,0 +1,98 @@
+name: Content Correction
+description: Report incorrect or inaccurate content, translations, transliterations, or references.
+title: "[Content]: "
+labels:
+  - content
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve the accuracy of Muslim Launcher.
+
+        Please provide the affected content and, where possible, a reliable source or reference supporting the correction.
+
+  - type: input
+    id: app_version
+    attributes:
+      label: App version
+      placeholder: "e.g. 0.26.33"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: content_type
+    attributes:
+      label: Content type
+      options:
+        - Arabic text
+        - Translation
+        - Transliteration
+        - Islamic reference
+        - Application text
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: language
+    attributes:
+      label: Affected language
+      placeholder: "e.g. Arabic, Indonesian, English"
+    validations:
+      required: true
+
+  - type: input
+    id: affected_content
+    attributes:
+      label: Where is the content located?
+      placeholder: "e.g. Daily adhkar, Ibadah Mode, Settings"
+    validations:
+      required: true
+
+  - type: textarea
+    id: current_content
+    attributes:
+      label: Current content
+      description: Provide the text or content currently displayed in Muslim Launcher.
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggested_correction
+    attributes:
+      label: Suggested correction
+      description: Provide the corrected text or content, if known.
+    validations:
+      required: false
+
+  - type: textarea
+    id: explanation
+    attributes:
+      label: Reason for correction
+      description: Explain why the current content may be incorrect, inaccurate, or misleading.
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: Sources or references
+      description: Provide relevant sources, publications, or references supporting the correction, if available.
+    validations:
+      required: false
+
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Screenshots
+      description: Attach relevant screenshots. Remove personal or sensitive information before uploading.
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional information
+    validations:
+      required: false
