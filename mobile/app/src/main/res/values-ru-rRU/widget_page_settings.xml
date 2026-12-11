@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_home_screen">Home screen</string>
+    <string name="settings_widget_page_title">Widgets page</string>
+    <string name="settings_widget_page_hint">Show widgets on Home. On wide landscape screens, Tools fills that panel when widgets are hidden.</string>
+</resources>
