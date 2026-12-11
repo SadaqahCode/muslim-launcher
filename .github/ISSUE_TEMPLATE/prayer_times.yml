@@ -1,0 +1,162 @@
+name: Prayer Times Issue
+description: Report missing, inaccurate, or unexpected prayer times.
+title: "[Prayer Times]: "
+labels:
+  - prayer-times
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a prayer times issue.
+
+        Prayer times may vary depending on location, calculation methods, data providers, and local Islamic authorities.
+
+        A difference between two sources does not necessarily indicate an error. Please provide the relevant details to help us investigate.
+
+  - type: input
+    id: app_version
+    attributes:
+      label: App version
+      placeholder: "e.g. 0.26.33"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: Issue type
+      options:
+        - Incorrect prayer times
+        - Missing prayer times
+        - Unable to retrieve prayer times
+        - Incorrect prayer countdown
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: country
+    attributes:
+      label: Country
+      placeholder: "e.g. Indonesia"
+    validations:
+      required: true
+
+  - type: input
+    id: city
+    attributes:
+      label: City or locality
+      placeholder: "e.g. Semarang, Central Java"
+    validations:
+      required: true
+
+  - type: input
+    id: provider
+    attributes:
+      label: Prayer times provider
+      description: Enter the provider currently selected in Muslim Launcher.
+      placeholder: "e.g. MyQuran, Diyanet, AlAdhan"
+    validations:
+      required: true
+
+  - type: input
+    id: calculation_method
+    attributes:
+      label: Calculation method
+      description: Enter the selected calculation method, if applicable.
+    validations:
+      required: false
+
+  - type: input
+    id: affected_date
+    attributes:
+      label: Affected date or date range
+      placeholder: "e.g. 2026-12-11"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: affected_prayer
+    attributes:
+      label: Affected prayer
+      multiple: true
+      options:
+        - Fajr
+        - Sunrise
+        - Dhuhr
+        - Asr
+        - Maghrib
+        - Isha
+        - All prayer times
+        - Not applicable
+    validations:
+      required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the issue
+      description: Explain what happened or what appears to be incorrect.
+    validations:
+      required: true
+
+  - type: textarea
+    id: displayed_times
+    attributes:
+      label: Prayer times displayed in Muslim Launcher
+      placeholder: |
+        Fajr:
+        Sunrise:
+        Dhuhr:
+        Asr:
+        Maghrib:
+        Isha:
+    validations:
+      required: false
+
+  - type: textarea
+    id: expected_times
+    attributes:
+      label: Expected prayer times
+      description: Provide the expected times, if known.
+      placeholder: |
+        Fajr:
+        Sunrise:
+        Dhuhr:
+        Asr:
+        Maghrib:
+        Isha:
+    validations:
+      required: false
+
+  - type: textarea
+    id: references
+    attributes:
+      label: Reference or comparison source
+      description: Provide the source of the expected prayer times, such as a local mosque, Islamic authority, official timetable, or website.
+    validations:
+      required: false
+
+  - type: textarea
+    id: error_details
+    attributes:
+      label: Error message or error code
+      description: Provide any error message displayed by Muslim Launcher, if applicable.
+    validations:
+      required: false
+
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Screenshots
+      description: Attach relevant screenshots, preferably showing the prayer times and selected provider. Remove sensitive information before uploading.
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional information
+    validations:
+      required: false
