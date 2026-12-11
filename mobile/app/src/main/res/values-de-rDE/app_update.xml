@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_required">Update required</string>
+    <string name="app_update_available">Update available</string>
+    <string name="app_update_installed_version">Installed version</string>
+    <string name="app_update_available_version">Update version</string>
+    <string name="app_update_whats_new">What’s new</string>
+    <string name="app_update_install">Update</string>
+    <string name="app_update_later">Later</string>
+    <string name="app_update_check_again">Check again</string>
+    <string name="app_update_refresh_failed">Could not check for updates.</string>
+</resources>
