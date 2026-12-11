@@ -174,6 +174,25 @@ respective owners.
 
 ---
 
+## Contributors
+
+<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
+<!-- prettier-ignore-start -->
+<!-- markdownlint-disable -->
+<table>
+  <tbody>
+    <tr>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/cas8398"><img src="https://github.com/cas8398.png?size=80" width="80px" height="80px" alt="Cahyanudien Aziz Saputra"/><br /><sub><b>Cahyanudien Aziz Saputra</b></sub></a><br /><a href="https://github.com/SadaqahCode/muslim-launcher/commits?author=cas8398" title="Code">💻</a> <a href="#maintenance-cas8398" title="Maintenance">🚧</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/sadaqahcode-dev"><img src="https://github.com/sadaqahcode-dev.png?size=80" width="80px" height="80px" alt="Sadaqah Code Dev"/><br /><sub><b>Sadaqah Code Dev</b></sub></a><br /><a href="#maintenance-sadaqahcode-dev" title="Maintenance">🚧</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- markdownlint-restore -->
+<!-- prettier-ignore-end -->
+
+<!-- ALL-CONTRIBUTORS-LIST:END -->
+
 ## About Sadaqah Code
 
 **Sadaqah Code** is an Islamic open-source initiative building free, ad-free digital tools for Muslims.

@@ -1,0 +1,25 @@
+{
+  "projectName": "muslim-launcher",
+  "projectOwner": "SadaqahCode",
+  "repoType": "github",
+  "repoHost": "https://github.com",
+  "files": ["README.md"],
+  "imageSize": 80,
+  "contributorsPerLine": 7,
+  "contributors": [
+    {
+      "login": "cas8398",
+      "name": "Cahyanudien Aziz Saputra",
+      "avatar_url": "https://github.com/cas8398.png",
+      "profile": "https://github.com/cas8398",
+      "contributions": ["code", "maintenance"]
+    },
+    {
+      "login": "sadaqahcode-dev",
+      "name": "Sadaqah Code Dev",
+      "avatar_url": "https://github.com/sadaqahcode-dev.png",
+      "profile": "https://github.com/sadaqahcode-dev",
+      "contributions": ["maintenance"]
+    }
+  ]
+}
