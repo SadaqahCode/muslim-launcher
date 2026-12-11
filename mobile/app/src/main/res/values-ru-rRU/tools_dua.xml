@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dua_choose_a_supplication">Choose a supplication</string>
+    <string name="dua_no_supplication_content">No supplication content</string>
+    <string name="dua_scroll_to_top">Scroll to top</string>
+    <string name="dua_loading">Loading...</string>
+    <string name="dua_unable_to_load_supplications">Unable to load supplications</string>
+    <string name="dua_showing_built_in_content">Showing built-in content</string>
+    <string name="dua_unable_to_update_content">Unable to update content</string>
+    <plurals name="dua_reading_count">
+        <item quantity="one">%1$d supplication</item>
+        <item quantity="few">%1$d supplications</item>
+        <item quantity="many">%1$d supplications</item>
+        <item quantity="other">%1$d supplications</item>
+    </plurals>
+    <plurals name="dua_group_count">
+        <item quantity="one">%1$d group</item>
+        <item quantity="few">%1$d groups</item>
+        <item quantity="many">%1$d groups</item>
+        <item quantity="other">%1$d groups</item>
+    </plurals>
+    <string name="dua_refresh">Refresh</string>
+    <string name="dua_retry">Retry</string>
+    <string name="dua_remove_from_favorites">Remove from favorites</string>
+    <string name="dua_add_to_favorites">Add to favorites</string>
+    <string name="dua_no_matching_supplications">No matching supplications</string>
+    <string name="dua_no_favorites_yet">No favorites yet</string>
+    <string name="dua_no_supplications_available">No supplications available</string>
+    <string name="dua_favorites">Favorites</string>
+    <string name="dua_expanded">Expanded</string>
+    <string name="dua_collapsed">Collapsed</string>
+    <string name="dua_hadith_reference">Hadith &amp; reference</string>
+    <string name="dua_search_supplications">Search supplications...</string>
+    <string name="dua_clear_search">Clear search</string>
+</resources>
