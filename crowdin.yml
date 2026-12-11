@@ -1,0 +1,14 @@
+preserve_hierarchy: true
+
+pull_request_title: "chore(l10n): update translations"
+
+pull_request_labels:
+  - localization
+
+files:
+  - source: /mobile/app/src/main/res/values/*.xml
+    translation: /mobile/app/src/main/res/values-%android_code%/%original_file_name%
+    ignore:
+      - /mobile/app/src/main/res/values/colors.xml
+      - /mobile/app/src/main/res/values/themes.xml
+      - /mobile/app/src/main/res/values/ic_launcher_background.xml
