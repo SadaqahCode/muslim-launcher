@@ -1,0 +1,153 @@
+name: GPS Location Issue
+description: Report problems with automatic location detection using GPS.
+title: "[GPS]: "
+labels:
+  - location
+  - gps
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a GPS location issue.
+
+        Automatic location detection involves device location services, geographic data, and location resolution. Problems may occur at different stages of this process.
+
+        GitHub issues are public. Do not share your exact address, precise GPS coordinates, or other sensitive location information.
+
+  - type: input
+    id: app_version
+    attributes:
+      label: App version
+      placeholder: "e.g. 0.26.33"
+    validations:
+      required: true
+
+  - type: input
+    id: android_version
+    attributes:
+      label: Android version
+      placeholder: "e.g. Android 15"
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: Device manufacturer and model
+      placeholder: "e.g. Samsung Galaxy A55"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: Issue type
+      options:
+        - Unable to obtain device location
+        - Incorrect location detected
+        - Location detected but could not be resolved
+        - Location permission issue
+        - Location detection takes too long
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: affected_feature
+    attributes:
+      label: Affected feature
+      options:
+        - Automatic location setup
+        - Qibla direction
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: country
+    attributes:
+      label: Country
+      placeholder: "e.g. Indonesia"
+    validations:
+      required: true
+
+  - type: input
+    id: expected_location
+    attributes:
+      label: Expected city or locality
+      placeholder: "e.g. Ambarawa, Central Java"
+    validations:
+      required: false
+
+  - type: input
+    id: detected_location
+    attributes:
+      label: Detected city or locality
+      description: Enter the location displayed by Muslim Launcher, if available.
+    validations:
+      required: false
+
+  - type: input
+    id: provider
+    attributes:
+      label: Selected provider
+      description: Enter the selected prayer times or Hijri calendar provider, if relevant.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: location_permission
+    attributes:
+      label: Location permission
+      options:
+        - Precise location allowed
+        - Approximate location allowed
+        - Location permission denied
+        - Not sure
+    validations:
+      required: false
+
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often does this happen?
+      options:
+        - Every time
+        - Sometimes
+        - Only once
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the issue
+      description: Explain what happened when attempting to detect your location automatically.
+    validations:
+      required: true
+
+  - type: textarea
+    id: error_details
+    attributes:
+      label: Error message or error code
+      description: Provide any error message displayed by Muslim Launcher, if applicable.
+      placeholder: "e.g. LOCATION_NOT_RESOLVED"
+    validations:
+      required: false
+
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Screenshots
+      description: Attach relevant screenshots. Remove precise coordinates and other sensitive information before uploading.
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional information
+    validations:
+      required: false
