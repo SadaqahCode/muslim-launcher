@@ -1,0 +1,75 @@
+name: Language Request
+description: Request support for a new language in Muslim Launcher.
+title: "[Language]: "
+labels:
+  - language
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping make Muslim Launcher accessible to more people.
+
+        Please provide information about the requested language.
+
+  - type: input
+    id: language_name
+    attributes:
+      label: Language name
+      placeholder: "e.g. Turkish"
+    validations:
+      required: true
+
+  - type: input
+    id: native_name
+    attributes:
+      label: Native language name
+      placeholder: "e.g. Türkçe"
+    validations:
+      required: false
+
+  - type: input
+    id: language_code
+    attributes:
+      label: Language code
+      description: ISO language code, if known.
+      placeholder: "e.g. tr"
+    validations:
+      required: false
+
+  - type: input
+    id: country_region
+    attributes:
+      label: Country or region
+      description: Where is this language or language variant commonly used?
+      placeholder: "e.g. Türkiye"
+    validations:
+      required: false
+
+  - type: textarea
+    id: language_considerations
+    attributes:
+      label: Language-specific considerations
+      description: Describe any relevant regional variations, writing systems, terminology, or transliteration conventions.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: contribution
+    attributes:
+      label: Would you be interested in contributing?
+      description: Contributing is entirely optional.
+      options:
+        - Yes, I can help translate
+        - Yes, I can help review translations
+        - Yes, I can help translate and review
+        - Not at this time
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional information
+    validations:
+      required: false
