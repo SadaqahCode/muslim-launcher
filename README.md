@@ -207,16 +207,18 @@ Backend caching and local data storage are used to minimize unnecessary requests
 
 ### Data Providers
 
-|                                          Logo                                           | Provider                                                              | Origin        | Prayer Times | Hijri Calendar | Permission                                                                                                |
-| :-------------------------------------------------------------------------------------: | :-------------------------------------------------------------------- | :------------ | :----------: | :------------: | :-------------------------------------------------------------------------------------------------------- |
-|        <img src="./data/images/providers/diyanet.png" width="48" alt="Diyanet">         | [Diyanet İşleri Başkanlığı](https://awqatsalah.diyanet.gov.tr/)       | Türkiye       |      ✅      |       —        | 🟢 Granted                                                                                                |
-|         <img src="./data/images/providers/sihat.png" width="48" alt="Kemenag">          | [SIHAT — Ministry of Religious Affairs](https://sihat.kemenag.go.id/) | Indonesia     |   Planned    |    Planned     | 🟡 Pending verification                                                                                   |
-| <img src="./data/images/providers/khgt-muhammadiyah.png" width="48" alt="Muhammadiyah"> | [KHGT Muhammadiyah](https://khgt.muhammadiyah.or.id/)                 | Indonesia     |      ✅      |       ✅       | 🟡 Awaiting response                                                                                      |
-|     <img src="./data/images/providers/ummulqura.png" width="48" alt="Umm Al-Qura">      | [Umm Al-Qura](https://www.ummulqura.org.sa/)                          | Saudi Arabia  |      ✅      |       ✅       | 🟡 Awaiting response                                                                                      |
-|        <img src="./data/images/providers/aladhan.png" width="48" alt="AlAdhan">         | [AlAdhan](https://aladhan.com/)                                       | International |      ✅      |       ✅       | 🟢 [No permission required](https://community.islamic.network/d/140-removing-repositories-from-github/14) |
-|        <img src="./data/images/providers/myquran.png" width="48" alt="MyQuran">         | [MyQuran](https://api.myquran.com/)                                   | Indonesia     |      ✅      |       —        | 🟡 Awaiting response                                                                                      |
-|          <img src="./data/images/providers/jakim.png" width="48" alt="JAKIM">           | [JAKIM](https://www.e-solat.gov.my/)                                  | Malaysia      |      ✅      |       —        | 🟡 Awaiting response                                                                                      |
-|           <img src="./data/images/providers/muis.png" width="48" alt="MUIS">            | [MUIS](https://www.muis.gov.sg/)                                      | Singapore     |      ✅      |       —        | 🟡 Awaiting response                                                                                      |
+### Data Providers
+
+| Logo | Provider | Origin | Prayer Times | Hijri Calendar | Permission |
+| :---: | :--- | :--- | :---: | :---: | :--- |
+| <img src="./data/images/providers/diyanet.png" width="48" alt="Diyanet"> | [Diyanet İşleri Başkanlığı](https://awqatsalah.diyanet.gov.tr/) | Türkiye | ✅ | — | 🟢 Granted |
+| <img src="./data/images/providers/sihat.png" width="48" alt="Kemenag"> | [SIHAT — Ministry of Religious Affairs](https://sihat.kemenag.go.id/) | Indonesia | Planned | Planned | 🟡 Pending verification |
+| <img src="./data/images/providers/khgt-muhammadiyah.png" width="48" alt="Muhammadiyah"> | [KHGT Muhammadiyah](https://khgt.muhammadiyah.or.id/) | Indonesia | ✅ | ✅ | 🟡 Awaiting response |
+| <img src="./data/images/providers/ummulqura.png" width="48" alt="Umm Al-Qura"> | [Umm Al-Qura](https://www.ummulqura.org.sa/) | Saudi Arabia | ✅ | ✅ | 🟡 Awaiting response |
+| <img src="./data/images/providers/aladhan.png" width="48" alt="AlAdhan"> | [AlAdhan](https://aladhan.com/) | International | ✅ | ✅ | 🟢 [No permission required](https://community.islamic.network/d/140-removing-repositories-from-github/14) |
+| <img src="./data/images/providers/myquran.png" width="48" alt="MyQuran"> | [MyQuran](https://api.myquran.com/) | Indonesia | ✅ | — | 🟢 Granted |
+| <img src="./data/images/providers/jakim.png" width="48" alt="JAKIM"> | [JAKIM](https://www.e-solat.gov.my/) | Malaysia | ✅ | — | 🟡 Awaiting response |
+| <img src="./data/images/providers/muis.png" width="48" alt="MUIS"> | [MUIS](https://www.muis.gov.sg/) | Singapore | ✅ | — | 🟡 Awaiting response |
 
 ### Permission Status
 
