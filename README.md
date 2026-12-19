@@ -207,23 +207,21 @@ Backend caching and local data storage are used to minimize unnecessary requests
 
 ### Data Providers
 
-### Data Providers
-
-| Logo | Provider | Origin | Prayer Times | Hijri Calendar | Permission |
-| :---: | :--- | :--- | :---: | :---: | :--- |
-| <img src="./data/images/providers/diyanet.png" width="48" alt="Diyanet"> | [Diyanet İşleri Başkanlığı](https://awqatsalah.diyanet.gov.tr/) | Türkiye | ✅ | — | 🟢 Granted |
-| <img src="./data/images/providers/sihat.png" width="48" alt="Kemenag"> | [SIHAT — Ministry of Religious Affairs](https://sihat.kemenag.go.id/) | Indonesia | Planned | Planned | 🟡 Pending verification |
-| <img src="./data/images/providers/khgt-muhammadiyah.png" width="48" alt="Muhammadiyah"> | [KHGT Muhammadiyah](https://khgt.muhammadiyah.or.id/) | Indonesia | ✅ | ✅ | 🟡 Awaiting response |
-| <img src="./data/images/providers/ummulqura.png" width="48" alt="Umm Al-Qura"> | [Umm Al-Qura](https://www.ummulqura.org.sa/) | Saudi Arabia | ✅ | ✅ | 🟡 Awaiting response |
-| <img src="./data/images/providers/aladhan.png" width="48" alt="AlAdhan"> | [AlAdhan](https://aladhan.com/) | International | ✅ | ✅ | 🟢 [No permission required](https://community.islamic.network/d/140-removing-repositories-from-github/14) |
-| <img src="./data/images/providers/myquran.png" width="48" alt="MyQuran"> | [MyQuran](https://api.myquran.com/) | Indonesia | ✅ | — | 🟢 Granted |
-| <img src="./data/images/providers/jakim.png" width="48" alt="JAKIM"> | [JAKIM](https://www.e-solat.gov.my/) | Malaysia | ✅ | — | 🟡 Awaiting response |
-| <img src="./data/images/providers/muis.png" width="48" alt="MUIS"> | [MUIS](https://www.muis.gov.sg/) | Singapore | ✅ | — | 🟡 Awaiting response |
+|                                          Logo                                           | Provider                                                              | Origin        | Prayer Times | Hijri Calendar | Permission                                                                                                |
+| :-------------------------------------------------------------------------------------: | :-------------------------------------------------------------------- | :------------ | :----------: | :------------: | :-------------------------------------------------------------------------------------------------------- |
+|        <img src="./data/images/providers/diyanet.png" width="48" alt="Diyanet">         | [Diyanet İşleri Başkanlığı](https://awqatsalah.diyanet.gov.tr/)       | Türkiye       |      ✅      |       —        | 🟢 Granted                                                                                                |
+|         <img src="./data/images/providers/sihat.png" width="48" alt="Kemenag">          | [SIHAT — Ministry of Religious Affairs](https://sihat.kemenag.go.id/) | Indonesia     |   Planned    |    Planned     | 🟡 Pending verification                                                                                   |
+| <img src="./data/images/providers/khgt-muhammadiyah.png" width="48" alt="Muhammadiyah"> | [KHGT Muhammadiyah](https://khgt.muhammadiyah.or.id/)                 | Indonesia     |      ✅      |       ✅       | 🟡 Awaiting response                                                                                      |
+|     <img src="./data/images/providers/ummulqura.png" width="48" alt="Umm Al-Qura">      | [Umm Al-Qura](https://www.ummulqura.org.sa/)                          | Saudi Arabia  |      ✅      |       ✅       | 🟡 Awaiting response                                                                                      |
+|        <img src="./data/images/providers/aladhan.png" width="48" alt="AlAdhan">         | [AlAdhan](https://aladhan.com/)                                       | International |      ✅      |       ✅       | 🟢 [No permission required](https://community.islamic.network/d/140-removing-repositories-from-github/14) |
+|        <img src="./data/images/providers/myquran.png" width="48" alt="MyQuran">         | [MyQuran](https://api.myquran.com/)                                   | Indonesia     |      ✅      |       —        | 🟢 Granted                                                                                                |
+|          <img src="./data/images/providers/jakim.png" width="48" alt="JAKIM">           | [JAKIM](https://www.e-solat.gov.my/)                                  | Malaysia      |      ✅      |       —        | 🟡 Awaiting response                                                                                      |
+|           <img src="./data/images/providers/muis.png" width="48" alt="MUIS">            | [MUIS](https://www.muis.gov.sg/)                                      | Singapore     |      ✅      |       —        | 🟢 [No permission required](https://data.gov.sg/open-data-licence)                                        |
 
 ### Permission Status
 
 - 🟢 **Granted** — Explicit permission has been granted by the provider.
-- 🟢 **No permission required** — Individual authorization is not required under the provider's applicable usage terms.
+- 🟢 **No permission required** — Individual authorization is not required under the provider's applicable licence or usage terms.
 - 🟡 **Awaiting response** — A formal permission request has been submitted.
 - 🟡 **Pending verification** — Access requirements or usage terms are being verified.
 - ⚪ **Not requested** — No formal permission request has been submitted.
@@ -231,7 +229,7 @@ Backend caching and local data storage are used to minimize unnecessary requests
 
 Feature availability indicates technical integration and does not imply formal authorization or endorsement.
 
-Permission statuses apply specifically to API and data usage, not to trademark or logo usage. All providers remain subject to their respective terms, usage policies, and rate limits.
+Permission statuses apply specifically to API and data usage, not to trademark or logo usage. All providers remain subject to their respective licences, terms, usage policies, and rate limits.
 
 ### Acknowledgements
 
